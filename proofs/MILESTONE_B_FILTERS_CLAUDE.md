@@ -22383,6 +22383,31 @@ Deviating (corank, nu, tau) at d = 4: (0, 1, 1) 564480; (0, 2, 2) 5040; (1, 2, 2
 2. C1500 at t = 3 for d <= 4 was already known (R717). The new content is the witness form with the minimal number of modifications.
 3. C1544 is a broad extrapolation from t = 2 (proved) and t = 3 (data at d <= 5).
 
+## Auditor revision (2026-12-11, second AI audit, run 154, second part: Sections 663 to 665, rounds 1795 to 1797)
+
+No statement above is changed or deleted. Details and tests: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of
+run 154, second part. R835 (663) was rederived by hand: no gap found. The defect V1 of R833 does not reach R835,
+which works with the patterns of R_2 meet span(C) (the principal submatrix of N), not with the restricted form.
+The d = 4 numbers of 663.4 and 665.1, 665.2 (first and third line) and the singular count of 664.2 were reproduced
+by independent programs; the cycle statistics of 664.2 (nu, tau, overlaps, predecessor rule at t = 3) and the
+categories "off a cycle / on a cycle", "cycle predecessor" of 665.2 were NOT reproduced. Remarks:
+
+W1 (R835 (a), shorter end of the 3-cycle case). For C2 = x -> y -> z -> x and c = x + y in R_2: im M_c =
+{0, x + y, y + z, x + z}, and neither candidate is an in-neighbour of c: B(y + z, x + y) = x + z and
+B(x + z, x + y) = y + z. So c has no nonzero in-neighbour except itself and lies on no cycle; the "repeating"
+argument and the appeal to R831 at this point are correct but not needed.
+
+W2 (R835 (b), wording). "Private supports" should read: the cycle nodes of C lie in supp z_C and in no other
+supp z_C2 (by (a)); supports may share the zero node and in-neighbour points of 3-cycles. This is enough for
+independence, and with corank = nu (R831) the z_C form a basis. The formula for z_C in all cases is V2 above.
+
+W3 (R835 (c)). Checked line by line with V4: delta_C vanishes on span(C2) because B(x_C, y) = M_y x_C lies in
+span(C2) while x_C and pred(x_C) do not; delta_C . z_C = 1 for L >= 4 and for all 8 patterns at L = 3.
+
+W4 (664.1). The corollary is immediate once R835 holds: [M_x z = t] with t in im M_x is the indicator of an affine
+subspace of codimension rank M_x, a polynomial of degree rank M_x <= 2, and x + c lies in im M_x because
+x = B(x, x) does. The bound is attained: max |R_2| = 7 at d = 3 and 11 at d = 4 (all forms).
+
 ## 666. Round 1798: the k-row modification lemma (R838)
 
 ### 666.1 Lemma

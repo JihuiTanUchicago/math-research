@@ -7147,3 +7147,36 @@ Tests (audits/scripts/audit_r1792_r1794_repair_rker.c; gcc -O2 -fopenmp):
 Verdict: second AI audit: R832: no gap found. R833: gap repaired in (b) and false identification in (a) annotated
 (V1, V2); (c) no gap found. R834: computation reproduced at d = 4; its part (ii) is now proved for every normal
 form (V2, V4). Not independently reviewed; no status changed.
+
+## Audit pass, run 154, second part (2026-12-11): Sections 663 to 665 (R835 to R837)
+
+Audited file: proofs/MILESTONE_B_FILTERS_CLAUDE.md at commit c514aed (content of Sections 663 to 665 unchanged
+since 10e0184). Scope: Section 663 and registry R835 line by line; Section 664.1 and R836 (a); Sections 664.2, 665
+and R836 (b), (c), R837 as data. NOT audited: author programs (r1795_tri.py, r1795_c1542.c, r1796_t3.c,
+r1797_repair3.c: not read); cycle statistics at t = 3 (nu, tau, overlapping cycles, predecessor rule at t = 3);
+the d = 5 hill-climbing rows; the cycle categories of 665.2; R773 and R755 beyond the one-line argument below.
+
+Findings:
+- R835 (a). OK. L >= 4: R_2 meet span(C2) = C2 + {0} (R806 (iii) with R831) and disjointness. L = 3: forced
+  products recomputed; x + y + z has rank 3 on span(C2), hence in V; for c = x + y the image is
+  {0, x + y, y + z, x + z} and neither y + z nor x + z is an in-neighbour of c (W1), so c is on no cycle.
+- R835 (b). OK; z_C as in V2 of the first part (the author's 8-pattern check is the correct principal submatrix).
+  MINOR wording "private supports" (W2).
+- R835 (c). OK (W3). With R832 the rule is proved: retargeting one arbitrary node per cycle to its predecessor
+  makes N' invertible, for every normal form, conditional only on the chain R806 to R832 (audited in runs 150 to
+  154; R809 (e) and the windows m <= 4 of R830, R831 are computer-assisted).
+- R836 (a) (664.1). OK (W4).
+- R836 (c), R837. Computations. Reproduced at d = 3, 4: singular N_3 (56; 3233712), corank 1 / 2 (3146352 /
+  87360), every form repaired with exactly corank modifications, 38384640 successful single modifications, fibre
+  rank 2 / 3: 2943360 / 35441280, target 0: 10684800 (d = 3: 336, target 0: 168). Not reproduced: see scope.
+
+Tests:
+- audits/scripts/audit_r1792_r1794_repair_rker.c (three counters added): ex 4: 191520 node combinations with
+  target pred at every chosen node, 191520 invertible; 0 cycle nodes in the span of another cycle. rnd 5 154
+  30000000 120: 281314 of 281314; rnd 6 155 20000000 60: 76024 of 76024; ds 156 2000000: 8503236 of 8503236; no
+  cycle node in another span in any sample.
+- audits/scripts/audit_r1796_r1797_t3.c (gcc -O2 -fopenmp; args d t): "3 3", "3 2", "4 2" (11 s: max |R_2| = 11,
+  singular 55440, corank 52080 / 3360, all repaired), "4 3" (31 s: numbers above, max |R_3| = 15).
+
+Verdict: second AI audit: no gap found in R835 and R836 (a); R837 and the singular counts of R836 (c) reproduced
+at d <= 4; the remaining data of R836 (c) not reproduced. Not independently reviewed; no status changed.

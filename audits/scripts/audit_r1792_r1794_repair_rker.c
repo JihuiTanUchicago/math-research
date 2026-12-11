@@ -16,6 +16,8 @@
    R834: pairs with spans meeting; number of odd predecessor-type choices (out of 2L) per cycle, and of odd
      kernel-indicator choices (out of L); auditor formula for L = 3: 3 + #{nodes with exactly one of the two
      in-neighbour points in A}.
+   R835 (run 154, second part): the rule "target pred(x) at one arbitrary node of every cycle": combinations and
+     invertibility; cycle nodes in the span of another cycle.
    Usage: prog ex d | prog rnd d seed nforms permille | prog ds seed nforms (direct sums 3 + 3, d = 6).
    gcc -O2 -fopenmp */
 #include <stdio.h>
@@ -31,7 +33,7 @@ static const char *gname[NG] = {"forms","forms with a cycle","corank != number o
  "nonzero right-kernel vectors","support: cycle nodes","support: zero node","support: off-cycle in-neighbours of cycle nodes","support: other",
  "pairs of cycles","pairs with spans meeting","R833 (c) pred-type delta_C . z_C2 != 0 on non-meeting pairs","R833 (c) tests",
  "kernel-indicator delta_C . z_C2 != 0 on non-meeting pairs","L = 3 odd-count != auditor formula","local kernel vectors containing the zero node",
- "basis vectors not containing all nodes of exactly one cycle (corank 1 forms)","3-cycles with |A| = 0","3-cycles with |A| = 1","3-cycles with |A| = 2","3-cycles with |A| = 3",0};
+ "basis vectors not containing all nodes of exactly one cycle (corank 1 forms)","3-cycles with |A| = 0","3-cycles with |A| = 1","3-cycles with |A| = 2","3-cycles with |A| = 3","R835 node combinations (target pred at every chosen node)","R835 combinations with N' invertible","cycle nodes lying in the span of another cycle",0};
 static int rk8(const unsigned char *v, int m){ unsigned char p[8]={0}; int r=0; for(int i=0;i<m;i++){ unsigned x=v[i]; while(x){ int c=__builtin_ctz(x); if(!p[c]){p[c]=x;r++;break;} x^=p[c]; } } return r; }
 static int rk64(const u64 *v, int m){ u64 p[64]; memset(p,0,sizeof p); int r=0; for(int i=0;i<m;i++){ u64 x=v[i]; while(x){ int c=__builtin_ctzll(x); if(!p[c]){p[c]=x;r++;break;} x^=p[c]; } } return r; }
 /* kernel {z subset of cols : every row has even intersection}; returns dimension, basis in ker[] */
@@ -108,6 +110,7 @@ static void analyze(unsigned char bee[6][6], long *g, long odd[9][20], long oddk
     for(int i=0;i<L;i++){ int x=C[i], p=C[(i+L-1)%L]; g[24]+=2;
       g[23]+=PAR((w->row[x]^newrow(w,x,p))&zc[b])+PAR((w->row[x]^newrow(w,x,x^p))&zc[b]);
       g[25]+=PAR((w->row[x]^newrow(w,x,0))&zc[b]); } }
+  for(int a=0;a<nc;a++) for(int b=0;b<nc;b++) if(a!=b) g[35]+=__builtin_popcountll(cm[a]&sp[b]);
   /* R832: all choices */
   double tot=1; for(int a=0;a<nc;a++) tot*=3*w->len[a];
   if(tot>200000){ g[6]++; }
@@ -117,6 +120,7 @@ static void analyze(unsigned char bee[6][6], long *g, long odd[9][20], long oddk
         u64 nr=newrow(w,x,t==0?0:t==1?(x^p):p), del=w->row[x]^nr; r2[idx[x]]=nr;
         Wm[a]=0; for(int j=0;j<k;j++) if(PAR(del&rho[j])) Wm[a]|=1ULL<<j; }
       int inv=rk64(r2,m)==m, crit=rk64(Wm,nc)==nc; g[3]++; if(inv==crit) g[4]++; if(inv) any=1;
+      { int allp=1; for(int a=0;a<nc;a++) if(ch[a]%3!=2) allp=0; if(allp){ g[33]++; g[34]+=inv; } }
       int a=0; while(a<nc&&++ch[a]==3*w->len[a]) ch[a++]=0; if(a==nc) break; }
     if(any) g[5]++; }
   /* R832: random deltas */
