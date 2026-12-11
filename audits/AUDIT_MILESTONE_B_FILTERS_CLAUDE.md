@@ -6348,3 +6348,99 @@ Tests.
 Verdict: R746 to R750, R752 to R755: second AI audit: no gap found (three MINOR points, annotated in the proof
 file after Section 583). R749 (i), (ii), R752, R753 are complete short proofs; R750 (iv) and R748 (iv) are
 numerical statements. Not an independent human review.
+
+## Audit pass, run 145 (2026-12-11): Sections 584 to 590 (R756 to R762)
+
+Audited file state: proofs/MILESTONE_B_FILTERS_CLAUDE.md at commit 10e0184 (last research commit; ffe1bf6 is the
+auditor commit of run 144). Scope: Sections 584 to 590 read completely, registry rows R756 to R762 read completely
+(the statements and proofs are in the registry), author scripts r1716_rado.c, r1718_multicount.py,
+r1719_starmatch.py (part b, c), r1720_sparseq.py read. NOT audited: Section 579 (R751: only the consequence
+"no dominance violation, slack 0 at the binomial value" was seen again on random forms, the hill-climbed maxima
+3^d of abs(Z) were not rerun); r1717_adv.c and r1721_l12cubic.c were not read (results compared only); the
+literature paragraph R761 (i) (no paper opened, as the author says); table 587.2 (random samples, not reproducible
+without numpy seeds; superseded by the exhaustive M = 2 run below); R762 (ii), (iii) beyond the withdrawal check.
+
+Findings by result.
+
+R756 (Rado test of C1516). OK. Rado's theorem applies: the V_x are finite sets of vectors of the linear matroid
+of F2^(2^d), rank of a union = dim of the sum; an independent transversal has distinct members automatically. The
+remark "S = R_t alone gives C1500 at t" is R755 (i). Counts reproduced with an independent program (same form
+encoding, DFS with pruning, plus a constructive randomized transversal): d = 3, t = 2: 512 forms, 56 dependent,
+0 violations; d = 4, t = 2: 2^24 forms, 10080, 0; d = 4, t = 3: 2396746 forms (every 7th), 347684, 0. In every
+tested form an explicit independent transversal was also found (0 failures), which is stronger evidence than
+the DFS alone because it does not rely on Rado's theorem.
+
+R757 (adversarial slack). OK as data; hill climbing not rerun. Independent spot check on random forms (densities
+1/2, 1/10, 3/100 and diagonal with <= 2 flips): d = 4, t = 2 (4000 forms), d = 5, t = 2 (20000), d = 5, t = 3
+(60), d = 6, t = 2 (3000), d = 6, t = 3 (600): min slack 0, reached at N_t = 11, 16, 26, 22, 42; no negative
+slack; N_t never above the binomial sum; Rado on every form with N_t <= 26: 0 violations. Slack 0 at the diagonal
+form is forced: there V_x is the space of functions of the coordinates in supp x, so the span over wt(x) <= t is
+exactly the polynomials of degree <= t.
+
+R758 (multi-count functions on disjoint matchings). OK. Lemma rederived (toggling a vertex whose partner is not
+in U; product structure over pairs). Tail bound checked by hand: sum over abs(j) = J of prod C(m_i, j_i) =
+C(sum m_i, J) (Vandermonde) <= (sum m_i)^J/J!, P_(2J) <= (k/n)^(2J), abs(Delta^j phi(0)) <= 2^(J + 1), so the
+tail is at most 2 (e^x - 1 - x) <= x^2 e^x; the stated 2 x^2 e^x is correct with a factor 2 to spare. Brute force
+from the definition of phi (not from Fourier coefficients): n = 6 all 64 tables, n = 8 with (2, 2) pairs (12
+random tables) and three matchings (1, 1, 2) (8 tables): 0 mismatches of Psi, and the planted-difference formula
+equals the direct average over all k-sets K exactly (k = 3, 4, 5). All six rows of 586.2 reproduced to the
+printed digits in absolute value. MINOR A4 (signs).
+
+R759 (star plus matching; sparse quadratics). (i) OK: rederived; brute force n = 7 (2 leaves, 2 pairs) and
+n = 8 (3 leaves, 2 pairs), 10 random tables each, k = 3, 4, 5: 0 mismatches of Psi and of the planted-difference
+formula (this checks the counts C(m_1, t) C(m_2, j) and the sizes 1 + t + 2j, 2j). (ii) rows m_1 = 13, 51 of
+587.1 reproduced in absolute value (m_1 = 156 not rerun: time). (iii) is data from 6 random quadratics per
+cell; see R760.
+
+R760 (spectral-norm bound). Lemma OK: Psi(U) is a signed sum of hat F(S) over S with vertex set U (R748 (i)),
+P_u is decreasing, L1 = 2^r for a quadratic of symplectic rank 2r (linear terms do not change it), r <= M.
+Checked exactly (own Walsh transform on the live edges): L1 = 2^r and the chain tail <= P_3 sum_(v(S) >= 3)
+abs(hat F) <= P_3 L1 in all 21945 M = 2 forms and 475 random forms with M = 1, 3, 4, 6: 0 failures.
+  MINOR / wrong number A2: the printed "tail/(P_3 L1) <= 0.3684" uses the denominator L1 - abs(hat F(empty)) + 1
+  (r1720_sparseq.py sets Fh[0] = 0 and then adds 1.0); 0.3684 = 1.75/4.75 is the value at the M = 2 maximizer,
+  whose correct ratio is 1.75/4 = 0.4375; the exhaustive M = 2 maximum of the correct ratio is 1/2.
+  The hill-climbed 0.4375 = 7/16 for tail/(M^2 P_3) at M = 2 is the exact maximum (exhaustive), attained at
+  x_01 x_02 + x_03 x_04. At M = 1 the ratio is 1/2, so the constant of C1517 is at least 1/2, not "at most 0.44".
+  MINOR: "M <= c log(n/k)" needs c < 1 with log base 2 (2^M k/n -> 0).
+  GAP stated by the author in (iii) (2^r versus M^2): closed in the range M <= n/(8k) by auditor lemma J (A5 in
+  the proof file): the vertex tail of ANY function of m edges is at most 32 m^2 (k/n)^3/(1 - 2mk/n), by counting
+  the vertex sets spanned by sub-forests. Not closed for M > n/(8k).
+
+R761 (C1512 status, level-2 data). (i), (ii): not audited beyond consistency with run 143 (CHLT Conjecture 6 is
+the open statement; the arithmetic "o(n/k) is weaker than n^0.49 iff delta < 0.51" is right for k = n^delta).
+(iii): exhaustive rows reproduced: N = 5, D = 3: 2^25 polynomials, max 80/32 = 2.5 (4960 maximizers); N = 6,
+D = 2: 2^21, max 2.5. Hill-climbing rows: D = 3: 3.0 confirmed as best found; MINOR A3: D = 4 and D = 5 are not
+converged in the author's table: 3.375 (dd101d3bfcf800ba) and 3.5625 (377520e4af04aeec) are attained (exact
+values 27/8 and 57/16 recomputed in Python from the truth tables, degrees 4 and 5). So at N = 6 the level-2
+weight reaches 92 percent of the Parseval cap 3.873 at degree 5, and the table cannot be read as "about 3".
+
+R762 (Markov). (i) is false; already withdrawn by the author (F385, R781, round 1741), (ii) with it. Section
+590.1 of the proof file carried no pointer: annotated (A1). Data of 590.2 not rerun.
+
+Tests.
+    gcc -O2 -o /tmp/aud_rado audits/scripts/audit_r1716_r1717_rado.c
+    /tmp/aud_rado rado 3 2 1     forms 512, dependent 56, Rado violations 0, greedy not found 0, max N_t 7 (7)
+    /tmp/aud_rado rado 4 2 1     forms 16777216, dependent 10080, violations 0, greedy not found 0, max N_t 11 (67 s)
+    /tmp/aud_rado rado 4 3 7     forms 2396746, dependent 347684, violations 0, greedy not found 0, max N_t 15 (25 s)
+    /tmp/aud_rado slack 4 2 4000 1 | 5 2 20000 2 | 5 3 60 3 | 6 2 3000 4 | 6 3 600 5
+                                 min slack 0 at N_t = 11 | 16 | 26 | 22 | 42; Rado violations 0 (on 4000, 20000,
+                                 60, 3000, 342 forms). (slack 5 3 with 400 trials does not finish in 110 s.)
+    python3 audits/scripts/audit_r1718_r1720_blocks.py      (about 25 s)
+      A 64 / 12 / 8 tables: Psi mismatches 0, planted-difference mismatches 0
+      B 10 / 10 / 10 tables: 0, 0
+      D M = 2 exhaustive (21945): max tail/(M^2 P_3) = 7/16 at [((0,1),(0,2)), ((0,3),(0,4))]; chain failures 0;
+        max tail/(P_3 L1) = 0.5000; M = 1, 3, 4, 6 random: chain failures 0, counting-bound failures 0,
+        max tail/(M^2 P_3) 0.5000, 0.2969, 0.1944, 0.0703
+      E 720 random functions of 2..5 edges: failures 0, max tail/bound 0.0044
+      C match XOR 0.7500 / 1.2568 / 1.1734 (tails 6.0e-12, 2.0e-11, 4.8e-11); AND -1.5000 / -2.0068 / -2.5604
+        (2.0e-6, 3.4e-6, 8.1e-6); star AND 2.5634 (first 2.5604, tail 3.1e-3), -1.5002 (3.2e-5); XOR 1.1754
+        (first 1.1733, 2.1e-3), 0.2272 (2.9e-5)
+    gcc -O2 -o /tmp/aud_l12 audits/scripts/audit_r1721_l12.c
+    /tmp/aud_l12 5 3 ex          33554432 polynomials, max 80/32 = 2.5000, attained 4960 times (1 s)
+    /tmp/aud_l12 6 2 ex          2097152 polynomials, max 160/64 = 2.5000
+    /tmp/aud_l12 6 D hc 4000 60000 (D+10), D = 3..6:  3.0000, 3.3750, 3.5625, 3.5000 (degree-5 maximizer)
+
+Verdict: R756, R757, R758, R759 (i), (ii), R760 (i): second AI audit: no gap found. R760 (ii): one wrong
+number (0.3684), corrected. R761 (iii): two hill-climbing entries replaced by larger attained values. R760 (iii)
+/ C1517: second AI audit: gap repaired in the range M <= n/(8k) (auditor lemma J), OPEN beyond. R762 (i), (ii):
+withdrawn by the author; pointer added. Not an independent human review.

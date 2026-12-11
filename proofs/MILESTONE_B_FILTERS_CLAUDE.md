@@ -20025,6 +20025,55 @@ p_A(eps) = sum over S subset A of hat F(S) eps^abs(S), degree <= D, bounded by 1
 3. c_2(D) for odd D was taken from the lower even Chebyshev polynomial; the exact extremal constant for odd D should be checked.
 
 
+## Auditor revision (2026-12-11, second AI audit, run 145: Sections 584 to 590, rounds 1716 to 1722)
+
+No statement above is deleted. Details and tests: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of run 145.
+
+A1 (Section 590.1, annotation). The lemma of 590.1 (degree of p_A at most the F2-degree D, hence abs(W_1(A)) <= D and
+abs(W_2(A)) <= c_2(D)) is FALSE and was withdrawn by the author in round 1741 (F385, R781, Section 609); R762 (ii)
+falls with it. The table of 590.2 is exact data and stands. This note only puts the pointer next to the statement.
+
+A2 (Section 588.2, correction of one number). "Lemma ratio tail/(P_3 L1) at most 0.3684" was computed with the
+denominator L1 - abs(hat F(empty)) + 1 instead of L1 = 2^r. With the correct L1 the M = 2 maximizer of 588.2
+(x_01 x_02 + x_03 x_04) has ratio 7/16 = 0.4375, and the exhaustive maximum over all 21945 pairs of distinct monomials
+(n = 7, k = 4) is exactly 1/2. The lemma (ratio <= 1) is not affected. The hill-climbed value 0.4375 for
+tail/(M^2 P_3) at M = 2 is the exact maximum (exhaustive). At M = 1 the ratio tail/(M^2 P_3) is 1/2
+(q = x_e x_f with e, f adjacent: Psi of the triangle is -1/2), so "constant at most about 0.44 at n = 7" holds only
+for M >= 2; the constant of C1517 is at least 1/2.
+
+A3 (Section 589.2, better lower bounds). Hill climbing at N = 6 with 4000 restarts x 60000 steps gives
+max L_(1,2) >= 3.3750 at D = 4 (truth table dd101d3bfcf800ba, bit x of the 64-bit word = f(x)) and >= 3.5625 at
+D = 5 (377520e4af04aeec), both verified in exact arithmetic by a second program; the table values 3.0000 and 3.1875
+were not converged (as the table already says for D = 6, where the value is therefore also >= 3.5625). D = 3:
+3.0000 confirmed as the best found. The exhaustive rows (N = 5, D = 3 and N = 6, D = 2: 2.5) are reproduced.
+
+A4 (Sections 586.2, 587.1, signs). The shift c_1 -> c_1 + D_1 complements the first square wave exactly, so for XOR
+it replaces F by -F and diff by -diff: the scan over shifts has exact ties with both signs, and the signs printed in
+the XOR rows are tie-breaking artefacts. For AND the first-order values +2.5604 and -2.5604 both occur (at different
+shifts); which sign is printed depends on the tail (586.2 prints -2.5604, 587.1 prints +2.5634 for the same pair of
+waves). All absolute values of both tables are reproduced.
+
+A5 (auditor lemma J: C1517 in the range M <= n/(8k), for arbitrary functions). Let F be any +-1 function of the edge
+variables of a set E_0 of m edges (for a polynomial with M monomials of degree <= D: m <= D M; quadratics: m <= 2M),
+and y = 2 m k/n < 1. Then
+    sum over abs(U) >= 3 of abs(Psi(U)) Pr[U subset K] <= 32 m^2 (k/n)^3 / (1 - y).
+In particular for quadratics with M <= n/(8k) monomials the vertex tail is at most 256 M^2 (k/n)^3, which is C1517
+with C = 256 in that range; it is o(rho) when M = o((n/k)^(1/2)).
+Proof. (1) hat F(S) = 0 unless S subset E_0, so by R748 (i) Psi(U) = 0 unless U is the vertex set of a nonempty
+S subset E_0. (2) Counting: if U = V(S), abs(U) = u, take a spanning forest of the graph (U, S); it has no isolated
+vertex, so it has c <= u/2 components and u - c edges, between ceil(u/2) and u - 1, and its vertex set is U. Hence
+the number N_u of such U is at most sum over ceil(u/2) <= j <= u - 1 of C(m, j) <= sum over 1 <= j <= u - 1 of
+m^j / j! <= (e - 1) m^(u - 1). (3) abs(Psi(U)) <= sum over W subset U of abs(phi(W)) <= 2^(u + 1), since
+abs(phi) <= 2. (4) Pr[U subset K] <= (k/n)^u (R747 (i)). Therefore the tail is at most
+sum over u >= 3 of (e - 1) m^(u - 1) 2^(u + 1) (k/n)^u = (2 (e - 1)/m) y^3/(1 - y) = 16 (e - 1) m^2 (k/n)^3/(1 - y)
+<= 32 m^2 (k/n)^3/(1 - y). For m <= 2M and M <= n/(8k): y <= 1/2 and the bound is at most 256 M^2 (k/n)^3. QED.
+Remarks. The argument uses neither the degree nor the quadratic structure, so in this range C1517 is a counting
+statement. Compared with R760 (tail <= 2^r P_3): for y <= 1/2 Lemma J is the better bound as soon as
+2^r > 64 m^2, that is r > 2 log2(m) + 6; R760 is better for smaller rank. Lemma J says nothing for M > n/(8k), where C1517 remains open. Tests
+(audits/scripts/audit_r1718_r1720_blocks.py, parts D and E): steps (2) and (3) on 475 quadratics at n = 7 (0
+failures), the full chain on 720 random functions of m = 2..5 edges at n = 64 and 200 (0 failures, largest
+tail/bound 0.0044). Status: second AI audit lemma, not independently reviewed.
+
 ## 591. Round 1723: exact constant c_2(D) (R763)
 
 ### 591.1 Statement
