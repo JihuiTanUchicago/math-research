@@ -60,3 +60,55 @@ The lower bound in B2 is only as good as R010; an exhaustive check that
 sigma(gamma_2(A)) is not 1 for rank 8 exists in AUDIT.md (round 306), not
 redone here. The remaining statements of R011 have no proof in the
 repository.
+
+## Pass 2, 2026-12-11 (second AI audit, run 158; new angle)
+
+- Audited file: proofs/BASIC_IDENTITIES.md, blob ae942ffd9a (repository HEAD 1ec77a5; text unchanged since the
+  auditor revision of pass 1).
+- Scope: whole file read again line by line; Lemma A1, Theorem A2, Lemma B1, Theorem B2 rederived; new program
+  with no code from pass 1; a route to "sigma(gamma_2(A)) >= 2 at rank >= 8" that does not use divided powers.
+- Interface checked: strength as in MASTER.md (products of two elements of Lambda^2 V); Lemmas 1 to 3 as in
+  DIVIDED_POWER_BOUND.md (Lemma 3 for arbitrary A, B in E^+).
+
+### Findings
+
+| Statement | Finding |
+|---|---|
+| Lemma A1 | OK. Exhaustive for n = 5 (all pairs of monomials, all x), which proves it for n = 5 by bilinearity. |
+| Theorem A2 | OK. Identity exhaustive in A, x at n = 4, t = 1; rank E <= 4t attained at n = 12. |
+| Lemma B1 | OK. g m_S lies in E^+ and is a product of two elements of E^+ when the degree is >= 2; Lemma 2 for families then gives Gamma(gQ) = g Gamma(Q). |
+| Theorem B2, lower bound | OK. gamma_j(Q) = e_(2j)(p_1, .., p_r) confirmed from the definition for r <= 7. Independent of R010 for the first nontrivial step: if Q = AB with A, B in Lambda^2 V then AQ = A^2 B = 0, so A lies in K = {A in Lambda^2 V : AQ = 0}; for Q = gamma_2(p_1 + .. + p_r) with r = 4, 5, 6 (on V of dimension 2r) K = 0, so Q is not a single product (computation P3). For r >= 6 the bound floor(r/2) >= 3 still rests on R010. |
+| Theorem B2, upper bound | OK. Explicit decomposition with floor(r/2) products verified for r <= 9. |
+
+No GAP, no ERROR, no change to the proof file.
+
+### Tests
+
+`python3 audits/scripts/audit_basic_identities_pass2.py` (0.7 s):
+
+```
+P1 Leibniz, n = 5, all monomial pairs and all x: 32768 cases OK
+P2 identity of A2, t = 1, n = 4: 157696 cases OK (all A, every third B, all x, a subset of y)
+P2 rank E <= 4t, n = 12, t <= 3: 150 cases OK, max rank E / 4t = 1.0
+P3 r = 2 (rank 4): dim K = 6; pairs (A, B) in K x K with AB = Q: 2016 of 4096
+P3 r = 3 (rank 6): dim K = 14
+P3 r = 4 (rank 8): dim K = 0; pairs (A, B) in K x K with AB = Q: 0 of 1
+P3 r = 5 (rank 10): dim K = 0; pairs (A, B) in K x K with AB = Q: 0 of 1
+P3 r = 6 (rank 12): dim K = 0; pairs (A, B) in K x K with AB = Q: 0 of 1
+P4 gamma_j(gamma_2(p_1 + .. + p_r)) = e_{2j}(p), r <= 7, j <= 4: OK (so h_gamma = floor(r/2))
+P4 gamma_2(AB) = 0 and gamma_3(A1 B1 + A2 B2) = 0: 60 random cases OK (gamma_2 of the sum nonzero in 24)
+P5 explicit decomposition with floor(r/2) products, r <= 9: OK
+```
+
+P3 is computed on V of dimension exactly 2r; extra coordinates were not tested (the statement is basis
+independent, but K can grow when V is larger than the support, so P3 excludes a single product only inside
+Lambda^2 of the support; the general statement is the one proved through R010).
+
+### Verdict
+
+second AI audit: no gap found (pass 2).
+
+### For a later pass
+
+A hand proof that multiplication by gamma_2(A) is injective on Lambda^2 of the support for rank >= 8; P3 with
+V larger than the support; the remaining statements of R011 still have no proof in the repository.

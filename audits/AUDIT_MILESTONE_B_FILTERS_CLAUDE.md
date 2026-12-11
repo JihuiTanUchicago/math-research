@@ -7338,3 +7338,52 @@ Verdict: second AI audit: no gap found in the data of R828 and R751; one false s
 corrected (Z3); corank two now excluded exhaustively at L = 9, 10 (auditor computation, not independently
 reviewed). For a later pass: a hand proof of inconsistency for the total-sum dependency (the certificate
 {A_0, A_1, I_3..I_(L-1)} is uniform in L and may give an induction); corank three at L = 9, 10 in full.
+
+## 2026-12-11, run 158: R755 and R773 re-read as the last links of C1500 at t = 2 (Sections 583, 601, 664.1)
+
+Audited file: proofs/MILESTONE_B_FILTERS_CLAUDE.md at HEAD 1ec77a5 (Sections 583, 601, 664.1 unchanged since
+10e0184). Scope: second pass on R755 (i) (degree lemma and criterion), on the proof sentence of R773 and on R836 (a);
+all three rederived by hand without reading the earlier audit notes, then tested end to end with a new program
+that builds the final certificate (independent functions of degree <= 2) form by form. NOT in scope: the data of
+R755 (iii), R773 (exhaustive counts, reproduced in runs 144 and 147), the chain R806 to R835 (runs 150 to 154),
+the author programs.
+
+Hand derivation (conventions: B symmetric bilinear on F2^d with values in F2^d, B(x, x) = x, M_x z = B(x, z)).
+- Z1 (R755 (i), degree lemma). OK. M_x z is determined by the values of r = rank M_x independent rows l_1..l_r of
+  M_x at z, so h(M_x z) = H(l_1(z), .., l_r(z)) for a function H of r bits; H is a polynomial of degree <= r and
+  substituting linear forms does not raise the degree. No hypothesis on h is used.
+- Z2 (criterion). OK. Polynomial functions of degree <= t on F2^d form a space of dimension sum_(j <= t) C(d, j);
+  one function per element of R_t, all independent, gives N_t <= that dimension. The element x = 0 is in R_t and
+  needs a function too: M_0 = 0 and f_0 = [0 = 0] is the constant 1 (degree 0).
+- Z3 (R773, R836 (a)). OK. If the square matrix (g_x(y)), x, y in R_2, is invertible then the restrictions of the
+  g_x to R_2 are independent, hence the g_x are. The condition "c_x in im M_x" is not needed for the degree
+  bound; it only says that g_x is not identically zero.
+- Z4 (interface with the rule of R835, not written in the text). The rule sets the target of a cycle node x to
+  its predecessor p, where p -> x means B(p, x) = p. By symmetry of B this reads M_x p = p, so p is in im M_x and
+  c_x = x + p is in im M_x as R773 requires (x = M_x x is in im M_x). The symmetry of B is used here; for a
+  non-symmetric bilinear map the rule would have to be restated.
+- Z5 (the node 0). 0 -> y for every y, and y -> 0 only for y = 0, so 0 lies on no cycle; row 0 of every evaluation
+  matrix is all ones and column 0 is the unit vector (targets are nonzero). Consistent with note N3 of run 144.
+No GAP, no ERROR, no change to the proof file.
+
+Tests: audits/scripts/audit_c1500_t2_certificate.py (new, Python, shares no code with earlier audit programs). For
+each form: R_2, all simple directed cycles of the arc graph, pairwise disjointness of the cycles, "N singular iff a
+cycle exists", and for every choice of one node per cycle (at most 64 choices per form): target in im M_x, ANF
+degree of every g_x (Moebius transform on all of F2^d) <= rank M_x, rank of the truth tables = |R_2|, invertible
+square matrix on R_2, |R_2| <= 1 + d + C(d, 2). All assertions passed:
+- all3: 512 forms, 56 cyclic = 56 singular, 624 choices (168 on cyclic forms), max |R_2| = 7 (196 forms).
+- sums (direct sums of the cycle forms C_L, B(e_i, e_(i+1)) = e_i): (3), (4), (5), (6), (7), (3,3), (3,4), (4,4),
+  (3,5), (3,3,3) (d = 9, 27 choices): 104 choices.
+- rnd 4 20000 1: 190 cyclic, 20485 choices, max |R_2| = 11 (bound attained in 1701 forms).
+- seeded 4 3 20000 2 (C_3 on three coordinates, random other products): 8756 cyclic, 38460 choices.
+- seeded 4 4 5000 3: 2491 cyclic. rnd 5 6000 4: 10 cyclic, max |R_2| = 16 (bound attained in 51 forms).
+- seeded 5 3 8000 5: 2367 cyclic, up to 2 cycles. seeded 5 4 4000 6: 1176 cyclic. seeded 6 3 3000 7: 798 cyclic.
+- seeded 6 5 2000 8: 479 cyclic. seeded 7 3 800 9: 212 cyclic. seeded 7 4 800 10: 200 cyclic.
+Total time 15 s. In total about 540000 functions g_x had their degree computed; none exceeded rank M_x.
+Negative control: the unmodified matrix was singular in every cyclic form (same assertion).
+
+Verdict: second AI audit: no gap found in R755 (i), in the proof part of R773 and in R836 (a). With runs 150 to
+154 every link of "C1500 at t = 2 for every normal form" has now had a second AI audit; the parts that rest on
+computation are R809 (e) and the windows m <= 4 of R830, R831. Not independently reviewed; no status changed.
+For a later pass: the same certificate test with forms found by a search that maximizes the number of cycles at
+d = 6, 7 (the seeded families have at most two cycles outside direct sums).
