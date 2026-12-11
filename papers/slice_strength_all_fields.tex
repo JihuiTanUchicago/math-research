@@ -83,3 +83,22 @@ vertex-cover instances; for $f=(x_0+x_1)(x_2+x_3)(x_4+x_5)$, whose support is no
 linear factors and does not extend directly to $S_{2,2}$ or full strength.
 
 \end{document}
+
+% ---------------------------------------------------------------------------
+% Auditor notes (2026-12-11, second AI audit, run 161; details in
+% audits/AUDIT_slice_strength_all_fields_tex.md). Nothing above was changed.
+% 1. Section 4, mirror construction: the formula tn + (n-1-j) is for vertices
+%    j = 0, ..., n-1 (and tn + j likewise). Sections 1 to 3 use [n] = {1..n}.
+%    Read with j in {1..n} the formula is wrong (copy 1 of vertex n-1 would
+%    be the variable n = copy 0 of vertex n); for 1-based vertices use
+%    tn + (n+1-j) for odd t.
+% 2. Section 3, d >= 5: the fresh variables must all lie above q (or all
+%    below 1) in the index order; the Gale order depends on the placement.
+% 3. Section 3, slice strength: the sets S_i must be distinct.
+% 4. Lemma: other support elements b may be multisets; the step "then b <= a"
+%    uses: a bijection with entries of b <= entries of a implies domination
+%    of the sorted sequences.
+% 5. NP membership: s is bounded by the number of monomials.
+% Not checked: the description of the proof of Brand, Kaski and Wang (paper
+% unread) and the SAT checks quoted in Sections 4 and 6.
+% ---------------------------------------------------------------------------
