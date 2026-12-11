@@ -285,7 +285,7 @@ that is not an auditor commit.
 | 26c-34a | MONOTONE_HYPERPLANE_MULTIPROBE_SPRINKLING_CHATGPT.md (ChatGPT round 24, 93 lines; R267, R269 rest on it) | done | 2026-12-06 | 993399d | no gap found (Sections 1 to 4 rederived); MINOR wording of the column-independence hypothesis | hypotheses of Section 1 for the round-22 / 23 candidates; tightness of (1) |
 | 26c-34b | MONOTONE_MATROID_LARGE_CONTRACTION_ROBUSTNESS_CHATGPT.md (ChatGPT round 19, 58 lines; no registry number) | done | 2026-12-07 | 76630ad | no gap found in Sections 1, 2 and the reductions of Section 3 (exact rank law, 1650 brute-force instances of the pruning lemma); (2), (3) conditional on Theorem 4.3 of arXiv 2512.19515, not checked against the source (page not reachable in an unattended run); two MINOR | Theorem 4.3 / Definition 4.2 against the source; round-18 note |
 | 26c-34 | ChatGPT notes (other author): CLIQUE_NEGATION_LIMITED_CHATGPT.md (57 lines), CLIQUE_NESTED_CUTS_CHATGPT.md (40), CLIQUE_NESTED_CUT_RANK_BUDGET_CHATGPT.md (60; Sections 1, 2 and the capacity bound rederived in run 64, no gap found, rest not audited), CLIQUE_GREEDY_BLOCK_HOSTS_CHATGPT.md (66), CLIQUE_FRACTIONAL_MONOTONE_DUAL_CHATGPT.md (84), papers/clique_negation_limited_draft.md; added by run 65 (rounds 4 to 9, 50 to 110 lines each): CLIQUE_AFFINE_BLOCK_HOSTS, CLIQUE_AFFINE_DIMENSION_COUNT, CLIQUE_GRAPHIC_RANK_DUAL, CLIQUE_HIDDEN_COLOR_SHARED_RANK, CLIQUE_LP_AFFINE_WITNESSES, CLIQUE_NOISE_SIGNED_EXCHANGEABILITY, CLIQUE_PROBABILISTIC_BLOCK_DUAL, CLIQUE_SHARP_PARAMETERS_WEIGHT_LOCALIZATION (all _CHATGPT.md) | no | | | | converse of the state-to-cut theorem (Fischer inverter count), greedy packing deficit 6 + eps, LP duality |
-| 27 | papers/np_completeness.tex against R006, R007 | no | | | | |
+| 27 | papers/np_completeness.tex (it follows the CLIQUE route of HARD02_CLIQUE_HARDNESS.md, not R006, R007; compared with that note) | done | 2026-12-11 | blob 2e10ed4478 (commit 8739bc6) | no gap found; all 12 statements rederived; planted test of the converse of the forcing theorem with mixed parts; compiles, 6 pages; one source comment corrected | a non-aligned decomposition with large K_Y; Lemma 6 at K = 2 |
 | 28 | papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md | no | | | | |
 | 29 | papers/upper_bounds_Qp.tex against R034_GENERALIZATION_01.md and R034_GENERALIZATION_CLAUDE_01.md (and the other manuscripts in papers/ not listed above) | no | | | | |
 
@@ -2902,3 +2902,26 @@ that is not an auditor commit.
   new angle in checklist order (item 2 DIVIDED_POWER_BOUND.md, then items 3, 4, ...; item 4 and item 9 ask for a
   rederivation of G4 and H4 from scratch); open auditor leads: hand proof for the total-sum dependency (Z3 of run
   157), star form of C1518d (note of run 156), injectivity of multiplication by gamma_2(A) (pass 2 of item 1).
+- 2026-12-11, run 159: rows 2-p2, 3-p2, 4-p2 and item 27. No GAP, no ERROR; no pointer appended to the shared
+  files. (1) Pass 2 with new angles on DIVIDED_POWER_BOUND.md (exhaustive n <= 4; shorter second proof of Lemma 3;
+  gamma_j is the classical divided power mod 2 on even elements), FPT_STEP1_CLUSTERING.md (adversarial instances
+  where one center serves 16 L-values; interface with step 3 and fpt_theorem.tex) and FPT_STEP3_GAUGE.md (G4
+  rederived; sharpening G4': y . J(l) = 0 already forces l_j(y) = 0 for y in S_j; independent brute force to n = 6).
+  (2) Item 27, papers/np_completeness.tex: no gap found; planted test of the converse of the forcing theorem.
+  Process note: runs 157 and 158 dropped items 27 to 29 from their "Next" lists although they were marked "no";
+  the prompt asks for unfinished items first. Items 28 and 29 are still "no".
+  Scripts: audits/scripts/audit_divided_power_pass2.py, audit_fpt_step1_pass2.py (LE(), check_instance(), family()
+  reusable for clustering tests at any n, t), audit_fpt_step3_pass2.py (class Alg: forms as integers; run() enumerates
+  all legal solutions), audit_np_completeness_forcing.py (instance() runs the extraction of the forcing proof).
+  Setup note: 'git checkout main; git pull --rebase origin main' (add_repo not available, not needed). The research
+  session made no commit since 10e0184. Run took about 15 minutes of wall time.
+  Lesson (69): read the last rows of the checklist table itself, not only the previous "Next" paragraph; an
+  unfinished item can fall out of the handed-down list.
+  Next: item 28 (papers/invariant_lower_bound.tex against INVARIANT_LOWER_BOUND.md), then item 29 (upper_bounds_Qp.tex
+  does not exist under that name: check papers/ for the manuscripts not yet audited: additivity_small_cases,
+  clique_threshold_depth2, partition_rank_hardness, quartic_strength_hardness(_full), slice_strength_all_fields,
+  strength_hardness_survey, subrank_complexity, term_rank_char2, and whether rows elsewhere in this table already
+  cover them); then any new section the research session adds (674 onward); then the re-audits of old items in
+  checklist order (item 5 FPT_STEP4_ALTERNATIVE.md next; item 9 asks for a rederivation of H4); open auditor leads:
+  total-sum dependency (run 157), star form of C1518d (run 156), injectivity of multiplication by gamma_2(A)
+  (run 158), usefulness of G4' in steps 4 and 5 (this run).
