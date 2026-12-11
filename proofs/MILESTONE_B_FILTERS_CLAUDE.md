@@ -20843,6 +20843,46 @@ Level 1: off C, one arc from c in C, none back; select iff u + c not in R_2. Lev
 2. d = 6 forms are lifts of d = 5 forms; native d = 6 singular forms are still not found by hill climbing.
 3. Item 117 (d) was deferred; the second-order line (C1518c) did not advance this round.
 
+## Auditor revision (2026-12-11, second AI audit, run 149: Sections 615 to 619, rounds 1747 to 1751)
+
+No statement above is deleted. Details and tests: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of run 149.
+Every d = 4 number of 615.2, 616.1, 616.2, 617.1, 617.2, 618.1, 619.2 is reproduced by an independent program
+(audits/scripts/audit_r1747_r1751_pendants.c); the d = 5 hill-climbing rows and the d = 6 lift rows were not rerun
+with the author seeds and are replaced by independent random sparse samples. The lemma of 615.1 is correct. No
+error found. Three additions.
+
+F1 (Sections 616.1, 617.1: the data statements "extra nodes have rank 2 and lie outside span(x, y, z)" and
+"B(u, pred) = 0, B(u, succ) is 0 or c" are theorems). Let C be a directed 3-cycle, v a node of C, and write
+pred(v) -> v -> succ(v); by 615.1 the cycle points are independent and im M_v = span(v, pred(v)).
+(a) No point of span(C) off C receives an arc from C: B is determined on span(C) by the cycle relations, and
+B(x, x + y) = 0, B(y, x + y) = x + y, B(z, x + y) = y + z, B(x, x + y + z) = z (and cyclically); none of these equals
+its first argument (and B(v, 0) = 0 for the point 0). So every node u off C with an arc c -> u lies outside span(C).
+(b) Such a u has rank exactly 2 with im M_u = span(u, c) (it contains u = B(u, u) and c = B(u, c)), and it has no arc
+back to C: u = B(u, v) would lie in im M_v, inside span(C).
+(c) B(u, pred(c)) lies in span(u, c) and in im M_pred(c) = span(pred(c), succ(c)), which meet in 0 by (a) and
+independence; B(u, succ(c)) lies in span(u, c) and in im M_succ(c) = span(succ(c), c), which meet in {0, c}.
+Checked: 0 exceptions on all pendants at d = 4 (40320), d = 5 (3418) and d = 6 (880) in the tests of the audit file.
+
+F2 (Sections 616.2, 617.1: why unselected pendants come in pairs with selected ones). For a 3-cycle C the map
+w -> w + a is a bijection from the pendants w attached at a with w + a in R_2 (the pendants rejected by the rule of
+617.1) onto the pendants u attached at c = pred(a) with B(u, succ(c)) = 0 and u + succ(c) in R_2. Proof: with
+u = w + a, F1 (c) gives B(c, u) = B(c, w) + B(c, a) = 0 + c, so c -> u; B(a, u) = a + a = 0 and
+B(succ(a), u) = B(w, succ(a)) + a lies in {0, a}, so no other arc from C; u is off span(C), so it is a pendant;
+B(u, a) = a + a = 0 and u + a = w. Conversely, for such a u, w = u + a has B(a, w) = a, B(c, w) = c + c = 0,
+B(pred(c), w) = 0 + a, so w is a pendant at a, and w + a = u lies in R_2. In all data the image pendants are selected
+(u + c not in R_2), which is not proved here. This explains the d = 4 pattern "two pendants, exactly one in S"
+(20160 of each) and the equal counts at d = 5 (1450 and 1450) and d = 6 (353 and 353).
+
+F3 (Sections 615.2, 618.3, 619.3: "genuine d = 6 search finds no singular form"). This is a limit of hill climbing
+only. Random sparse normal forms at d = 6 (each coefficient 1 with probability 0.04 to 0.11) are singular at rate
+about 10^-3: in 18 x 10^6 forms the audit program finds 15236 singular forms and 15156 directed 3-cycles, of which
+37 have no admissible subset of first-level pendants (R790 (iii) confirmed on native forms, F388 stands) and all 37
+are repaired by depth-2 trees; the tree rule of 619.1 (literal reading) holds for all cycles of length 3, 4, 5 and
+the tree vectors span the left kernel in all 15236 forms. No tree of depth 3 or more occurred, so the rule at
+depth >= 3 is not tested by this audit. In every sample (and at d = 4 exhaustively) a form with any directed cycle
+among nonzero nodes has singular N (0 exceptions), which is stronger than item 3 of 615.3.
+
+
 ## 620. Round 1752: vertex blocks and the averaged second order for sparse polynomials (R792)
 
 ### 620.1 Data (r1752_vblocks.py, exact Walsh transforms)

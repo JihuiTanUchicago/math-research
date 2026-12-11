@@ -6680,3 +6680,68 @@ Tests (S = scratch directory; gcc -O2 -fopenmp):
 Verdict: second AI audit: no gap found in the proved statements (R783 (i), R786 (i)) and all exhaustive data
 reproduced; the mod-3 target rule (R785 (iii), C1523b), "two kernel indicators never repair" (R783 (ii)) and the type
 map (R786 (iii)) are refuted beyond d = 5 by C_3 + C_3 at d = 6; direct-sum lemma added with proof.
+
+
+## Audit pass, run 149 (2026-12-11): Sections 615 to 619 (R787 to R791)
+
+Audited commit of the proof file: 10e0184 (last research commit; later commits are auditor commits). Scope: Sections
+615 to 619 read completely with the registry rows R787 to R791. Not done: the author programs r1747 to r1751 were not
+read (only the header comments of r1750, r1751 for the definitions); the d = 5 hill-climbing rows (seeds 17471,
+17481, 17501) and the d = 6 lift rows were not rerun with the author procedure (replaced by independent random
+samples at d = 5, 6); the count "arc from x, y, z in 6720 forms each" of 616.1 depends on a labelling of the cycle
+and was not checked.
+
+Definitions used by the auditor program: arc x -> y iff y != x and B(x, y) = x, on R_2 (0 included; 0 has arcs to
+every node and lies on no cycle); cycles = simple directed cycles of length 3 to 6, each counted once; pendant of C =
+node off C with exactly one arc from C and none to C; tree rule = literal reading of 619.1 (level k candidates: not
+on C, not yet selected, no arc from or to C, no arc to any selected node, exactly one arc from the nodes selected at
+level k - 1).
+
+Findings by result:
+- R787 (615). Lemma (i): OK, rederived (independence, im M_x = span(x, z); with M_x w = a_x x + b_x z the row entry
+  is a_x (1 + b_x), and the three identities make the sum vanish; they hold on span(x, y, z)). (ii) every number
+  reproduced: 55440 singular = 50400 with a 3-cycle + 5040 with 4-cycles only; 50400 forms with a 3-cycle among all
+  2^24 forms, all singular; 53760 3-cycles, 33600 with zero row sum; 20160 corank-1 forms with a nonzero row sum,
+  left kernel = cycle + 1 extra node; 5040 4-cycles, all zero; corank = rank of 3-cycle indicators = nu on 50400.
+  (iii), (iv) not rerun; (iv) is a search limit (revision F3).
+- R788 (616). (i) reproduced at d = 4 (rank 2, never in span(C), (in, out) = (1, 0)); now proved (F1). (ii) d = 4
+  reproduced by linear algebra instead of subset search: unique S for 53760 of 53760, sizes 33600 / 20160 / 0,
+  spanning 50400 of 50400. As a general statement (ii) is false at d = 6, as R790 says. (iii) reproduced (33600).
+- R789 (617). Reproduced at d = 4: 20160 in S / 20160 not in S; u + c in R_2: 0 / 20160; B(u, succ) = 0 / c;
+  u + succ in R_2: 20160 / 0; B(u, pred) = 0 for all. (i) is a theorem (F1 (c)). 617.2 reproduced (5040, S empty).
+- R790 (618). d = 4 row reproduced (53760, 5040, spanning 55440). The d = 6 failure is confirmed on native random
+  forms (37 of 15156 3-cycles; F3).
+- R791 (619). d = 4 row reproduced (depth 1: 20160, depth 2: 0). Rule holds on all sampled cycles at d = 5, 6,
+  including 37 depth-2 trees; depth >= 3 untested here.
+MINOR only: none requiring a change of the text.
+
+Tests (S = scratch directory; gcc -O2 -fopenmp -o S/pend audits/scripts/audit_r1747_r1751_pendants.c):
+- S/pend ex 3: 512 forms, 56 with a 3-cycle = 56 singular; all row sums zero, no pendants.
+- S/pend ex 4 (5 s): forms 16777216, with a directed 3-cycle 50400 (N invertible: 0); N invertible with some
+  directed cycle: 0; singular 55440 (corank 1: 52080, 2: 3360); 4-cycles only 5040.
+  L = 3: cycles 53760, zero row sum 33600; subsets S: none 0, unique 53760, several 0; sizes 33600 / 20160 / 0;
+  1_C + 1_P(C) in kernel 33600; level-1 rule in kernel 53760 (equal to the unique S: 53760); tree rule 53760; depth
+  0 / 1: 33600 / 20160. L = 4: 5040 cycles, all zero row sum, S empty, all rules hold.
+  Spanning: unique-S vectors 55440, level-1 vectors 55440, tree vectors 55440 of 55440; 3-cycle forms 50400: span
+  50400, corank = rank of indicators 50400, corank = nu 50400.
+  Nonzero row sum: corank-1 forms 20160; extra nodes 1 in each; rank 2: 20160, in span(C): 0, on a 3-cycle: 0,
+  (in, out) = (1, 0): 20160.
+  Pendants in S 20160 / not in S 20160; u + c in R_2 0 / 20160; B(u, pred) = 0: 20160 / 20160; B(u, succ) = 0, c,
+  other: 20160, 0, 0 / 0, 20160, 0; u + succ in R_2: 20160 / 0; u + pred in R_2: 0 / 0; pendants of rank 1: 0.
+  Nodes with arcs from all three cycle nodes: 0; nodes with an arc from C and an arc back: 0.
+- S/pend rnd 5 149 3000000 120: 8612 singular (corank 2: 332); 8576 3-cycles (zero row sum 6857; unique S for all,
+  sizes 6857 / 1470 / 249), 354 4-cycles (270 zero; sizes 270 / 84), 14 5-cycles (all zero); level-1 rule and tree
+  rule hold for all; spanning in all 8612; corank = nu in all 8244 forms with 3-cycles; extra nodes 1470 forms with
+  1, 249 with 2, never joined, all rank 2, off span(C), (1, 0); pendants in S 1968 / not 1450; u + c in R_2
+  0 / 1450; B(u, pred) = 0 all; B(u, succ): 1747, 221, 0 / 0, 1450, 0; u + succ in R_2: 1450 / 0.
+- S/pend rnd 6 149 6000000 p, p = 40, 70, 110: singular 6504, 6303, 2429; 3-cycles 6503, 6268, 2385; no admissible
+  S: 4, 17, 16 (level-1 rule fails exactly there); tree rule holds for all cycles (depth 2: 4, 17, 16; depth >= 3:
+  0); 4-cycles 143, 186, 90 and 5-cycles 11, 10, 2: all rules hold; tree vectors span in all forms; corank = nu
+  in all forms with 3-cycles; forms with a 3-cycle and invertible N: 0. (First run, 3000000 forms at p = 70: 3200
+  singular, 7 failures of the level-1 rule, 7 depth-2 trees, pendants in S 527 / not 353, u + succ in R_2 353 / 0.)
+- S/pend sum 149 300000 15 (direct sums of two cyclic d = 3 blocks with sparse mixing): 157167 singular (corank 2:
+  132385), 289552 3-cycles, all zero row sum, no selected pendants, spanning in all.
+
+Verdict: second AI audit: no gap found in R787 to R791 (scope above); all exhaustive data reproduced; R788 (i) and
+R789 (i) are now proved (F1), the pairing of rejected and selected pendants is explained (F2), and native singular
+forms at d = 6 are produced by random sparse sampling (F3).
