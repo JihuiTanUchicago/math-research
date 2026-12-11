@@ -6906,3 +6906,48 @@ Tests (S = scratch directory):
   lengths in 19 sums. F390 as above.
 
 Verdict: second AI audit: no gap found in R808, R809, R810 (R809 (d), (e) computer-assisted; data reproduced).
+
+## Audit pass, run 151, second part (2026-12-11): Sections 639 to 642 (R811 to R814)
+
+Audited commit of the proof file: 10e0184. Scope: Sections 639 to 642 read completely with the registry rows R811
+to R814. R811: steps (1), (2), (4) and the arithmetic of (3) checked by hand and numerically. R812 to R814: method
+checked by hand; all results recomputed by an independent program; the author program r1772_share.py was read
+completely and rerun for (3,3), (3,4); r1773_single.py and r1774_share_fast.py were NOT read. NOT audited: R802 (i)
+and the ratio M_disj / M_adj used in step (3) of R811 (Sections 620, 621, 630); the 3714-function and 2475-case
+checks of r1771_symproof.py not rerun.
+
+Findings:
+- R811. (1) OK (Lucas; P = 2^t <= 2D). (2) OK: Parseval sum abs(h)^2 = 1, Cauchy-Schwarz sum abs(h) <= sqrt(P); pair
+  expectation ((1 - w)/2)^2 ((1 + w)/2)^(N-2) with w = omega^r, zero at r = 0, abs((1 + w)/2) = abs(cos(pi r / P)),
+  maximal at r = 1 and P - 1; cos x <= exp(-x^2 / 2) on [0, pi/2]. (3) arithmetic OK: A = n C(n-1, 2) <= n^3 / 2,
+  Dj = C(N, 2) - A = n (n-1)(n-2)(n-3) / 8 <= n^4 / 8, (k-3)/(n-3) <= 2k/n iff 6k <= kn + 3n; bound
+  n^3 (1/2 + k/4) = n^3 (k + 2) / 4. Conditional on R802 (i) and on the ratio, not audited. (4) OK:
+  sqrt(P) (k+2) / (4 (k+4)) <= sqrt(P) / 4 <= D^2. MINOR (N1): n >= 6 in the statement against "starts at n = 5".
+  Starting values n = 5, 9, 13, 18, 37, 80 for D = 1, 2, 3, 4, 8, 16 (k = 3) reproduced.
+- R812. Method OK: conditions (A) B(p, s) = p on arcs and (I) im M_p inside span(p, q) for every predecessor q are
+  necessary and affine linear in the products B(e_i, e_j); all configurations of distinct nonzero spanning points
+  are covered up to GL_r. Author program read: arcs, both image constraints at a doubly preceded node, all r from
+  rmin to m, all basis subsets and all values: sound. Results reproduced (N2).
+- R813. Method OK (greedy basis in cycle order is a complete set of representatives up to GL_r). Table reproduced
+  exactly; L = 8, r = 4 added (N3). Consequence (row-sum lemma for L <= 8) OK with R795 and the repaired R806.
+- R814. OK; missing line for r <= m - 1 supplied (N4 (a)); (4,5) reproduced; (5,5) completed (N4 (c)).
+
+Tests:
+- python3 audits/scripts/audit_r1771_symmetric.py: 1920 cases (D = 1 to 8, random a_j, N = 3 to 139): g(m) = g(m mod
+  P) always; root-of-unity formula minus exact rational c2 at most 1.1e-15; worst abs(c2) / (sqrt(P)
+  cos(pi/P)^(N-2)) = 0.3536; first n: 5, 9, 13, 18, 37, 80.
+- python3 audits/scripts/audit_r1772_r1773_linear.py selftest: independent 3-cycle, independent 4-cycle, two
+  disjoint independent 3-cycles: consistent (True); opposite arcs: inconsistent.
+- ... control: 4000 random point sets and arc sets in F2^3: the linear solver agrees with a direct search over all
+  512 forms in 4000 cases (2252 solvable).
+- ... single 3 4 5 6 7 8 (configurations / consistent): L = 3: r = 2: 1 / 0; L = 4: r = 3: 5 / 0; L = 5: 15 / 0,
+  16 / 0; L = 6: 30 / 0, 175 / 0, 42 / 0; L = 7: 30 / 0, 1605 / 0, 1225 / 0, 99 / 0; L = 8: r = 4: 12870 / 0,
+  r = 5: 31005 / 0, r = 6: 6769 / 0, r = 7: 219 / 0 (L = 8 in about 30 s).
+- ... pair 3 3: 6 patterns, 58 configurations, 0 consistent; pair 3 4: 13, 476, 0; pair 4 4: 33, 5798, 0;
+  pair 3 5: 21, 5328, 0; pair 4 5: 73, 96080 (largest pattern 50864), 0; pair 5 5: 208, 2304160 (largest pattern
+  1252672), 0 (about 2 minutes).
+- python3 experiments/s41/r1772_share.py 3 3 2 and 3 4 2 (author program, run in the scratch directory): 13 and 33
+  patterns, none with a surviving configuration.
+
+Verdict: second AI audit: no gap found in R812, R813, R814 (computer-assisted; reproduced independently; (5,5)
+completed); R811: no gap found in the steps audited, conditional on R802 (i) (not audited).

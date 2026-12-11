@@ -21448,6 +21448,37 @@ Open: C1527, C1532 for (5,5) and longer, uniform C1531b, pendants of longer cycl
 2. The (5,5) run shows the enumeration does not scale; pruning or a C implementation is needed.
 3. All item 119 results await audit (latest audit run 143).
 
+## Auditor revision (2026-12-11, second AI audit, run 151, second part: Sections 639 to 642, rounds 1771 to 1774)
+
+No statement above is deleted. Details and tests: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, second pass of run 151.
+R811 (639), R812 (640), R813 (641) and R814 (642) were checked against the registry rows. No gap and no error. The
+computer-assisted results R812 to R814 are reproduced by an independent program (other enumeration of the sharing
+patterns, canonical configurations, own linear solver validated against a search over all 512 forms of dimension 3).
+
+N1 (639, R811, scope). Steps (1), (2), (4) and the arithmetic of (3) are correct and confirmed numerically. The
+theorem remains conditional on R802 (i) (Q2 = c2 (A M_adj + Dj M_disj)) and on M_disj / M_adj = (k - 3) / (n - 3),
+which belong to Sections 620, 621, 630 and are not yet audited. MINOR: the statement assumes n >= 6 while the
+closing sentence says the range starts at n = 5 for D = 1; the estimate (k - 3) / (n - 3) <= 2k / n is equivalent to
+6k <= kn + 3n, which also holds at n = 5 (k <= 5), so the theorem can be stated for n >= 5; as written n = 5 is
+outside it.
+
+N2 (640, R812, pattern counts, remark). The counts 13, 33, 77, 72 are numbers of labelled patterns after a partial
+reduction by rotations of the second cycle (the author program rerun gives 13 and 33); they contain repetitions,
+which is harmless. With the shared node placed at position 0 of both cycles and all partial matchings of the other
+positions, the numbers of patterns are 6, 13, 33, 21 for (3,3), (3,4), (4,4), (3,5), with 58, 476, 5798, 5328
+canonical configurations (all r), none consistent.
+
+N3 (641, R813). The table is reproduced entry by entry (L = 3 to 8). In addition L = 8, r = 4 is done by the same
+method (12870 canonical configurations, none consistent), so L = 8 no longer needs the exhaustive d <= 4 data.
+
+N4 (642, R814). (a) Missing line for "r <= m - 1 by R809 (a)": two distinct directed cycles with a common node have
+a common node v whose predecessors in the two cycles differ (otherwise, walking backwards from v, the two cycles
+coincide), and then R809 (a) gives pred2(v) = pred1(v) + v, a relation among the union points. (b) (4,5): 73
+patterns in the auditor enumeration, 96080 configurations with no restriction on r, none consistent. (c) (5,5),
+left unfinished in round 1774: the auditor program finishes all 208 patterns (2304160 configurations, largest
+pattern 1252672, all r), none consistent. So two distinct directed cycles of lengths in {3, 4, 5} never share a
+node (second AI computation; R826 later treats lengths up to 8).
+
 ## 643. Round 1775: every level-2 candidate is selected (R815)
 
 ### 643.1 Lemma (proof)
