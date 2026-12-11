@@ -155,6 +155,7 @@ For p <= 1/2, q = 2p and every polynomial P: bias_p(P) = E_S bias_unif(P_S), whe
 For P of degree d >= 2, h_1, ..., h_(d-2) iid uniform subsets of S, M the alternating matrix of the quadratic part of D_(h_1)...D_(h_(d-2)) P:
   |bias_p P|^(2^(d-2)) <= E 2^(-rank M[S, S]/2),   E_K |bias P_K|^(2^(d-2)) <= E 2^(-rank M[S', S']/2).
 Proof: Jensen, then iterated uniform van der Corput on F2^S and the Dickson bound 2^(-rank/2) for a quadratic under the uniform measure. Base 2^(-1/2) per unit of rank and no planted conditioning loss (compare 4.4). For degree d the entries are M(e, f) = sum over monomials C containing e, f of det_F2 [h_j(g)] (g in C - {e, f}) (DET-ENTRY, R576).
+[Auditor note, run 160: in the planted inequality the directions h_j are uniform subsets of S' = S - E(K), not of S (source 396.1); with directions in S the matrix M[S', S'] would also receive the monomials that meet E(K) cap S, which are not in the degree-d part of P_(K,S).]
 
 ### 7.3 Corollary TRI-GROUP (R574)
 Partition V - K into floor((n - k)/5) groups of 5 vertices; the principal block is block diagonal over groups (a triangle cannot contain edges inside two different groups), the blocks are independent, and the exact K_5 value is phi(5) = 0.923893 (enumeration of 3^10 states; phi(3) = 0.991324, phi(4) = 0.967395). Hence
@@ -162,9 +163,11 @@ Partition V - K into floor((n - k)/5) groups of 5 vertices; the principal block 
 
 ### 7.4 Lemma RANDOM-RANK and Theorem TRI-QUAD (R575)
 RANDOM-RANK: an r x c matrix with iid Bernoulli(p) entries has P(rank < t) <= 2^r (1 - p)^((c - t)(r - t)).
+[Auditor note, run 160: hypotheses of the source 397.3: p <= 1/2 and t <= r.]
 TRI-QUAD: split V - K into A, B1, B2 of size w = floor((n - k)/3); rows va (v in A, a in B1, va in h), columns ac (a in B1, c in B2, ac in S'); the submatrix is block diagonal over a with blocks H[R_a, L_a] of the iid Bernoulli(p) matrix H = (h_vc). Conditioning on H, a Markov step, Chernoff and RANDOM-RANK give, with r = ceil(pw/2), c = ceil(pw), t = floor(r/2), gamma > 0:
   E 2^(-rank/2) <= exp(gamma w + r ln 2 - (c - t)(r - t) ln(1/(1 - p))) + (e^(-pw/8) + e^(-pw/4) + e^(-gamma w) + 2^(-t/2))^w,
 so adv(t) <= exp(-(2.77e-5 - o(1)) (n - k)^2); this is better than TRI-GROUP from n - k = 560.
+[Auditor note, run 160: the note of run 120 after 397.5 was not carried into this file. With the fixed gamma = 0.01 of the source table the explicit bound is not monotone in n - k: it is first better than TRI-GROUP at n - k = 534, is worse again at 47 values up to 620, and is better for every n - k >= 621. With gamma chosen for each n - k (grid 0.0005 to 0.03) it is better for every n - k >= 534, so 'from 560' is true in that reading. Recomputed: audits/scripts/audit_writeup_lowdeg_s7_s9.py, C2.]
 
 ### 7.5 Updated status
 | item | status |
@@ -199,6 +202,8 @@ CONDITION: |E(-1)^F| <= E_(y_Z) |E_(y_Y)(-1)^(F(y_Y, y_Z))|. PARTIAL-VDC: |E_z(-
 | LOCAL (R584) | a polynomial on a coordinate set W has adv <= |W| C(k,2)/N |
 | AVG-DELETION (R585) | planted functional for K <= (1 + 3q)^(C(k,2)/2) Phi(D_K)^(1/2), Phi(D) the null functional with directions in D, D_K = complement of E(K) |
 
+[Auditor note, run 160, on the MM-WITNESS row: 'random cubics have none' means that a dense random cubic has no clean witness of size above (3 log2 N)^(1/4) (note of run 121 after 405.3 (iii)); small witnesses exist.]
+
 ### 8.4 Updated open problems
 C1418/C1428 (null structure: bounded r3 or small directional sparse functional), C1420 (exponent 2 for the 4-clique parity; C4-free conditioning caps at 3/2, F283), C1425 (all fixed patterns), C1424 (general depth reduction; F285: impossible without hereditary structure), and the degree barrier for C1373 at degree n^(c delta) (F275, F285).
 
@@ -213,10 +218,12 @@ Proof: COUPLING-D, PARTIAL-VDC with directions in S1, restriction to S2, and MIX
 
 ### 9.2 Lemma XOR-AMPLIFY (R586)
 For independent Bernoulli(rho) direction vectors h_1, ..., h_m, M_(h_1 + ... + h_m) = sum M_(h_i), so a large Psi forces E_u 2^(-rank M_u[T,T]) >= (eta/2)^m 2^(-m r) for directions u of bias rho_m = (1 - (1 - 2 rho)^m)/2.
+[Auditor note, run 160: the first clause (additivity for a fixed row set T and independent h_i with iid Bernoulli(rho) coordinates) is correct. The clause 'so a large Psi forces ...' does NOT follow: second AI audit, gap found in run 121 (note after 408.2 of the source) and not carried into this file. In Psi the pair (h, T) has the law 'T is the complement of S1, h is uniform on S1' (the direction bits are 0 on T), not 'iid Bernoulli(rho) directions with an independent T'; the XOR of copies that share S1 is again uniform on S1, and the XOR of independent copies of (S1, h) needs the row set cap T_i, which is disjoint from the supports. See the Auditor revision of run 160 at the end of this file for the repaired statement.]
 
 ### 9.3 The reduction chain for cubics
 null bias -> (SPLIT-PIVOT) dense-block, sparse-direction functional Psi -> (XOR-AMPLIFY) biased-direction U^3-type quantity -> (C1429, open) bounded r3 -> (LOW-R3 + QUAD-THM) vanishing advantage; planted bias -> (AVG-DELETION, Section 8.3) null functional with directions avoiding E(K), loss 2^(O(k^2)).
 C1429: a cubic with E_(u ~ Bernoulli(rho)) 2^(-rank M_u[T,T]) >= eta has r3 <= c(eta, rho). For rho = 1/2, T = all coordinates this is the F2 U^3 inverse theorem (Green-Tao 2008; Samorodnitsky 2007) plus the passage from a correlated quadratic phase to bounded r3.
+[Auditor note, run 160: in the chain of 9.3 the arrow '(XOR-AMPLIFY) biased-direction U^3-type quantity -> (C1429, open)' has to be replaced by: (Markov, no amplification) partitioned quantity -> (C1430, open: directions uniform on S1, rows on the complement of S1; source 410.3). C1429 as stated here cannot be applied to the output of SPLIT-PIVOT. Verdict for 9.2 (second clause) and 9.3 as printed: second AI audit: gap repaired (by the replacement; the repaired chain is still conditional on an open conjecture).]
 
 
 
@@ -860,3 +867,18 @@ Even so, the witness form holds with the minimal number of modifications (R837):
 | R835, R836 | t = 2 repair theorem, C1500 at t = 2 | pending |
 | R837 to R842 | t = 3 data and lemmas | pending |
 | F394, F395 | negative results | pending |
+
+
+## Auditor revision (2026-12-11, second AI audit, run 160: Sections 7 to 9)
+
+Scope: Sections 7, 8 and 9 (lines 149 to 219 at blob 84ca8d1ea1), read completely and compared, statement by statement, with their sources in proofs/MILESTONE_B_FILTERS_CLAUDE.md (Sections 395 to 398, 400 to 408) including the auditor notes of runs 119 to 121 there. Sections 10 to 12 are not audited in this pass. Six annotations '[Auditor note, run 160: ...]' inserted; no original text was changed or deleted. Auditor: a Claude session of the same model family as the author, not an independent human review.
+
+Findings.
+1. 9.2 XOR-AMPLIFY (second clause) and the chain of 9.3: GAP as printed, already found in the source in run 121 and not applied here although the header of this file says that auditor notes are applied. Repaired statement (complete, no amplification): write psi(S1) = E_h (1 - q'^2/2)^(rank M_h[T,T]/2), so Psi = E psi(S1) and 0 <= psi <= 1. If Psi(P) >= eta then P_(S1)(psi(S1) >= eta/2) >= eta/2. For such S1 and r = ceil(2 ln(4/eta)/ln(1/(1 - q'^2/2))) (about 162.3 ln(4/eta) at q_1 = q_2 = p) one has psi(S1) <= P_h(rank M_h[T,T] <= r) + eta/4, hence P_h(rank M_h[T,T] <= r) >= eta/4 with h uniform on S1 and T the complement of S1. This is the hypothesis of C1430 (source 410.3), which replaces C1429 in the chain. Verdict: second AI audit: gap repaired; the chain remains conditional on the open conjecture C1430.
+2. 7.2, planted form: the directions are uniform subsets of S', not of S. MINOR (annotated).
+3. 7.4: missing hypotheses p <= 1/2, t <= r of RANDOM-RANK; the crossover sentence 'from n - k = 560' holds only if gamma is chosen for each n - k (then from 534); with gamma = 0.01 TRI-QUAD is better for every n - k >= 621 only. MINOR (annotated).
+4. 8.3 MM-WITNESS: 'random cubics have none' is true only above size (3 log2 N)^(1/4). MINOR (annotated).
+5. 7.5, row 's-clique parity': the corrected form of C1420 (run 120) is: null functional <= exp(-c_s n^2), planted functional <= exp(-c_s (n - k)^2); 'numerically exp(-Theta(n^2))' rests on 5 to 20 samples for n >= 50. Reading note, no annotation in the table.
+6. 7.1, 7.3, 8.1, 8.2, the rest of 8.3 and 9.1: second AI audit: no gap found as restatements of audited sources (constants 0.923893, 295, 585, 0.000499, 2.77e-5, 3718, c_s = (ln 2/6)(p/2)^(s-2), 2.693, 0.98775, p/2 agree with the sources and their notes).
+
+Tests: audits/scripts/audit_writeup_lowdeg_s7_s9.py (C1 phi(3), phi(4), phi(5) by enumeration and the two thresholds; C2 TRI-QUAD constants and crossover; C3 COUPLING-D exactly, null and planted, on 20 random polynomials; C4 BIASED-SZ exhaustively in 3 bits; C5 RANDOM-RANK-MASKED exactly on 12 masks; C6 SPLIT-PIVOT constants; 1 s). Not checked again: the proofs of R578 to R585 (audited in runs 120, 121 in the source), ROW-ESCAPE and KS-GROW beyond the comparison of statements.
