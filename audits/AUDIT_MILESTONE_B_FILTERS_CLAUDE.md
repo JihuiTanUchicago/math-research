@@ -6619,3 +6619,64 @@ Tests run.
 Verdict: second AI audit: no gap found in R775 to R778 (scope above); rule D proved (D1); two conclusions limited:
 shortest cycles are not only of length 3 or 4 (D3); two modified witnesses are not always enough, C1522b answered
 negatively at t = 2 by direct sums (D4). R779 not rerun.
+
+
+## Audit pass, run 148 (2026-12-11): Sections 608 to 614 (R780 to R786)
+
+Audited commit of the proof file: 10e0184 (last research commit; later commits are auditor commits). Scope: Sections
+608 to 614 read completely with the registry rows R780 to R786. Not done: the author programs r1740 to r1746 were not
+read; 610.2 (r1742_anfcheck.c, ANF degree <= rank) not rerun (the lemma is a one-line fact: a function of rank M_x
+linear forms); the d = 5 hill-climbing rows of 613.1, 613.2, 614.2 not rerun with the author seeds (replaced by an
+independent random sample at d = 5 and d = 6).
+
+Findings by result:
+- R780 (608), data: OK. All nine numbers reproduced exactly. MINOR (E4): ratio maxima are over nonzero denominators,
+  the ratios are unbounded; a degree-1 example (character of two edges) already has A_1 = 0, W_2 = 1.
+- R781 (609): OK. The withdrawal is correct: p_A has eps-degree equal to the real degree (reaches m in every row);
+  abs(p_A) <= 1 on [-1, 1] is correct (product measure). Table reproduced.
+- R782 (610): OK for the listed places (R764 annotation, write-up corrections at lines "Correction (round 1741/1742,
+  F385)", STATUS_ROUTE_B round 1741 check all present). MINOR (E5): OPEN_PROBLEMS round 1740 entry still quotes the
+  withdrawn R762 bound.
+- R783 (611): lemma OK (trivial). Data d = 3, 4 reproduced. (ii) "two kernel indicators never repair" is FALSE at
+  d = 6 (E3).
+- R784 (612): OK, every count reproduced (3360 forms, corank 2, two node-disjoint 3-cycles, 54 pairs per form, all
+  with one fibre on each cycle, ZP 120960, PP 60480, ZZ 0, no other type, no rank-1 fibre in a repairing pair).
+  Addition E1: Pn is the target x + p.
+- R785 (613): d = 4 columns reproduced (the table counts each choice twice, as stated: "ordered pairs of cycles").
+  ERROR in the conjectured generality (C1523b, mod-3 rule): false at d = 6, counterexample C_3 + C_3 (E3). The data
+  statement for d <= 5 stands (independent d = 5 sample: 370 two-repair forms, all conform).
+- R786 (614): (i) pairing lemma: proof checked, OK (needs exactly r modified rows, r = corank; used that way).
+  (ii) reproduced at d = 4 (1088640 pairs, 181440 invertible, 0 mismatches) and on every sample below.
+  (iii) type map: holds at d = 4 (3360 of 3360) and in the d = 5, 6 random samples; fails for direct sums at d = 6
+  (E3). Half of it is proved (E2: the three type vectors of a fibre sum to zero).
+
+Auditor lemma (E3, direct sums): written with proof in the auditor revision before Section 615 of the proof file.
+
+Tests (S = scratch directory; gcc -O2 -fopenmp):
+- gcc -O2 audits/scripts/audit_r1740_r1741_levels.c; ./lev m D:
+  m=3 D=2: max|W_1| 3/2, max|W_2| 3/2, with A_1=0: 3/2, |W_2|/A_1 2, |W_2|/|W_1| 2, eps-degree 3;
+  m=3 D=3: 3/2, 3/2, 3/2, 2, 5, 3; m=6 D=2 (2097152 polynomials): 3/2, 5/2, 5/2, 6, 15/2, 6;
+  m=2 D=1: 1, 1, eps-degree 2; m=3 D=1: 1, 1, 3; m=4 D=2: 3/2, 3/2, 4; m=4 D=3: 3/2, 3/2, 4; m=4 D=4: 3/2, 3/2, 4;
+  m=5 D=2: 3/2, 5/2, 5/2, 6, 6, 5. Polynomials with A_1 = 0 < |W_2|: 1 (m=2, D=1), 7 (m=3, D=2), 157879 (m=6, D=2).
+- S/pairs ex 3: 512 forms, 56 singular, corank 1, all one repair; symmetry violations 0; E2 violations 0 of 336.
+- S/pairs ex 4 (4 s): 2^24 forms, 55440 singular; corank 1: 52080, 2: 3360; minimal modifications 1: 52080,
+  2: 3360; symmetry violations 0; ZZ repair in 0 forms; E1, E2 violations 0 (312480 fibres); two-repair forms: 3360
+  with exactly two node-disjoint 3-cycles; repairing pairs 181440, all one on each cycle; types Z/Pc 60480,
+  Z/Pn 60480, Pc/Pc 30240, Pn/Pn 30240; conforming choices 30240 per ordered type pair, repairs: all except Z/Z,
+  Pc/Pn, Pn/Pc (0); 3-cycles 6720, zero row sum 6720; pairs tested 1088640, invertible 181440, predicted 181440,
+  mismatches 0; type map of R786 (iii): 3360 forms.
+- S/pairs rnd 5 1 3000000 120: 8483 singular (corank 1: 8113, 2: 370); 370 two-repair forms, all with two disjoint
+  3-cycles, 54 pairs each, same type table, 0 mismatches, type map 370 of 370.
+- S/pairs rnd 6 148 2000000 70: 2152 singular (2092, 60); 60 two-repair forms, same pattern (mod-3 rule holds).
+- S/pairs sum 1 20000 0 (d = 6, direct sums of two random cyclic d = 3 forms): corank 2 in all; ZZ repairs in all
+  20000 forms; per form 36 repairing pairs: Z/Z 9, Z/Pc 18, Pc/Pc 9; Z/Pn, Pc/Pn, Pn/Pn: 0 of 180000 each;
+  lemma mismatches 0 of 11880000 pairs; type map of R786 (iii): 0 forms.
+  S/pairs sum 3 300000 15 (mixed coefficients with probability 0.015): 132196 two-repair forms, all with the block
+  pattern; never a form needing more than two.
+- python3 audits/scripts/audit_r1745_c3c3_counterexample.py: "R_2 = [0, 1, 2, 3, 4, 5, 6, 8, 16, 24, 32, 40, 48],
+  N_2 = 13, rank N = 11; 3-cycles (1, 2, 4), (8, 16, 32); (Z, Z) 9 of 9; (Z, Pc), (Pc, Z), (Pc, Pc) 9 of 9;
+  (Z, Pn), (Pn, Z), (Pc, Pn), (Pn, Pc), (Pn, Pn) 0 of 9".
+
+Verdict: second AI audit: no gap found in the proved statements (R783 (i), R786 (i)) and all exhaustive data
+reproduced; the mod-3 target rule (R785 (iii), C1523b), "two kernel indicators never repair" (R783 (ii)) and the type
+map (R786 (iii)) are refuted beyond d = 5 by C_3 + C_3 at d = 6; direct-sum lemma added with proof.

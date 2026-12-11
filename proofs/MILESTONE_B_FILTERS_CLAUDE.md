@@ -20685,6 +20685,61 @@ Consequence: one fibre per cycle is forced by independence of the unmodified row
 2. Only two-cycle forms exist in the data; the three-cycle case (r = 3, W a 3 x 3 matrix) is untested, and the d = 6 search of the task was not done.
 3. The lemma (i) is elementary; the real content is the structure of the kernels, which still needs a proof from the normal form.
 
+## Auditor revision (2026-12-11, second AI audit, run 148: Sections 608 to 614, rounds 1740 to 1746)
+
+No statement above is deleted. Details and tests: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of run 148.
+Every number of 608.1, 609.2, 611.2, 612.1, 613.1 (row d = 4), 613.2 (d = 4 columns) and 614.2 (row d = 4) is
+reproduced by independent programs; the d = 5 hill-climbing rows and 610.2 (r1742_anfcheck.c) were not rerun. No
+error in the two proved lemmas (611.1; 614.1 pairing lemma, checked step by step, both directions). Five additions;
+E3 and E4 limit the conclusions drawn from the data.
+
+E1 (Sections 612, 613: what Pn is). If p -> x is an arc and x + p lies in R_2, then x + p -> x is an arc:
+B(x + p, x) = B(x, x) + B(p, x) = x + p. So for a rank-2 fibre x with predecessor p, im M_x = {0, x, p, x + p}
+(R776 (i)) and the three possible targets are Z = 0, the predecessor p, and x + p, which is again a predecessor target
+whenever x + p is in R_2. In every two-repair form found (d = 4 exhaustive, d = 5, 6 samples) each cycle fibre has
+exactly the targets Z, Pc = cycle predecessor, Pn = x + Pc. This answers 612.3 item 1 and explains "no pair uses a
+target of other type".
+
+E2 (Section 614 (iii), proved half of the type map). For a rank-2 fibre x with im M_x = {0, x, p, x + p} the three
+shift vectors satisfy v(x, 0) + v(x, p) + v(x, x + p) = 0 for every right-kernel vector k. Proof: the witnesses
+[M_x z = w], w in im M_x, sum to the constant 1 (auditor revision D1 before Section 608), so the three modified rows
+sum to row(0) + N_x, and the three differences delta sum to row(0) + 4 N_x = row(0); row(0) is a row of N (0 is in
+R_2), so row(0) . k = 0. Hence for each fibre either all three types pair to distinct nonzero elements of F2^2
+(corank 2), or one type pairs to 0 and the other two agree, or all vanish. "Z, Pc, Pn map bijectively onto F4^*"
+is the first alternative; it is not forced (E3). Checked: 0 violations on all rank-2 fibres of all singular forms at
+d = 3, 4 and in the samples below.
+
+E3 (Sections 611.2, 613.2, 614.2 (iii): the mod-3 rule C1523b, "two kernel indicators never repair", and the type
+map hold for d <= 5 in the data but are FALSE at d = 6). Counterexample: C_3 + C_3, d = 6, B(e_1, e_2) = e_1,
+B(e_2, e_3) = e_2, B(e_3, e_1) = e_3, the same on e_4, e_5, e_6, all other mixed values 0. R_2 has 13 elements, N has
+rank 11, the two directed 3-cycles are (e_1, e_2, e_3) and (e_4, e_5, e_6), all row sums of 3-cycles vanish, and
+with one fibre on each cycle the repairing type pairs are exactly Z/Z, Z/Pc, Pc/Z, Pc/Pc (9 of 9 choices each); Z/Pn,
+Pn/Pn, Pc/Pn never repair (audits/scripts/audit_r1745_c3c3_counterexample.py, pure Python; the same for 20000
+random direct sums of two cyclic d = 3 forms with the C program). So Z/Z (type sum 0) repairs, and Z/Pn (sum 2),
+Pn/Pn (sum 1) do not: here v(Pn) = 0 and v(Z) = v(Pc) (second alternative of E2). Reason (lemma, proof): let F + G
+be a direct sum such that no fibre x + y with x in F, y in G both nonzero lies in R_2 (true when F or G has no
+rank-1 fibre, since rank M_(x+y) = rank M_x + rank M_y). For x in F nonzero and y in G nonzero, B(x, y) = 0, so a
+row at x with target w is [w = 0] on the columns of G and on the column of 0. Rows with target not 0 vanish outside
+the columns of F; adding the unmodified all-ones row of 0 to a row with target 0 makes it vanish outside the columns
+of F too, and the same operation is available inside F alone. After these row operations the matrix is block
+triangular with blocks 1, A_F, A_G, so a set of modifications repairs F + G iff its restrictions repair F and G
+separately. For C_3 the single repairs are Z and Pc at any fibre, never x + p (R776: 0 of 56 at d = 3). Consequence:
+C1523 in the form "at most one kernel indicator, predecessor targets otherwise" is true on these forms only if
+"predecessor" means the cycle predecessor Pc (Z/Pn and Pn/Pn fail), and the restriction "at most one kernel
+indicator" is not needed in general. Both shapes occur at d = 6: in 2 x 10^6 random sparse forms the 60 two-repair
+forms all follow the mod-3 rule (the d = 4 shape); direct sums follow the block rule. Common to all two-repair forms
+tested at d = 4, 5, 6: corank 2, two node-disjoint 3-cycles with zero row sums, and Z/Pc, Pc/Z, Pc/Pc always repair.
+
+E4 (Section 608.1, ratio columns). The maxima of abs(W_2)/A_1 and abs(W_2)/abs(W_1) are taken over nonzero
+denominators only; the ratios are unbounded, since the first column shows A_1 = 0 < abs(W_2). The degree-2 example
+is not minimal: already at degree 1 the character of two edges, f = x_e + x_f, has A_1 = W_1 = 0 and W_2 = 1 (this
+is the counterexample of 609.2, rows D = 1). F384 stands. Further exact values from the audit program: 5 edges,
+degree <= 2: 5/2, 6, 6; triangle and 4 variables at full degree: abs(W_1) <= 3/2 still.
+
+E5 (Section 610.1, sweep incomplete in one place). The round 1740 entry of OPEN_PROBLEMS.md (C1518c) still says
+"R762 gives the unweighted signed bound D^2/2 per edge set"; that clause is withdrawn by F385 like the others. It
+is not in the table of 610.1 (the entry was written one round before the correction).
+
 ## 615. Round 1747: cycle row sums on all forms (R787, F387)
 
 ### 615.1 Lemma (3-cycles)
