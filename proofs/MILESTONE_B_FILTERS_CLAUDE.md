@@ -21638,6 +21638,13 @@ Let W be a set of pendants (one arc from C, none to C) with sum u in span(C), u 
 4. No single pendant is 0, and no pair sums to 0. For a minimal W with sum 0 and at least 3 members, two members s and s0 are independent modulo span(C). So B(s, s0), which lies in span(s, c_s) and in span(s0, c_s0), lies in span(C).
 5. Then 0 = B(s0, u) = s0 + (an element of span(C)), so s0 lies in span(C). This contradicts step 3.
 
+Auditor annotation (2026-12-11, run 152): 648.1 is FALSE as stated for arbitrary sets of pendants. Counterexample:
+an unselected pendant u at c and its partner u + c (a pendant at pred(c), R796 (iii)) have sum c, a nonzero point of
+span(C); this occurs for 20160 of the 53760 3-cycles at d = 4. Step 1 is false when a member has beta = 1 (the term
+beta_s pred(c) is missing; this is the author's F392, Section 649), and so is step 3. What is true and is all that
+648.3 uses: C + S (selected pendants) is independent; proof in 649.4 item 1, confirmed in the auditor revision
+after Section 649 (Q2). The parenthesis "in fact C together with all pendants" of registry row R820 (a) is false.
+
 ### 648.2 Larger dependent sets within a level
 Let W be a minimal subset of T(k), with at least 3 members, whose sum u lies in span(E(k)).
 1. Two members w and w0 are independent modulo span(E(k)). So B(w, w0) lies in span(p_w), in span(p_w0) and in span(E(k)).
@@ -21652,6 +21659,11 @@ Selection is not used. This matches the data: dependent triples are linearly inc
 2. If E(k) is independent, then (N_k) holds (R819 (i)).
 3. T(k) is independent modulo span(E(k)): single nodes by (N_k), pairs by R819 (ii), larger sets by 648.2.
 4. So E(k+1) is independent, and R818 gives F(k).
+
+Auditor annotation (2026-12-11, run 152): step 3 is circular as written. "Single nodes by (N_k)" needs T(k) inside
+Z(k), and R818 step 3 proves that inclusion from (I_k), which is the conclusion of step 4. The inclusion holds with
+E(k) independent only (auditor lemma P1 in the revision after Section 649), so the induction is sound after this
+repair. Step 2 at k = 2 needs the repair 649.4 item 2.
 
 Hence C1533 holds for every directed 3-cycle and every k:
 
@@ -21728,6 +21740,62 @@ The planted configuration v = p + q + c_1 (r1781_beta.py) was tested for L = 3, 
 1. The base F(1) for L >= 4 (C1536) is assumed. R798 was proved for 3-cycles only, and the coset structure of pendants (R796 data: the row of a selected pendant is not always its coset indicator) makes it nontrivial.
 2. Planted shapes put every tree node on a basis vector. Trees whose nodes are not basis vectors arise only incidentally.
 3. The F392 gap was found by re-reading R796. Other places that cite the pendant lemma (R797, R798, R815, R816) should be checked for the same silent use of beta = 0.
+
+## Auditor revision (2026-12-11, second AI audit, run 152: Sections 643 to 649, rounds 1775 to 1781)
+
+No statement above is deleted. Details and tests: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of run 152.
+Every proof of 643.1, 644.1, 646.2, 647.1, 647.2, 648.1 to 648.4, 649.2 to 649.4 was recomputed by hand before
+Section 649 was read; the two beta defects found that way are the ones the author records as F392 and repairs in
+649.4, and the auditor derivation agrees with 649.4 items 1 to 3 (independent confirmation). Two findings are not
+in the author's text (Q1, P1).
+
+Q1 (648.1 and registry row R820 (a), false statement, annotated in place). "A set W of pendants with sum in span(C)
+has sum 0, hence C together with all pendants is independent" is false: u unselected at c and u + c. The author's
+F392 calls this a gap in the proof; the statement itself is false for unselected pendants and true for S.
+
+Q2 (independence of C + S, confirmed). Let W be a minimal nonempty set of selected pendants with sum in span(C).
+One member: a pendant is not in span(C) (R795 (b)). Two members: they lie in one coset of span(C), which contains
+exactly one selected pendant (R797; 649.3 for every L). Three or more: any two members s, s0 are independent modulo
+span(C) by minimality, so B(s, s0) lies in span(s, c_s) and span(s0, c_s0), hence in span(C); with u the sum,
+B(s0, u) lies in span(C) because u does, and equals s0 + (element of span(C)); so s0 is in span(C), impossible.
+Steps 1 to 3 of 648.1 are not needed.
+
+P1 (648.3 step 3, GAP, repaired). Lemma: let E(k) be independent and let w be a level-k candidate with parent p
+(w in R_2 off E(k), not a pendant, no arc from w to E(k), exactly one arc from T(k-1)) with w + p outside R_2. Then
+B(w, q) = 0 for every q of level <= k - 2; hence w is in Z(k), i.e. T(k) is contained in Z(k) without (I_k).
+Proof. im M_w = span(w, p). For q of level <= k - 2 write im M_q = span(q, q'), q' the parent (predecessor on C).
+B(w, q) lies in span(w, p) and in span(q, q'); it is not w (no arc w -> q) and not p (independence of E(k)), so it
+is 0 or e = w + p. In the second case e is a nonzero point of span(q, q') outside R_2, so e = q + q'. Then im M_e
+lies in im M_w + im M_p = span(e, p, g_p) and in im M_q + im M_q' = span(q, q', q''). Since p is none of q, q', q''
+and E(k) is independent, the intersection lies in span(e, g_p), so rank M_e <= 2, contradicting e outside R_2. QED.
+With P1 the induction of 648.3 reads: E(k) independent; (N_k) by R819 (i) with 649.4 item 2; Z(k) inside T(k) by
+R818 step 2 (it uses (N_k) and E(k) only); T(k) inside Z(k) by P1; singles by (N_k), pairs by R819 (ii), larger
+sets by 648.2 (all three use only w outside span(E(k)) and R818 step 4 (a), (b), which need E(k) and not (I_k));
+so E(k+1) is independent, and R818 gives F(k). P1 holds for L-cycles as well.
+
+Minor remarks.
+- 646.2 step 1, last sentence, is false at k = 2 for g2 = succ(g) (B(p, succ g) = beta_p g); it is used only for
+  k >= 3 (step 2). In step 4 (b) at k = 2 the term beta_p g also contributes; the conclusion "in span(g)" stands.
+  (Recorded by the author in R821 (d).)
+- 646.2 step 2, k >= 3: membership of v + p in Z(k-1) also needs v + p outside E(k-1) (else v is in span(E(k)),
+  against (N_k)) and not a pendant (it is annihilated by C).
+- 647.2 step 2: B(w, w0) = w + [p in e] p and B(w0, w) = w0 + [p0 in e] p0 give e in {p, p0, p + p0}; e = p and
+  e = p0 are excluded by selection (w + p, w0 + p0 outside R_2); the text jumps to e = p + p0. At k = 2 the sibling
+  conclusion follows from B(p + p0, c) = 0 on C, not from the parity rule.
+- 647.2 step 1 is immediate: with one parent p, B(w, w0) = w + B(w, e) and B(w0, w) = w0 + B(w0, e), and
+  B(w, e) = B(w0, e) by R818 step 4 (a); so w = w0.
+- 648.4, row "other cycle nodes: 0": succ(c_g) contributes beta_g c_g (no g-component; 649.4 item 3).
+- 649.3: the component equations and the cases t = 0, 2 <= t <= L - 2, t = 1, t = L - 1 were recomputed for
+  every L >= 3; correct. 649.4 item 2 was rederived for every L (the cases "support only p" and "sibling q" are
+  also excluded by the corrected equations). 649.5 (planted families) was not rerun.
+
+Independent test (audits/scripts/audit_r1775_r1781_tree.c; literal definitions of Z(k), L(k), T(k)): d = 4, all
+2^24 forms, and random sparse forms at d = 5 (3 x 10^6) and d = 6 (3 x 10^7, 66 trees of depth 2, 702 selected
+pendants with beta = 1): no failure of F(1), F(k), (N_k), (I_k), Z(k) = L(k) = T(k), P1, independence of C + S, or
+of the tree vector in the left kernel; pendant pairs with sum in span(C): 20160, 1370, 3606, never both selected,
+the sum always the attachment point of one of them; the extra configuration v = p + q + succ(c_p) of 649.4 occurs
+184 and 558 times, q never selected. Depth >= 3 does not occur in these samples: the steps k >= 3 are checked by
+hand only.
 
 ## 650. Round 1782: C1536 for 4 <= L <= 8 (R822)
 

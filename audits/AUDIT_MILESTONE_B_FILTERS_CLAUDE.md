@@ -6951,3 +6951,58 @@ Tests:
 
 Verdict: second AI audit: no gap found in R812, R813, R814 (computer-assisted; reproduced independently; (5,5)
 completed); R811: no gap found in the steps audited, conditional on R802 (i) (not audited).
+
+## Audit pass, run 152 (2026-12-11): Sections 643 to 649 (R815 to R821)
+
+Audited commit of the proof file: 10e0184 (last research commit; later commits are auditor commits). Scope: Sections
+643 to 649 read completely with the registry rows R815 to R821; every proof step of 643.1, 644.1, 646.2, 647.1,
+647.2, 648.1 to 648.4 recomputed by hand BEFORE Section 649 was read, then 649.2 to 649.4 recomputed for every
+L >= 3. Cited lemmas reread: R795, R796, R797 (with the table G3 of run 149), R798, R799, R807 (i), R809 (a).
+NOT audited: author programs r1775 to r1781 not read and not rerun; the planted families (643.2, 644.2, 645.1,
+646.3, 647.3 planted rows, 648.5, 649.5) not reproduced; R816 is a partial statement (its open case is closed by
+R818 step 4); R821 (e) for L >= 4 is conditional on C1536 (Section 650, not yet audited); steps k >= 3 are checked
+by hand only (no tree of depth 3 in the auditor samples).
+
+Findings by result:
+- R815 (643.1). OK. B(x, w + s) = x, B(y, w + s) = beta x, B(z, w + s) = 0, products with C lie in span(C): pendant
+  at x. M_(w+s+x): z -> z, s -> x, w -> w + s, independent since w is outside span(C, s) (R798 (ii), H1 of run 150).
+  B(w + s, w) = w + s. beta is not used silently.
+- R816 (644.1). Local parts OK: row_w = 0 on C, S, unselected pendants; w + t outside R_2 for t nonzero in span(C)
+  (images w and two independent vectors of span(C), or three for t = x + y + z). The sentence on B(v, S) is the
+  open case, settled by R818 step 4 (a), (b).
+- R817. Data only, not rerun.
+- R818 (646.2). OK for the statement. Step 1 last claim false at k = 2, g2 = succ(g) (MINOR, not used at k = 2;
+  known to the author, R821 (d)). Step 2 k >= 3: two unstated memberships supplied (MINOR). Steps 3, 4 (a) to (d), 5
+  OK; the multiset of off-diagonal ones equals 1_Z(k+1) because pendants are never annihilated by C.
+- R819 (i) (647.1). k >= 3 OK (steps 2 to 8 recomputed; parity rule correct, table 648.4 with one wrong entry that
+  has no g-component). k = 2: GAP found independently: "a_c = 0 on C" is false; correct equations
+  a_c = sum of beta_s a_s over pendants at c, and a_c + a_succ(c) = n_c. They exclude "support {p}" and "sibling q",
+  and leave v = p + q + succ(c_p) (beta_p = 0, beta_q = 1), excluded only by selection of q: im M_(q + succ c_p)
+  lies in span(v, p, c_p) and span(q, succ c_p, c_p), dimension 2. This is exactly the author's F392 / 649.4 item 2.
+  Explicit witness that the linear argument alone cannot work: basis x, y, z, p, q of F2^5 with B(x,y) = x,
+  B(y,z) = y, B(z,x) = z, B(x,p) = x, B(y,p) = B(z,p) = 0, B(y,q) = y, B(z,q) = y, B(x,q) = 0, B(p,q) = 0: all of
+  x, y, z, p, q and v = p + q + y have rank 2, B(v, C) = 0, p -> v, and q is unselected (q + y has rank 2).
+- R819 (ii) (647.2). OK. Step 1 has a one-line proof; step 2 skips e = p and e = p0 (excluded by selection); at
+  k = 2 siblings follow from B(p + p0, c) = 0 (MINOR).
+- R820 (a) (648.1). ERROR in the statement as written for all pendants (Q1): counterexample u, u + c. Steps 1, 3
+  false with beta = 1. The needed statement (C + S independent) holds (Q2 = 649.4 item 1).
+- R820 (b) (648.2). OK.
+- R820 (c) (648.3). GAP (P1): circular use of T(k) inside Z(k). Repaired by lemma P1; statement unchanged.
+- R821 (a) to (d) (649.2 to 649.4). OK for every L >= 3 (component equations and all four cases of t recomputed).
+
+Tests (S = scratch directory; gcc -O2 -fopenmp -o S/tree audits/scripts/audit_r1775_r1781_tree.c):
+- S/tree ex 3: 56 3-cycles, no pendants, all cycle vectors in the left kernel.
+- S/tree ex 4 (4 s): 53760 3-cycles; pendants 40320, beta = 1: 20160, selected 20160, selected with beta = 1: 0;
+  pendant pairs with sum in span(C): 20160, both selected 0, sum = attachment point of one of them 20160; C + S
+  dependent 0; F(1) fails 0; depth 1: 20160; tree vector in the left kernel 53760 of 53760.
+- S/tree rnd 5 152 3000000 120 (2 s): 8470 3-cycles; pendants 3283 (beta = 1: 1612), selected 1913 (beta = 1: 242);
+  pairs 1370 / both selected 0 / 1370; extra configuration v = p + q + succ(c_p): 184, q selected 0; all failure
+  counters 0; left kernel 8470 of 8470.
+- S/tree rnd 6 152 30000000 70 (44 s): 31670 3-cycles; pendants 8913 (4308), selected 5307 (702); pairs 3606 / 0 /
+  3606; levels k = 2 examined 66, all with Z(2) nonempty, 91 nodes; Z(k) != T(k): 0; unselected candidates 0;
+  candidates in span(E(k)): 0; P1 violated 0; (N_k), (I_k), F(k) failures 0; extra configuration 558, q selected 0;
+  depth 2: 66, depth >= 3: 0; left kernel 31670 of 31670.
+
+Verdict: second AI audit: gap repaired in R820 (c) (lemma P1); R820 (a) false as stated for unselected pendants,
+true for S (annotated); R819 (i) at k = 2 and R820 (a): the author's repair R821 confirmed independently; no gap
+found in R815, R818, R819 (ii), R820 (b), R821 (a) to (d).
