@@ -7094,3 +7094,56 @@ Tests:
 
 Verdict: second AI audit: no gap found in R829, R830, R831 (computer-assisted for m <= 4 and for the in-span table
 m <= 8, reproduced independently); three wording defects recorded (U1 to U3).
+
+## Audit pass, run 154 (2026-12-11): Sections 660 to 662 (R832 to R834)
+
+Audited file: proofs/MILESTONE_B_FILTERS_CLAUDE.md at commit 692aa30 (content of Sections 660 to 662 unchanged
+since 10e0184). Scope: Sections 660, 661, 662 read line by line, registry rows R832, R833, R834 read completely.
+NOT audited: the author programs r1792_repair.c, r1793_rker.c, r1794_c1541.c (not read; their d = 4 outputs were
+reproduced by an independent program); the d = 5 hill-climbing samples and the direct sums 3 + 4, 4 + 4 of the
+author (other samples used: random d = 5, 6 and direct sums 3 + 3); write-up Section 34; the summary table 662.2.
+Definitions used (as in runs 150 to 153): B symmetric bilinear on V = F2^d with B(x, x) = x, M_x = B(x, .),
+R_2 = {rank M_x <= 2}, N[x][y] = [B(x, y) = x] on R_2, arc x -> y iff N[x][y] = 1 (x, y nonzero, distinct).
+
+Findings:
+- R832 (660.1). OK. Rederived: N' = N + sum of e_(x_C) delta_C^T; u^T N' = u^T N + sum of u(x_C) delta_C. Forward
+  direction uses v_C'(x_C) = [C' = C] (R825 (a), unconditional after R831) and the left-kernel basis; converse by
+  u = w + sum of (a_C + w(x_C)) v_C, with u(x_C) = a_C. "Independent modulo the row space iff W invertible": the
+  row space is the annihilator of the right kernel, of dimension nu because N is square. MINOR (V5): "equivalent"
+  in 660.3 is relative to one-row-per-cycle repairs; a superfluous parenthesis in the converse.
+- R833 (a) (661.1). First half OK (im M_y inside W for y in W; an entry N[x][y] = 1 puts x in im M_y). ERROR in the
+  identification of the local matrix (V1): the principal submatrix P of N on R_2 meet W is not the evaluation
+  matrix N_W of the restricted form when rank drops under restriction; counterexample at d = 4 in the auditor
+  revision (B(x,y) = x, B(y,z) = y, B(z,x) = z, B(x,w) = B(y,w) = 0, B(z,w) = y): the "iff" of R833 (a) fails in
+  both directions for vectors of N_W, and 40320 of 53760 3-cycles at d = 4 are of this kind. Never for L >= 4.
+- R833 (b). GAP, repaired (V2): singularity of N_W (R831 (iv) for the restricted form) does not give singularity
+  of P. Direct computation of P for L >= 4 and for L = 3 with every possible set A of in-neighbour points gives
+  corank 1 and z_C = 1_C + 1_A (+ 1_0 by parity). This proves the first half of R834 (ii) for every normal form.
+  The basis statement under "spans meet only in 0" is then OK.
+- R833 (c). OK: for y in span(C2), B(x_C, y) lies in span(C) meet span(C2) = 0, so the old row (target x_C) and the
+  new row (target nonzero) both vanish on span(C2), the zero node included. The reduction is vacuous in most
+  cases because C1541 (i) is false (R834, F393), as the author says.
+- R833 (d), R834 (661.2, 662.1). Computations; all d = 4 numbers reproduced (62160 vectors; 201600 / 0 / 80640 / 0
+  support entries; 3360 pairs, all meeting; 58800 local kernels of dimension 1; odd counts 3 or 5 for L = 3 with
+  13440 and 40320 cycles, 4 for L = 4; kernel-indicator repairs odd at 1.5 nodes per 3-cycle and at every node of
+  4-cycles). The odd counts are now a lemma (V4); the zero-node rule is V3.
+- Open observation (not needed): A never has size 2 in the data (d <= 6).
+
+Tests (audits/scripts/audit_r1792_r1794_repair_rker.c; gcc -O2 -fopenmp):
+- ex 3: 56 cyclic forms, 504 choices, criterion agrees in 504; all A of size 3.
+- ex 4 (7 s): 55440 cyclic forms; R832: 756000 choices, 756000 agree, 55440 forms with an invertible choice;
+  443520 random-delta tests, all agree; 0 entries N[x][y] = 1 with y in span(C), x outside; 58800 cycles, local
+  corank 1 in all, z_C = auditor formula in all, z_C in the right kernel of N in all; R_2(restricted) larger than
+  R_2 meet span(C): 40320 cycles, all of length 3; supports 201600 / 0 / 80640 / 0; pairs 3360, meeting 3360;
+  |A| = 1: 40320, |A| = 3: 13440; odd counts as above.
+- rnd 5 154 30000000 120: 85697 cyclic forms, 1026030 choices all agree, every form repairable; 685576 random-delta
+  tests agree; 89069 cycles (3629 of length 4, 181 of length 5), local corank 1 and formula in all; zero node in
+  6215 local kernel vectors (|A| = 0: 6034, 5-cycles: 181); L = 4: 4 odd of 8, L = 5: 5 odd of 10, in all.
+- rnd 6 155 20000000 60: 23825 cyclic forms, 262200 choices all agree; 24457 cycles, no failure; 2 pairs with
+  spans meeting only in 0, 24 tests of R833 (c), no nonzero pairing.
+- ds 156 2000000 (direct sums 3 + 3): 1602764 cyclic forms, 58764204 choices all agree; 615824 pairs, none
+  meeting; 7389888 tests of R833 (c): no nonzero pairing (predecessor type and kernel-indicator type).
+
+Verdict: second AI audit: R832: no gap found. R833: gap repaired in (b) and false identification in (a) annotated
+(V1, V2); (c) no gap found. R834: computation reproduced at d = 4; its part (ii) is now proved for every normal
+form (V2, V4). Not independently reviewed; no status changed.

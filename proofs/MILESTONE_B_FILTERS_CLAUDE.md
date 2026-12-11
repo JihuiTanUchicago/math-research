@@ -22262,6 +22262,61 @@ Odd predecessor-type choices per cycle (out of 2L): 3 or 5 for L = 3, 4 for L = 
 2. The odd-choice counts (exactly L for L = 4, 5) suggest a clean local lemma that has not yet been proved.
 3. pequalnp was rechecked by FETCH_HEAD identity only.
 
+## Auditor revision (2026-12-11, second AI audit, run 154: Sections 660 to 662, rounds 1792 to 1794)
+
+No statement above is changed or deleted. Details and tests: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of
+run 154. R832 (660.1) was rederived by hand: no gap found. All d = 4 numbers of 660.2, 661.2, 662.1 were reproduced
+by an independent program. One defect in R833 (a), (b), repaired (V1, V2); two lemmas that the text lists as
+missing are supplied (V3, V4).
+
+V1 (661.1 and registry R833 (a), false as worded for some 3-cycles; counterexample). Write W = span(C). The
+correct part: every y in W has im M_y inside W, so N[x, y] = 1 with y in W forces x in W, and a vector z supported
+on R_2 meet W is in the right kernel of N iff P z = 0, where P is the PRINCIPAL SUBMATRIX of N on R_2 meet W. The
+text identifies P with "N_W, the evaluation matrix of the restricted normal form B on W". That is wrong when a point
+of W has rank 3 in V but rank <= 2 for the restricted form (rank can drop under restriction): then N_W has more rows
+and columns than P. Counterexample (d = 4, basis x, y, z, w): B(x, y) = x, B(y, z) = y, B(z, x) = z,
+B(x, w) = B(y, w) = 0, B(z, w) = y. Here R_2 = {0, x, y, z, x + y, w}; the restricted form on W = span(x, y, z) has
+R_2 = W minus {x + y + z} (7 points) and its right kernel is spanned by the indicator of the 6 nonzero points, which
+is not supported on R_2 meet W; the right kernel of N is spanned by 1_{x, y, z, x + y}, which is not in the right
+kernel of N_W (row y + z = {z, y + z}). This happens for 40320 of the 53760 3-cycles at d = 4. It never happens
+for L >= 4: there R_2 meet W = C + {0} = R_2 of the restricted form (R806 (iii) bounds the rank by products with
+cycle nodes only).
+
+V2 (661.1 / R833 (b), repair of the proof that every cycle carries a right-kernel vector in its span). "N_W is
+singular by R831 (iv)" proves singularity of N_W, not of P (a principal submatrix of a singular matrix need not be
+singular). Direct proof, which also gives the vector. Column 0 of N is e_0 and row 0 is all ones.
+- L >= 4: R_2 meet W = C + {0}, and on these columns row c_i = {c_i, c_(i+1)} (B(c_i, c_j) = 0 for non-neighbours,
+  B(c_i, c_(i-1)) = c_(i-1) != c_i). So the right kernel of P is spanned by z_C = 1_C (+ 1_0 if L is odd).
+- L = 3, C = x -> y -> z -> x (independent points): B on W is determined, R_2 of the restricted form is
+  {0, x, y, z, a = x + y, b = y + z, c = z + x}, with rows x = {x, y}, y = {y, z}, z = {z, x}, a = {y, a},
+  b = {z, b}, c = {x, c}. Let A = R_2 meet {a, b, c}. For every A the rows x, y, z of P vanish on A and sum to 0,
+  the rows of A have private diagonal entries, so P has corank exactly 1 and its right kernel is spanned by
+  z_C = 1_C + 1_A (+ 1_0 if A has even size).
+So the right kernel of N inside span(C) is exactly one-dimensional for every cycle of every normal form (this is
+the first half of R834 (ii), there data only), and the remaining claims of R833 (b), (c) hold with this z_C.
+Wherever a later text says "the right-kernel vector of the restricted form on span(C)" (C1541 (ii) in
+OPEN_PROBLEMS.md), read "the vector z_C above"; for 3-cycles with A != {a, b, c} the two differ.
+
+V3 (661.4 item 3, the zero node). By V2 the zero node lies in z_C iff L >= 4 is odd, or L = 3 and A has even size.
+Data: A has size 1 or 3 at d = 4 (40320 and 13440 cycles), so no zero node there; size 0 occurs from d = 5 on;
+size 2 was never observed (d <= 6), which is not explained here.
+
+V4 (662.3 item 2, the odd-choice counts of R834 (ii) as a lemma; proof). Let x = c_i, p = pred(x), and let
+delta be the row change of x for the new row [B(x, y) = t].
+- L >= 4. Old row on C + {0}: {c_i, c_(i+1)}. Target t = p (shift x + p): new row {c_(i-1)}, so delta . z_C = 1.
+  Target t = x + p (shift p): new row empty, delta . z_C = 0. Target t = 0 (kernel indicator): new row = the
+  L - 3 non-neighbours and 0, delta . z_C = L - 3 + [L odd] = 1. So exactly L of the 2L predecessor-type choices
+  are odd, and every kernel-indicator choice is odd.
+- L = 3, x with successor y and predecessor z. Target z: new row {z}, delta . z_C = 1. Target x + z: new row =
+  A meet {y + z, z + x}, so delta . z_C = 1 iff exactly one of y + z, z + x lies in R_2. Hence the number of odd
+  predecessor-type choices is 3 if A has size 0 or 3, and 5 if A has size 1 or 2.
+In particular every cycle has an odd predecessor-type repair with target pred(x) at EVERY node x (C1541 (ii)).
+
+V5 (660.3, wording). "equivalent" holds only inside the class of repairs with exactly one modified row per cycle at
+a cycle node; R832 itself is pure linear algebra (it holds for arbitrary delta_C, checked with random vectors) and
+needs only v_C'(x_C) = [C' = C]. In the converse direction of the proof the parenthesis "(or the delta are
+dependent)" is not needed: u(x_C) = a_C != 0 for some C in all cases.
+
 ## 663. Round 1795: C1521 and C1523 at t = 2 (R835)
 
 ### 663.1 Rule
