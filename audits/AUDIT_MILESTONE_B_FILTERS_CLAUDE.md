@@ -7283,3 +7283,58 @@ Verdict: second AI audit: no gap found (R802 (i)); data of 630.2 and the checked
 reading corrected by remark Y2 (no shared-file pointer: no GAP, no ERROR). For a later pass: C1518d restricted to
 one star (abs(W2) <= D^2 for F2-degree D) by a non-symmetric search at m <= 12, D = 2, 3; the unaudited rows
 listed above.
+
+## 2026-12-11, run 157: Sections 656 and 579 (R828, R751)
+
+Audited file: proofs/MILESTONE_B_FILTERS_CLAUDE.md at commit 6aaf4d0 (last commit touching the file; HEAD f076111).
+Both sections are computations; the registry rows R828 and R751 were read completely. Author programs:
+experiments/s41/r1788_cert.py read completely and run (modes two 7, cert 6 to 9); the header of r1787_depcycle.py
+read; r1711_dom5.c not read, not run.
+
+Findings, Section 656 (R828).
+- Interface: the conditions A_j (B(c_j, c_(j+1)) = c_j) and I_j (im M_(c_j) inside span(c_j, c_(j-1))) are those of
+  R807 (i) and of consistent() of run 151: OK.
+- 656.1 rows L = 7, 8: OK, reproduced with an independent construction (650 and 3192 pairs, none consistent).
+- MINOR (Z1): "all" means all pairs of the author's family, which is all corank-two configurations up to rotation
+  only when some L - 2 consecutive points are independent. True at L = 7; false for 12 of 6769 classes at L = 8,
+  111 of 32830 at L = 9, 625 of 147466 at L = 10. No false conclusion: R813 (run 151) covers L = 8 for every corank.
+- Extension (Z2): corank two excluded exhaustively at L = 9 (all 32830 classes) and L = 10 (all 60762 family pairs
+  plus the 625 classes outside the family). Corank three partially (see tests).
+- 656.2 greedy table and pattern counts: OK, reproduced with the author's program.
+- ERROR in the registry wording (Z3), no consequence: "3 dependencies at every L need L - 1 groups". Exact minima
+  (exhaustive over subsets of groups) give exactly one such dependency, the total sum c_0 + ... + c_(L-1) = 0.
+  True minimum profiles: L = 6: 3, 15, 7, 1 (sizes 2 to 5); L = 7: 3, 24, 23, 6, 1; L = 8: 3, 34, 49, 26, 7, 1;
+  L = 9: 3, 45, 86, 74, 30, 8, 1. The text itself (656.3 item 1) says the table is an upper profile.
+- MINOR (Z4): the pattern {I dep, I on S} is tied with two others at L >= 7 and is not among the most frequent at
+  L = 6.
+
+Findings, Section 579 (R751).
+- Binomial values and 3^d: OK. d = 4 row: OK and sharper (exhaustive, every t separately).
+- d = 5, 6, 7 rows: no violation found by an independent search with one objective per t (Z5). The author's
+  numbers of restarts were not reproduced as such; the maxima are trivially attained here because the diagonal
+  form is among the starts.
+- Not done: starts at the forms F1 to F5 (579.2 item 1).
+
+Tests (audits/scripts/audit_r1788_corank.py, audits/scripts/audit_r1711_dominance.c).
+- python3 audit_r1788_corank.py selftest: independent cycles L = 3..8 consistent: True (6 times).
+- pairs 7: 650 of 650, consistent 0. pairs 8: 3192 of 3192, 0. pairs 9: 14280 of 14280, 0 (10 s).
+  pairs 10: 60762 of 60762, 0 (about 2 min).
+- canon 7 2: 1225 configurations, 1225 with a window, consistent 0.
+  canon 8 2: 6769, 6757 with a window, 12 without, all tested, consistent 0 (5 s).
+  canon 9 2: 32830, 32719 with, 111 without, all tested, consistent 0 (90 s).
+  canon 10 2 20000 157: 147466, 146841 with, 625 without; tested 20000 including all 625, consistent 0.
+  canon 9 3 20000 157: 403300, 400567 with a window of 6, 2733 without; tested 20000 including all 2733, 0.
+  canon 10 3 12000 157: 4277240, 4229475 with a window of 7, 47765 without; tested the 47765 without, 0.
+- mincert 6, 7, 8, 9 (0.05 s, 0.3 s, 3 s, about 1 min): profiles above; greedy profiles with the sorted deletion
+  order: L = 6: 2, 6, 10, 7, 1 (sizes 2 to 6), ..., L = 9: 2, 21, 56, 75, 56, 28, 8, 1 (sizes 2 to 9).
+- python3 experiments/s41/r1788_cert.py cert 6|7|8|9: size tables of 656.2 and the pattern counts 7, 15, 31, 63 and
+  2, 8, 22, 52 reproduced.
+- gcc -O2 audit_r1711_dominance.c; dom ex 3: max Z = 27 (28 forms), max N_t 1, 4, 7, 8. dom ex 4 (12 s): max Z = 81
+  (840 forms), max N_t 1, 5, 11, 15, 16.
+- dom hc 5 200 4000 1 and hc 5 500 6000 2; hc 6 150 5000 3 (44 s); hc 7 60 4000 4 (45 s): best of every objective
+  equals the bound (243, 729, 2187; binomial sums); "violations seen in all visited forms: 0" in all four runs.
+
+Verdict: second AI audit: no gap found in the data of R828 and R751; one false sentence in the registry row R828
+corrected (Z3); corank two now excluded exhaustively at L = 9, 10 (auditor computation, not independently
+reviewed). For a later pass: a hand proof of inconsistency for the total-sum dependency (the certificate
+{A_0, A_1, I_3..I_(L-1)} is uniform in L and may give an induction); corank three at L = 9, 10 in full.

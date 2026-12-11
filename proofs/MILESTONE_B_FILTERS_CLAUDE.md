@@ -19781,6 +19781,19 @@ No violation of dominance; equality attained, never exceeded.
 3. No proof progress on t = 1 or t = d - 1.
 
 
+## Auditor revision (2026-12-11, second AI audit, run 157: Section 579, round 1711)
+
+No statement above is changed or deleted. Details: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of run 157;
+program audits/scripts/audit_r1711_dominance.c (independent; r1711_dom5.c was not read).
+
+Z5. The binomial sums 48, 112, 256, 576 and 3^d are correct for the diagonal form. Exhaustive check at d = 3, 4
+for every t separately: max N_t = sum over j <= t of C(d, j) for each t, and max Z = 3^d (attained by 28 and 840
+forms). Search at d = 5, 6, 7 with one objective per t (this answers 579.2 item 2: N_t maximised for each single
+t, ties broken by Z), plateau moves and double flips, about 22.8, 5.3 and 1.9 million visited forms: no form with
+N_t above the binomial sum for any t and none with Z > 3^d. The search is not exhaustive, and it includes starts
+at the diagonal form, so "attained" is trivial in it; the forms F1 to F5 of 579.2 item 1 were not used here
+either.
+
 ## 580. Round 1712: rank dominance at t = 1 (R752)
 
 ### 580.1 Proof
@@ -22112,6 +22125,50 @@ Most frequent patterns: {A dep, A prev, I on S} and {I dep, I on S}.
 1. Greedy deletion gives one minimal certificate, not a minimum one. The size table is an upper profile.
 2. Corank-two tests at L = 9, 10 are sampled, and corank three or more is untested.
 3. No new proof idea for C1538 came out of the certificates. Only the negative observation that the argument must be global.
+
+## Auditor revision (2026-12-11, second AI audit, run 157: Section 656, round 1788)
+
+No statement above is changed or deleted. Details and tests: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of
+run 157; program audits/scripts/audit_r1788_corank.py (independent construction of the linear systems).
+
+Z1 (656.1, scope of "all"). The family "c_0..c_(L-3) a basis, c_(L-2) = S1, c_(L-1) = S2" covers, up to rotation and
+GL, exactly the corank-two configurations that have L - 2 cyclically consecutive independent points. This is every
+configuration at L = 7 (1225 canonical classes), but not at L >= 8: 12 of the 6769 classes at L = 8 have no such
+window, 111 of 32830 at L = 9, 625 of 147466 at L = 10. Example at L = 8 (coordinates in a basis e_1..e_6):
+c = (e_1, e_2, e_3, e_4, e_5, e_3 + e_4, e_6, e_1 + e_3 + e_4). So the rows L = 7, 8 of the table are reproduced
+(650 and 3192 pairs, none consistent), but the row L = 8 alone does not exclude corank two; R813 does (r = 6:
+6769 classes, none consistent), and this was reproduced again.
+
+Z2 (656.1, extension, computation). Corank two is excluded exhaustively at L = 9 and L = 10:
+- L = 9: all 32830 canonical classes (including the 111 without a window) are inconsistent; also all 14280 pairs
+  of the author's family (the text samples 3000).
+- L = 10: all 60762 pairs of the author's family are inconsistent (the text samples 2000), and the 625 classes
+  without a window are inconsistent; every corank-two configuration is of one of these two kinds.
+Corank three, partial: at L = 9 (r = 6, 403300 classes) the 2733 classes without a window of 6 and 17267 sampled
+others are inconsistent; at L = 10 (r = 7, 4277240 classes) the 47765 classes without a window of 7 are
+inconsistent (classes with a window were not tested at L = 10).
+
+Z3 (656.2, true minimum certificates). The table is a greedy profile, as 656.3 item 1 says, and it depends on the
+deletion order (another order gives sizes up to L). The exact minimum number of groups of an inconsistent
+subsystem, by exhaustive search over subsets of groups:
+
+| L | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|
+| 6 | 3 | 15 | 7 | 1 | | | |
+| 7 | 3 | 24 | 23 | 6 | 1 | | |
+| 8 | 3 | 34 | 49 | 26 | 7 | 1 | |
+| 9 | 3 | 45 | 86 | 74 | 30 | 8 | 1 |
+
+So the sentence of the registry row R828 "3 dependencies at every L need L - 1 groups" is not correct as a
+statement about what is needed: exactly one dependency needs L - 1 groups, namely c_0 + c_1 + ... + c_(L-1) = 0
+(S = all), with the certificate {A_0, A_1, I_3, I_4, ..., I_(L-1)}; the L - 1 dependencies with S of size L - 2
+need L - 2 groups (for L = 7, 8, 9; at L = 6 seven dependencies need 4 groups). The conclusion of 656.3 item 3 (no
+bounded-size local certificate covers all dependencies) stands and is now exact for L <= 9: the minimum for the
+total-sum dependency grows as L - 1.
+
+Z4 (656.2, wording). "{I dep, I on S}" is one of three patterns tied for second place at L = 7, 8, 9 (8, 22, 52;
+the other two add I at the next or the previous node), and at L = 6 it has 2 dependencies and is not among the
+most frequent. The greedy table and the pattern counts of the text were reproduced with r1788_cert.py.
 
 ## 657. Round 1789: chord lemma (R829)
 
