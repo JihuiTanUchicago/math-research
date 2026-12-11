@@ -22156,6 +22156,40 @@ For every normal form:
 2. Small m (2, 3, 4) rely on exhaustive linear systems, not on a hand proof.
 3. The full theorem chains about fifteen PENDING AUDIT results (R806, R807, R809, R818 to R831). An error anywhere propagates, and the audit should start from R830 and R831.
 
+## Auditor revision (2026-12-11, second AI audit, run 153, second part: Sections 657 to 659, rounds 1789 to 1791)
+
+No statement above is changed or deleted. Details and tests: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of
+run 153, second part. The chord lemma, the window lemma (a), the rotation argument and the case analysis of 659.2
+were recomputed by hand; the tables 658.2, 658.3 (m = 2 to 8) and 659.3 (m = 5 to 11) were reproduced by an
+independent program. No gap was found in the proof that every directed cycle has independent points. Remarks:
+
+U1 (658.2 and registry R830 (a), wording). "unless J lies inside their four indices, impossible as 0, m are in J"
+should read: the only linear relation among p_0..p_m has support T = J + {m}, which contains 0 and m; the spans
+span(p_i, p_(i-1)) and span(p_k, p_(k-1)) (i, k >= 1, abs(i - k) >= 2) meet in 0 unless T lies in
+{i-1, i, k-1, k}, which forces {i, k} = {1, m}. The equations used have 2 <= k <= m - 1, so the exception never
+occurs (also not for i = m). For i = 0: p_0, p_(k-1), p_k are independent for 2 <= k <= m - 1, and q is outside the
+span, so B(p_0, p_k) = 0.
+
+U2 (658.4, rotation). "The window at a - 1 is again minimal" needs the starting window to be of globally minimal
+size among all dependent windows of the cycle (then every window of m nodes is independent); a window that is only
+minimal by inclusion is not enough. With this choice the argument is complete: the window at a - 1 has m + 1
+distinct nodes unless L = m + 1, and in that case q = p_m, which the classification excludes (the pattern has
+q = p_0 + p_(m-2), different from p_m = p_0 + p_(m-1)).
+
+U3 (659.2 case 3, false description, conclusion unaffected). For m >= 5 the case "m - 1 in Z, K' = {m - 2}" has
+no solution at all, it does not give "the same solution as case 1": X_(m-1) = p_(m-2) in E_(m-1) gives m - 1 in T
+and m - 2 in T; E_(m-2) then gives X_(m-2) = 0 and m - 3 not in T; E_(m-3) (X = 0, m >= 5) gives
+[m - 3 in T] = [m - 2 in T], i.e. 0 = 1. The unique solution T = {0, m-1, m}, K' = {m-2} has Z = {m - 2}
+(case 1). At m = 4 this case does give an abstract solution (T = {0,2,3,4}, K' = {2}, Z = {3}), which the full
+linear system excludes.
+
+U4 (659.3, count at m = 4). The auditor enumeration of (T, K', X) finds three abstract solutions at m = 4
+(T = {0,3,4}, K' = {2}; T = {0,1,3,4}, K' = {1,2}; T = {0,2,3,4}, K' = {2}), the author reports four (probably
+another convention for K or X). For m = 5 to 11 both find exactly one. Nothing depends on the count at m = 4.
+
+U5 (657.1 item 2). The 3-chord case still cites the computation R827 (c) (not reproduced by the auditor); after
+R831 it is not needed, because c_(j-1) = c_j + c_(j+2) contradicts independence directly.
+
 ## 660. Round 1792: repair criterion (R832)
 
 ### 660.1 Lemma

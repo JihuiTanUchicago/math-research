@@ -7055,3 +7055,42 @@ Tests (S = scratch directory; gcc -O2 -fopenmp -o S/lc audits/scripts/audit_r178
   coset lemma, row lemma, F(1), tree rule, parent rule, foreign cycle nodes in a tree, corank != number of cycles).
 
 Verdict: second AI audit: no gap found in R822, R825, R826, R827 (a), (b); R823, R824: d = 4 rows reproduced.
+
+## Audit pass, run 153, second part (2026-12-11): Sections 657 to 659 (R829 to R831)
+
+Audited commit of the proof file: 10e0184. Scope: Sections 657 to 659 read completely with the registry rows R829
+to R831 (the registry rows carry the proofs). Recomputed by hand: 657.1, closedness of U (658.1), 658.2 proof,
+658.4, the derivation of E_k and of "X_k = 0 unless K' lies in {k-1, k}" (659.1), all three cases of 659.2.
+Recomputed by program: 658.2 and 658.3 for m = 2 to 8, 659.3 for m = 4 to 11. NOT audited: Section 656 (R828,
+corank-two computations and certificates; superseded by R831, not reproduced); 655.3 / R827 (c); the author
+programs r1789 to r1791 were not read; 657.2 data only for d = 4 implicitly (no dependent cycle and no second
+in-neighbour for L >= 4 in the samples of the first part).
+
+Findings:
+- R829 (657). OK as an implication. Item 1: R826 (a) for an independent cycle of length >= 4 (R827 (b)); c_(j-1)
+  differs from c_i because j != i + 1. Item 2 rests on R827 (c), not reproduced; superseded by R831 (U5).
+- R830 (658). (a) OK for m >= 4: E_(m-1) gives m - 1 in T, m - 2 not in T; E_(m-2) then has coefficient 1 at
+  p_(m-2). MINOR wording (U1): "0, m are in J" (m is not in J; the relation support T is meant; the exceptional
+  pair {i, k} = {1, m} does not occur). m = 2, 3 by computation, reproduced. (b) computation, reproduced: counts
+  (2^(m-1) - 1)(2^m - 1 - m) = 1, 12, 77, 390, 1767, 7560, 31369; consistent only J = {0, m-1}, K = {0, m-2} for
+  m = 4 to 8. The system is a necessary condition (span of window and q closed under B; no image condition on q
+  unless q = p_m). (c) Rotation OK with globally minimal window size (MINOR, U2).
+- R831 (659). (a) E_k correct for 2 <= k <= m - 1 (terms i = k, k + 1, k - 1, X_k; all other products vanish).
+  Case 1 and case 2 correct. Case 3: the text says "the same solution as case 1"; in fact no solution for m >= 5
+  (MINOR, false description, U3); the classification (unique pattern) stands and is confirmed by enumeration.
+  (b), (c): the chain dependent cycle -> globally minimal dependent window -> q outside (impossible) or inside
+  (pattern for m >= 4, nothing for m = 2, 3) -> rotation -> c_(a+m-1) = c_a is complete. The unconditional theorem
+  659.4 then follows from R806, R809, R818 to R827 (audited in runs 150 to 153; R809 (e) and the cases m <= 4 are
+  computer-assisted).
+
+Tests:
+- python3 audits/scripts/audit_r1790_r1791_window.py outside 8 (0.2 s): m = 2 to 8: 1, 3, 7, 15, 31, 63, 127
+  systems, 0 consistent.
+- ... inside 8 (16 s): 1, 12, 77, 390, 1767, 7560, 31369 systems; consistent: none for m = 2, 3; for m = 4 to 8
+  exactly J = {0, m-1}, K = {0, m-2}.
+- ... ek 11 (2 s): m = 4: three abstract solutions (author: four); m = 5 to 11: exactly T = {0, m-1, m},
+  K' = {m-2}, Z = {m-2}.
+- First part of this run: no dependent cycle among 105000 cycles of length 3 to 6 at d = 4 (all forms), 5, 6.
+
+Verdict: second AI audit: no gap found in R829, R830, R831 (computer-assisted for m <= 4 and for the in-span table
+m <= 8, reproduced independently); three wording defects recorded (U1 to U3).
