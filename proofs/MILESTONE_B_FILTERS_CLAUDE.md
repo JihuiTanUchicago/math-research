@@ -22561,3 +22561,60 @@ d = 5, corank 1, left-kernel support {4, 5, 7}, right-kernel support {0, 4, 8, 1
 1. Only one F396-type form is known, so the criterion has been tested on one form.
 2. R844 misreported s for that form. The correction is recorded here, and the earlier row is left unchanged.
 3. Corank >= 4 forms remain outside the bounded search in this program (KMAX = 3).
+
+## Auditor revision (2026-12-11, second AI audit, run 155: Sections 666 to 673, rounds 1798 to 1805)
+
+No statement above is changed or deleted. Details and tests: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of
+run 155. The proofs audited are those written in the registry rows R838 to R845 (the sections above state the
+lemmas without proof). R838, R839 (ii) to (iv), R840 (a), (b), R841 (a), R842 (a), R845 (i): no gap found.
+One false statement (X2, R845 (ii) second half and (iii) as general lemmas; harmless for the F396 form) and one
+missing hypothesis (X3). One strengthening (X1). All d <= 4 numbers of 667.3, 668.2 (first three lines), 669.2,
+670.2 (first line), the support histogram of R838 and the whole description of the F396 form (672.1, 673.1 data)
+were reproduced by independent programs. NOT reproduced: every d = 5 and d = 6 sample count (hill climbing),
+the corank-2 lines of 666.2, the non-normal line of 668.2 (F395), 672.2 (corank 4).
+
+X1 (670.1 and R842 (a), strengthening; makes "Cubic only = 0" a theorem). Let N_t have corank 1, x in R_t with
+rank M_x <= 3, f = pushforward of 1_S under M_x mod 2, A_x = M_x Q M_x^T. Then f != 0 iff A_x != 0.
+Proof. f is a function on I_x = im M_x (dimension r <= 3). The entries of A_x are the sums of f against the
+products l1 l2 of linear functionals, the diagonal entries are the sums against the l (so A_x = 0 already
+contains M_x s = 0), and the sum of f against the constant 1 is |S| = 0 (R839 (ii)). So A_x = 0 iff f is
+orthogonal to all polynomials of degree <= 2 on I_x. For r <= 2 these are all functions, so f = 0. For r = 3 the
+dual of RM(2,3) is RM(0,3), so f = 0 or f = 1 on all of I_x; but x = B(x, x) lies in I_x and
+f(x) = (N_t rho)_x = 0. Hence f = 0. The converse is R842 (a).
+Consequences: at t <= 3, C1545 and C1546 are the same statement for every form (not only in the data), the
+condition "M_x s != 0 or M_x Q M_x^T != 0" is just "M_x Q M_x^T != 0", and the escaping pattern mentioned in
+R842 (a) (indicator of a 3-dimensional coset) never occurs. At t >= 4 the argument stops: the dual of RM(2,4) is
+RM(1,4). Checked on every fibre of every corank-1 form at d <= 4, t = 2, 3 (39750192 fibres at d = 4, t = 3: no
+violation) and on the 12 fibres of the F396 form.
+
+X2 (673.1 items 2 and 3, R845 (ii) and (iii): false as general statements). Let delta2 . rho = 0, so
+delta2 = w^T N for some w, and w(x2) is well defined because v(x2) = 0. Then N2 = (I + e_x2 w^T) N, and
+- if w(x2) = 0, N2 has corank 1 with the same v and rho ("nothing changes" is correct);
+- if w(x2) = 1, N2 has corank 2: the left kernel is spanned by v and w (w^T N2 = w^T N + w(x2) delta2 = 0).
+  So "nothing changes" is false here.
+Corrected (iii): a pair (x1 in supp v with change delta1, x2 outside supp v with change delta2) repairs N iff
+either delta2 . rho = 1 and delta1 . rho2 = 1, or delta2 . rho = 0, w(x2) = 0 and delta1 . rho = 1. In the second
+case delta1 alone already repairs N (R838, k = 1). So (iii) as written is correct exactly for matrices without a
+single-row repair at x1, which is the case of the F396 form; it must not be quoted for a general corank-1 N.
+Counterexample to (iii) as written: N = diag(0, 1, 1), v = rho = e_1, x1 = 1, delta1 = e_1, x2 = 2, delta2 = e_3:
+delta2 . rho = 0, and the modified matrix (rows e_1, e_2 + e_3, e_3) is invertible.
+Counterexample to "nothing changes" inside the data: on the F396 form 882 of the 1092 mixed pairs have
+delta2 . rho = 0, and N2 has corank 2 for 693 of them. Random matrices: (iii) as written fails in 6328 of 51844
+samples, the corrected form in none. The case delta2 . rho = 1 of (ii) and "two off-support changes never repair"
+are correct as proved.
+
+X3 (667.1 first item, R839 (i): missing hypothesis x != 0). The sum over c != 0 of delta_(x,c) equals the all-ones
+row plus |I_x| g_(x,0); this is the all-ones row iff |I_x| is even, that is, x != 0. At x = 0 there is no shift
+and the sum is empty. The conclusion "the number of odd shifts at every fibre is even" holds in both cases. Also:
+the fibre 0 always lies in E, and 0 was never in supp(v) (d <= 4).
+
+X4 (666.1, R838). The rows x_1, ..., x_k must be distinct (implied by (a)). The step "(b) fails, so the
+combination lies in the row space" uses that the row space is the full orthogonal complement of the right kernel.
+Random test with k <= 3: 152791 matrices, no mismatch.
+
+X5 (671, 672, F396). The stored form was rebuilt from its coefficient vector: |R_3| = 12 with the stated ranks,
+corank 1, supports {4, 5, 7} and {0, 4, 8, 16, 24, 28}, the three pushforwards as stated, none of the 73 single
+modifications repairs, exactly 60 of the 2415 pairs at distinct fibres repair and all 60 are mixed
+(in/in 0 of 147, out/out 0 of 1176, mixed 60 of 1092), s = 24 with B(x, 24) = 0 for x = 4, 5, 7. So F396
+(C1544, C1545, C1546 false at d = 5, t = 3) is confirmed independently of the hill-climbing programs. The value
+s = 0 in the registry row R844 is wrong, as R845 says.

@@ -7180,3 +7180,54 @@ Tests:
 
 Verdict: second AI audit: no gap found in R835 and R836 (a); R837 and the singular counts of R836 (c) reproduced
 at d <= 4; the remaining data of R836 (c) not reproduced. Not independently reviewed; no status changed.
+
+## Audit pass, run 155 (2026-12-11): Sections 666 to 673 (R838 to R845)
+
+Audited commit: 629b177 (file proofs/MILESTONE_B_FILTERS_CLAUDE.md, lines 22411 to 22563 before the auditor revision
+of this run). Scope: Sections 666 to 673 read completely; the proofs are in THEOREM_REGISTRY.md rows R838 to R845
+(read completely), since the sections only state the lemmas. Author programs r1798 to r1805 NOT read. Not
+rerun: d = 5, 6 hill-climbing samples (666.2 last line, 667.3 second line, 668.2 third and fourth line, 669.2
+second line, 670.2 second line, 671.1 except d = 4, 672.2, 673.2 second and third line), corank-2 lines of 666.2.
+
+Findings by lemma.
+- R838 (k-row lemma): OK. All three implications rechecked by hand (char 2, standard pairing; row space =
+  orthogonal complement of the right kernel). MINOR: rows distinct (X4).
+- R839 (i): MINOR, needs x != 0 (X3). (ii), (iii), (iv): OK. The count at w = x is (N rho)_x = 0, so "odd
+  somewhere" and "odd at some w != x" agree; this is what makes (iv) an equivalence.
+- R840 (a), (b): OK. (d) F395 (non-normal maps): not rerun.
+- R841 (a): OK.
+- R842 (a): OK, and strengthened (X1): for rank M_x <= 3 the degree-2 test is exact, because the only possible
+  escaping pattern (f = 1 on im M_x) is excluded by f(x) = 0. So C1545 = C1546 at t <= 3.
+- R843, R844: computations. F396 form rebuilt and confirmed in full (X5). Registry R844 says s = 0; s = 24.
+- R845 (i): OK. (ii) case delta2 . rho = 1: OK. (ii) case delta2 . rho = 0 ("nothing changes"): ERROR, corank
+  can become 2 (when delta2 = w^T N with w(x2) = 1). (iii): ERROR as a general statement, counterexample
+  N = diag(0,1,1), delta1 = e_1 at row 1, delta2 = e_3 at row 2; correct when no single change at x1 repairs
+  (F396 case). Corrected statement: X2. "Out/out never repairs": OK.
+
+Tests.
+- python3 audits/scripts/audit_r1798_r1805_rowmod.py f396
+  R_3 (point:rank): 0:0 1:3 2:3 3:3 4:3 5:3 7:3 8:3 16:3 24:2 25:3 28:3; |R_3| = 12 corank = 1;
+  left-kernel support [4, 5, 7] right-kernel support [0, 4, 8, 16, 24, 28]; s = 24; B(x,s) for x in P: [0, 0, 0];
+  pushforwards 4: {0:2, 4:2, 12:2}, 5: {0:2, 4:2, 28:2}, 7: {0:2, 7:2, 24:2};
+  fibres where (odd pushforward) != (M_x Q M_x^T != 0): 0 of 12; modifications: 73; single repairs: 0;
+  pairs at two distinct fibres: inin 147, inout 1092, outout 1176; repairing: 0, 60, 0;
+  mixed pairs: stated criterion agrees 1092; corrected criterion agrees 1092; with delta2.rho = 0: 882, of which
+  N2 has corank 2: 693.
+- python3 audits/scripts/audit_r1798_r1805_rowmod.py lemma 1 200000   (2.5 s)
+  r838: 152791, r838_bad: 0, ii_cases: 25876, ii_corank2: 13084, iii_cases: 51844, iii_stated_bad: 6328,
+  iii_corr_bad: 0, outout_repairs: 0.
+- gcc -O2 -fopenmp audits/scripts/audit_r1799_r1802_push.c; prog 4 3   (20 s on 2 cores)
+  corank-1 forms 3146352; |S| odd in 0; 0 in supp(v) in 0; support fibres 12116160, in E 362880; off-support
+  fibres 27634032, in E 4510512; forms with supp(v) inside E 0; B(p,s) != 0: 2752560; Phi != 0: 3126192; some
+  support fibre with M_x s != 0: 2994480; s = 0: 151872 (supp v inside S in 151872; support fibres 705600, odd
+  504000); |supp v| histogram 3:1612800 4:710640 5:508032 6:309120 7:5760; X1 violated at 0 fibres; R838 k = 1
+  mismatches on every 1024th form: 0.
+  prog 4 2: corank-1 forms 52080; support fibres 181440, in E 0; off-support 159600, in E 78960; B(p,s) != 0 and
+  Phi != 0 in 52080; X1 violated at 0. prog 3 2, prog 3 3: 56 forms, no violation.
+  All of these agree with the author's numbers.
+
+Verdict: second AI audit: no gap found in R838 to R842 and R845 (i); R845 (ii), (iii): false as general lemmas,
+corrected statement X2 added (second AI audit: gap repaired); F396 confirmed independently. Open after this
+pass: nothing in these sections is a proof of C1543 or C1547; they remain conjectures supported at d <= 5.
+For a later pass: d = 5 sample counts; F395; whether any later section quotes R845 (iii) for a matrix that has a
+single-row repair; why supp(v) lies inside S when s = 0 (670.3 item 2).
