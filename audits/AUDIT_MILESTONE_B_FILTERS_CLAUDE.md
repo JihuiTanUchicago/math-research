@@ -6276,3 +6276,75 @@ Tests
 Verdict: R738, R739, R740 (i), R741 (n = 1000), R742 (i) (ii) (iv), R743, R744, R745: second AI audit: no gap
 found (two minor wordings). R742 (iii) and C1511: ERROR in the literature status (the bound is known: 4d).
 Not an independent human review; the CHLT paper should be opened by a human or a later run.
+
+
+## Audit pass, run 144 (2026-12-11): Sections 574 to 578 (R746 to R750) and 580 to 583 (R752 to R755)
+
+Audited file: proofs/MILESTONE_B_FILTERS_CLAUDE.md at commit 10e0184 (blob ddc64c64ef before the auditor note),
+lines 19642 to 19764 and 19784 to 19872, read completely, together with the registry rows R746 to R750 and
+R752 to R755 (the statements and proofs are in THEOREM_REGISTRY.md; the proof file holds summaries and data).
+NOT audited: Section 579 (R751, hill-climbing data, r1711_dom5.c); the table 576.2 (random and hill-climbed F
+at n = 7); the n = 7 brute-force runs of the author (replaced by n = 5, 6 here); rows of 578.2 not listed
+below (star with 156 leaves, n = 10^6 clique of size 11, the "large shapes" sentence).
+
+Findings by result.
+
+R746 (read-once composition, level 1). OK. Rederived: E[chi_i | u_j] is affine in the two-valued u_j; the two
+moment equations give b = hat g_j(e_i)/(1 - mu_j^2), a = -mu_j b; conditional independence of chi_i from the
+other blocks given u_j gives the formula. The law of u must be the product law with means mu_j (stated). The
+five table rows were also recomputed by hand from the lemma (7/4, 9/4, 9/8, 9/4, 7/4). (iii) rests on the CHLT
+citation (run 143; original paper still not opened).
+
+R747 (clique probabilities, level-wise bounds). OK for (i), (iii). MINOR N1, N2 for (ii) / table 575.2: the
+script criterion is per term, the registry says "sum"; under the sum reading D = 4 gives v <= 4 (0.0115 at
+v = 5); the last row's -5.4 is the l = 1 term, the full-clique term is -6.3. The ratio formula
+[(c D)^((v+1)/2) k/n]^(v-2) was rederived (C(v,2) - 1 = (v-2)(v+1)/2).
+
+R748 (vertex Moebius decomposition). OK. (i) is Moebius inversion of phi(W) = sum over U subset W of Psi(U);
+confirmed exactly on random F at n = 5 (two F) and n = 6 (one F), all k. (iii), (iv) are data and a fitted law,
+not audited.
+
+R749 (matching counts). OK. Lemma rederived (toggle an unpaired vertex; per pair the weights are +1 for "both
+in W" and 1 - 2 = -1 for the rest). Tail: sum over j >= 2 of 2 x^j/j! <= x^2 e^x, so the stated 2 x^2 e^x
+holds with room. Table 577.2 reproduced to all printed digits by a DIRECT count of the number of full pairs in
+a uniform k-set (not through the lemma); lemma sum = direct count as exact rationals. Remark: at n = 10^4,
+k = 16, D = 16 (m = 205) the proved bound 2 x^2 e^x is 0.92 rho, so there the smallness of the tail (1.5e-9)
+is data, not a consequence of (ii); (ii) is an asymptotic statement for m = o(n/k).
+
+R750 (stars, cliques, K_(a,b)). OK. Vanishing and the three closed forms rederived; brute force at n = 6
+(star m = 4, clique r = 4, K_(2,3), and a path as control of the general vanishing): 0 mismatches. Nine rows
+of 578.2 reproduced to all printed digits. (iv) is a numerical conclusion, correctly labelled.
+
+R752 (N_1 <= d + 1). OK. Every step checked; the argument is shorter than R717 (ii) and uses only symmetry
+and M_x x = x. Exhaustive d = 3, 4: histograms identical (344/140/28; 16310056/444480/21840/840), 0
+biorthogonality violations; random d = 5, 6, 7 (half sparse): 0 violations.
+
+R753 (I odd). OK. |Z| = sum_x 2^(d - rank M_x); the swap has the single fixed point (0,0) because
+B(x,x) = x. Distributions of I at d = 3, 4 identical. The general sentence (I = #{x : B(x,x) = 0} mod 2 for
+symmetric B) holds: 0 failures in 100000 random symmetric B, d = 2..6.
+
+R754 (no congruence beyond parity). OK. All residue counts identical.
+
+R755 (polynomial-method criterion). OK for (i), (iii); MINOR N3 for the wording of (ii). All eight dependency
+counts identical (56, 140; 10080, 111328; 2427312, 11485888; 0 at t <= 1).
+
+Tests.
+    python3 audits/scripts/audit_r1706_r1710_vertex_levels.py        (4 s)
+      A five rows: degrees 3, 4, 4, 8, 4; sums 7/4, 9/4, 9/8, 9/4, 7/4; lemma exact True; 200 random
+        compositions with arbitrary (also constant) inner tables: 0 mismatches; AND(x, AND(y1,y2)): 1/4
+      B l = 1..6: 2/7, 4/35, 4/35, 1/35, 1/35, 1/35 (brute = formula); controlled v (sum reading): 13, 8, 4,
+        2, 10, 2; log10 at the full clique 142.0, 291.4, 440.7, 739.3, 17878.6, -6.3 (max over v: -5.4)
+      C n = 5, 5, 6: Moebius = Fourier-by-vertex-set error 0; planted identity error 0
+      D 16 tables: 0 mismatches; diff/rho 2.5137, 4.8341, -9.5756 (both n); tail/rho 2.3e-11, 1.9e-10,
+        1.5e-9; 6.2e-18, 5.2e-17, 4.2e-16
+      E 0 mismatches (4 shapes); star 13: 2.5137 / 2.5137 / 1.7e-5; clique 6: 2.4748 / 2.4756 / 8.0e-4;
+        K_(4,4): -2.2555 / -2.2539 / 1.6e-3; star 51: 4.8340 / 4.8341 / 1.4e-4; clique 11: 4.8226 / 4.8234 /
+        8.4e-4; clique 16: 2.9256 / 2.9241 / 1.6e-3; K_(7,7): 4.8288 / 4.8288 / 1.6e-5; n = 10^6: clique 6:
+        2.4756 / 2.4756 / 1.7e-5; K_(4,4): -2.2539 / -2.2539 / 3.5e-5
+    gcc -O2 -o /tmp/rs audits/scripts/audit_r1712_r1715_rank_strata.c; /tmp/rs      (53 s)
+      output as quoted under R752 to R755; dominance failures 0 at d = 3, 4 (all forms, all t) and in
+      200000 / 40000 / 6000 random forms at d = 5, 6, 7.
+
+Verdict: R746 to R750, R752 to R755: second AI audit: no gap found (three MINOR points, annotated in the proof
+file after Section 583). R749 (i), (ii), R752, R753 are complete short proofs; R750 (iv) and R748 (iv) are
+numerical statements. Not an independent human review.

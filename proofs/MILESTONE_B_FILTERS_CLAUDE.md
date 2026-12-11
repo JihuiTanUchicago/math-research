@@ -19871,6 +19871,15 @@ z -> h(M_x z) has degree <= rank M_x; independence of one such function per x in
 3. The Rado condition in C1516 is stated, not tested.
 
 
+## Auditor revision (2026-12-11, second AI audit, run 144: Sections 574 to 578 and 580 to 583, rounds 1706 to 1710 and 1712 to 1715)
+
+No statement above is changed. Three MINOR points (details and tests in audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of run 144).
+- N1 (575.2 and R747 (ii)). The column "controlled up to v" is computed by r1707_levelsum.py with the criterion "each term at the worst level l = C(v,2) is at most 0.01 times the first-order bound", not "the sum is at most 0.01 times the first order" as the registry row says. Under the sum reading the entry for n = 10^6, k = 32, D = 4 is v <= 4 (the partial sum through v = 5 is 0.0115 times the first order); the other entries are the same under both readings.
+- N2 (575.2, last row). For n = 10^4, k = 10, D = 1 the value -5.4 is the maximal term, attained at l = 1 (one edge); the term at the full clique is 10^(-6.3). In this row every higher level is small: the sum of all terms beyond the first order is about 0.018 times the first order, so "controlled up to v = 2" only reflects the 0.01 threshold.
+- N3 (R755 (ii)). "f_x(y) = delta(x,y) on R_1" holds for x, y in X_1 (nonzero); f_0 is the constant 1 and f_x(0) = 0 for x in X_1. The family is independent because the evaluation matrix on R_1, with 0 listed first, is triangular with unit diagonal (equivalently: 1 and the linearly independent forms v_x . z).
+
+Sections 579 (R751, hill climbing) and the tables of 576.2 were not audited.
+
 ## 584. Round 1716: Rado test of C1516 (R756)
 
 ### 584.1 Data (r1716_rado.c)
