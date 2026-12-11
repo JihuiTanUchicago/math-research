@@ -89,3 +89,27 @@ logs under \texttt{experiments/s22/r487*}--\texttt{r512*} of the repository; the
 \texttt{proofs/LOWER\_BOUND\_PROGRAM\_CLAUDE\_01.md} (rounds 486--512) gives the full details.
 
 \end{document}
+
+% ---------------------------------------------------------------------------
+% Auditor notes (2026-12-11, second AI audit, run 161; details in
+% audits/AUDIT_additivity_small_cases_tex.md). Nothing above was changed.
+% 1. Abstract: "four instances" is followed by three items; item (i) covers
+%    two registry rows (R088, R089).
+% 2. Theorem [R088, R089]: "the orbit count 11" means the 11 NONZERO orbits.
+%    The count no longer depends on the cited preprint (which no session of
+%    the project has read): the 11 representatives of
+%    experiments/s22/r491_orbits7.txt have pairwise distinct contraction-rank
+%    histograms and their orbit sizes add up to 2^35 - 1 (mass formula;
+%    stabilizer orders of the six nondegenerate classes 73728, 92897280,
+%    9216, 688128, 12096, 368640 by exhaustive backtracking; program
+%    audits/scripts/audit_additivity_small_cases_orbits7.c).
+% 3. The 6-variable table (orbit sizes, strengths 0,1,1,2,2,1, stabilizer
+%    orders of A and B) was reproduced without SAT by
+%    audits/scripts/audit_additivity_small_cases_orbits.c.
+% 4. Two facts used implicitly: lambda(T) <= 2 s(T) and s(T) <= lambda(T).
+%    "No killer of T_1 + T_2 of dimension <= 3" follows from SPLIT:
+%    zero reductions give dim K >= lambda(T_1) + lambda(T_2) = 4; nonzero
+%    reductions with dim K <= 3 force T_1 to be a cubic in 3 variables.
+% Not re-verified in this pass: FO/SO/FO3/SO3/FO5/SO5, the product test and
+% all SAT runs (see rows 26c-18d-1, 26c-18d-2 of audits/STATUS.md).
+% ---------------------------------------------------------------------------
