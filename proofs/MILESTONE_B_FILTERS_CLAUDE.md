@@ -21343,6 +21343,30 @@ corank N(B1 + B2) = corank N1 + corank N2: column operations clear the mixed col
 2. The 4-dimensional summands were sampled (40 with a 4-cycle), not enumerated.
 3. C1532 for a 3-cycle meeting a longer cycle is still open.
 
+## Auditor revision (2026-12-11, second AI audit, run 151: Sections 636 to 638, rounds 1768 to 1770)
+
+No statement above is deleted. Details and tests: audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of run 151.
+R808 (636), R809 (637) and R810 (638) were checked step by step against the registry rows. No gap and no error in a
+proof. The exhaustive rows (d = 3, 4) of 636.2 and 637.2 are reproduced by an independent program that enumerates
+all simple directed cycles with no bound on the length; the direct-sum lemma is confirmed on 162 sums (d = 6, 7, 8)
+and on the explicit form F390.
+
+M1 (637.2 and R809, data for (b), MINOR). The out-neighbour pair counts 840 (d = 3) and 846720 (d = 4) include the
+pairs of out-neighbours of the origin (B(0, .) = 0, so every nonzero point of R_2 is an out-neighbour of 0 and the
+test B(0, w + w2) = 0 is empty). Without the origin the counts in singular forms are 0 at d = 3 and 50400 at d = 4
+(796320 of the 846720 pairs come from the origin). Statement (b) is a one-line consequence of bilinearity and holds;
+only the size of the test was overstated.
+
+M2 (637.1 (d), R809 (d), scope, remark). The step uses "in every form of dimension <= 4 the directed cycles are
+pairwise disjoint". The auditor program confirms it for d = 1, 2 (no cycle), d = 3 (56 cycles) and d = 4 (58800
+cycles, lengths 3 and 4 only, no two cycles of a form share a node), with no length bound. The restriction of B to
+a B-closed subspace W is a normal form in every basis of W (symmetric and B(x, x) = x give B(e_i, e_i) = e_i and
+alternating coordinates of B(x, z) - x o z), so the exhaustive data in standard coordinates apply to W.
+
+M3 (636.1, R808 (i), remark). The bound corank N <= tau holds over every field (a unitriangular principal
+submatrix); the left-kernel statements of (ii), (iv) are over F2. In (iv) the inequality chain is
+corank <= tau <= number of cycles <= corank, the last step by the independent kernel vectors.
+
 ## 639. Round 1771: C1518d for symmetric functions (R811)
 
 ### 639.1 Theorem (proof)

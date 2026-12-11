@@ -6861,3 +6861,48 @@ Tests (S = scratch directory):
 
 Verdict: second AI audit: gap repaired in R806 (iii) (case abs(I) = L - 1); no gap found in R805, R807; statements
 unchanged.
+
+## Audit pass, run 151 (2026-12-11): Sections 636 to 638 (R808 to R810)
+
+Audited commit of the proof file: 10e0184 (last commit of the research session; later commits are auditor
+revisions). Scope: Sections 636 to 638 read completely with the registry rows R808, R809, R810; every proof step
+recomputed by hand. NOT audited: author programs not read; the d = 5 hill-climbing and d = 6 lift rows of 636.2 and
+the d = 5 row of 637.2 not rerun (they are data, not used in a proof); R808 (ii), (iv) are conditional statements
+and were checked only as implications.
+
+Findings:
+- R808 (i) OK: for U acyclic, N_U has unit diagonal (B(x, x) = x) and in a topological order all other ones on one
+  side, so rank N >= abs(U); the origin has no in-arc (B(x, 0) = 0), so it is on no cycle. (ii), (iv) OK as
+  implications: a kernel vector 1_C + (indicator of tree nodes off all cycles), one per cycle, is the only one that
+  is nonzero on the coordinates of its own cycle when the cycles are disjoint; then
+  corank <= tau <= number of cycles <= corank. (iii) d = 3, 4 rows reproduced exactly (56; 55440 = 52080 + 3360).
+- R809 (a) OK (u, u2, v distinct nonzero in im M_v of dimension <= 2; B symmetric in characteristic 2). (b) OK,
+  trivial. (c) OK (R807 (i), audited in run 150). (d) OK given the data, which is reproduced with no length bound
+  and also for d = 1, 2; normal form in every basis of W (M2). (e) OK: three shared nodes need opposite arcs; two
+  shared nodes give 4 points; one shared node v gives second predecessor u + v by (a), so the union spans <= 4.
+  MINOR (M1): the out-neighbour pair counts of the data include the origin; without it 0 (d = 3) and 50400 (d = 4).
+- R810 (i) OK: rank M_(x,y) = rank M1_x + rank M2_y; entry = N1[x, x2] N2[y, y2]; after the column operation the
+  mixed column has entry (N1[x, x2] - N1[x, 0]) (N2[y, y2] - N2[y, 0]), zero on A (N2[0, .] = 1) and on Bp
+  (N1[0, .] = 1), equal to N1[x, x2] N2[y, y2] on mixed rows; mixed block = identity by R752 (B(x, x2) = 0 for
+  distinct rank-1 points); remaining block [[N1, X], [0, N2*]], X = all-ones row of the origin, cleared by the
+  origin column of N1; corank N2* = corank N2. (ii) OK: in-neighbours of a mixed node are (x, 0), (0, y); a rank-1
+  point has no nonzero in-neighbour; no arc between A minus 0 and Bp. (iii) F390 reproduced: 3-cycle (4, 6, 5) in
+  the 3-dimensional form, 4-cycle (2, 9, 8, 14) in the 4-dimensional form (points as bit masks), corank 1 + 1 = 2
+  at d = 7, two disjoint cycles of lengths 3 and 4.
+
+Tests (S = scratch directory):
+- gcc -O2 -fopenmp -o S/sw audits/scripts/audit_r1768_r1769_sandwich.c; S/sw d for d = 1, 2, 3, 4 (6 s at d = 4).
+  d = 1, 2: no singular N, no cycle. d = 3: 512 forms, N singular 56, forms with a cycle 56 (the same forms),
+  cycles 3:56, (nu, tau, corank) = (1,1,1): 56, two cycles sharing a node: 0; in-neighbour pairs in singular forms
+  168, all with u2 = u + v, no node with 3; out-neighbour pairs of nonzero nodes 0, of the origin 840.
+  d = 4: 16777216 forms, N singular 55440, forms with a cycle 55440 (the same), cycles 3:53760 4:5040,
+  (1,1,1): 52080, (2,2,2): 3360, two cycles sharing a node: 0, opposite arcs 0; in-neighbour pairs in singular forms
+  100800 (all forms: 1397760), all with u2 = u + v, no node with 3 in-neighbours in any form; out-neighbour pairs of
+  nonzero nodes in singular forms 50400 (all forms 645120), all with B(v, w + w2) = 0; of the origin 796320.
+- python3 audits/scripts/audit_r1770_dirsum_corank.py (1 s, seed 151): pool of 23 summands (d = 3: nonsingular,
+  3-cycle; d = 4: nonsingular, one 3-cycle, two 3-cycles, 4-cycle); 156 sums of dimension 6, 7 and 6 sums 4 + 4:
+  failures of rank additivity, of the mixed identity block, of the in-neighbour statement, of corank additivity, of
+  "cycles of the sum = cycles of the summands", of disjointness: 0 in all 162; coranks 0 to 3 occur; two cycle
+  lengths in 19 sums. F390 as above.
+
+Verdict: second AI audit: no gap found in R808, R809, R810 (R809 (d), (e) computer-assisted; data reproduced).
