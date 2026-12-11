@@ -12,7 +12,7 @@
 \newcommand{\rk}{\operatorname{rank}}
 \newcommand{\W}{\Lambda}
 \title{A superlinear lower bound for symmetric decompositions of code quartics in the exterior algebra over $\F_2$}
-\author{} % deliberately empty: see Section 7, provenance and review status
+\author{} % deliberately empty: see Section 7, provenance and review status [Auditor, run 160: that section is now Section 8]
 \date{Draft of 2026-11-30. Not peer reviewed.}
 \begin{document}
 \maketitle
@@ -27,7 +27,11 @@ four translation subgroups of order $p$ fixing a group of variables has
 at least $\tfrac1{18}p^{\,2-\log_32}$ products ($2-\log_32\approx1.369$).
 More precisely the exponent can be taken to be any number below
 $2-1/\mathrm{SD}$, where $\mathrm{SD}$ is the sums--differences exponent of
-the four directions of the code; this gives $1.4378$ for the code
+the four directions of the code
+% Auditor (2026-12-11, run 160): the next parenthesis was added; the original text had none. See the notes after \end{document}.
+(in its cardinality formulation; for the entropy formulation used in
+Section~\ref{sec:sd} this rests on a quoted equivalence, see
+Theorem~\ref{thm:sd}); this gives $1.4378$ for the code
 $(a,b,a+b,a+2b)$ (using a published bound) and $1.4596$, $1.4680$, $1.4717$
 for $(a,b,a+b,a+\lambda b)$, $\lambda=3,4,5$ (explicit weighted
 configurations).
@@ -320,7 +324,9 @@ $1.77898\le\mathrm{SD}_2\le11/6$ by \cite{Lemm} and \cite{KT}; both bounds
 are quoted, not re-proved. For $\lambda=3,4,5$ we use weighted grids
 $\{0,\lambda,\dots,(m-1)\lambda\}\times\{0,\dots,n-1\}$ with the forms
 $i$, $j$, $i+\lambda j$ and target $i+(\lambda-1)j$ (injective on these
-grids); the weights are integers over $10^4$, listed in the archive, and
+% Auditor (2026-12-11, run 160): original wording of the next line: 'grids); the weights are integers over $10^4$, listed in the archive, and'
+% (the integer weights of r361b_results.txt sum to 10000, 9998 and 10005; the entropies are those of the normalized vectors).
+grids); the weights are integers normalized by their sum (about $10^4$), listed in the archive, and
 the entropies were evaluated directly.
 \begin{center}
 \begin{tabular}{ccccc}
@@ -396,3 +402,49 @@ of Katz and Tao, \emph{Period.\ Math.\ Hungar.} \textbf{78} (2019),
 and rational complexity, arXiv:2511.15135.
 \end{thebibliography}
 \end{document}
+
+% ---------------------------------------------------------------------------
+% Auditor notes (2026-12-11, second AI audit, run 160; a Claude session of the
+% same model family as the author, NOT an independent human review).
+% Full record: audits/AUDIT_invariant_lower_bound_tex.md. Verdict: second AI
+% audit: no gap found in Theorem 2 (thm:main), Lemmas 3, 4, Proposition 5,
+% Lemma 6, Lemma 7 (types) and Theorem 8 (thm:sd); six MINOR points.
+% Changes to the text: (a) one parenthesis added in the abstract; (b) the
+% wording 'integers over 10^4' replaced (original kept in a comment); nothing
+% else was changed.
+% 1. Lemma 'types', step '|E_N| >= p / |E|^{N_0}': the text gives no reason.
+%    Proof: with M(N) = N! / prod_e (w_e N)!,
+%      M(N+N_0)/M(N) = prod_{i=1}^{N_0} (N+i) / prod_e prod_{j=1}^{w_e N_0} (w_e N + j),
+%    and w_e N + j >= w_e (N + j/w_e). The multiset {j/w_e} has N_0 elements and
+%    at most x of them are <= x (sum_e floor(x w_e) <= x), so its i-th smallest
+%    element is >= i and prod (N + j/w_e) >= prod_i (N+i). Hence
+%      M(N+N_0)/M(N) <= prod_e w_e^{-w_e N_0} = e^{N_0 h} <= |E|^{N_0}.
+%    (Exact integer check, 4400 cases: audits/scripts/audit_invariant_lb_points.py.)
+%    Also used silently: h_k <= h (so the factor (N+1)^{-|E| h_k/h} is at least
+%    (N+1)^{-|E|}), and h > 0.
+% 2. Theorem 'sd' is a statement about a family of codes over F_p that are the
+%    reductions of one rational configuration (for instance (a,b,a+b,a+lambda b)
+%    with a fixed integer lambda), with each form on the plane a nonzero scalar
+%    multiple of the reduction of the integral form; 'c = c(E,w,alpha)' has no
+%    meaning for a single arbitrary code over one F_p.
+% 3. With the CARDINALITY definition of SD (least exponent with
+%    |pi_s(E)| <= (max_r |pi_r(E)|)^SD) the last sentence of Theorem 'sd' needs
+%    no quoted equivalence: keep one point of E per value of pi_s and take
+%    uniform weights in Lemma 'types' (h = log |E|, h_k <= log |pi_k(E)|). The
+%    equivalence is needed only for the entropy definition written in Section 6,
+%    where pi_s need not be injective on the support.
+% 4. 'Which exponent': the target slope after 'normalizing the three small
+%    slopes to {0,1,infinity}' is defined only up to the six maps permuting
+%    {0,1,infinity}; with another assignment the auditor gets 1/2,-1,-1,2
+%    (lambda = 2) and 2/3,-2,-1/2,3/2 (lambda = 3). All values lie in the orbit
+%    of 1-lambda (exact check for lambda = 2..8), which is all the text uses.
+% 5. Section 1, comparisons: 'sigma(Q_C) >= p' is not proved by the restriction
+%    alone; it needs Theorem M of the archive (sigma(zT) >= h_gamma(T), LB05 in
+%    proofs/EXPLICIT_LOWER_BOUNDS_PHASE_B.md), which this draft does not cite.
+%    The bound p^2/6 is proved in the archive (LB11) for lambda = 2; its proof
+%    uses only that C is MDS and extends. The count of LB34 is proved for p >= 5.
+% 6. Remark 1 needs p >= 7 for six distinct values of x-y mod p (four values
+%    mod 5); for p = 3, 5 the stated bound holds trivially (m = 0).
+% Not checked: the cited papers (Katz-Tao, Green-Ruzsa, Lemm, Tao); the
+% lambda = 2 row of the table and the sentence on 2 - c/D rest on them.
+% ---------------------------------------------------------------------------
