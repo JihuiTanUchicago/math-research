@@ -1356,3 +1356,85 @@ A later pass should look at: the repaired proof of R148 by an independent reader
 edge and pendant edges over F3 / F5; whether R149 and later rounds (R152, R155 to R158) quote the double-edge
 step or the d = 2 enumeration; fields of characteristic 2 with more than two elements (does a double edge with a
 pendant witness exist there); the data lines.
+
+## Run 174 (2026-12-12): lines 1471 to 1516 (rounds 691 to 696: deficiency-k remark, R149, cancellation deletion lemma)
+
+Audited commit of the proof file: aaa9b8c (last research commit touching it: 10e0184). Scope: round 691
+(remark, no claim), round 692 (R149: claim S(Z, X), its induction, vanishing cells, consequence), the
+corollary of round 693, the component statement of round 694, the cancellation deletion lemma of round 695,
+the example of round 696. NOT reproduced: every data line of rounds 693 to 696 (run counts of r693_s.py,
+4101 / 4089 / 326 repairs, component size counts, the census of 19 supports with d = 3, r694_cert, the 8444
+cancellation groups, the 25 failures); the author programs were not read.
+
+Findings by statement.
+
+- Round 691: a description of a missing step, no claim. The reason given (merging a-values instead of
+  deleting them) is correct. OK.
+- Round 692, claim S(Z, X) and its induction (R149): no gap found. Rederived step by step:
+  (a) R'' is a full restriction in the SAME index set minus i: row p_x of D is lambda mu e_i^T, so
+  det D = +- lambda mu det D'', where D'' is D without row p_x and column i; indices of R and R'' agree,
+  which the avoidance clause needs.
+  (b) y2 survives because Z'' must keep the a-value of y; then c_{y2} = mu' e_j with mu' != 0, j != i,
+  b_{y2} in span(e_i, e_j) with b_{y2}(j) != 0, lambda c_y = M_ii e_i - b_{y2}(i) mu' e_j. Case (i) / (ii) as
+  in the file.
+  (c) the only cells that x can help to surround are y and w (value degree 2); y needs its c-partner t in
+  I''; in case (ii) the R''-vector of t is a NONZERO multiple of e_j, so t in I'' would be in X'' with index
+  j, i.e. t = y2, against linearity.
+  (d) a deleted cell other than y, w has a b- or c-value whose vector is a multiple of e_i; no cell of Z''
+  contains that value, and it is not a value of x (those are shared only with y, w): uncovered.
+  (e) avoidance for I: cells of I'' have no vector that is a multiple of e_i; y2, w2 (the only cells of
+  X'' - X) have pure index j, j', not an index of X (rows of D'').
+  MINOR 1 (wording, not annotated beyond the Auditor revision): 'proportional to e_i' in S and 'multiple of
+  e_i' in step 1 must be read consistently. The deletion in step 1 must include zero vectors (auditor note
+  of run 172 to round 677 (6)); the avoidance clause of S works with either reading (nonzero multiples only,
+  or multiples including 0): the induction step was checked by hand and by test T1 for both.
+  MINOR 2: the partners y, w need not exist; the proof then has nothing to check for them.
+  MINOR 3: the induction is on |Z| for the statement 'S(Z, X) for all full restrictions and all X' with
+  S(., empty) = Lemma F assumed for smaller supports; S(Z'', X'') with X'' nonempty is the induction
+  hypothesis of the same statement, not an assumption. The registry row R149 states the result correctly.
+  MINOR 4 (vanishing cells): for a minimal counterexample Lemma F applies to Z' directly (Z' is smaller,
+  tight, full with the same d a-values: the mate of x' and the mate of its b-partner are not deleted, by
+  linearity, and they exist because a zero row of D is impossible); 'S applies' is not needed. A perfect
+  induced matching of Z' is one of Z because the deleted cells contain a b-value (or c-value) that no cell
+  of Z' contains.
+- Consequence R149: follows (a two-cell group without vanishing cell and of rank < 2 has rank exactly 1 with
+  both terms nonzero; R148 for clean restrictions in the repaired form of run 173).
+- Round 693, corollary: both directions checked (monomial restriction of a perfect induced matching: an
+  unpicked cell has an uncovered b- or c-value; conversely a minimal counterexample is all-pairs and full
+  and has no full restriction with a vanishing cell). OK. T3.
+- Round 694, 'fullness and perfect induced matchings split over components; components with d <= 2 are
+  settled': OK. Fullness passes to components by heredity (a component is Z[P] for its set P of a-values),
+  matchings of components unite. Enumeration of all supports with two a-values, value degree <= 2 and no
+  perfect induced matching redone with own code (10 classes up to relabelling; the tight linear ones are
+  two cells sharing a value, with a dimension 1, and W; the parity support is linear and not tight), in
+  agreement with the sentence of round 687 (c).
+- Round 695, cancellation deletion lemma: no gap found (two rank-one terms with sum of rank one have
+  parallel b- or parallel c-vectors; then the common direction is e_i; both cells die with index i, so the
+  rest has exactly d - 1 a-values and R'' is full). T2.
+- Round 696, example: all combinatorial statements confirmed, and the situation exists: over F2 the support
+  has 852 full restrictions, 156 without vanishing cell, all 156 with a genuine cancellation group, 12 of
+  them with the cancellation group a = 2 and rest {(0,4,3),(3,0,2),(0,5,2)} (T4). Remark: the remainder has
+  a second perfect induced matching {(0,4,3),(3,2,1),(2,0,4)}; it also uses the deleted cell (3,2,1).
+
+Tests (audits/scripts/audit_slice_strength_fq_r691_696.py; restrictions are sampled as random B and random C
+in the null space of the off-diagonal conditions, about 45% of them have a vector with two or more nonzero
+coordinates).
+
+    python3 -u audits/scripts/audit_slice_strength_fq_r691_696.py t1 12000     (115 s)
+    p = 2: full 12000, pairs (Z, X) 20390, steps 24691, case (i) 3224, case (ii) 3232, I'' tested 25207,
+           step_fail_weak 0, step_fail_strict 0, S_empty_weak 0, S_empty_strict 0, hyp_empty 0
+    p = 3: full 4000, pairs 6946, steps 8469, case (i) 1374, case (ii) 1277, I'' tested 8778, all failures 0
+    p = 5: full 2000, pairs 3688, steps 4572, case (i) 731, case (ii) 708, I'' tested 4652, all failures 0
+  (every claim of steps 1, 2 is an assertion; for EVERY I'' satisfying S(Z'', X'') the set I'' + x satisfies
+  S(Z, X), in both readings of 'proportional'; d <= 4 over F2, d <= 3 over F3, F5.)
+
+    python3 -u audits/scripts/audit_slice_strength_fq_r691_696.py t2 6000      (42 s)
+    p = 2: vanishing values 3856, van_not_full 0, van_avalue_lost 0, PIMs of Z' 4906, not PIM of Z 0;
+           cancellation groups 2144, not parallel-pure 0, a-values != d - 1: 0, rest not full 0
+    p = 3: 836 / 983 / 576, all failure counters 0;  p = 5: 241 / 271 / 218, all failure counters 0
+
+    python3 -u audits/scripts/audit_slice_strength_fq_r691_696.py t3 ; ... t4   (2 s, 40 s)
+    round 696 example as stated; monomial restrictions: 3000 tested, 0 bad; T4 counts as above.
+
+Verdict: second AI audit: no gap found (R149, corollary of round 693, cancellation deletion lemma); four
+MINOR wording points recorded in the Auditor revision of run 174 of the proof file; data lines not reproduced.
