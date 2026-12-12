@@ -1489,3 +1489,57 @@ Tests (audits/scripts/audit_slice_strength_fq_r699_703.py).
 Verdict: Lemma K', R150, normal form of R151: second AI audit: no gap found. Last clause of R151 and first
 sentence of round 703: ERROR (counterexample), annotated; corrected criterion in the Auditor revision (auditor
 text, needs an independent reader).
+
+## Run 174 (2026-12-12), third item: lines 1564 to 1588 (rounds 704 to 707: R152, R153, R154, R155)
+
+Audited commit: ed75786 (research: 10e0184). Scope: the hand statements (two-cell group lemma of round 706,
+soundness of the four propagation rules of R155, the logical chain 'R149 + components + census + certificate
+implies Lemma F for d <= 4 over every field') and an independent implementation of the census and of the R155
+certificate. NOT reproduced: the Groebner computations of R152 and R154 (sympy is not installed in the audit
+container), the SAT runs over F2 (R153), the F_p Groebner runs, the conjecture data of C707 (backtracking
+version, d = 5, 6), the pequalnp remark. The author programs were not read.
+
+Findings.
+
+- Round 706, two-cell group lemma: OK over any field (|S| = 2: rank 2, column space = span of the b's = span
+  {e_i : i in S}, same for rows; S = {i}: dependent b's are multiples of e_i, possibly one of them zero;
+  independent b's force rank [c_x c_y] = 1 and both c's multiples of e_i).
+- R155, rules: sound over any field. Case zeroing by the lemma; a nonzero diagonal entry is a sum of two
+  products, so some cell has both factors nonzero; a vanishing two-term sum with one term known to be zero
+  forces the other product to be zero; rank-2 groups have independent b's (c's) inside span{e_i : i in S}.
+  No rule uses the characteristic.
+- Chain: a counterexample with the fewest cells among those with d <= 4 is all-pairs (R149; the supports Z'',
+  Z' of R149 have at most d a-values, so the induction stays inside d <= 4), connected (heredity of fullness;
+  matchings of components unite), linear (tight implies linear), hence one of the census supports; dimensions
+  >= d are automatic for 2d cells of value degree <= 2. OK.
+- R152 as a deduction (1 in the ideal over Q gives non-fullness in characteristic 0 and for all but finitely
+  many p): OK; the computation itself was not rerun and is superseded by R155.
+- Census (round 694: 19; round 705: 182064 connected linear labellings, 101904 without perfect induced matching,
+  96960 of them tight, 312 classes): all five numbers reproduced with own code (T1, T5).
+- R155 certificate: reproduced with an own implementation using only the four rules of the registry row.
+  d = 3: all 6498 case assignments with a system of distinct representatives (no symmetry reduction) of the 19
+  supports are contradictory, both for the 19 of the own census and for the 19 listed in r694_d3.txt. d = 4:
+  one representative of each of the 312 classes, 625 cases each (normalisation 'index q represents group q',
+  sound because the output indices can be permuted so that the SDR is the identity): 195000 cases, 0 survive.
+- Soundness controls of the own implementation (T3): 300 all-pairs supports with a perfect induced matching
+  keep a surviving case; on 2500 sampled full restrictions over F2, F3, F5 (2062 rank-2 groups among them) the
+  actual case never reaches a contradiction and all 12583 forced statuses agree with the restriction.
+- No MINOR point.
+
+Tests (audits/scripts/audit_slice_strength_fq_r704_707.py).
+
+    python3 -u audits/scripts/audit_slice_strength_fq_r704_707.py t2     (3 s)
+    T1 census d = 3: labellings 1927, no_pim 590, tight_no_pim 512, small_dim 0; classes (b, c roles kept): 19
+    instances 19, cases 6498, surviving 0
+    the 19 supports listed in experiments/s22/r694_d3.txt: cases 6498, surviving 0; all tight, none with PIM
+    python3 -u audits/scripts/audit_slice_strength_fq_r704_707.py t3     (15 s)
+    (i) 300 tested, 0 without surviving case
+    (ii) p = 2: restrictions 1500, no_case 0, case_contradiction 0, status_disagrees 0, forced 8272, rank2 974
+         p = 3: 500, 0, 0, 0, 2333, 456;   p = 5: 500, 0, 0, 0, 1978, 632
+    python3 -u audits/scripts/audit_slice_strength_fq_r704_707.py t5     (38 s)
+    connected 182064, no_pim 101904, tight_no_pim 96960; classes without PIM 340, tight classes 312
+    propagation: 312 tight classes, 195000 cases (identity SDR), surviving 0
+
+Verdict: R153 (a) census, R155 and with it 'Lemma F for d <= 4 over every field, given R149': second AI audit:
+no gap found (computer part reproduced independently). R152, R154: deduction no gap found, Groebner
+computations not reproduced. The SAT statements over F2 are implied by R155.
