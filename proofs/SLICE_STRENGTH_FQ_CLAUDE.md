@@ -969,7 +969,7 @@ Theorem (R131). Let 0 < eps < 1 be rational.
 Proof. (a) bias(T) = Pr_{x,y}[T(x,y,.) = 0]. For x, y both nonzero, T(x,y,.) is uniform in F_q^n, so E[bias] = ((2q^n - 1) + (q^n - 1)^2 q^{-n}) / q^{2n} <= 3 q^{-n}; Markov gives Pr[bias > q^{-(1-eps) n}] <= 3 q^{-eps n}.
 (b) Use S = T_G (+) <m> (+) zero coordinates as in R130. Bias is multiplicative under direct sums and unchanged by zero coordinates, so AR(S) = AR(T_G) + m AR(<1>), with AR(<1>) = 2 - log_q(2q-1) in [1 - log_q 2, 1]. For the R100 graph tensor the stratification formula (R104, paper Section 6) gives q^{N-VC}(1-1/q)^{n12} <= |V(F_q)| <= 2^{n12} q^{N-VC}, i.e. AR(T_G) in [VC - n12 log_q 2, VC - n12 log_q(1-1/q)]. With q >= 2^{4(n12+m)} the total error lies in [-1/2, 1/4], so AR(S) >= m+t+1-1/2 iff VC(G) >= t+1, and m+t+1 = ceil((1-eps) n) by the choice of m and padding in R130.
 
-Remarks. Largeness of GR >= (1-eps) n over a fixed F_q is not claimed: the known comparison AR >= (1 - log_q 2) GR (Cohen-Moshkovitz, Prop. 4.1) bounds GR from above, not below. Partition rank at order >= 4: R114 with R097 should carry over to the padded hypergraph (diagonal cells are allowed matching edges in the labelling lemma, and their projections stay injective); not registered here.
+Remarks. Largeness of GR >= (1-eps) n over a fixed F_q is not claimed: the known comparison AR >= (1 - log_q 2) GR (Cohen-Moshkovitz, Prop. 4.1) bounds GR from above, not below. Partition rank at order >= 4: R114 with R097 should carry over to the padded hypergraph (diagonal cells are allowed matching edges in the labelling lemma, and their projections stay injective); not registered here. [Auditor annotation, run 169: the route through R097 does not work (the projection is injective but need not be an antichain: annotation of run 165 at R114 and the author's own correction in round 634). The statement itself is proved in round 634 (R132) by GR_D <= prk <= sr, without R097.]
 
 Checks: experiments/s22/r633_ar.py: AR additivity under direct sums and AR(<1>) = 2 - log_q(2q-1) verified exactly over F_5; sampled mean bias of random tensors (n = 2, q = 3, 5; n = 3, q = 2) matches the exact expectation and is <= 3 q^{-n}.
 
@@ -2992,3 +2992,15 @@ force).
 Verdict. R126, R127 (with G2), R129 (with t <= n - 2): second AI audit: no gap found (R126, R127 conditional on the
 quoted 3DM statement; R129 on R111 and its sources). R128 at order 4: second AI audit: gap repaired (G1, new proof;
 this restores the statement withdrawn in round 942). Not PROVEN.
+
+
+## Auditor revision 2026-12-12 (run 169): lines 940 to 1011 (rounds 631 to 637)
+
+Second AI audit (same model family as the author; not an independent human review). Full report:
+audits/AUDIT_SLICE_STRENGTH_FQ_CLAUDE.md, pass of run 169. Original text is kept; one annotation was added in the
+Remarks of round 633 (the R097 route to partition rank is the one corrected in round 634).
+
+No gap found in the round 631 lemma, R130, R131, the correction of R114 in round 634, R132, R133, R134. Two reading
+notes, no change of statement: (N1) in R134 the reduction lemma gives GR(T) >= (1 - eps) n under (*) (the '- 1' is
+slack: strata with r > r0 contribute at most 2n - r0 - 1 < n + eps n), and n0(eps) = ceil(1 / eps^2) suffices;
+(N2) R133 at j = 1 is R131 (a) with the constant 18 in place of 3.

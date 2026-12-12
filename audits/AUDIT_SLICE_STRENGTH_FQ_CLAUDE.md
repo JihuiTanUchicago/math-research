@@ -806,3 +806,72 @@ Command: `python3 audits/scripts/audit_slice_strength_fq_r627_630.py` (0.3 s). O
 Second AI audit: no gap found (F052 and the second example over every field; the round 628 exception over F_2;
 facts (a), (b) of round 629). One reading note (N1). Nothing appended to the shared files; no edit of the proof
 file. Next slice: from line 940 (round 631 onward).
+
+
+## Audit pass 2026-12-12 (run 169): lines 940 to 1011 (rounds 631 to 637)
+
+Audited blob: lines unchanged since the research session (HEAD 857f2bb). Scope: round 631 (observation, lemma,
+F054), 632 (R130), 633 (R131), 634 (correction of the proof of R114, R132), 636 (R133), 637 (reduction lemma,
+R134), read line by line; every proof redone by hand. The two 'why this stays open' paragraphs (C636) contain no
+claim. Author scripts r631 to r636 were not read or re-run; their quoted numbers were recomputed where stated below.
+
+### Tests
+
+Command: `python3 audits/scripts/audit_slice_strength_fq_r631_637.py` (11 s). Output:
+
+    t1: 60 pairs and 60 squares: violations of the lemma 0; tau(H^2) > tau^2: 2, < tau^2: 7, = : 51
+    t1: example tau = 2, nu = 2, tau(H^2) = 6, edges [(0, 2, 1), (1, 2, 2), (2, 0, 2), (2, 1, 0), (2, 1, 1)]
+    t2: 5160 triples (n0, t, eps): ceil((1-eps) n) = m+t+1 always; max m eps / n0 = 0.965, max z (1-eps)/(n0+2) = 0.8595238095238096
+    t3: stratum formula = brute force count of Z(F_q) on 34 (graph, q) pairs
+    t3: R104 bounds hold for q in {2,3,4,7,16,2^20}; R131 (b) decision correct on 240 instances (120 yes) at q = 2^(4(n12+m)), exact arithmetic
+    t4: E[bias] over all 256 tensors (n = 2, q = 2) = 37/64 = closed form, <= 3 q^-n = 3/4
+    t5: n = 2, j = 2, q = 2: formula 241/1024 = brute force over 256 tensors = 0.235352
+    t5: n = 3, j = 2: E[bias] Q^n = 3.707 (bound 66)
+    t5: n = 3, j = 3: E[bias] Q^n = 4.341 (bound 146)
+    t5: n = 4, j = 2: E[bias] Q^n = 3.452 (bound 66)
+    t5: n = 2, j = 3: E[bias] Q^n = 5.860 (bound 146)  [j > n: outside the theorem]
+    t5: linear Cauchy-Davenport in F_4 over F_2: 16 pairs of nonzero subspaces, violations 0
+    t5: linear Cauchy-Davenport in F_8 over F_2: 225 pairs of nonzero subspaces, violations 0
+    t5: linear Cauchy-Davenport in F_32 over F_2: 139129 pairs of nonzero subspaces, violations 0
+    t5: Gaussian binomial [j, a]_q <= 4 q^(a(j-a)) for q <= 5, j <= 11
+    t5: exponent e(a, b) <= -jn for all 1 <= a, b <= j <= n <= 29
+    t6: arithmetic of the reduction lemma: under (*), GR >= (1 - eps) n (the '- 1' of the text is slack)
+
+### Findings
+
+- Round 631. OK. Kronecker square: two pair-edges agreeing in the k non-private parts are equal (H simple), which is
+  the corrected hypothesis of the labelling lemma (E1 of the earlier pass), at any order by generic labels. Lemma:
+  the sets D_{e'} = {v : (v, e'_f) in D} cover H and live on disjoint vertex sets for e' in a matching. The sentence
+  'tau = nu and a minimum cover inside one part give tau(H^2) = tau^2' is correct. Data: both directions
+  (tau(H^2) above and below tau^2) reproduced on an independent sample (t1); the specific counts 10 and 8 of 65 not
+  re-run.
+- Round 632 (R130). OK. (a) fraction <= 3^r q^{r(n + n^2) - n^3} with r < (1 - eps) n. (b) N -> ceil((1 - eps) N)
+  is nondecreasing with steps 0 or 1 and unbounded, so z exists; m <= (n0 + 1) / eps (t2). The support of S
+  satisfies the corrected labelling hypothesis (graph cells: no second edge on the same two vertices; diagonal
+  cells disjoint), so sr(S) = VC(G) + m; GR(S) = VC(G) + m is R107 for the private-vertex / matching class.
+  Vertex cover on graphs with a given 3-colouring: as in R100.
+- Round 633 (R131). OK. (a) closed form confirmed exactly (t4). (b) the stratum formula for |Z(F_q)| rederived
+  (sum over supports A, B of the nonzero coordinates on V1, V2 with A u B independent of (q - 1)^{|A| + |B|}
+  q^{sum_w deg w - #{w with a neighbour in A u B}}) and equal to brute force (t3); with q >= 2^{4 (n12 + m)} the
+  total error is in [-1/4, 1/4]; the decision is correct in exact arithmetic on 240 padded instances (t3).
+  MINOR: the Remark 'R114 with R097 should carry over' is the route withdrawn in round 634; annotated.
+- Round 634. OK. GR_D <= prk: each partition-rank-one term has a multilinear factor without x_D; r such
+  hypersurfaces through 0 meet in codimension <= r and T(x, .) vanishes there. GR_D(T_H) = VC(H) by coordinate
+  subspaces. R132 (a): n^a + n^{D-a} <= n^{D-1} + n. (b): the diagonal edges are disjoint edges on fresh vertices.
+- Round 636 (R133). OK. Pr_T[T(x, y, .) = 0] = q^{-n t}: the map T_c -> sum T_abc x_a y_b is F_q-linear onto XY.
+  Both exponent cases redone and checked for all a, b <= j <= n <= 29; Gaussian binomial constant 4 checked;
+  Cauchy-Davenport for prime degree is cited (Bachoc-Serra-Zemor), confirmed exhaustively in F_4, F_8, F_32 over
+  F_2. All four quoted numbers reproduced (t5). Note N2: at j = 1 this is R131 (a) with constant 18.
+- Round 637 (R134). OK, hand only. Reduction lemma: dim V = max_r (dim stratum_r + n - r); projective dimension
+  theorem for the cone X_{r0}. Elimination: the projection P^{l-1} x A^{n^3} -> A^{n^3} over Z is closed, its image
+  is cut out by finitely many integer polynomials, and formation of the image commutes with passing to geometric
+  fibres, so the degree bound D(n, eps) does not depend on q; properness of the bad set from codim (n - r0)^2 >=
+  (eps n)^2 >= n >= l for n >= 1 / eps^2. Note N1: the conclusion is GR >= (1 - eps) n (the '- 1' is slack).
+  No machine test of R134 (it would need Groebner bases).
+
+### Verdict
+
+Second AI audit: no gap found (round 631 lemma, R130, R131, correction of R114, R132, R133, R134). One MINOR
+annotation (stale R097 remark in round 633), two reading notes. R133 is conditional on the cited linear
+Cauchy-Davenport theorem; R134 on the main theorem of elimination theory over Z. Not PROVEN. Nothing appended to the
+shared files. Next slice: from line 1012 (round 639).
