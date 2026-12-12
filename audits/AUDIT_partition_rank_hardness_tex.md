@@ -345,3 +345,66 @@ second AI audit: no gap found, two MINOR points repaired by parentheses in the t
 3-colouring in R130 (1)); R133 (b) remains a declared sketch. The tex compiles (19 pages); PDF not rebuilt.
 Next slice: Section 11 (R135 to R209, lines 380 on) with the two deferred paragraphs of Section 7, then the
 Lemma F appendix by diff.
+
+## Audit pass 6, 2026-12-12 (run 184): Section 11, first half (cell graphs to Lemma lem:Qsr)
+
+Audited text: papers/partition_rank_hardness.tex as of commit bac78b3 (blob after pass 5), from
+'\section{Toward NP-hardness of order-3 subrank}' to the end of the proof of Lemma lem:Qsr (lines 380 to 439
+there): cell graphs, R135, F055, R136 (statement only; proof is in the companion paper), corollary, R137, R142,
+R143 with the paragraph after it, Lemma lem:Qsr. Read line by line; each written proof rederived by hand before
+looking at the notes (audited in runs 169 to 171). Findings of those runs listed first (lesson 114): M1 of R143
+('maximum degree <= 2' as an equivalent hypothesis) is not in the paper, whose statement is the correct one.
+Not checked: the 1090 / 804 random cases; the sentence on the 'earlier, longer proof' for k = 2; the two
+sentences on Strassen's support functionals and asymptotic subrank after R143; Chen-Ye not opened.
+
+### Findings
+
+- Cell graphs. MINOR (M3, repaired by a parenthesis): 'it is properly edge-coloured' is false for a general
+  tight support (three cells with one common coordinate value; the support of F055 is an example, T2). It is
+  true on supports of degree 2, the only place where it is used. Two cells agree in at most one coordinate;
+  Q >= nu_ind: OK.
+- Theorem R135. The paper declares the star case check unwritten. Done here, complete: if nu_ind <= 1 any two
+  cells share exactly one coordinate (a third cell in the box of two cells shares two coordinates with one of
+  them). If Z is not in a slice, take e, f sharing coordinate 1 (value a) and g outside the slice x_1 = a;
+  g shares coordinate 2 with one of them and then coordinate 3 with the other (else e, f share two), so
+  e = (a, e2, e3), f = (a, f2, f3), g = (g1, e2, f3). A further cell h shares exactly one coordinate with each:
+  h1 = a contradicts g; otherwise (h2, h3) = (e2, f3) gives h = g, and (h2, h3) = (f2, e3) forces h1 = g1,
+  which is the excluded quadruple. So Z = {e, f, g}. Exhaustive confirmation on the 4 x 4 x 4 grid (T1).
+  The 2 x 2 x 2 step: a N + b y'z' = y'(a u' + b z') + a v'z' has rank one only for a = 0 unless v' || y' or
+  u' || z'; OK. MINOR (M4, repaired by a parenthesis): the slice case was not concluded (Q <= sr = 1).
+- Proposition F055. OK (T2: labels, nu_ind = 2, the restriction is exactly <3> over Z).
+  Characterisation of nu_ind on degree-2 supports: OK.
+- Theorem R136. Quoted from the companion paper (audited there in runs 172 to 176); not re-audited.
+  Corollary: OK.
+- Proposition R137. OK: each slice covers at most two cells, so sc = |Z| - nu(Gamma); Koenig for bipartite
+  Gamma; private coordinates give degree <= 2, hence nu_ind = alpha.
+- Theorem R142. OK. Each term of a star contains two of u, u', w'; three cases; e_1^3 is killed by the plain
+  projection in the remaining factor (T4).
+- Theorem R143. OK, and tightness is not needed. Lower bound: a cell in the box of an independent set would
+  have no private value. Upper bound: induction on patterned decompositions (terms may vanish), killing the
+  factors of x in the at most two coordinates of its shared values; the sub-support keeps the hypothesis.
+  Claw example: nu_ind = 2, and the tensor is concise and not equivalent to <3> over any field (T3), so Q = 2.
+- Lemma lem:Qsr. OK. P_i kills L_i and fixes e_k for k outside J_i; e_k^3 with k in one or two of the J_i dies
+  on a factor where P_i e_k = e_k and pi_K e_k = 0; inclusion-exclusion gives
+  |K| - m = r - sum l_i + sum |J_i cap J_j| - 2m >= r - s; 1 <= m <= s / 3 < s for the induction. Consequence OK.
+  One round of the construction tested (T5).
+
+### Tests
+
+    python3 audits/scripts/audit_prk_paper_sec11a.py          (under 1 s)
+    T1 grid 4 : sets with all pairs sharing exactly one coordinate: 4464 ; in a slice: 2304 ; not in a slice and without the excluded quadruple: 1728 (all are 3-cell stars)
+    T2 F055: labels ok, nu_ind = 2 , restriction = {(0, 0, 0): 1, (1, 1, 1): 1, (2, 2, 2): 1} ; cells with third coordinate 1: 3 (two edges of colour 3 at one cell: the cell graph is not properly edge-coloured)
+    T3 claw: nu_ind = 2 ; matrices M_i N^-1 commute: False (entries 0, 1, -1 only, so the failure holds in every characteristic: the tensor is concise and not equivalent to <3>)
+    T4 elimination step of R142 (two of u_1, u'_1, w'_1 nonzero; S killed; <r> -> <r-1>) on 207 random stars over F_2, F_3, F_5
+    T5 Lemma Qsr, one round: C killed, image of <r> = <K> + (|J_123| rank-one terms), |K| - m >= r - s on 300 random instances ( 13 with m > 0 )
+
+T3 uses the criterion: a concise 3 x 3 x 3 tensor is equivalent to <3> only if, for an invertible N in its
+slice space, the matrices M_i N^-1 commute. T4 and T5 test the mechanics of one step, not the inductions.
+R143 itself was tested by brute force over F_2 in run 171 (notes); not repeated.
+
+### Verdict of pass 6
+
+second AI audit: no gap found; two MINOR parentheses added in the tex (cell graph colouring; slice case of
+R135); the case check that the paper leaves unwritten in R135 is written out above. The tex compiles (19 pages).
+Next slice: from Proposition R138 (line 441 of blob 8eea620) to Theorem R209, then the two deferred paragraphs of
+Section 7, Sections 12 to 13 and the appendix.
