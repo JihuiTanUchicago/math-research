@@ -3447,4 +3447,16 @@ that is not an auditor commit.
   the current proof; it carries R172, R204, R205, R214 and would close or confirm the open items of rows 26c-21af
   and 26c-21ah), then STATUS_ROUTE_B_CLAUDE, papers/subrank_complexity.tex main body, partition_rank_hardness.tex,
   quartic_strength_hardness*.tex); 26c-42; 26c-43c; 26c-34; 29. Then re-audits in checklist order (item 5 next).
+- 2026-12-12, run 178, addendum (cross-reference, no new audit): the current proof of Lemma F is Appendix B of
+  papers/subrank_complexity.tex, already audited in runs 41 to 44 (rows 30a to 30d-2: no gap found). The OPEN GAP
+  verdicts of rows 26c-21af (R168) and 26c-21ah (R172) concern the history file only; a note was appended to
+  THEOREM_REGISTRY.md and to the audit file. LEMMA_F_PROOF_CLAUDE.md (571 lines) and LEMMA_F_COMPLETE_CLAUDE.md
+  (458 lines) are older assemblies of the same proof; LEMMA_F_V2_CLAUDE.md and APPENDIX_B_RESTRUCTURE_CLAUDE.md
+  (50 lines each) are plans. Suggested order for row 26c-5: (1) check with 'git log -p' or by reading whether
+  Appendix B (now lines 219 to 623 of the tex) changed after run 44 and re-audit only the changed lemmas, with the
+  solver of audit_slice_strength_fq_r755_756.py (rand_case covers chains, cycles and killers at d = 4, 5, which the
+  tests of runs 41 to 44 lacked: rows 30b, 30d-1 ask for exactly this); (2) LEMMA_F_COMPLETE_CLAUDE.md against
+  Appendix B (differences only); (3) the remaining files of row 26c-5.
+  Lesson (103): before writing 'claimed repair not audited', grep audits/STATUS.md for the paper appendix that
+  carries the same lemma; the history files are not the current proofs.
 
