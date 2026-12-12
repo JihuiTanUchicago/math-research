@@ -847,20 +847,20 @@ Q(T_H^{(x)2}) = nu(H^{(x)2}) (R121). Data (r622_square.txt): over 40 random 3-pa
 ## Round 623: deciding tightness of the KMZ sandwich is NP-hard (R126)
 
 Theorem (R126). Over every field, deciding whether Q(T) = GR(T) (equivalently Q = sr, Q = prk, Q = border sr) for {0,1} order-4 tensors T is NP-hard.
-Proof. 3-dimensional matching remains NP-complete when every element lies in exactly three triples (Garey-Johnson's 'at most three' version adapted to exactly three; see arXiv:2307.11689). For such H with parts of size n, the weights 1/3 form a fractional perfect matching, so tau(H) >= tau*(H) = nu*(H) = n, while one part is a cover, so tau(H) = n. By R120, Q(T_H) = nu(H) and GR(T_H) = sr(T_H) = prk(T_H) = tau(H) = n. Hence Q(T_H) = GR(T_H) iff H has a perfect matching.
+Proof. 3-dimensional matching remains NP-complete when every element lies in exactly three triples (Garey-Johnson's 'at most three' version adapted to exactly three; see arXiv:2307.11689). For such H with parts of size n, the weights 1/3 form a fractional perfect matching, so tau(H) >= tau*(H) = nu*(H) = n, while one part is a cover, so tau(H) = n. By R120, Q(T_H) = nu(H) and GR(T_H) = sr(T_H) = prk(T_H) = tau(H) = n. Hence Q(T_H) = GR(T_H) iff H has a perfect matching. [Auditor annotation, run 168: the cited paper (Fitzsimmons, Hemaspaandra, arXiv:2307.11689, Section 3.3) states the 'exactly three' version in one sentence without proof (Garey-Johnson for 'at most three', adapted 'by the approach of Papadimitriou-Yannakakis'). R126 and R127 are conditional on that statement as quoted.]
 Remark. The KMZ sandwich Q <= GR <= sr is therefore not only loose in general but its tightness cannot be decided efficiently unless P = NP; deciding GR = sr is trivial on this family (always equal).
 
 ## Round 624: deciding Q = Q~ is NP-hard (R127)
 
 Theorem (R127). Over every field, deciding whether Q(T) equals the asymptotic subrank Q~(T) is NP-hard for {0,1} order-4 tensors (and the tensors in question are tight, so Q~ is computable in polynomial time).
-Proof. Let H be 3-partite 3-uniform with parts of size n and every vertex in exactly three edges (3DM stays NP-complete). supp T_H is tight (labelling lemma), so Q~(T_H) = 2^{max_P min_f H(P_f)} (Strassen; the private part has entropy H(P) >= every vertex marginal). Each vertex part has n elements, so H(P_f) <= log2 n and Q~ <= n; the uniform distribution on the 3n edges has uniform vertex marginals (each vertex lies in 3 edges), so Q~ = n. With Q(T_H) = nu(H) (R119), Q(T_H) = Q~(T_H) iff H has a perfect matching.
+Proof. Let H be 3-partite 3-uniform with parts of size n and every vertex in exactly three edges (3DM stays NP-complete). supp T_H is tight (labelling lemma), so Q~(T_H) = 2^{max_P min_f H(P_f)} (Strassen; the private part has entropy H(P) >= every vertex marginal). Each vertex part has n elements, so H(P_f) <= log2 n and Q~ <= n; the uniform distribution on the 3n edges has uniform vertex marginals (each vertex lies in 3 edges), so Q~ = n. With Q(T_H) = nu(H) (R119), Q(T_H) = Q~(T_H) iff H has a perfect matching. [Auditor annotation, run 168: T_H has order 4, where Strassen's tight formula is not available (author's round 942). The value Q~(T_H) = n holds anyway, in two ways: G2 of the Auditor revision of run 167 (lim nu(H^{(x)n})^{1/n} = 2^{max_P min_f H(P_f)} for every k), or the author's direct argument recorded in the registry row R127 (H^{(x)n} is 3^n-regular with parts of size n^n, so tau = n^n, and Aharoni's tau <= 2 nu gives nu(H^{(x)n}) >= n^n / 2). Both rechecked: see the Auditor revision of run 168 at the end of this file.]
 On the same family sr = GR = tau = n = Q~ (R126), so all three of 'Q = GR', 'Q = sr', 'Q = Q~' are equivalent to the existence of a perfect matching.
 Not registered: 'Q(T^2) = Q(T)^2' (F051 shows H^2 can be perfect while H is not, so this is not equivalent to a perfect matching).
 
 
 ## Round 625: slice rank versus asymptotic slice rank (R128)
 
-Since slice rank is not submultiplicative, the asymptotic slice rank lim sr(T^n)^{1/n} can exceed sr(T); on tight supports (any order) it equals Q~ = 2^{max_P min_f H(P_f)} (Sawin-Tao upper bound, Strassen lower bound), computable in polynomial time.
+Since slice rank is not submultiplicative, the asymptotic slice rank lim sr(T^n)^{1/n} can exceed sr(T); on tight supports (any order) it equals Q~ = 2^{max_P min_f H(P_f)} (Sawin-Tao upper bound, Strassen lower bound), computable in polynomial time. [Auditor annotation, run 168: at order >= 4 'Strassen lower bound' is not available (the author withdrew the order-4 part of R128 in round 942). The formula for the asymptotic slice rank of a tensor with tight support is nevertheless true at every order by an elementary argument (G1 of the Auditor revision of run 168 at the end of this file); the equality with Q~ is not claimed there for order >= 4.]
 
 Remark on the trigger's suggestion: on regular balanced hypergraphs tau = tau* = n = Q~, so sr = asymptotic sr trivially. The right family pins Q~ to the size of one part while tau varies below it.
 
@@ -872,7 +872,7 @@ Construction. Let (G, t) be a vertex cover instance with a proper 3-colouring of
 Every edge has a private vertex and no two edges with private vertices agree outside it, so the labelling lemma gives a constant-sum (tight) antichain support and Sawin-Tao gives sr(T_H) = tau(H).
 
 (1) tau(H) = min(m, VC(G)) + m. Stars contribute exactly m (each needs its own vertex, a_j suffices). For the hub part, let S be the chosen z's. If S misses some z_j, all copies at z_j need u, v or the private vertex, so the cost is >= VC(G) (privates can be swapped for endpoints) and one cover of G handles every copy. Hence the hub part costs min(m, min_{S proper} |S| + VC(G)) = min(m, VC(G)).
-(2) Q~(T_H) = 2m. Part 1 has 2m vertices, so Q~ <= 2m. Take P with mass 1/(2m) on each part-1 vertex, spread uniformly over its edges. The 2m^2 fresh star vertices in each part f >= 2 have mass 1/(2m s) = 1/(4m^2) each and total mass 1/2, so H(P_f) >= (1/2) log(4m^2) = log(2m).
+(2) Q~(T_H) = 2m. Part 1 has 2m vertices, so Q~ <= 2m. Take P with mass 1/(2m) on each part-1 vertex, spread uniformly over its edges. The 2m^2 fresh star vertices in each part f >= 2 have mass 1/(2m s) = 1/(4m^2) each and total mass 1/2, so H(P_f) >= (1/2) log(4m^2) = log(2m). [Auditor annotation, run 168: read 'asymptotic slice rank' for Q~ in (2); with G1 of the Auditor revision of run 168 the computation proves asymptotic sr(T_H) = 2m, which is all that R128 uses.]
 Hence sr(T_H) = asymptotic sr(T_H) iff VC(G) >= m = t+1, i.e. iff (G,t) is a NO instance.
 
 Checks: experiments/s22/r625_srasym.py: 30/30 random cases (tau by ILP, Q~ by convex programming) match tau(H) = min(m,VC)+m and Q~ = 2m.
@@ -886,7 +886,7 @@ Theorem (R129). Over every field, for {0,1} order-3 tensors with tight support, 
 
 Obstruction to a direct transfer of R128: at order 3 a hub in part 1 leaves the graph in parts 2,3 bipartite (Konig), so the hub must be realised inside a graph tensor (R100) instead.
 
-Construction. Input: any graph G0 on n vertices and t < n. Let G = G0 joined to an independent set Y with |Y| = n - t - 1. Then VC(G) = min(n, |Y| + VC(G0)) (either all of V(G0), or all of Y plus a cover of G0), so VC(G) = n iff VC(G0) >= t+1. Replace every edge of G by a path with two new inner vertices; each such double subdivision raises the vertex cover number by exactly 1, so VC(G'') = VC(G) + |E(G)|. Colour G'' properly with classes A, B, C: V(G0) in A, Y in B; a G0 edge u-v becomes u(A)-x(B)-y(C)-v(A); an edge w-y_j becomes w(A)-x(C)-y'(A)-y_j(B). Take the R100 graph tensor T_{G''} (one cell per edge, private vertex in the third class). Part 1 of the hypergraph is A together with the privates of B-C edges, of size N0 = n + n|Y| + |E(G0)|: exactly one A-vertex or B-C private per subdivided path, plus V(G0). Hence VC(G'') = N0 iff VC(G) = n iff VC(G0) > t, and VC(G'') < N0 otherwise.
+Construction. Input: any graph G0 on n vertices and t < n. Let G = G0 joined to an independent set Y with |Y| = n - t - 1. Then VC(G) = min(n, |Y| + VC(G0)) (either all of V(G0), or all of Y plus a cover of G0), so VC(G) = n iff VC(G0) >= t+1. Replace every edge of G by a path with two new inner vertices; each such double subdivision raises the vertex cover number by exactly 1, so VC(G'') = VC(G) + |E(G)|. Colour G'' properly with classes A, B, C: V(G0) in A, Y in B; a G0 edge u-v becomes u(A)-x(B)-y(C)-v(A); an edge w-y_j becomes w(A)-x(C)-y'(A)-y_j(B). Take the R100 graph tensor T_{G''} (one cell per edge, private vertex in the third class). Part 1 of the hypergraph is A together with the privates of B-C edges, of size N0 = n + n|Y| + |E(G0)|: exactly one A-vertex or B-C private per subdivided path, plus V(G0). Hence VC(G'') = N0 iff VC(G) = n iff VC(G0) > t, and VC(G'') < N0 otherwise. [Auditor annotation, run 168: take t <= n - 2 (the case t = n - 1 is a trivial instance: VC(G0) <= n - 1 always). For t = n - 1 the set Y is empty and an isolated vertex of G0 is a part-1 index in no cell, so Q~ < 2k and the equivalence can fail: G0 = two isolated vertices, t = 1 gives two disjoint stars with sr = asymptotic sr = 2 although VC(G0) = 0 <= t. With t <= n - 2 every part-1 index lies in a cell and the proof is correct as written.]
 
 Stars: add k = N0 new A-vertices, each a centre of s = 2k graph edges to fresh B-leaves (privates in C). Each star raises VC and |part 1| by 1. Final: sr = GR = VC(G'') + k (labelling lemma plus Sawin-Tao; R103), part 1 has 2k vertices, and the distribution with mass 1/(2k) on each part-1 vertex (spread over its edges) puts total mass 1/2 on 2k^2 fresh atoms of mass 1/(4k^2) in each of parts 2 and 3, so both marginal entropies are >= log(2k). Thus Q~ = 2k, which by R111 is the asymptotic slice rank and the asymptotic geometric rank. So sr = asymptotic sr (and GR = asymptotic GR) iff VC(G0) > t.
 
@@ -2923,3 +2923,72 @@ and R118 at k = 2). Round 615 and the data sentences are reports: read, not re-r
 
 Verdict. R123 (read over the algebraic closure), R124, R125 and the split bound: second AI audit: no gap found.
 Not PROVEN.
+
+
+## Auditor revision (second AI audit, run 168, 2026-12-12): lines 827 to 895 (rounds 618 to 626: F049, C620, F050, F051, R126, R127, R128, R129)
+
+Provenance: recurring audit session (same family as the author; not the independent human review required for
+PROVEN). Original text kept; five annotations inserted (rounds 623, 624, 625 twice, 626). Details and tests:
+audits/AUDIT_SLICE_STRENGTH_FQ_CLAUDE.md, pass of run 168; script audits/scripts/audit_slice_strength_fq_r618_626.py.
+
+G1 (GAP, repaired by a different proof; round 625, R128 at order 4). The proof uses 'on tight supports (any order)
+the asymptotic slice rank equals 2^{max_P min_f H(P_f)} (Sawin-Tao upper bound, Strassen lower bound)'. Strassen's
+theorem is for order 3; the author withdrew the order-4 part of R128 in round 942 (registry row R128). The formula
+is true at every order, with a proof that uses only the Sawin-Tao antichain theorem (any order and field, as quoted
+in round 588) and counting:
+Claim. Let T be a tensor of order k >= 2 over a field whose support Gamma (a k-partite k-uniform hypergraph on the
+index sets V_1, ..., V_k) is tight in the given bases: injective maps alpha_f : V_f -> Z with
+sum_f alpha_f(e_f) = K for every e in Gamma. Let h = max_P min_{f <= k} H(P_f), P over the probability
+distributions on Gamma. Then sr(T^{(x)n}) = tau(Gamma^{(x)n}) for every n, and lim sr(T^{(x)n})^{1/n} = 2^h.
+Proof. (i) Powers are tight: shift the alpha_f to be nonnegative, take M > max alpha, and put
+alpha_f^{(n)}(v_1, ..., v_n) = sum_j M^{j-1} alpha_f(v_j); this is injective (base-M digits) and constant on
+Gamma^{(x)n}. A tight support is an antichain for the orders induced by the labels (comparable cells with equal label
+sums are equal). The support of T^{(x)n} is Gamma^{(x)n} (products of nonzero coefficients). Sawin-Tao gives
+sr(T^{(x)n}) = tau(Gamma^{(x)n}).
+(ii) Upper bound. Every edge of Gamma^{(x)n} (a sequence of n edges) has a type P, a distribution on Gamma with
+denominators n; there are at most (n+1)^{|Gamma|} types. For each type P choose f(P) with H(P_{f(P)}) minimal and
+put into the cover all sequences in V_{f(P)}^n of type P_{f(P)}: at most 2^{n H(P_f)} <= 2^{nh} vertices. An edge
+of type P has part-f projection of type P_f, so this is a cover: tau(Gamma^{(x)n}) <= (n+1)^{|Gamma|} 2^{nh}.
+(iii) Lower bound. tau >= nu, and nu(Gamma^{(x)n}) >= 2^{n min_f H(P_f)} / (k (n+1)^{|V|}) for every P with
+denominators dividing n: this is the lower bound of G2 of the Auditor revision of run 167, whose proof (maximal
+matching inside the type class) is purely about a k-partite k-uniform hypergraph and uses no private vertices.
+nu(Gamma^{(x)n}) is supermultiplicative (products of matchings), so lim nu^{1/n} exists (Fekete) and is at least
+2^{min_f H(P_f)} for every rational P, hence at least 2^h by continuity. With (ii):
+limsup tau^{1/n} <= 2^h <= lim nu^{1/n} <= liminf tau^{1/n}. QED.
+Application to round 625: the support of the order-4 tensor is tight (labels: distinct powers of 4 on all
+non-private vertices and on two of the three fresh vertices of every star edge, the remaining vertex of each edge
+gets minus the sum; privates of the same part are distinct because distinct edges differ outside the private
+vertex; machine-checked on 108 instances). (1) is correct (tau = min(m, VC(G)) + m; brute force on the same 108
+instances). In (2) the distribution gives h = log(2m), so the asymptotic slice rank is 2m. R128 as stated (order 4,
+tight support, coNP-hard) follows. The equality 'asymptotic sr = Q~' at order 4 is not proved and not needed.
+The claim is new auditor text and has not been checked by anyone else.
+
+G2 (GAP of the same kind, already repaired; round 624, R127). 'Q~(T_H) = 2^{max_P min_f H(P_f)} (Strassen)' at order
+4. Two repairs, both rechecked: (a) G2 of run 167 gives Q~(T_H) = lim nu(H^{(x)n})^{1/n} = 2^h with h = log n here;
+(b) the author's round 942 argument (registry row R127; not written in round 624): H^{(x)n} is 3-partite, 3-uniform,
+3^n-regular with parts of size n^n; weights 3^{-n} are a fractional perfect matching, so tau(H^{(x)n}) = n^n;
+Aharoni: nu >= tau / 2; with Q(T_H^{(x)n}) = nu(H^{(x)n}) (R121 (b)) this gives n^n / 2 <= Q(T_H^{(x)n}) <= n^n.
+The parenthesis of the theorem ('Q~ is computable in polynomial time') holds by (a) for every T_H.
+
+M1 (MINOR, missing case; round 626, R129). The construction needs t <= n - 2. For t = n - 1 the set Y is empty,
+and a vertex of G0 that is isolated is an index of part 1 lying in no cell; then the distribution of the proof does
+not exist and Q~ <= 2k minus the number of such vertices. Counterexample to the equivalence as written: G0 = two
+isolated vertices, t = 1: G'' is empty, N0 = k = 2, the tensor is two disjoint stars, sr = asymptotic sr = 2, but
+VC(G0) = 0 <= t. Since VC(G0) <= n - 1 always, instances with t = n - 1 are trivial and can be excluded; the
+theorem is unaffected. Annotated.
+
+M2 (MINOR, source; round 623). The 'exactly three occurrences' version of 3DM is stated in arXiv:2307.11689
+(Fitzsimmons, Hemaspaandra, Section 3.3) in one sentence without proof. R126 and R127 are conditional on it.
+
+Checked without finding: round 618 (Q(T) equals the bipartite matching number of the projection over every field:
+R119 with the third factor free, and the restriction w_{e_i} -> g_i on a matching of the projection; so the '14
+cases' are a theorem); round 620 (s = 24 f_H; lower bound with scalars alpha beta gamma delta = 1/24, no fourth
+root needed; singular-locus bound over the algebraic closure); round 621 (factorization over fields with a
+primitive 8th root of unity); round 622 (the 9-edge instance: nu = 2 and a perfect matching of H^2 found
+independently); R126 (tau = n from the weights 1/3 and one part; R120); R128 (1), (2); R129 (VC of the join, double
+subdivision, the colouring, N0, stars, entropies; order 3, so Strassen and R111 apply; 179 instances by brute
+force).
+
+Verdict. R126, R127 (with G2), R129 (with t <= n - 2): second AI audit: no gap found (R126, R127 conditional on the
+quoted 3DM statement; R129 on R111 and its sources). R128 at order 4: second AI audit: gap repaired (G1, new proof;
+this restores the statement withdrawn in round 942). Not PROVEN.

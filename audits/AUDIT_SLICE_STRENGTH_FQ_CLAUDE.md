@@ -716,3 +716,53 @@ Second AI audit: no gap found (R123 over the algebraic closure, R124, R125, spli
 the proof file; nothing appended to the shared files. Next slice: from line 827 (round 618: F049). A later pass
 should look at: R124 by machine on a few formulas (antichain orderability by SAT or brute force on tiny instances);
 the Chlebik-Chlebikova constants at the source.
+
+
+## Audit pass 2026-12-12 (run 168): lines 827 to 895 (rounds 618 to 626)
+
+Audited blob: 5219ca9230 (HEAD 38716e6; lines unchanged since the research session). Scope: round 618 (F049),
+620 (C620), 621 (F050), 622 (F051), 623 (R126), 624 (R127), 625 (R128), 626 (R129), read line by line. Data
+sentences (r618, r620, r621, r622, r625, r626 outputs) were read, not re-run, except the 9-edge instance of round
+622, which was re-verified independently. External sources: arXiv:2307.11689 looked up (see M2); Strassen,
+Sawin-Tao / Karam, Aharoni, R111's sources not read. Registry rows R126 to R129 and the round 942 note in
+proofs/STATUS_ROUTE_B_CLAUDE.md were read.
+
+### Tests
+
+Command: `python3 audits/scripts/audit_slice_strength_fq_r618_626.py` (19 s). Output:
+
+    t1 ok: nu(H) = 2, perfect matching of H^2 found (9 edges)
+    t2 ok: tau(H) = min(m, VC(G)) + m and tight labels on 108 instances of round 625
+    t3 ok: VC(G'') = N0 iff VC(G0) > t on 179 instances; 24 instances (all with t = n - 1) have part-1 vertices in no cell
+       degenerate: n = 2, E0 = {}, t = 1: tensor is 2 disjoint stars, sr = asymptotic sr = 2 < 2k = 4 predicted for Q~
+    t4 ok: explicit restriction to the unit tensor of size nu(projection) on 200 instances of round 618
+
+t2 also checks injectivity of the base-M labels on the square for the instances with at most 12 cells. The
+entropies and the convex programs were not recomputed by machine (the two distributions were checked by hand).
+
+### Findings
+
+- Round 618. OK, and stronger than stated: Q(T) = bipartite matching number of the projection to parts 1, 2 over
+  every field (upper bound R119 with factor 3 free; lower bound by w_{e_i} -> g_i, everything else in factor 3 to 0).
+- Round 620. OK. s = 24 f_H; (2) needs only alpha beta gamma delta = 1/24 per matched edge (no fourth roots);
+  (3) grad(s o L)(y) = L^T grad s(Ly), dimension count over the algebraic closure.
+- Round 621. OK (fields with a primitive 8th root of unity, characteristic >= 5).
+- Round 622. OK; instance re-verified (t1). nu(H^2) > nu*(H)^2 is consistent: the product hypergraph has k vertices
+  per edge, so fractional covers do not multiply.
+- R126. OK conditional on the quoted 3DM statement. M2: the source states it without proof.
+- R127. GAP of the kind found in run 167 (Strassen at order 4), already repaired twice (G2 here): by G2 of run 167
+  and by the author's round 942 argument (regular powers plus Aharoni), which was rechecked.
+- R128. GAP, repaired (G1): Strassen's lower bound is not available at order 4 and the author withdrew the order-4
+  statement. New proof of 'asymptotic slice rank = 2^{max_P min_f H(P_f)} for tight supports of every order':
+  powers of tight supports are tight, Sawin-Tao gives sr(T^n) = tau(Gamma^n), type-class cover for the upper
+  bound, type-class maximal matching (run 167) for the lower bound. (1) and (2) of the round are correct.
+- R129. M1 (MINOR, missing case): t = n - 1 with isolated vertices of G0 breaks the equivalence as written
+  (two isolated vertices, t = 1); take t <= n - 2. Otherwise OK: order 3, so Strassen and R111 apply.
+
+### Verdict
+
+R126, R127, R129: second AI audit: no gap found (after the annotations; R126, R127 conditional on the quoted 3DM
+statement). R128 at order 4: second AI audit: gap repaired (new auditor proof, not checked by anyone else; it
+restores the statement withdrawn in round 942). Not PROVEN. Next slice: from line 896 (round 627: F052). A later
+pass should look at: G1 of run 168 and G2 of run 167 by a human (both are new text); the 'exactly three' 3DM
+statement at its source (Papadimitriou-Yannakakis adaptation); the convex programs of r625, r626.
