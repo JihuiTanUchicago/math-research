@@ -124,7 +124,10 @@ so every block matrix $v_i'^{\rm out}u_i^{\rm out\,\mathsf T}$ has rank $\le1$ a
 
 \section{Proof of Theorem~\ref{thm:main}}
 Let $A_1,\dots,A_k$ be a basis of $U'$ ($k=O(s\ell)$) and apply Theorem~\ref{thm:force} to $Q_X=Q_*$ with explicit probes of rank above
-$\Theta(2s+2k)=O(k^{3/2})$. If $\varphi$ is satisfiable, the explicit products give $\str(\widehat Q)\le s+k$. Otherwise $\str(\widehat Q)\le s+k$ would give $\rho(\widehat Q)\le2s+2k$ and then
+$\Theta(2s+2k)=O(k^{3/2})$. If $\varphi$ is satisfiable, the explicit products give $\str(\widehat Q)\le s+k$.
+% Auditor revision (second AI audit, run 181, 2026-12-12; see audits/AUDIT_quartic_strength_hardness_tex.md): the next sentence was added; Theorem 1 claims str = t on satisfiable instances and the original text proved only str <= t.
+In every case $\str(\widehat Q)\ge s+k$: otherwise $\rho(\widehat Q)\le2s+2k-2$, Theorem~\ref{thm:force} (with $\rho=2s+2k-2$; the probe ranks exceed $\Theta(2s+2k)\ge\Theta(2s+2k-2)$) gives a lift of rank $\le2s-2$ of $Q_*$ modulo $U'S^2$, and setting the non-anchor variables to $0$ gives a lift of $Q_Z$ of rank $<2s$, against Proposition~\ref{prop:anchor}.
+Otherwise $\str(\widehat Q)\le s+k$ would give $\rho(\widehat Q)\le2s+2k$ and then
 $\rho_{U'}(Q_*)\le2s$, contradicting Theorem~\ref{thm:rel}; so $\str\ge s+k+1$; the explicit expression has $s+k+1$ products. With $\ell=\Theta(s^{3/2})$ (a.c.) or $\ell=\Theta(s^2)$ (general $k$) and probe rank $O(k^{3/2})$, resp.\ $O(k^2)$, all sizes
 are polynomial in $m$ and the coefficients lie in $\{0,\pm1\}$. \qed
 
