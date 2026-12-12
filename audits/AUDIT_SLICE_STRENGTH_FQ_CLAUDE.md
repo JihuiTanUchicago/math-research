@@ -1769,3 +1769,65 @@ Limits: d <= 5, at most 2 solutions per case; d = 5 is thin (1296 solutions, no 
 Verdict: R166: second AI audit: no gap found. R167: second AI audit: gap repaired (length-2 crossed order;
 contact wording); one step of the sketch (several rank-2 edges in one component) is still unwritten: OPEN as a
 written proof, no counterexample found.
+
+## Audit pass 2026-12-12 (run 177): rounds 751 to 753 (Lemma S2, V3 / V4, F091, round 752 data, R168)
+
+Audited text: proofs/SLICE_STRENGTH_FQ_CLAUDE.md at commit 7894e87 (last auditor commit; the rounds themselves are
+unchanged since the research commit), from the heading 'Round 751' to the end of round 753. Read line by line.
+Not re-run: the SAT enumerations r751_*, r752_*, r753_* (no SAT library here; the supports of the author's sampler
+are not reproduced, so no count of rounds 751 to 753 is reproduced exactly).
+
+Findings.
+- Lemma S2 (round 751): OK. Planes {i, j}, {j, k}, k != i, meet in <e_j>; 37171 shared values, all with support {j}.
+- V3, F091, V4 (round 751): data statements. F091 type example found independently on a tight d = 3 support
+  (greedy rule fails exactly in the 152 sampled solutions with a killer). OK as far as tested.
+- Round 752: data only; not reproduced. The sentence 'complete for these supports' is accurate as worded.
+- R168 Step 1: local claims OK (no shared value / no segment between y and p'; no cross contact of p with typed
+  cells: 0 in 65372). 'R164/R165 apply to each' quotes theorems stated for a typed owner for the group p whose
+  owner is p': part of the GAP below.
+- R168 Step 2: Lemma S in the form used follows directly from M_p (written in the Auditor revision). MINOR: the
+  vanishing-cell case of q' in (b) was not treated; it cannot occur in a killer configuration (Auditor revision,
+  item 1). GAP: the list (a), (b) covers forced takings only.
+- R168 Step 3: OK (uses value degree <= 2 and linearity). C1: 0 failures.
+- R168 Step 4: shapes OK (b_wbar = {j, k}, c_wbar = <e_k>, or dually): 152 of 152; no forcing reaches w-bar: the
+  chain argument was redone (a chain ending at <e_k> must start at a forced group of index k, i.e. q', which is
+  free). The existence of a compatible orientation of the remaining typed groups is not argued: GAP below.
+- R168 Step 5: GAP. 'x is safe whatever p' takes' holds against forced takings only; admissible picks that
+  surround x exist (1123 of 61834 solutions with a degenerate x; 43 with both values of x held by typed cells, 3
+  of them without q'). A PIM avoiding it exists in all of them. The missing argument is the compatibility of the
+  R158 orientations of H_b and H_c with (ii) for x; the research session recorded this later as F109 / A1 and
+  claims a repair in R204 / R205 (not audited yet). Not repaired by the auditor in this run.
+- R168 as a statement: no counterexample (V5: 0 failures in 65372 solutions; complete search on 440 supports
+  without PIM: no solution in the R168 setting, tight or not).
+
+Tests (audits/scripts/audit_slice_strength_fq_r751_753.py).
+
+    python3 -u audit_slice_strength_fq_r751_753.py t3 3000       (7 s; d = 3, up to 40 solutions per case)
+    sol 53694, pair_no_pim 0, shared 29504, S2_fail 0, cross_contact_p 0, p_two_degenerate 0, pp_two_degenerate 0,
+    p_no_degenerate 3231, step1_share_fail 0, v5_fail_nodeg 0, p_one_degenerate 50463, step1_y_share_fail 0,
+    lemS_fail 0, killers 68 (direct_through 28, through_direct 40), C1_fail 0, C2_fail 0, wbar_degenerate 68,
+    wbar_cross_contact 0, killer_but_pim 0, killer_qprime_not_free 0, opkill 22508, op_not_struct 0, v5_fail 0,
+    x_surroundable 572, x_both_values_typed 0, x_surround_unavoidable 0, step5_fail 0, greedy_fail 68,
+    p_takes_x_fail 12752
+    python3 -u audit_slice_strength_fq_r751_753.py t1 1500 4     (11 s; d = 4, up to 3 solutions per case)
+    sol 9090, pair_no_pim 0, shared 6420, S2_fail 0, p_no_degenerate 206, p_one_degenerate 8884, killers 60,
+    C1_fail 0, C2_fail 0, killer_qprime_not_free 0, op_not_struct 0, v5_fail 0, v5_fail_nodeg 0,
+    x_surroundable 464, x_both_values_typed 24, x_both_typed_not_qprime 0, x_surround_unavoidable 0,
+    step5_fail 0, greedy_fail 60
+    python3 -u audit_slice_strength_fq_r751_753.py t1 250 5      (8 s; at most 250 sampled cases per support)
+    sol 2588, pair_no_pim 0, shared 1247, S2_fail 0, p_no_degenerate 101, p_one_degenerate 2487, killers 24,
+    C1_fail 0, C2_fail 0, op_not_struct 0, v5_fail 0, v5_fail_nodeg 0, x_surroundable 87, x_both_values_typed 19,
+    x_both_typed_not_qprime 3, x_surround_unavoidable 0, step5_fail 0, greedy_fail 24
+    python3 -u audit_slice_strength_fq_r751_753.py t2 400 34     (1 s)
+    supports without PIM 400 (tight 307, non-tight 93), 24708 cases, solvable 0
+    python3 -u audit_slice_strength_fq_r751_753.py t2 40 5       (2 s)
+    supports without PIM 40 (tight 35, non-tight 5), 19200 cases, solvable 0
+
+Limits: d <= 5, random supports of the auditor's sampler, d = 5 thin (2588 solutions); the step5 counter tests
+only 'for every pickable w some admissible pick leaves a value of x free', which is weaker than a proof of the
+orientation compatibility.
+
+Verdict: Lemma S2, F091, Steps 1 to 4 as local statements: second AI audit: no gap found (vanishing-cell case of
+q' written out). R168: second AI audit: OPEN GAP as a written proof at round 753 (orientation compatibility in
+Steps 1, 4, 5; the author's later repair R204 / R205 is not yet audited); no counterexample found.
+
