@@ -3286,3 +3286,16 @@ Scope: Lemma S2, the rules V3 / V4 and F091 (round 751), the reading of round 75
 4. R168 as a statement: rule V5 gives a PIM in all 65372 sampled solutions of the R168 setting (d = 3: 53694, d = 4: 9090, d = 5: 2588; up to 40 solutions per case at d = 3); a complete search over all R168 cases on 440 supports without PIM (d = 3, 4, 5; tight and non-tight) finds no solution. Note that R168 is stated without a tightness hypothesis and the test did not need one.
 
 Verdict. Lemma S2, F091, Steps 1 to 4 as local statements: second AI audit: no gap found (one vanishing-cell case written out, item 1). R168: second AI audit: OPEN GAP as a written proof at this point of the file (orientation compatibility, item 2; known to the research session as F109 / A1, claimed repaired by R204 / R205, not yet audited); no counterexample found.
+
+## Auditor revision (2026-12-12, run 177, second item: second AI audit of round 754)
+
+Scope: R169, R170 and the Corollary of round 754. No original text changed; the data runs r754_* were not re-run.
+
+1. Reading note on the decoupling step of R169 and R170 (1). 'R166 segments have length 0' covers walks whose interior groups are all free. A walk of typed groups between two rank-2 values whose interior contains non-free groups is not a segment in the sense of R166 and needs one more line: let g_t be the non-free group nearest to the end v_0 and g_s the one nearest to the end v_k. By (F3) a forced group pointing toward an end through free groups would put its index into a rank-2 vector, i.e. into I_P: impossible. So g_t is forced away from v_0 and g_s away from v_k; for t = s this is a contradiction, and for t < s two consecutive non-free groups are forced toward each other through free groups, which is a configuration of typed groups only and is excluded by the Hall argument of R158 (Auditor revision of run 175). With this line the sentence 'typed edges never lie between two rank-2 edges' holds for all walks. Test: no typed group has its two cells at values of rank-2 cells on its edge side (0 of 42470 solutions), and F = PIMs of Z_P in all of them.
+
+2. Checked without finding: the enumeration of 'L nonempty' (35 labelled linear sharing patterns of the four cells; L is empty exactly for the crossed four-share); the crossed four-share is not tight over Q (the four equations give beta_0 = beta_1 and gamma_0 = gamma_1) and tightness (existence of injective u_1, u_2, u_3 with u_1 + u_2 + u_3 = 0 on the support) passes to subsets; restriction to (P, I_P) satisfies the four rules; cells of different owner cycles share no value.
+
+3. Tests (audits/scripts/audit_slice_strength_fq_r754.py; d = 3, 4, 5; tight and non-tight supports; 42470 solutions in which every rank-2 group lies on an owner cycle, 5183 of them all rank 2): F = set of PIMs of Z_P in all; F empty in 628 solutions, all on non-tight supports (620 of them the crossed four-share of a mutual pair); on tight supports F is never empty; no crossed four-share inside a tight support among 20000 random supports.
+
+Verdict. R169, R170, Corollary: second AI audit: no gap found (sketch level: the orientation of the typed part relies on R158; one line added in item 1).
+

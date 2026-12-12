@@ -1831,3 +1831,42 @@ Verdict: Lemma S2, F091, Steps 1 to 4 as local statements: second AI audit: no g
 q' written out). R168: second AI audit: OPEN GAP as a written proof at round 753 (orientation compatibility in
 Steps 1, 4, 5; the author's later repair R204 / R205 is not yet audited); no counterexample found.
 
+## Audit pass 2026-12-12 (run 177, second item): round 754 (R169, R170, Corollary)
+
+Audited text: proofs/SLICE_STRENGTH_FQ_CLAUDE.md at commit 45103f2, from 'Round 754: an isolated mutual owner pair'
+to the end of round 754. Read line by line. Not re-run: r754_mut.py, r754_cyc.py (SAT based).
+
+Findings.
+- R169 decoupling: forcing and cross contact claims OK (0 cross contacts in 42470). MINOR: walks between pair
+  values with non-free interior groups are not covered by R166; one line added (Auditor revision, item 1); it
+  reduces to a typed-only configuration excluded by R158. F = L in all sampled solutions, tight or not.
+- R169 'L nonempty': enumeration redone by program (t0): 35 patterns, L empty exactly for the crossed four-share.
+  Non-tightness of the crossed four-share checked by hand over Q; 'subset of tight is tight' OK with the
+  definition used by tight() (injective u_f over Q). OK.
+- R170 (1): same remark as for R169; (2) restriction: OK (restr_fail 0). Corollary: OK (cycshare_fail 0).
+- The statements use tightness only through L / PIM(Z_P) nonempty; F = PIM(Z_P) holds on non-tight supports too.
+  The negative control of run 176 behaves as predicted (crossed four-share, F empty).
+
+Tests (audits/scripts/audit_slice_strength_fq_r754.py).
+
+    python3 audit_slice_strength_fq_r754.py t0
+    sharing patterns (labelled, linear): 35; L empty: the two labellings of the crossed four-share
+    python3 -u audit_slice_strength_fq_r754.py t1 3000 3 40      (6 s)
+    supports 3000 (tight 2626), sol 38542 (|P| = 2: 33812, |P| = 3: 4730 = all rank 2), F_neq_L 0, Fempty_tight 0,
+    Fempty_nontight 616, Lempty_tight 0, restr_fail 0, cross_contact 0, typed_segment_len1 0, cycshare_fail 0,
+    crossed_tight 0, crossed_nontight 616; |F| from 0 to 8
+    python3 -u audit_slice_strength_fq_r754.py t1 1500 4 3       (7 s)
+    supports 1500 (tight 1284), sol 3536 (|P| = 2: 2059, 3: 1038, 4: 439), F_neq_L 0, Fempty_tight 0,
+    Fempty_nontight 12 (crossed 4), restr_fail 0, cross_contact 0, typed_segment_len1 0, cycshare_fail 0
+    python3 -u audit_slice_strength_fq_r754.py t1 250 5 2        (6 s)
+    supports 250 (tight 232), sol 392 (|P| = 2: 196, 3: 112, 4: 70, 5: 14), F_neq_L 0, Fempty 0, restr_fail 0,
+    cross_contact 0, typed_segment_len1 0, cycshare_fail 0
+    python3 -u audit_slice_strength_fq_r754.py t2 20000 3445     (6 s)
+    supports 20000 (tight 17539): crossed pairs in tight supports 0, in non-tight supports 65
+
+Limits: d <= 5; d = 5 thin (392 solutions); the counts of the round (60972, 53103, 66948, ...) are not reproduced
+(different sampler). C718 itself (all-rank-2 on tight supports) is the subject of round 755, not audited here.
+
+Verdict: R169, R170, Corollary: second AI audit: no gap found (sketch level; one line added for walks with
+non-free interior groups).
+
