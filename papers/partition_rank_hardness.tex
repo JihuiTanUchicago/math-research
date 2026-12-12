@@ -117,7 +117,10 @@ For Theorem~\ref{R096}, the tensor above satisfies the hypothesis, so allowing a
 Over every field, for every $\varepsilon>0$: approximating the slice rank of $\{0,1\}$ 3-tensors within $100/99-\varepsilon$ is NP-hard, and within $4/3-\varepsilon$ is Unique-Games-hard. The same holds for the partition rank of $d$-tensors ($d\ge4$), the strength of cubic forms and the slice strength $S_{d-1,1}$ of $d$-forms.
 \end{theorem}
 \begin{proof}
-Given a graph $G$ with a proper 3-colouring, replace each edge $uv$ by the hyperedge $\{u,v,p_{uv}\}$ with a fresh vertex $p_{uv}$ in the third colour class. Lemma~\ref{lab} applies (every edge has a private vertex), so the edge set is an antichain and Tao--Sawin gives $\sr(T_H)=\mathrm{VC}(H)=\mathrm{VC}(G)$ (a private vertex in a cover can be swapped for an endpoint). Vertex cover is NP-hard to approximate within $100/99-\varepsilon$ on 3-regular graphs (Chlebík--Chlebíková), which are 3-colourable in polynomial time except for $K_4$ components (Brooks), and UG-hard within $4/3-\varepsilon$ on 3-partite graphs with the partition given (\cite{Berczi}, Section 3.5). The transfers in Theorems~\ref{R094} and~\ref{R097}, Theorem~\ref{R098} and Theorem~\ref{R099} preserve values exactly.
+Given a graph $G$ with a proper 3-colouring, replace each edge $uv$ by the hyperedge $\{u,v,p_{uv}\}$ with a fresh vertex $p_{uv}$ in the third colour class. Lemma~\ref{lab} applies (every edge has a private vertex), so the edge set is an antichain and Tao--Sawin gives $\sr(T_H)=\mathrm{VC}(H)=\mathrm{VC}(G)$ (a private vertex in a cover can be swapped for an endpoint). Vertex cover is NP-hard to approximate within $100/99-\varepsilon$ on 3-regular graphs (Chlebík--Chlebíková), which are 3-colourable in polynomial time except for $K_4$ components (Brooks),
+% Auditor revision (second AI audit, run 183, 2026-12-12; see audits/AUDIT_partition_rank_hardness_tex.md): the next parenthesis was added (the K_4 components were left untreated).
+(each $K_4$ component has vertex cover number $3$ and is removed beforehand; adding $3$ per removed component to an estimate for the rest does not increase the approximation ratio)
+and UG-hard within $4/3-\varepsilon$ on 3-partite graphs with the partition given (\cite{Berczi}, Section 3.5). The transfers in Theorems~\ref{R094} and~\ref{R097}, Theorem~\ref{R098} and Theorem~\ref{R099} preserve values exactly.
 \end{proof}
 
 \begin{theorem}\label{R101}
@@ -131,7 +134,10 @@ Given a graph with a proper $d$-colouring (given as input), use one hyperedge pe
 Over every field, for every $\varepsilon>0$ there is $d_0(\varepsilon)$ such that for all $d\ge d_0$ the slice rank and partition rank of $\{0,1\}$ $d$-tensors and the slice strength $S_{d-1,1}$ of $d$-forms are NP-hard to approximate within $1.36-\varepsilon$.
 \end{theorem}
 \begin{proof}
-Vertex cover is NP-hard to approximate within $1.36-\varepsilon$ on graphs of maximum degree $D(\varepsilon)$ (Dinur--Safra~\cite{DS}). Colour greedily with $D+1$ colours and apply the construction of Theorem~\ref{R101}; parts beyond the colours used receive private vertices.
+Vertex cover is NP-hard to approximate within $1.36-\varepsilon$ on graphs of maximum degree $D(\varepsilon)$ (Dinur--Safra~\cite{DS}).
+% Auditor revision (second AI audit, run 183, 2026-12-12; see audits/AUDIT_partition_rank_hardness_tex.md): the next parenthesis was added. The bounded-degree form is not the headline theorem of [DS]; the registry row R102 quotes it from arXiv:1502.03316, whose Theorem 23 and Corollary 15 attribute it to Corollary 2.3 and Appendix 8 of [DS]. Neither [DS] nor the proof of that attribution was read by the auditor.
+(For the bounded-degree form see Awasthi, Charikar, Krishnaswamy, Sinop, arXiv:1502.03316, Theorem~23 and Corollary~15, quoting Corollary~2.3 and Appendix~8 of~\cite{DS}.)
+Colour greedily with $D+1$ colours and apply the construction of Theorem~\ref{R101}; parts beyond the colours used receive private vertices.
 \end{proof}
 For slice rank, partition rank and slice strength Theorem~\ref{R114} below gives larger factors as soon as $d\ge6$ ($k/2-1+1/(2k)\ge1.6$ for $k\ge5$), so Theorem~\ref{R102} is superseded for $d\ge\max(d_0(\varepsilon),6)$; we keep it for its short proof.
 
@@ -150,7 +156,10 @@ Vertex cover on $k$-uniform $k$-partite hypergraphs with the partition given has
 
 
 \subsection{A direct reduction from 3-SAT}\label{sec:direct}
-\paragraph{The gadget.} Given a bounded-occurrence mixed formula $\varphi$ (each variable occurs once in a 3-clause and twice in 2-clauses; obtained from 3-CNF by copy cycles $(Z_1\vee\bar Z_2)\wedge\cdots\wedge(Z_m\vee\bar Z_1)$, following Bl\"aser et al.), build $G_\varphi$: for each variable an $18$-cycle of literal nodes $c_0,\dots,c_{17}$, with $c_i$ in part $i\bmod3$ and positive iff $i$ is even; local edges $\{c_i,c_{i+1},f_i\}$ with a private $f_i$ in the third part; for each 3-clause one edge on three literal nodes of the right polarity in parts $0,1,2$; for each 2-clause an edge on two literal nodes in parts $0,1$ plus a private node in part $2$. Each variable has three literal nodes of each (part, polarity), so all occurrences use distinct nodes and each literal node lies in at most one clause edge. Lemma~\ref{lab} applies ($M$ = the 3-clause edges), so by Tao--Sawin $\sr(T_{G_\varphi})=\mathrm{VC}(G_\varphi)$ over every field.
+\paragraph{The gadget.} Given a bounded-occurrence mixed formula $\varphi$ (each variable occurs once in a 3-clause and twice in 2-clauses; obtained from 3-CNF by copy cycles $(Z_1\vee\bar Z_2)\wedge\cdots\wedge(Z_m\vee\bar Z_1)$, following Bl\"aser et al.), build $G_\varphi$: for each variable an $18$-cycle of literal nodes $c_0,\dots,c_{17}$, with $c_i$ in part $i\bmod3$ and positive iff $i$ is even; local edges $\{c_i,c_{i+1},f_i\}$ with a private $f_i$ in the third part; for each 3-clause one edge on three literal nodes of the right polarity in parts $0,1,2$; for each 2-clause an edge on two literal nodes in parts $0,1$ plus a private node in part $2$. Each variable has three literal nodes of each (part, polarity), so all occurrences use distinct nodes and each literal node lies in at most one clause edge.
+% Auditor revision (second AI audit, run 183, 2026-12-12; see audits/AUDIT_partition_rank_hardness_tex.md): the next parenthesis was added. For a copy cycle of length one the 2-clause $(Z\vee\bar Z)$ joins two nodes of the same gadget; placed on $c_0,c_1$ it shares both non-private vertices with the local edge $\{c_0,c_1,f_0\}$ and the last hypothesis of Lemma 2.1 fails (audits/scripts/audit_prk_paper_sec4.py, T2).
+(If a 2-clause joins two nodes of the same gadget, which happens only for a copy cycle of length one, the two nodes are chosen non-adjacent on the cycle, e.g.\ $c_0$ and $c_7$; alternatively such a variable gets no copy cycle.)
+Lemma~\ref{lab} applies ($M$ = the 3-clause edges), so by Tao--Sawin $\sr(T_{G_\varphi})=\mathrm{VC}(G_\varphi)$ over every field.
 
 \begin{lemma}[gap]\label{gap}
 $9n+\tfrac13\,\mathrm{minUnsat}(\varphi)\le \mathrm{VC}(G_\varphi)\le 9n+\mathrm{minUnsat}(\varphi)$.
@@ -249,6 +258,8 @@ For bounded-degree graphs $n_{12}=O(\mathrm{VC}(G))$, so for every $c<100/99$ ($
 \end{theorem}
 \begin{proof}
 On each stratum $(A,B)$ every $f_w$ that is not identically zero is a nonzero linear form in private variables occurring in no other equation, so it has exactly a $1/q$ fraction of zeros; this gives the formula. Each term is at most $q^{N-(|A|+|B|+|W(A,B)|)}\le q^{N-\mathrm{VC}(G)}$ and there are at most $2^{n_{12}}$ strata; the optimal stratum alone contributes at least $(1-1/q)^{n_{12}}q^{N-\mathrm{VC}(G)}$. Isolated vertices contribute a factor $q$ to every term and can be ignored, so for graphs of maximum degree $D$ without isolated vertices $n_{12}\le 2D\,\mathrm{VC}(G)$.
+% Auditor revision (second AI audit, run 183, 2026-12-12; see audits/AUDIT_partition_rank_hardness_tex.md): the rest of this proof was added. The 3-partite instances of the UG-hardness result [Berczi] are not stated to have bounded degree, so n_12 = O(VC) was unproved in the UG case (the same gap was found in the notes in run 164, G1, and repaired there in the same way; the repair had not been carried into the paper).
+Without a degree bound one first applies the Nemhauser--Trotter theorem: a half-integral optimum of the vertex cover linear program (computable in polynomial time) splits $V=V^1\sqcup V^{1/2}\sqcup V^0$ with $\mathrm{VC}(G)=|V^1|+\mathrm{VC}(G[V^{1/2}])$ and $\mathrm{VC}(G[V^{1/2}])\ge|V^{1/2}|/2$. The induced subgraph $G'=G[V^{1/2}]$ inherits the 3-colouring, a $c$-approximation of $\mathrm{VC}(G')$ plus $|V^1|$ is a $c$-approximation of $\mathrm{VC}(G)$, and $n_{12}(G')\le2\,\mathrm{VC}(G')$. So the hardness factors $100/99-\varepsilon$ and $4/3-\varepsilon$ hold on 3-coloured graphs with $n_{12}\le2\,\mathrm{VC}$, and the displayed bounds give $\mathrm{AR}_q(T_{G'})=\mathrm{VC}(G')\,(1\pm2\log_q2)$ for $q\ge2$ (use $\log_q\frac q{q-1}\le\log_q2$).
 \end{proof}
 
 \begin{theorem}\label{R105}
@@ -256,6 +267,8 @@ For every fixed finite field $\mathbb F_q$ and $c<100/99$ ($c<4/3$ under UGC), a
 \end{theorem}
 \begin{proof}
 For $T$ over $\mathbb F_{q^m}$ let $T'=\mathrm{Tr}_{q^m/q}\circ T$, an $\mathbb F_q$-trilinear form on $\mathbb F_q^{mn}$. Nondegeneracy of the trace form gives $T'(x,y,\cdot)=0\iff T(x,y,\cdot)=0$, so $\mathrm{AR}_q(T')=m\,\mathrm{AR}_{q^m}(T)$. By Theorem~\ref{R104} applied over $\mathbb F_{q^m}$ to bounded-degree instances, $\mathrm{AR}_q(T'_G)=m\,\mathrm{VC}(G)(1\pm O(D/m))$; take $m$ a large constant.
+% Auditor revision (second AI audit, run 183, 2026-12-12; see audits/AUDIT_partition_rank_hardness_tex.md): the next sentence was added (UG case, see the end of the proof of the previous theorem).
+For the UG-hard instances, which need not have bounded degree, use the instances with $n_{12}\le2\,\mathrm{VC}$ from the end of the previous proof: $\mathrm{AR}_q(T'_{G'})=m\,\mathrm{VC}(G')(1\pm O(1/m))$.
 \end{proof}
 
 
