@@ -1251,3 +1251,108 @@ coefficients; c_{y2} != 0 in 677 (6); support of c_y in 677 (8)). C665, C669, C6
 A later pass should look at: the data lines with a SAT solver; mu = 7 and nu_ind = 6 of the one-clause gadget; the
 padding obstruction of round 676 from the R136 definition; whether W8 with an odd number of -1 has Q = 2 over other
 odd characteristics (only F3 tested).
+
+## Run 173 (2026-12-12): lines 1375 to 1423 (rounds 678 to 684) and 1424 to 1470 (rounds 686 to 690)
+
+Audited blob: proofs/SLICE_STRENGTH_FQ_CLAUDE.md at HEAD 130c0f8 (last research commit touching the file: 10e0184;
+line numbers before this run's annotations). Scope: every sentence of rounds 678 to 690 read; the PROOFS checked by
+hand are: index structure (680), minimum-weight observation (681), row replacement (682), R146 (683), R147 and
+hereditary fullness (684), R148 (687 continued), R148 strengthened (688), torus degeneration (689, 690).
+NOT checked: all data lines (counts of r678 to r690 experiments; author programs not read or rerun), the heuristic
+discussions of rounds 686 and 687 first part (encodings, hitting versus packing), the '12 unrescued examples'.
+
+### Findings, slice 1 (rounds 678 to 684)
+
+- Rounds 678, 679 (pattern version of Lemma F fails): OK for the two explicit cancellation examples (recomputed by
+  hand: E00 + 2 E02 + E22 and (e0 - e2) e0^T + e2 e0^T = E00). Counts not reproduced.
+- Round 680, index structure: OK. |J_p| = rank M_p in {1, 2}; Hall for the edges J_p; every component has as many
+  edges as vertices. MINOR (annotated): a loop has one orientation, not two; and a double edge or loop is the cycle
+  of its component but in general not the whole component (this is exactly what goes wrong in round 687 (c)).
+  Rank-2 groups have all four vectors in span of J_p: OK. Rank-1 two-cell groups: b-vectors or c-vectors parallel
+  (possibly zero): OK.
+- Round 681, observation: OK (rows of B independent, so the selected b-values are distinct; cells in the selected
+  b x c box must sit on the diagonal, one per index by linearity; A invertible gives all a-values).
+- Round 682, row replacement: OK; conditions (a), (b), (c) rederived (x and its b-partner lie in different groups,
+  so the off-diagonal entries of row i vanish cell by cell; D' = D with column i replaced by e_{p(x)}). Confirmed
+  on 19217 replacements over F2 (T3: 0 mismatches, 4576 successful replacements).
+- Round 683, R146: OK. For a selection S of one cell per a-group: S induced <=> S independent in K. Linearity is
+  needed for 'b-partner != c-partner' (T1: 0 disagreements on 8205 selections of linear supports; 639 of 13326 on
+  non-linear ones, where the statement is not claimed). Consequences (i) to (iii): OK as stated (conditional).
+- Round 684, R147: OK (subsets of induced matchings are induced; a cell with an unused a-value is never in the
+  box). T2: formula = brute force on 5000 tight supports (deficiencies 0, 1, 2). Hereditary fullness: OK (deleting
+  an a-slice costs at most one in Q; rederived). 'Lemma F <=> every minimal PIM obstruction is non-full': OK
+  (tight implies linear; sub-supports of tight supports are tight).
+
+### Findings, slice 2 (rounds 686 to 690)
+
+- R148, round 687 continued. Steps up to (b): OK. GAP in (a) / (c): 'p, q form a double edge, a whole component of
+  the index multigraph' and, in (c), 'no other group has an index in {i, j}, so its cells share no value with
+  cells outside' do not follow and are false. Counterexample to the step (characteristic != 2), T5:
+  Z = {(0,0,0), (0,1,1), (1,2,2), (1,3,3), (2,0,2), (2,4,4)}, tight, with the full restriction
+  b = e0, e1 - e0, e0 + e1, e1, e2; c = e0 + e1, e1, e0, -(e0 + e1), e2; D = [[1,1,0],[1,-1,0],[1,0,1]];
+  all groups of rank 2, J = {0,1}, {0,1}, {0,2}. The cell W = (2,0,2) of the outside group shares its b-value with
+  P1 = (0,0,0) and its c-value with Q1 = (1,2,2); {P1, Q1} is a perfect induced matching of Z[{0,1}], and the
+  proof's recipe may use it, but {P1, Q1, (2,4,4)} surrounds W. (The theorem is not contradicted: {P1, Q2, W'} is
+  a perfect induced matching.) Over F2 the step is vacuous: two rank-2 groups on the same {i, j} would give two
+  equal rows (1,1) of D; so the F2 statement was proved by the original text.
+- R148 strengthened, round 688: (a), (b), (c) OK; (d) has the same GAP.
+- REPAIR (in the proof file, Auditor revision of run 173): Lemma DE: on a double edge of rank-2 groups one can
+  choose the bijection to {i, j} and covering cells sharing no value (2 x 2 algebra: the cases bb, cc lead to the
+  non-tight parity support, the cases bc, cb to proportional rows of D). With these picks, step (a) never applies
+  and step (b) (which holds for every surrounded cell, whatever its group) finishes the proof; the d = 2
+  enumeration r687_d2.py is no longer needed. Lemma DE confirmed exhaustively over F3 (T4: 18432 configurations,
+  24064 tight sharing patterns, 0 failures; the 64 non-tight parity patterns do fail, so the test has teeth) and on
+  random samples over F5, F7.
+- Round 688 data ('clean full restrictions exist in all tested supports') not reproduced; in T3, 1692 of 2407
+  (F2) and 177 of 242 (F3) first witnesses were clean, and every clean one has a sigma-pick system that is a
+  perfect induced matching.
+- Round 689 / 690, torus degeneration: OK. M'_p(t) = t^{K - L_p} diag(t^{-mu}) M_p diag(t^{-nu}); with mu = m,
+  nu = n all exponents are >= 0 on the supports (a covering cell gives K - L_p >= m_i + n_i when D_{p,i} != 0);
+  det D'(t) = t^E det D; for E = 0 the specialisation t = 0 is a full restriction (identity of polynomials, valid
+  over any field). T3: E >= 0 in 5298 cases (labellings L and -L), E = 0 in 3347, of which 1949 shrink the
+  restriction; the specialised (B0, C0) was a full restriction in all 3347. The conclusion of round 689 is
+  explicitly conditional; round 690 reports that the shrink step can get stuck (not reproduced).
+
+### Tests
+
+```
+$ cd audits/scripts; python3 -u audit_slice_strength_fq_r678_690.py t1      (each test separately; all < 15 s)
+T1 R146: for EVERY selection S (one cell per a-group): induced matching <=> independent in K
+  linear supports: 3000, selections: 8205, disagreements: 0
+  NON-linear supports: 3000, selections: 13326, disagreements: 639
+$ python3 -u audit_slice_strength_fq_r678_690.py t2
+  supports 5000, deficiency histogram [(0, 4096), (1, 873), (2, 31)], formula != brute force: 0
+$ python3 -u audit_slice_strength_fq_r678_690.py t3
+  F2: {'supports': 2500, 'full': 2407, 'not_diag': 0, 'rank_ne_J': 0, 'not_unicyclic': 0, 'vec_outside_J': 0, 'clean': 1692, 'cancel_groups': 760, 'double_edges': 0, 'double_edge_not_component': 0, 'double_edge_shares_value_outside': 0, 'a_fail': 0, 'b_fail': 0, 'clean_no_sigma_pim': 0, 'sigma_pick_systems': 2407, 'sigma_systems_sharing': 0, 'rowrep_tests': 19217, 'rowrep_mismatch': 0, 'rowrep_ok': 4576, 'torus': 4814, 'torus_E_neg': 0, 'torus_E0': 3041, 'torus_E0_shrinks': 1773, 'torus_E0_not_full': 0, 'minweight_monomial_checked': 0}
+  F3: {'supports': 250, 'full': 242, 'not_diag': 0, 'rank_ne_J': 0, 'not_unicyclic': 0, 'vec_outside_J': 0, 'clean': 177, 'cancel_groups': 66, 'double_edges': 0, 'double_edge_not_component': 0, 'double_edge_shares_value_outside': 0, 'a_fail': 0, 'b_fail': 0, 'clean_no_sigma_pim': 0, 'sigma_pick_systems': 242, 'sigma_systems_sharing': 0, 'rowrep_tests': 0, 'rowrep_mismatch': 0, 'rowrep_ok': 0, 'torus': 484, 'torus_E_neg': 0, 'torus_E0': 306, 'torus_E0_shrinks': 176, 'torus_E0_not_full': 0, 'minweight_monomial_checked': 0}
+$ python3 -u audit_slice_strength_fq_r678_690.py t4
+  F3 (exhaustive): configurations with invertible 2 x 2 block of D: 18432; sharing patterns: 24128 (tight: 24064); tight failures: 0; non-tight (parity) failures: 64
+  F5 (random 400000): configurations with invertible 2 x 2 block of D: 299977; sharing patterns: 502024 (tight: 501638); tight failures: 0; non-tight (parity) failures: 386
+  F7 (random 400000): configurations with invertible 2 x 2 block of D: 333349; sharing patterns: 467994 (tight: 467911); tight failures: 0; non-tight (parity) failures: 83
+$ python3 -u audit_slice_strength_fq_r678_690.py t5
+  Z = [(0, 0, 0), (0, 1, 1), (1, 2, 2), (1, 3, 3), (2, 0, 2), (2, 4, 4)]  tight: True  linear: True  value degree: 2  nu_ind: 3
+  F3: full restriction: True; image = <3>: True; D = [[1, 1, 0], [1, 2, 0], [1, 0, 1]]; kinds ['rank2', 'rank2', 'rank2']; J = [[0, 1], [0, 1], [0, 2]]
+  (same over F5, F7)
+  {P1, Q1} is a perfect induced matching of Z[{p, q}]: True ;  {P1, Q1, W'} induced in Z: False ;  sigma-pick systems {P1, Q2, W'}, {P2, Q1, W'} induced: True True
+```
+
+Weaknesses of the tests, stated plainly. (1) T3 uses the FIRST witness of an exhaustive RREF search; these witnesses
+are sparse: no double edge occurred (0 in 2649 full restrictions, F3 included) and every restriction had exactly
+one sigma-pick system, so T3 does not exercise the repaired step; only T4 (the 2 x 2 algebra of Lemma DE) and T5
+(one example) do. A test of the full repaired proof on restrictions with a double edge AND pendant edges is
+missing. (2) The counter 'minweight_monomial_checked' is unused (always 0). (3) d <= 3 throughout. (4) The T1
+count for linear supports was first run after fixing a generator that looped forever (k cells requested where
+value degree 2 allows fewer); the numbers above are from the fixed script.
+
+### Verdict
+
+Rounds 678 to 684 (index structure, 681 observation, 682 row replacement, R146, R147, hereditary fullness):
+second AI audit: no gap found (one MINOR annotated in round 680).
+R148 (rounds 687, 688): second AI audit: gap repaired (double edges are not whole components; Lemma DE and a
+rewritten selection argument in the Auditor revision of run 173; the repair is new auditor text and has not been
+checked by anyone else). Rounds 689, 690 (torus degeneration identities): second AI audit: no gap found.
+C676 (Lemma F) remains a conjecture at this point of the file. Not PROVEN.
+A later pass should look at: the repaired proof of R148 by an independent reader; a planted test with a double
+edge and pendant edges over F3 / F5; whether R149 and later rounds (R152, R155 to R158) quote the double-edge
+step or the d = 2 enumeration; fields of characteristic 2 with more than two elements (does a double edge with a
+pendant witness exist there); the data lines.
