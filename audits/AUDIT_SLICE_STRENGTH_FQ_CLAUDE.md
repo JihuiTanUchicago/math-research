@@ -1925,3 +1925,38 @@ Verdict: structure lemma, R171 (linear supports), Corollary: second AI audit: no
 OPEN GAP as a written proof in this file (a sketch; the assembled proof is in LEMMA_F_PROOF_CLAUDE.md, not audited).
 R173: logic no gap found, computation not reproduced.
 
+## Audit pass 2026-12-12 (run 178, second item): rounds 757 to 768 (codimension-one Lemma K, R174)
+
+Audited text: proofs/SLICE_STRENGTH_FQ_CLAUDE.md at commit 7810dfc, from 'Round 757: assembled proof of Lemma F
+written' to the end of round 768 (the line before the first Auditor revision). Read line by line. These rounds are
+mostly a research diary; only the statements that carry an argument were audited. NOT reproduced: every data line
+(F092, r759 to r768 outputs), the CEGAR / Groebner certificates of 762 to 765 (withdrawn as proofs by the author),
+the pattern-system counts of 766 and 768. Author programs not read, except r761_pivot2.py.
+
+Findings.
+- 759 normal form A = [I | N]: not WLOG (author's F096, round 767). Inline pointer added. MINOR (already corrected).
+- 760 reformulation: OK, conditional on Lemma F for Z - G_p.
+- 761 image-level deletion lemma: OK. 'Special cases' (pivot, extended pivot): ERROR. Shears from k fill (m, m')
+  with -X[m,k] X[k,m'] / X[k,k]. Counterexample X = E_00 + E_02 + E_10 (r = 3, k = 0). Corrected iff-statement
+  proved in the Auditor revision. F094 repeats the claim; its counts are hypothesis counts (r761_pivot2.py lines
+  'delq = outside_zero(Mq) and Mk[k, k] == 1'). No downstream use (grep 'pivot' in proofs/, papers/, registry).
+- 761 spurious-pattern remark: OK. 766 R174: OK. 767 rank rules and corrected normal form: OK.
+- 768 reformulation: reading note (weighted merged tensor).
+
+Tests (audits/scripts/audit_slice_strength_fq_r757_768.py).
+
+    python3 audit_slice_strength_fq_r757_768.py t1        (about 1 s)
+    F2: X with the extended-pivot hypothesis: 64  tensor full (Q = 3): 36  agreement with the criterion: 64 of 64
+    (28 failures listed with rank X and rank(E_kk - X); 16 have both ranks <= 2; first: ((1,0,1),(1,0,0),(0,0,0)))
+    python3 audit_slice_strength_fq_r757_768.py t2
+    F3: X with the hypothesis: 729  commuting (full): 225  first disagreement with the criterion: None
+    python3 audit_slice_strength_fq_r757_768.py t3        (62 s)
+    F2, r = 3: solutions of M_p + M_q = E_kk (all k): 204480  rank B + rank C > 5: 0  pattern rule violated: 0
+
+Limits: t2 uses the commutation criterion (necessary for fullness; sufficiency comes from the explicit shears when
+the corrected condition holds, so the count 225 = number of X satisfying the condition is exact). R174 tested only
+over F2 at r = 3 (the proof is field independent). Nothing about |K| >= 2 was tested.
+
+Verdict: 760 reformulation, deletion lemma, R174, 767: second AI audit: no gap found. Pivot special cases of 761:
+ERROR (auxiliary sentence, corrected; no registered result affected).
+
