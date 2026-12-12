@@ -95,3 +95,31 @@ on R007 / R087 as stated. Both tex files compile (8 and 11 pages); the PDFs in t
 A later pass should look at: Sections 3 to 5 of papers/strength_hardness_survey.tex if not done in the same run
 (see STATUS); a small brute-force test of Proposition 5.1 over F_3 is out of reach (l must exceed 16 s^2);
 the citation (Quinlan 2011 / de Seguins Pazzis) in full text.
+
+## Addendum of the same run: papers/strength_hardness_survey.tex (blob 7c1a0f7 before the auditor revision)
+
+- Section 2 is the detailed quartic paper, Sections 2 to 8, verbatim (diff: heading levels and one cross-reference
+  only). Both repairs above were made there too.
+- Section 3 is papers/slice_strength_all_fields.tex verbatim (diff empty after the heading level); audited in
+  run 161 (row 26c-5d, no gap found, four reading notes). A comment pointing to those notes was added.
+- Section 4 (open problems) is a record of obstacles, not proofs. Checkable statements:
+  'tr <= 6 pr': OK (the trilinear part of a product of three linear forms is a sum of six rank-one tensors).
+  'pr = tr on all 255 nonzero 2x2x2 tensors over F_2' (F034): reproduced exactly,
+
+      python3 audits/scripts/audit_survey_f034.py     (0.8 s)
+      distinct products of three linear forms: 43680
+      tensor rank distribution: [(1, 27), (2, 162), (3, 66)]
+      product rank distribution: [(1, 27), (2, 162), (3, 66)]
+      pr == tr on all 255: True
+
+  ERROR (remark, no consequence): 'The hardness instances distinguish t from t + 1 with t = Theta(m)'. For the
+  S_{2,2} instances t = s + k and k >= 2|Z| = 8 s l with l = 16 s^2 + 1, so t = Theta(m^3) over general fields
+  (Theta(m^{5/2}) over algebraically closed fields), as Section 2.6 of the same survey says. Annotated in the tex
+  (a visible auditor note; the original sentence is kept). The point of the paragraph (no constant-factor gap) is
+  unaffected.
+  The restriction formula (R084) and the F_q gauge remark (F029) were audited with the notes (row 26c-18c); the
+  citations (Shitov, Hastad, Arvind-Joglekar-Raja) were not read.
+- Section 5 (checklist table): consistent with the registry rows it names; no claim of its own.
+
+Verdict for the survey: second AI audit: gap repaired (the two sentences of the quartic part); one false remark
+annotated. Compiles (11 pages).

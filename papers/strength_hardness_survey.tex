@@ -294,6 +294,7 @@ and membership of the $yz$-part in $yzD$) succeeded, and a control with a broken
 
 \section{Slice-type strengths}
 This section reproduces papers/slice\_strength\_all\_fields.tex.
+% Auditor note (second AI audit, run 182, 2026-12-12): this section is identical to papers/slice_strength_all_fields.tex (checked by diff); the four reading notes at the end of that file (0-based mirror formula, placement of fresh variables for d >= 5, distinct sets S_i, multisets in the lemma) apply here unchanged. See audits/AUDIT_slice_strength_all_fields_tex.md.
 \subsection{Statement}
 For a homogeneous polynomial $f\in F[X_1,\dots,X_q]$ of degree $d$, $S_{d-1,1}(f)$ is the least $s$ with $f=\sum_{i\le s}\ell_ig_i$ ($\ell_i$ linear), and
 $S_{d-2,1,1}(f)$ the least $s$ with $f=\sum_{i\le s}\alpha_i\beta_ig_i$ ($\alpha_i,\beta_i$ linear); identities are formal. For index sets $a,b$ of size $d$ write
@@ -371,7 +372,9 @@ so $S_{1^d}$ (Chow rank) and the range $k+1\le d\le2k-1$ are not reached. Via HÃ
 fields if the product rank of every $3$-tensor equalled its tensor rank; only $\mathrm{tr}\le6\,\mathrm{pr}$ is clear, the symmetric analogue (Comon) is false in
 general, and equality holds on all $255$ nonzero $2\times2\times2$ tensors over $\F_2$ (F034).
 
-\paragraph{Approximation.} The hardness instances distinguish $t$ from $t+1$ with $t=\Theta(m)$. Disjoint sums do not amplify the ratio even if
+\paragraph{Approximation.} The hardness instances distinguish $t$ from $t+1$ with $t=\Theta(m)$.
+% Auditor note (second AI audit, run 182, 2026-12-12): the next sentence was added; t = Theta(m) is not what Section 2 gives.
+(Auditor note: for the $S_{2,2}$ instances of Section~\ref{sec:proof}, $t=s+k$ with $k\ge2|Z|=8s\ell$, so $t=\Theta(m^3)$ over general fields and $\Theta(m^{5/2})$ over algebraically closed fields, not $\Theta(m)$; the gap $t$ versus $t+1$ is correspondingly weaker.) Disjoint sums do not amplify the ratio even if
 strength is additive; a multiplicative construction would be needed. Small-case additivity results (R088--R091) support additivity but do not
 help here.
 

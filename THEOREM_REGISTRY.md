@@ -1336,3 +1336,5 @@ Auditor note (second AI audit, run 181, 2026-12-12), on the Lemma F rows (R164, 
 Addendum (run 181): the two false sentences are those of rounds 747, 748 already recorded as ERROR by the audit of proofs/SLICE_STRENGTH_FQ_CLAUDE.md; in row R165 the clause 'cycles through p contain only p and q' holds for cycles without forced groups only (lem:B-toggle of the paper); the conclusion of R165 is not affected.
 
 Auditor note (second AI audit, run 181, 2026-12-12), on row R083: papers/quartic_strength_hardness.tex audited as a text of its own; the equality str = t on satisfiable instances needed one more line (added in the tex); otherwise no gap found. Details: audits/AUDIT_quartic_strength_hardness_tex.md. Status not changed.
+
+Auditor note (second AI audit, run 182, 2026-12-12), on row R083: papers/quartic_strength_hardness_full.tex and the copy in papers/strength_hardness_survey.tex audited as texts of their own; the equality S_{2,2} = t on satisfiable instances needed one more line (added in both tex files); otherwise no gap found. Details: audits/AUDIT_quartic_strength_hardness_full_tex.md. Status not changed.
