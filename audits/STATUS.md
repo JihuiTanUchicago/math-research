@@ -3323,6 +3323,6 @@ that is not an auditor commit.
   canonical forms through precomputed pair tables); reuse census() and propagate() for R160 (d = 5 needs the SAT
   form: check soundness of its extra rules first).
   Next (replaces the 'Next' of the entry above): 26c-5 (SLICE_STRENGTH_FQ_CLAUDE from the heading 'Round 708:
-  reading off the matching (F070, C708)' (line 1589; 709: F071 with an explicit integer restriction to verify;
+  reading off the matching (F070, C708)' (line 1592; 709: F071 with an explicit integer restriction to verify;
   then onward), then the other files of row 26c-5 as listed above); 26c-42; 26c-43c; 26c-34; 29. Then re-audits
   in checklist order (item 5 next).
