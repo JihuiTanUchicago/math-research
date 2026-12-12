@@ -9,14 +9,16 @@ number d of a-values: if Q(Z) = d use Lemma F, if Q(Z) < d use Lemma K to delete
   assembled from R149, R154, R158, R164-R171; gaps G1-G3 closed in round 758; tightness used only through two parity
   obstructions). Independent exhaustive checks: d <= 5 (R160), d = 6 (R173, complete census). Rule RC5 checked on
   4221758 (d = 5), 3092170 (d = 6) and 827074 (d = 7) reduced solutions.
-- Lemma K partial results: R150 (for fixed B, C a zero A-column exists iff the group matrices are dependent), R151
+- Lemma K partial results: R150 (for fixed B, C a zero A-column exists iff the group matrices are dependent
+  [auditor note, run 185: or A already has a zero column; see the Auditor revision at the end of this file]), R151
   (codimension-one normal form of the hard case), R159 (Laplace deletion), Lemma K' (diagonal group matrices imply a
   deletable group). Useful reformulation (round 760, given Lemma F): codimension-one Lemma K is equivalent to
   "Q(Z) = d - 1 implies nu_ind(Z) >= d - 1".
 
 ## Remaining gap: Lemma K (C698)
 If Q(Z) = r < d, some a-group can be deleted without lowering Q. Equivalent forms: some optimal restriction has a
-zero A-column; for fixed (B, C), the group matrices M_p are dependent (R150). Correct codimension-one normal form
+zero A-column; for fixed (B, C), the group matrices M_p are dependent (R150) [auditor note, run 185: this one is
+a sufficient condition for the given (B, C), not an equivalent form of Lemma K]. Correct codimension-one normal form
 (F096): with R the r groups other than q (A_R invertible) and K = support of the circuit, M_p + N_p M_q = D_p with the D_p
 independent diagonal matrices.
 Strongest data: no failure in 12152 + 357 F2 checks (C698); the deletable group lies in the circuit {q} u K in 864 of
@@ -113,7 +115,7 @@ b_y[i], b_z[i] nonzero and c-support meeting {j, j'}, and their c-values are dis
 w_y c_y[j] b_y[i] + w_z c_z[j] b_z[i] = 0 and likewise for j', so c_y and c_z are proportional on {j, j'}; if both
 c-supports lie in {j, j'}, then c_y = mu c_z with mu nonzero. The transposed statement (b and c swapped) also holds.
 (b) Rank-one neighbour. If a non-circuit group g has exactly two cells (g, beta, y), (g, beta', z) and c_y = mu c_z, then
-M_g = (b_beta + mu b_beta') c_z^T has rank at most one; since M_g is diagonal with a nonzero entry at its SDR index k,
+M_g = (b_beta + mu b_beta') c_z^T [auditor note, run 185: (mu b_beta + b_beta') c_z^T] has rank at most one; since M_g is diagonal with a nonzero entry at its SDR index k,
 M_g = s E_kk and c_z is a multiple of e_k. So if supp(c_z) is not {k}, the pattern is infeasible.
 Dump 0 (round 774): in D_2 = b_3 c_1^T + b_0 c_2^T + N_2 b_1 c_3^T + N_2 b_3 c_0^T take row i = 2, columns {0, 1}: only
 the terms (b_3, c_1), (b_0, c_2) qualify (b_1[2] = 0, supp c_0 = {2}), and supp c_1 = supp c_2 = {0, 1}, so c_1 = mu c_2.
@@ -4078,3 +4080,13 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 - Round 1803 (topic check): the corank-1 single-repair statement fails at d = 5 (F396), so the t = 3 route must allow extra modifications; the witness form C1543 itself is still supported, and the next item should study repairs with corank + 1 rows and the structure of the counterexample.
 - Round 1804 (topic check): at t = 3 every tested evaluation matrix is repaired with at most corank + 1 modifications, the single exception to corank-many being a form whose left-kernel support has only doubled pushforwards; item 123 targets the witness form C1543 through this k-row picture and the general-t step towards the diagonal lemma.
 - Round 1805 (topic check): the extra repair needed in F396-type forms has an exact description (an off-support change moves the right kernel, R845), so C1547 at corank 1 becomes a statement about the affine family of right-kernel translates; these forms are rare, which supports C1543 at t = 3 but leaves its proof open.
+
+## Auditor revision (second AI audit, run 185, 2026-12-12): header and rounds 770 to 779
+
+Scope and details: audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md. Three bracketed auditor notes were inserted, no original text
+deleted. (1), (2) Header: R150 says that a restriction (A', B, C) with a zero column exists iff A already has a zero
+column or the group matrices are dependent; the alternative was dropped, and dependence for one (B, C) is sufficient
+for the conclusion of Lemma K, not equivalent to it (instance: support {(0,0,0), (1,1,1), (2,0,1)}, B = C = identity,
+group matrices E_11, E_22, E_12 independent, third first-leg vector zero). (3) Round 775 (b): with c_y = mu c_z the
+matrix is (mu b_beta + b_beta') c_z^T; the conclusion (rank at most one) and the application to dump 0 are unaffected.
+R175 to R178 and the explicit points of rounds 774 and 777: second AI audit: no gap found. Statuses unchanged.
