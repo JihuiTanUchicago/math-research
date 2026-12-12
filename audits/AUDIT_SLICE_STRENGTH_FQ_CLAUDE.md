@@ -938,3 +938,72 @@ K_{3,3}), corrected formula supplied, conclusion unchanged. Not PROVEN. Pointers
 CHANGELOG.md. Next slice: from line 1076 (round 645: R137). A later pass should look at: more unsatisfiable
 instances for R136 (needs a faster exact solver); E1's formula by a second reader; the SAT statements about Q on
 the one-clause gadget.
+
+
+## Audit pass 2026-12-12 (run 170): lines 1076 to 1167 (rounds 645 to 655)
+
+Audited text: proofs/SLICE_STRENGTH_FQ_CLAUDE.md as of commit 1cb39f9 (lines 1076 to 1167 unchanged since the research
+session wrote them). Two checklist rows: 26c-21q (lines 1076 to 1130, rounds 645 to 650) and 26c-21r (lines 1131 to
+1167, rounds 652 to 655). Read completely, line by line.
+
+### Scope
+
+Checked by hand: R137; the reduction and the cases (i), (ii) of the star lemma (round 647); R138 including the lemma
+Q(S + R) <= Q(S) + sr(R) (re-derived: kill each slice term by one hyperplane through an index of its vector, <r> goes
+to <r-1>); remarks of 649; the Det-type paragraph and R139 (entropy computation redone); the reformulations of 653;
+R140 (every case).
+Checked by machine: see Tests. NOT checked: the author's SAT scripts were not re-run; the F_2 statements for
+C3+C3+C3 and C5+C3 (round 645), C9 with counts (3,3,3) (round 652), the random-star statistics of 647 to 650
+(400 / 300 / 150 / 600 stars, 28/120, 21/40), the search of round 650 and the time-outs are not reproduced.
+
+### Findings
+
+Slice 26c-21q
+- R137: OK. Lower bound: an independent set of the cell graph is an induced matching because a cell in the box would
+  have all three values shared. Upper bound: Q <= sr <= covering number = |V| - nu(Gamma) (Gallai, singletons allowed
+  because of private values) = alpha(Gamma) (Konig). Note N1: the Sawin-Tao equality and tightness are not used; only
+  the trivial inequality sr <= covering number.
+- Remarks of 645: W is the triangle (checked on the cells); 2^{h(1/3)} k bound correct; sr(C_{2k+1}) = k + 1.
+- Round 647: OK. Reduction (R_W is the star with the stated vectors), induction, cases (i), (ii) verified; the maps of
+  (i) tested on 1600 random stars over F_2, F_3, F_5, F_7 (all three pairs).
+- R138: OK for the theorem. MINOR M1: 'entries in {-1, 0, 1}' is false over Z (entries -3, -3, -2, -2); annotated;
+  the registry row repeats the phrase (pointer appended). S + A = <5> over Z verified. Supports of u, u', w' are
+  pairwise disjoint (the open case of 647). Q(A) >= 3 follows by hand; Q_F2(A) >= 4 false by exact enumeration.
+- Round 649: OK (remark on the maximal jump is the lemma). Round 650: MINOR M2: 'GR >= 4 in characteristic 0' is an
+  extrapolation; annotated. AR values reproduced for p <= 11.
+
+Slice 26c-21r
+- Det-type paragraph: OK (Q <= term rank of the projection to two coordinates; W gives 2; odd cycles give >= k + 1).
+- R139: OK. Minimax for the upper support functionals in the given basis; the two coordinates with k + 1 values force
+  the unique point p_even = 1/(k+1); third entropy log(k+1) - 2/(k+1); compactness. Note N2: implicit hypotheses
+  spelled out (annotation). Numerics reproduced: 1.890, 2.982, 3.995, 4.998 for k = 1..4 (minimum on the symmetric
+  line theta = (t, t, 1 - 2t)); 4.000 for C7 (2,2,3); 5.670 for C9 (3,3,3); 3.780 for C3 + C3.
+- Round 653: OK (patterned decomposition; flattening bound; the pencils P_i).
+- R140: OK. Steps: rank M_i <= 3 iff t_1 t_2 = 0; pigeonhole; cases A, B1, B2, B3 rechecked (see the revision note in
+  the proof file for the one unstated line in B1). No field assumption is used.
+
+### Tests
+
+Command: python3 audits/scripts/audit_slice_strength_fq_r645_655.py (standard library; about 1 minute).
+Method for exact decisions: Q(T) >= r iff some triple of surjections onto F^r (one RREF matrix per row space) maps T
+to a tensor equivalent to <r>; equivalence tested through the rank-one points of the slice span.
+Output (abridged):
+  T0 controls: <3>, hidden <4> in format 4x4x4 over F_2, F_3, W (Q = 1), F052 (Q = 2): ok
+  T1 1600 random stars with a common support index: restriction is exactly <r-1>
+  T2 entries of S over Z: [1, 2, 3]; entries of A: [-3, -2, -1, 1]; cells with |entry| >= 2:
+     ((0,2,1),-2), ((0,2,3),-3), ((0,4,1),-2), ((0,4,3),-3); image of W (+) A equals <5> over Z: True;
+     A mod 2 has 25 cells; Q_F2(A) >= 4 (31^3 kernel triples): False; positive control: True
+  T3 AR_p = 2.634, 3.187, 3.608, 3.797, 3.988 for p = 2, 3, 5, 7, 11 (counts 165, 1781, 29369, 174733, 1821401)
+  T4 forced point entropies for k = 1..6: ok; minimax values as above (the grid search inside the script is coarse
+     for k = 3, 4 and prints 4.000, 5.000; the refined symmetric-line search, run separately in this pass, gives
+     3.9948 and 4.9979 with all three entropies equal to 1.998 and about 2.321);
+     C5 both colour orders: Q >= 3 False over F_2 and F_3, Q >= 2 True; C7 (3,3,1) and C7 (2,2,3): Q_F2 >= 4 False
+  T5 W (+) W: Q >= 3 False, Q >= 2 True over F_2 and F_3; rank facts of the proof of R140: ok
+
+### Verdict
+
+R137, round 647 (proved cases), R138 / F056, R139, R140: second AI audit: no gap found. M1 (false parenthesis in R138)
+and M2 (heuristic sentence in round 650) annotated. Not PROVEN. Next slice: from line 1168 (round 656; R141 at 658,
+R142 at 660, R143 at 661). A later pass should look at: Q(A) over F_3 for the R138 tensor (kernel enumeration needs
+121^3 triples: feasible in C, not done); C9 (3,3,3) over F_2 (63^3 triples, feasible in C).
+

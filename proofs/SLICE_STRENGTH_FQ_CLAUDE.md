@@ -1108,7 +1108,7 @@ Data (experiments/s22/r647_star.py, r647_disj.py): random stars: 0 failures in 4
 Search (experiments/s22/r648_cons.py): in the disjoint-support case the three one-hyperplane constructions often fail (28/120 at r = 4, 21/40 at r = 5) although Q >= r - 1 holds, and at r = 5 one instance has Q(<5> - S) < 4 over F2:
 u = e0, v = (1,0,1,1,1), u' = (0,0,1,0,1), v' = (0,1,1,0,1), w = (0,0,1,1,1), w' = (0,1,0,1,0)  (S = u(x)u'(x)w + u(x)v'(x)w' + v(x)u'(x)w').
 
-Theorem (R138). Let A = <5> - S for this S (a 5x5x5 tensor with entries in {-1, 0, 1}). Over F2, Q(A) = 3 while Q(W (+) A) = 5 = Q(W) + Q(A) + 1.
+Theorem (R138). Let A = <5> - S for this S (a 5x5x5 tensor with entries in {-1, 0, 1}). [Auditor annotation, run 170: the parenthesis is false over Z. S has entries 3 at (0,2,3), (0,4,3) and 2 at (0,2,1), (0,4,1), so A has entries -3 and -2 there (values of A over Z: -3, -2, -1, 1). The theorem is a statement over F_2, where A is the 25-cell 0/1 tensor <5> + S mod 2, and is not affected; in other characteristics 'A' must be read as the integer tensor <5> - S reduced mod p (this is what rounds 649, 650 use). See the Auditor revision of run 170.] Over F2, Q(A) = 3 while Q(W (+) A) = 5 = Q(W) + Q(A) + 1.
 Proof. W (+) A restricts to <5> over every field: map (x, y) in F^2 (+) F^5 to M x + y in each coordinate, where M sends the basis of the W-factor to (u, v), (u', v'), (w', w) respectively; there are no cross terms in a direct sum, so the image is S + A = <5> (checked over Z, r648_wa.py). Upper bound Q(W (+) A) <= Q(A) + sr(W) = 3 + 2 (lemma Q(S + R) <= Q(S) + sr(R)). Q(A) = 3 over F2: Q >= 3 true and Q >= 4 false by exhaustive SAT (r648_wa.py; one-hot encoding, r608_sat3).
 
 Consequences. (1) C647 (the star lemma) is false over F2 (F056), so the route 'Q(W (+) A) <= Q(A) + 1' to C584 is closed: subrank can grow by 2 when W is added. (2) This is an explicit, small instance of the non-additivity of subrank under direct sums (Derksen-Makam-Zuiddam proved non-additivity via generic tensors); here one summand is W, of subrank 1. (3) C584 (Q(W^{(+)k}) = k) and C642 remain open; any proof must use the specific structure of the second summand.
@@ -1123,7 +1123,7 @@ Consequences. (1) C647 (the star lemma) is false over F2 (F056), so the route 'Q
 
 ## Round 650: is R138 characteristic-free? (data)
 
-Analytic rank of the R138 tensor A (experiments/s22/r650_gr.py): AR_p = 2.63 (p=2), 3.19 (3), 3.61 (5), 3.80 (7), 3.99 (11), 4.05 (13), 4.13 (17). In characteristic 0 GR(A) is therefore at least 4 (the values exceed 4 and still grow), so GR cannot certify Q(A) <= 3 outside characteristic 2, and the F2 example may well have Q(A) = 4 over C (then W (+) A would be additive there).
+Analytic rank of the R138 tensor A (experiments/s22/r650_gr.py): AR_p = 2.63 (p=2), 3.19 (3), 3.61 (5), 3.80 (7), 3.99 (11), 4.05 (13), 4.13 (17). In characteristic 0 GR(A) is therefore at least 4 (the values exceed 4 and still grow), [Auditor annotation, run 170: heuristic, not a proof. Point counts give AR_p >= GR - O(1/log p) but AR_p can exceed GR, so values above 4 at p <= 17 do not bound GR from below. Data remark only, nothing depends on it.] so GR cannot certify Q(A) <= 3 outside characteristic 2, and the F2 example may well have Q(A) = 4 over C (then W (+) A would be additive there).
 Search for a characteristic-free example certified by GR (experiments/s22/r650_search.py): among random {-1,0,1}-stars at r = 5, the smallest values (AR_7 ~ 2.9 to 3.2, AR_11 ~ 3.1 to 3.4) all belong to stars where two of u, u', w' share a support index or one vanishes, i.e. the proved cases of the star lemma (Q >= 4), so their GR is >= 4 as well. No candidate with GR = 3.
 Open (C650): is there a characteristic-0 tensor A with Q(W (+) A) = Q(A) + 2? R138 settles only characteristic 2.
 
@@ -1132,7 +1132,7 @@ Open (C650): is there a characteristic-0 tensor A with Q(W (+) A) = Q(A) + 2? R1
 
 Det-type bounds. The R119 argument at order 3 gives Q <= m_{fg}, the largest set of cells pairwise distinct in coordinates f, g (any pair f, g). For the odd-cycle tensor C_{2k+1} every m_{fg} >= k + 1 (removing the edges of one colour leaves paths), and for W all m_{fg} = 2; so these bounds never reach alpha. (W has border subrank 1, since its orbit closure is lower-dimensional than that of <2>, so polynomial invariants could separate in principle, but not Det-type ones.)
 
-Theorem (R139). Let T be a 3-tensor (any field, nonzero coefficients) whose support is a cycle of 2k+1 cells, consecutive cells sharing one coordinate value, every cell having a private value, and the edge colours (the coordinate of the shared value) used k, k and 1 times. Then Q(T) = k = alpha. (For k = 1 this is Q(W) = 1.)
+Theorem (R139). Let T be a 3-tensor (any field, nonzero coefficients) whose support is a cycle of 2k+1 cells, consecutive cells sharing one coordinate value, every cell having a private value, and the edge colours (the coordinate of the shared value) used k, k and 1 times. [Auditor annotation, run 170: read with the standing conventions of round 642: non-consecutive cells share no coordinate value and no value lies in three cells, so for 2k+1 >= 5 the colouring is proper and the two colours used k times alternate along the path left after removing the third; the proof uses exactly this.] Then Q(T) = k = alpha. (For k = 1 this is Q(W) = 1.)
 Proof. Q(T) <= 2^{max_P min_f H(P_f)} (Strassen's upper support functionals in the given basis, minimax over theta). Number the cells x_0, ..., x_{2k} so that the edge of the colour used once joins x_{2k} and x_0, and the other edges alternate between the other two colours. In each of these two coordinates the support has exactly k + 1 values (k shared, one private), so H(P_f) <= log(k+1) with equality iff P_f is uniform. Both uniform forces the masses p_0 = p_2 = ... = p_{2k} = 1/(k+1) and p_odd = 0, and then the third marginal has one atom of mass 2/(k+1) and k - 1 atoms of mass 1/(k+1), so its entropy is log(k+1) - 2/(k+1) < log(k+1). By compactness the maximum of min_f H(P_f) is < log(k+1), hence Q(T) < k + 1. The lower bound is alpha (an independent set of cells is an induced matching).
 Numerics (experiments/s22/r652_qt.py, r652_bal.py): Q~(C_{2k+1}) with colour counts (1,k,k) is 1.890, 2.982, 3.995, 4.998, ... (k = 1, 2, 3, 4), just below k + 1. For other colourings Q~ >= k + 1 (e.g. C7 with counts (2,2,3): 4.000; C9 with (3,3,3): 5.670), yet Q = k there as well over F2 (r652_sat.py: Q >= k+1 false for C7 (2,2,3) and C9 (3,3,3)); support functionals cannot certify these. Direct sums: Q~(C3 + C3) = 3.78, so they cannot certify Q(W + W) = 2 either.
 
@@ -3040,3 +3040,32 @@ not at an attachment as free parameters; the remaining labels (third clause edge
 attachment, private values) are then linear forms that are pairwise distinct and distinct from the free ones,
 because two attachments are never at distance 2 and two cells never share two edges, so generic integer values give
 injective labels.
+
+
+## Auditor revision 2026-12-12 (run 170): lines 1076 to 1167 (rounds 645 to 655)
+
+Second AI audit (same model family as the author; not an independent human review). Details, tests and outputs:
+audits/AUDIT_SLICE_STRENGTH_FQ_CLAUDE.md, section of run 170; script audits/scripts/audit_slice_strength_fq_r645_655.py.
+
+Changes made to the text above (three annotations, no original text deleted):
+1. R138 (round 648): the parenthesis 'entries in {-1, 0, 1}' is false over Z (A has entries -3 at (0,2,3), (0,4,3) and
+   -2 at (0,2,1), (0,4,1)). No consequence for the theorem, which is over F_2. Two side remarks:
+   (a) Q(A) >= 3 over every field needs no computation: W (+) A restricts to <5> and Q(W (+) A) <= Q(A) + sr(W) = Q(A) + 2.
+   (b) Q_F2(A) <= 3 was re-established without a SAT solver: Q >= 4 would need a kernel line in each coordinate (31^3 triples)
+       whose quotient 4x4x4 tensor is equivalent to <4>; none is (equivalence test: independent slices, exactly four rank-one
+       points in the slice span, sum of rank 4). Positive controls of the same shape pass.
+2. Round 650: 'GR(A) >= 4 in characteristic 0' is an extrapolation from analytic ranks, not a proved statement (annotation).
+   The five values AR_p for p = 2, 3, 5, 7, 11 were reproduced (2.634, 3.187, 3.608, 3.797, 3.988) with A read as the
+   integer tensor reduced mod p.
+3. R139 (round 652): the implicit hypotheses (induced cycle, proper colouring) are spelled out.
+
+Remarks without change of text:
+- R137: tightness and the Sawin-Tao equality are not needed. Only Q <= sr <= slice covering number is used, and the
+  covering number is an upper bound for the slice rank of any tensor. So R137 holds for every support of value degree <= 2
+  in which every cell has a private value and whose cell graph is bipartite.
+- R140: all four cases and the pigeonhole reduction were rechecked line by line; in Case B1 the two rank-one forms M_1, M_2
+  are independent (their restrictions are E_11, E_22), which is why one is a multiple of e_0 e_0^T and the other of
+  e_2 e_2^T. Q(W (+) W) >= 3 is false over F_2 and F_3 by the exact kernel enumeration (15^3 and 40^3 triples).
+
+Verdict: R137, the proved cases of round 647, R138 (with F056), R139, R140: second AI audit: no gap found. One false
+parenthesis in the statement of R138 annotated. Not PROVEN.
