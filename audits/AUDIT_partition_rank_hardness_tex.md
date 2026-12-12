@@ -206,7 +206,7 @@ Section 9 asymptotic versions).
 
 ## Pass 4, 2026-12-12 (run 183): Sections 7 to 9 (subrank remarks, border versions R117, asymptotic versions R111, R110, example, R112, remarks R122 to R124); lines 263 to 328 of blob 2865321
 
-The notes behind these statements were audited in runs 165 to 167. Paper text read alone; every argument that is
+The notes behind these statements were audited in runs 165 to 168. Paper text read alone; every argument that is
 written in the paper was rederived. Not in scope: the statements quoted from the companion paper [Sub]
 (Q <= m(T), Q(T_H) = nu(H), the listed factors), the two paragraphs 'Restrictions that meet the slice cover
 bound' (from 'Applied to the one-clause gadget' on) and 'Order three: the exact missing inequality', which
@@ -248,7 +248,7 @@ depend on Theorem R136 of Section 11 and go with that slice.
 
 ### Test
 
-    python3 audits/scripts/audit_prk_paper_sec7to9.py     (T1: see time below; T2 to T4: under 10 s)
+    python3 audits/scripts/audit_prk_paper_sec7to9.py     (T1 under 1 s; T2 to T4 under 10 s)
     T1 n = 1 : cells 4 ; slice cover number 2 ; induced matching found of size 2
     T1 n = 2 : cells 16 ; slice cover number 6 ; induced matching found of size 6
     T1 n = 3 : cells 64 ; slice cover number 14 ; induced matching found of size 14
