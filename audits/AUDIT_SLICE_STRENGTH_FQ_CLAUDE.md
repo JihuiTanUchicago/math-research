@@ -766,3 +766,43 @@ statement). R128 at order 4: second AI audit: gap repaired (new auditor proof, n
 restores the statement withdrawn in round 942). Not PROVEN. Next slice: from line 896 (round 627: F052). A later
 pass should look at: G1 of run 168 and G2 of run 167 by a human (both are new text); the 'exactly three' 3DM
 statement at its source (Papadimitriou-Yannakakis adaptation); the convex programs of r625, r626.
+
+
+## Audit pass 2026-12-12 (run 168, second item): lines 896 to 939 (rounds 627 to 630)
+
+Audited blob: lines unchanged since the research session (HEAD c9004bc). Scope: round 627 (F052, C627), 628
+(exception and data), 629 (F053), 630 (geometric and analytic rank data), read line by line. These rounds contain
+two exact examples with proofs, one exact exception, two small exact facts, and data reports. Data (r627, r628,
+r629, r630 outputs) read, not re-run. Nothing is registered from these rounds.
+
+### Tests
+
+Command: `python3 audits/scripts/audit_slice_strength_fq_r627_630.py` (0.3 s). Output:
+
+    t1 ok: e000+e111+e222+e102 : rank-one elements of the a-slice space span a plane over F_2, F_3, F_5
+    t1 ok: e000+e111+e222+e012 : rank-one elements of the a-slice space span a plane over F_2, F_3, F_5
+    t1 ok: labels of round 627 sum to zero on the support
+    t2 ok: nu = 3, nu_ind = 2, tau = 3; restriction to <3> over F_2 with a-functionals a2, a1+a3, a0+a3: b-functionals (bitmasks) (18, 3, 4) c-functionals (1, 18, 8)
+
+### Findings
+
+- Round 627 (F052). OK over every field. Slice space {[[x,0,y],[0,y,0],[0,0,z]]}: for y != 0 the minor on rows
+  0, 1 and columns 1, 2 is -y^2, so rank-one elements have y = 0 and span a plane; a restriction of a 3x3x3 tensor
+  onto <3> uses invertible maps, and 'slice space spanned by rank-one matrices' is invariant. Q >= 2 from the
+  induced pair. Second example (extra cell 012): minor on rows 0, 1 and columns 0, 2 is x^2; same conclusion.
+- Round 628. OK. The exception re-verified: nu = 3, nu_ind = 2, and a restriction onto <3> over F_2 with the
+  stated a-functionals found independently (b-functionals b1+b4, b0+b1, b2; c-functionals c0, c1+c4, c3). Q <= 3
+  because tau = 3 (a0, c1 and one more vertex). Tightness of this support was not checked.
+- Round 629. OK. (a), (b) are identities; the counts add up to 231 and to 54 = 29 + 25. MINOR (N1): the text says
+  '231 random tight supports of rounds 627-628' while those rounds report 63 + 177 = 240 cases; the difference
+  (9) is not explained in the file (presumably the script regenerates a slightly different sample). No statement
+  depends on it.
+- Round 630. Numerical report. The inference 'a top component of dimension N - 2 with p^dim points would force
+  values <= 2' assumes a component defined over F_p with about p^dim points (Lang-Weil); as the text says, the
+  conclusion GR = tau is numerical, not proved.
+
+### Verdict
+
+Second AI audit: no gap found (F052 and the second example over every field; the round 628 exception over F_2;
+facts (a), (b) of round 629). One reading note (N1). Nothing appended to the shared files; no edit of the proof
+file. Next slice: from line 940 (round 631 onward).
