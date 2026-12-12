@@ -738,13 +738,13 @@ Order 3. For R100 graph tensors, min over free factors of m_f(T_G) equals nu(G) 
 Theorem (R120, subrank vs slice rank and Ryser's conjecture). For a k-partite k-uniform hypergraph H with private indices (order k+1, over any field):
   Q(T_H) = nu(H) (R119),  sr(T_H) = prk(T_H) = GR_{k+1}(T_H) = border sr = VC(H) = tau(H) (R114, R117).
 Hence sup_H sr(T_H)/Q(T_H) over this family equals the best constant in Ryser-type bounds tau <= c nu for k-partite hypergraphs. In particular: sr <= 2 Q on all order-4 hypergraph tensors (Aharoni's theorem, Ryser's conjecture for k = 3), and Ryser's conjecture (tau <= (k-1) nu) is equivalent to sr(T_H) <= (k-1) Q(T_H) for all such tensors of order k+1; the ratio k - 1 is attained (projective-plane hypergraphs, when they exist).
-The asymptotic value Q~ = 2^{max_P min_i H(P_i)} (R110/R111 apply: the supports are tight) lies between nu and tau.
+The asymptotic value Q~ = 2^{max_P min_i H(P_i)} (R110/R111 apply: the supports are tight) lies between nu and tau. [Auditor annotation, run 167: Strassen's tight formula (R110/R111) is a theorem for order 3 only; the author withdrew the order >= 4 use in round 942 (registry row R121). The sentence is nevertheless correct at every order by the direct argument G2 of the Auditor revision of run 167 at the end of this file (Q~ = lim nu(H^{(x)n})^{1/n} = 2^{max_P min_{f <= k} H(P_f)}), and nu <= Q~ <= tau because nu(H^{(x)n}) <= tau(H^{(x)n}) <= tau(H)^n.]
 
 ## Round 602: border subrank, powers and asymptotics of subrank on hypergraph tensors (R121)
 
 (a) Border subrank. In the proof of R119, Det((A_1 (x) ... (x) A_k (x) C) T) is a polynomial in the entries of the maps which is identically zero when m(T) < q (no admissible term). So Det vanishes on the set of all restrictions of T and on its Zariski closure, while Det(<q>) = 1. Hence border subrank <= m(T), and border Q(T_H) = nu(H): border subrank is NP-hard (order 4) with the same inapproximability factors as R119.
 (b) Powers. T_H (x) T_H' = T_{H x H'} where H x H' is the k-partite hypergraph on pairs of vertices whose edges are pairs of edges (a private index pair per edge pair). So Q(T_H^{(x)n}) = nu(H^{(x)n}) (R119), the matching number of the n-th Kronecker power. Direct sums are disjoint unions, on which nu is additive; with H (+) M_m (m disjoint edges), nu((H (+) M_m)^{(x)n}) = sum_j binom(n,j) m^{n-j} nu(H^{(x)j}) and base-m digit extraction (m > 2^n |E|^n) shows: for each fixed n, Q(T^{(x)n}) of order-4 {0,1} tensors is NP-hard (the subrank analogue of R112, with no additivity issue since nu is additive).
-(c) Asymptotics. supp T_H is tight (labelling lemma), so lim Q(T_H^{(x)n})^{1/n} = 2^{max_P min_{f <= k} H(P_f)} (Strassen's tight formula; the private part has marginal entropy H(P) >= every vertex marginal, so it never attains the minimum). Equivalently lim nu(H^{(x)n})^{1/n} = 2^{max_P min_f H(P_f)}, computable in polynomial time. (The upper bound also follows from an elementary entropy argument: the uniform distribution on a matching of H^{(x)n} has all vertex marginals uniform on |M| values; averaging the n coordinate distributions gives P with min_f H(P_f) >= log|M| / n.)
+(c) Asymptotics. supp T_H is tight (labelling lemma), so lim Q(T_H^{(x)n})^{1/n} = 2^{max_P min_{f <= k} H(P_f)} (Strassen's tight formula; the private part has marginal entropy H(P) >= every vertex marginal, so it never attains the minimum). Equivalently lim nu(H^{(x)n})^{1/n} = 2^{max_P min_f H(P_f)}, computable in polynomial time. (The upper bound also follows from an elementary entropy argument: the uniform distribution on a matching of H^{(x)n} has all vertex marginals uniform on |M| values; averaging the n coordinate distributions gives P with min_f H(P_f) >= log|M| / n.) [Auditor annotation, run 167: for k >= 3 (order >= 4) the appeal to Strassen's tight formula is not available (withdrawn by the author in round 942, registry row R121). The statement of (c) itself is true for every k: the lower bound has an elementary proof (maximal matching inside a type class), see G2 of the Auditor revision of run 167 at the end of this file. With it, (c) needs neither tightness nor Strassen.]
 So for subrank, as for slice rank and geometric rank: every fixed power is NP-hard, the limit is polynomial-time.
 
 ## Round 604: border rank, first assessment
@@ -769,7 +769,7 @@ Test on R100 graph tensors (r606_mixed.txt, ILP): B = nu in 14 of 120 graphs; th
 
 SAT/z3 over F3, F5 did not finish (500 s). Hand proof instead. Parts X = {0,1}, Y = {2,3}, Z = {4,5}; edges (0,2),(1,2),(1,3) (private p1,p3,p4 in Z), (0,4),(1,5) (private p2,p5 in Y), (2,5),(3,4),(3,5) (private p6,p7,p8 in X). The Y-space has dimension 4 (coordinates 2, 3, p2, p5), so a restriction to <4> uses an invertible map on Y, and the four Y-slices
   y2: x0 z_p1 + x1 z_p3 + x_p6 z5,  y3: x1 z_p4 + x_p7 z4 + x_p8 z5,  y_p2: x0 z4,  y_p5: x1 z5
-must be mapped by (A, C) to four diagonal 4x4 matrices spanning all diagonal matrices. The images of y_p2 and y_p5 are rank <= 1 and nonzero, hence A x0, C z4 are multiples of e_i and A x1, C z5 multiples of e_j (i != j). Diagonality of the image of y2 forces C z_p1 in <e_i>, C z_p3 in <e_j>, A x_p6 in <e_j>; of y3 forces C z_p4 in <e_j>, A x_p7 in <e_i>, A x_p8 in <e_j>. So all four images are supported on {i, j}, spanning at most 2 dimensions: contradiction. Hence Q = 3 = nu over every field, while min_f m_f = 4.
+must be mapped by (A, C) to four diagonal 4x4 matrices spanning all diagonal matrices. The images of y_p2 and y_p5 are rank <= 1 and nonzero, hence A x0, C z4 are multiples of e_i and A x1, C z5 multiples of e_j (i != j). Diagonality of the image of y2 forces C z_p1 in <e_i>, C z_p3 in <e_j>, A x_p6 in <e_j>; of y3 forces C z_p4 in <e_j>, A x_p7 in <e_i>, A x_p8 in <e_j>. So all four images are supported on {i, j}, spanning at most 2 dimensions: contradiction. Hence Q = 3 = nu over every field, while min_f m_f = 4. [Auditor annotation, run 167: the three memberships 'C z_p1 in <e_i>', 'A x_p6 in <e_j>' (and, for y3, 'A x_p7 in <e_i>') are NOT forced: the off-diagonal entry (i, j) of the image of y2 is a u_j + c w_i (A x0 = a e_i, C z5 = c e_j, u = C z_p1, w = A x_p6), which can vanish with u_j, w_i != 0. What diagonality does force is that the images of y2 and y3 vanish outside rows i and j, hence are supported on the diagonal positions {i, j}; this is all the conclusion uses. Corrected step: G1 of the Auditor revision of run 167 at the end of this file. Conclusion Q = 3 unchanged.]
 Pattern: slices at private indices are rank one (x_u z_v) and pin coordinates; a general C572 proof may follow by iterating this pinning (next target).
 
 ## Round 609: C572, tools toward a general proof (partial)
@@ -2827,3 +2827,64 @@ repeated.
 
 Verdict. R118 with corollary (a), the sandwiches and bounds of rounds 593, 596, 597, the refutation of C598 outside
 characteristic 2 (F045) and the reformulation of round 599: second AI audit: no gap found. Not PROVEN.
+
+## Auditor revision (second AI audit, run 167, 2026-12-12): lines 717 to 789 (rounds 600 to 610: R119, R120, R121, F046 to F048, the 8-edge example, the tools of round 609, R122)
+
+Provenance: recurring audit session (same family as the author; not the independent human review required for
+PROVEN). Original text kept; three annotations inserted (round 601 last sentence, round 602 (c), round 608).
+Details and tests: audits/AUDIT_SLICE_STRENGTH_FQ_CLAUDE.md, pass of run 167; script
+audits/scripts/audit_slice_strength_fq_r600_610.py.
+
+G1 (GAP in a step, repaired; round 608, conclusion unchanged). Notation of round 608: A x0 = a e_i, C z4 = a' e_i,
+A x1 = b e_j, C z5 = c e_j with a, a', b, c != 0 and i != j (this part of the original proof is correct: the images of
+y_p2 and y_p5 are nonzero diagonal matrices of rank one, and they are not proportional because the four images are
+linearly independent). Image of y2: N = a e_i u^T + b e_j v^T + c w e_j^T with u = C z_p1, v = C z_p3, w = A x_p6.
+Row r of N for r not in {i, j} is c w_r e_j^T, and N is diagonal, so w_r = 0 and row r of N is zero. Hence N is a
+diagonal matrix whose rows outside {i, j} vanish: N in span(E_ii, E_jj). (Row i gives a u + c w_i e_j in <e_i>, which
+does not give u in <e_i>: in characteristic 2, u = e_i + e_j, w = e_i, v = e_j, a = b = c = 1 gives N = E_ii + E_jj.)
+Image of y3: N' = b e_j v'^T + w' (a' e_i)^T + w'' (c e_j)^T with v' = C z_p4, w' = A x_p7, w'' = A x_p8. Row r of N'
+for r not in {i, j} is a' w'_r e_i^T + c w''_r e_j^T, which is diagonal only if it is zero. Hence N' in
+span(E_ii, E_jj). So the four images lie in a space of dimension 2, contradiction with their spanning all diagonal
+4 x 4 matrices. Q(T_G) <= 3, and Q >= nu = 3.
+
+G2 (GAP, repaired by a different proof; round 602 (c) and the last sentence of round 601, order >= 4). The proof of
+the lower bound in (c) quotes Strassen's tight formula, which is a theorem for tensors of order 3; for k >= 3 the
+tensor T_H has order k + 1 >= 4. The author withdrew the claim in round 942 (registry row R121) without annotating
+this place. The claim is true for every k >= 1; proof that uses only R119:
+Claim. Let H be a k-partite k-uniform hypergraph with at least one edge, h = max_P min_{f <= k} H(P_f) (P over
+probability distributions on E(H), P_f the marginal on part f, entropy in bits). Then nu(H^{(x)n}) <= 2^{nh} for
+every n and lim nu(H^{(x)n})^{1/n} = 2^h. Hence, by R119 / R121 (b), lim Q(T_H^{(x)n})^{1/n} = 2^h over every field.
+Upper bound: the parenthesis of (c) (correct: for the uniform distribution on a matching M of H^{(x)n}, the part-f
+projection is injective, so log|M| = H(X_f^1, ..., X_f^n) <= sum_j H(P^{(j)}_f) <= n H(P_f) for the average P of the
+n coordinate distributions, by subadditivity and concavity).
+Lower bound: let P have rational values with common denominator d and let d | n. Let T be the set of sequences in
+E(H)^n of type P, and T_f the set of sequences of vertices of part f of type P_f. The part-f projection maps T onto
+T_f, equivariantly for S_n, and S_n is transitive on T_f, so every fibre has the same size D_f = |T| / |T_f|. Let M
+be a maximal matching of H^{(x)n} inside T. Every element of T has the same part-f projection as some element of M
+for some f, so |T| <= |M| sum_f D_f <= |M| k |T| / min_f |T_f|, that is |M| >= min_f |T_f| / k. With
+|T_f| >= (n + 1)^{-|V_f|} 2^{n H(P_f)}: nu(H^{(x)n}) >= 2^{n min_f H(P_f)} / (k (n + 1)^{|V|}). The sequence
+nu(H^{(x)n}) is supermultiplicative (product of matchings), so the limit exists (Fekete) and is at least
+2^{min_f H(P_f)} for every rational P, hence at least 2^h by continuity. QED.
+Consequences: R121 (c) and the sentence 'Q~ lies between nu and tau' of round 601 hold at every order without
+tightness (nu(H^{(x)n}) <= tau(H^{(x)n}) <= tau(H)^n gives the upper inequality). The claim is new auditor text and
+has not been checked by anyone else. Small check: truncated Fano plane (4 edges on [2]^3): h = 1, nu(H) = 1,
+nu(H x H) = 4 = 2^{2h}.
+
+M1 (MINOR, round 600 Corollary 2). The sources were looked up (ECCC TR03-020, Hazan-Safra-Schwartz): the
+O(k / ln k) bound and the factors 54/53 - eps, 30/29 - eps, 23/22 - eps are stated there for k-DM with k = 4, 5, 6,
+as used. The '- eps' applies to all three factors and to the statement at order 5, 6, 7.
+
+N1 (reading note, round 606). 'bijections sigma_1 of I2 u I3' are permutations of the set I2 u I3 (similarly
+sigma_2, sigma_3); with this reading P(<q>) = 1 and the expansion are correct.
+
+Checked without finding: R119 (expansion of Det, both corollaries; Q >= nu by the coordinate projection onto the
+matching); R120 (Aharoni for k = 3, truncated projective planes for the ratio k - 1); R121 (a) (identical vanishing
+of the composed polynomial also covers the F[[eps]] definition of border subrank) and (b) (product structure,
+M_m (x) H = m disjoint copies, digit extraction with m > 2^n |E|^n); rounds 604, 605 (assessments; the facts used
+are correct); F048 (identity and expansion); round 609 (2) and (3) (hyperplane restriction of <q> contains <q-1>;
+Gallai-Edmonds count nu(G) = |A| + nu(G - A); ear count); R122.
+
+Verdict. R119 with Corollaries 1 and 2 (conditional on the quoted hardness theorems), R120, R121 (a), (b), F048,
+the lemma of round 609, R122: second AI audit: no gap found. Round 608 (Q = 3 for the 8-edge example over every
+field): second AI audit: gap repaired (G1). R121 (c) at order >= 4: second AI audit: gap repaired (G2, new proof).
+Not PROVEN.

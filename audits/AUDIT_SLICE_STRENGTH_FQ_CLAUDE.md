@@ -621,3 +621,69 @@ shared files. Next slice: from line 717 (round 600: R119, subrank of hypergraph 
 NP-hardness of subrank). A later pass should look at: C594 on 2 x 2 x 3 and 2 x 3 x 3 over F_2 by the same
 exhaustive method (needs C); R118 at k = 2 with nu = 2.
 
+## Audit pass 2026-12-12 (run 167): lines 717 to 789 (rounds 600 to 610)
+
+Audited blob: proofs/SLICE_STRENGTH_FQ_CLAUDE.md at commit 2836f5c (lines 717 to 789 unchanged since the research
+session wrote them). Scope: read completely, every step rederived by hand: R119 and its two corollaries, round 601
+(R120), round 602 (R121 (a), (b), (c)), rounds 604, 605 (assessments F046, F047), round 606 (F048), round 608 (hand
+proof for the 8-edge example), round 609 (tools (1) to (3)), round 610 (R122). Not audited: the data files
+r600_bound.txt, r601_mf.txt, r601_ex.txt, r606_mixed.txt, r610_tight.txt and the SAT runs (not re-run); the quoted
+theorems (Karp, Kann, Hazan-Safra-Schwartz, Aharoni, Gallai-Edmonds, Derksen-Makam-Zuiddam) are taken as stated;
+the Hazan-Safra-Schwartz abstract was looked up (one web lookup).
+
+### Findings
+
+- R119 (Q(T) <= m(T)). OK. Det(<q>) = 1 (only sigma_f = id). Expansion: the sum over sigma_f of
+  sgn(sigma_f) prod_i A_f[sigma_f(i), a^i_f] is the determinant of the q x q matrix with columns a^1_f, ..., a^q_f of
+  A_f; zero unless the a^i_f are pairwise distinct. The q support elements are distinct (distinct first coordinate).
+  No use of the characteristic. The bound depends on the basis in which the support is taken; it holds in each.
+- Corollary 1 (Q(T_H) = nu(H)). OK. m(T_H) = nu (support elements = edges); Q >= nu by projecting the vertex
+  coordinates onto the matched vertices and the private coordinates onto the matched edges.
+- Corollary 2. OK, conditional on the sources. M1: ECCC TR03-020 states O(k / ln k) for k-DM and 54/53 - eps,
+  30/29 - eps, 23/22 - eps for 4-DM, 5-DM, 6-DM. The tensors have polynomial size (private side |E|).
+- R120. OK. Ratio k - 1: truncated projective plane of order k - 1 (nu = 1, tau = k - 1).
+  Last sentence (Q~ between nu and tau through R110/R111): order >= 4 reference not available; true by G2. Annotated.
+- R121 (a). OK. The composed polynomial is identically zero as a polynomial in the map entries, so the argument
+  covers both the Zariski closure and the F((eps)) definition of border subrank.
+- R121 (b). OK. M_m (x) H is m disjoint copies of H; (H + M_m)^{(x)n} is the disjoint union over subsets; the
+  coefficient binom(n, j) nu(H^{(x)j}) is < m when m > 2^n |E|^n; the digit of m^{n-1} is n nu(H).
+- R121 (c). GAP at order >= 4 (G2): Strassen's tight formula is an order-3 theorem. Withdrawn by the author in
+  round 942 (registry), place not annotated. Repaired by a direct proof (maximal matching in a type class), written
+  in the Auditor revision: lim nu(H^{(x)n})^{1/n} = 2^{max_P min_f H(P_f)} for every k. Second AI audit: gap repaired.
+- Rounds 604, 605. No claim beyond assessments; the facts used are correct (0/1 matrix of rank one is a rectangle;
+  private flattening has rank |E|).
+- F048. OK with the reading N1 (sigma_1 is a permutation of the set I2 u I3, and so on).
+- Round 608. GAP in a step (G1): the memberships C z_p1 in <e_i>, A x_p6 in <e_j>, A x_p7 in <e_i> are not forced
+  (cancellation in the off-diagonal entry (i, j); explicit instance in characteristic 2 in the script). The weaker
+  fact that the images of y2, y3 vanish outside rows i, j is forced and suffices. Second AI audit: gap repaired;
+  Q = 3 over every field unchanged.
+- Round 609. (2) OK: each slice of R is killed by a rank q - 1 map on one factor of the target, and a hyperplane
+  restriction of <q> restricts to <q - 1> (shear on a coordinate where the normal is nonzero, delete it in the other
+  factors); images of slices stay slices. (3) OK: edges touching U have slice rank <= |U|;
+  nu(G) = |A| + nu(G - A) for the Gallai-Edmonds set A; the rest is stated as unproved.
+- R122. OK. L avoids each of the finitely many hyperplanes iff it is contained in none (Q infinite).
+
+### Tests
+
+    python3 audits/scripts/audit_slice_strength_fq_r600_610.py      (40 s)
+      T2 2x2x2 over F_2: tensors with Q >= 2: 108  violations of R119: 0  of F048: 0
+      T3 round 608 example: nu = 3  m_f (free = X, Y, Z) = [4, 4, 4]
+         image of y2 with C z_p1 = e_i + e_j, A x_p6 = e_i: [[1,0,0,0],[0,1,0,0],[0,0,0,0],[0,0,0,0]]  diagonal: True
+      T4 truncated Fano: nu(H) = 1  nu(H x H) = 4
+         padding formula nu((H + M_m)^2) = m^2 + 2 m nu(H) + nu(H^2): 80 instances, failures: 0 ;
+         nu(H^2) > nu(H)^2 in 8
+      T5 R122 on all 255 supports in [2]^3: tight: 32  mismatches with brute force (labels in [-3,3]): 0
+      T1 2x2x2x2 over F_2: tensors with Q >= 2: 648  violations of R119: 0  tensors with all m_f >= 2 but Q = 1: 60055
+  Scope of T1, T2: with all sides 2 and q = 2 the maps are invertible, so the tensors with Q >= 2 are the orbit of
+  <2> (648 = 6^4 / 2, 108 = 6^3 / 2): a weak test of R119 (it checks the expansion on one orbit, in every basis).
+  Not tested: R119 with q >= 3 or non-square maps; Q <= 3 for the 8-edge example by machine (hand proof only);
+  the new claim G2 beyond one example (n = 2).
+
+### Verdict
+
+R119, Corollaries 1 and 2, R120, R121 (a), (b), F048, round 609 (2), (3), R122: second AI audit: no gap found.
+Round 608: second AI audit: gap repaired (G1). R121 (c) at order >= 4: second AI audit: gap repaired (G2, a new
+proof that no one else has checked). Three annotations and an Auditor revision in the proof file; pointers
+appended to AUDIT.md, CHANGELOG.md, THEOREM_REGISTRY.md. Next slice: from line 790 (round 611: R123). A later pass
+should look at: G2 by a second reader; whether the paper (papers/partition_rank_hardness.tex) can restore the
+order >= 4 asymptotic statements with G2; R119 at q = 3 on 3x3x3x3 samples (needs C).
