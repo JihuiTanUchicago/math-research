@@ -788,7 +788,7 @@ Remarks. Freeness of a support (any two elements differ in at least two coordina
 
 ## Round 611: tightness of a tensor is in randomized polynomial time (R123)
 
-Theorem (R123). Over a field of characteristic 0 (input over Q), deciding whether a 3-tensor T is tight (some bases make its support tight) is in RP (one-sided randomized polynomial time): compute the annihilator Lie algebra g_T = {(X, Y, Z) : (X (x) 1 (x) 1 + 1 (x) Y (x) 1 + 1 (x) 1 (x) Z) T = 0} by linear algebra; T is tight iff a random element of g_T has three characteristic polynomials with nonzero discriminant.
+Theorem (R123). Over a field of characteristic 0 (input over Q), deciding whether a 3-tensor T is tight (some bases make its support tight) is in RP (one-sided randomized polynomial time): compute the annihilator Lie algebra g_T = {(X, Y, Z) : (X (x) 1 (x) 1 + 1 (x) Y (x) 1 + 1 (x) 1 (x) Z) T = 0} by linear algebra; T is tight iff a random element of g_T has three characteristic polynomials with nonzero discriminant. [Auditor annotation, run 167: 'tight' here must be read over the algebraic closure (bases with complex entries); the author fixed the registry wording in round 619, this place was not annotated. Over Q itself the test is not a decision procedure: the multiplication tensor of Q(i) over Q has g_T = {(mult by alpha, mult by beta, minus the dual action of alpha + beta)}, a generic element has distinct eigenvalues alpha, conj(alpha), so the test accepts (the tensor is <2> over C), but an element of g_T diagonalizable over Q has alpha in Q, a scalar, so the tensor is not tight over Q. See M1, N1 of the second Auditor revision of run 167 at the end of this file.]
 Proof. Conner-Gesmundo-Landsberg-Ventura (arXiv:1811.05511, Section 2.1, citing Strassen) characterize tightness by the existence of a regular semisimple element of g_T (diagonalizable with distinct eigenvalues in each factor). An element whose three components have distinct eigenvalues is automatically semisimple and regular, and the set of such elements is the complement in g_T of the hypersurface disc(X) disc(Y) disc(Z) = 0; it is nonempty iff the polynomial is not identically zero on g_T, which the Schwartz-Zippel lemma tests with a random point (values from a polynomial-size range). Integer weights: a regular semisimple element lies in the Lie algebra of a maximal torus of the stabilizer, where rational (cocharacter) points are dense and regularity is open, so an element with rational, hence after scaling integer, distinct eigenvalues exists; its eigenbases give the tight support.
 Checks (r611_tighttest.txt): W, W in a random basis, <3>, <3> in a random basis, <2,2,2>, a tight support with generic coefficients: tight; a generic 3x3x3 tensor: not tight.
 Remarks. Obliqueness and freeness of a tensor have no known geometric characterization (CGLV Problem 1.2); their complexity stays open (C610 narrowed).
@@ -811,7 +811,7 @@ Contrast: tight (sum labels) is polynomial, antichain (orders) is NP-complete at
 ## Round 614: consequences of R124; tensor-level obliqueness (assessment)
 
 Remark (certificates). The Sawin-Tao lemma certifies sr(T) = sc(supp T) through an antichain ordering of the support. By R124, finding such an ordering is NP-hard in general, whereas a tightness certificate (sum labels) is found in polynomial time (R122) and also yields an antichain. So for the supports used in this archive the certificate is always produced through the labelling lemma (tightness), never by searching orders.
-Tensor level. For T_Phi with generic coefficients on an R124 support: if the formula is NAE-satisfiable, T_Phi is oblique (the given basis with the constructed orders). The converse would need that every basis making some support an antichain is monomial-equivalent to the given one; no argument yet (C614). Side fact: R124 supports of satisfiable formulas need not be tight: with d_G the label difference inside a pair group, copies force |d| equal along a variable and a clause forces +-w_i +- w_j +- w_k = 0, which fails e.g. for equal weights; so these are oblique-but-not-tight supports, matching the strict inclusion tight < oblique.
+Tensor level. For T_Phi with generic coefficients on an R124 support: if the formula is NAE-satisfiable, T_Phi is oblique (the given basis with the constructed orders). The converse would need that every basis making some support an antichain is monomial-equivalent to the given one; no argument yet (C614). Side fact: R124 supports of satisfiable formulas need not be tight: with d_G the label difference inside a pair group, copies force |d| equal along a variable and a clause forces +-w_i +- w_j +- w_k = 0, which fails e.g. for equal weights; so these are oblique-but-not-tight supports, matching the strict inclusion tight < oblique. [Auditor annotation, run 167: explicit instance for the side fact: the formula (x, y, z), (x, y, not z) is NAE-satisfiable (x true, y false), and a tight labelling would give d_x + d_y + d_z = 0 and d_x + d_y - d_z = 0 after transporting the differences along the copy gadgets (aligned copy: d_A + d_B = 0, crossed copy: d_A - d_B = 0), hence d_z = 0, not injective. So that support is antichain-orderable and not tight.]
 Paper: R124 remark added.
 
 ## Round 615: symmetry of R124 tensors
@@ -2887,4 +2887,39 @@ Gallai-Edmonds count nu(G) = |A| + nu(G - A); ear count); R122.
 Verdict. R119 with Corollaries 1 and 2 (conditional on the quoted hardness theorems), R120, R121 (a), (b), F048,
 the lemma of round 609, R122: second AI audit: no gap found. Round 608 (Q = 3 for the 8-edge example over every
 field): second AI audit: gap repaired (G1). R121 (c) at order >= 4: second AI audit: gap repaired (G2, new proof).
+Not PROVEN.
+
+## Auditor revision (second AI audit, run 167, 2026-12-12, second item): lines 790 to 826 (rounds 611 to 617: R123, definitions, R124, rounds 614, 615, R125)
+
+Provenance: recurring audit session (same family as the author; not the independent human review required for
+PROVEN). Original text kept; two annotations inserted (R123 statement, round 614). Details:
+audits/AUDIT_SLICE_STRENGTH_FQ_CLAUDE.md, second pass of run 167. No new script (hand audit).
+
+M1 (MINOR, R123). The statement decides tightness over the algebraic closure, not over Q (annotation; registry
+already says 'over C' since round 619). Example: the multiplication tensor of Q(i) over Q.
+
+N1 (simplification, R123, no claim changed). The step 'integer weights exist' does not need the density of
+cocharacters: if (X, Y, Z) in g_T has distinct eigenvalues in each factor, then in eigenbases the support Phi of T
+satisfies u_1(a) + u_2(b) + u_3(c) = 0 on Phi for the complex eigenvalue labels u, which are injective on each part.
+The solution space L of this system is defined over Q, and L (x) C lies in none of the hyperplanes
+u_f(a) = u_f(a'); so neither does L, and R122 gives injective integer labels. Conversely integer labels give a
+diagonal element of g_T with distinct eigenvalues. So 'tight over C iff g_T contains an element with three
+squarefree characteristic polynomials' is elementary in characteristic 0, and the quoted characterization is only
+needed as a cross-check. One-sidedness: a non-tight tensor is never accepted; for a tight one the product of the
+three discriminants is a nonzero polynomial of degree at most n_1^2 + n_2^2 + n_3^2 on g_T (Schwartz-Zippel).
+
+N2 (R124, reading notes). (i) Membership in NP: the three orders. (ii) Injectivity of the positions per part: the
+free parameters are two positions per clause triple and one per intermediate group; every other position is an
+affine form in them (K minus two positions), distinct groups of one part have distinct forms, so generic (for
+instance fast-growing) values are injective. (iii) Two different triples share at most one group because clause
+groups are fresh and each copy gadget has a fresh singleton; a pair of groups is linked by at most one gadget.
+
+Checked without finding: R123 (linear algebra for g_T; automatic semisimplicity; RP); the definitions of round 612;
+R124 (the three atomic facts: no common coordinate: incomparable iff orientations not all equal; one common
+coordinate: iff the other two orientations are opposite; two common coordinates: always comparable; soundness;
+completeness with position sums; k = 2); round 614 (certificates; the side fact, with the explicit instance of the
+annotation); R125 (constants as quoted from Chlebik-Chlebikova, not looked up; split bound from the round 609 lemma
+and R118 at k = 2). Round 615 and the data sentences are reports: read, not re-run.
+
+Verdict. R123 (read over the algebraic closure), R124, R125 and the split bound: second AI audit: no gap found.
 Not PROVEN.

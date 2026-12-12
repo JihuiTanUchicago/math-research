@@ -687,3 +687,32 @@ proof that no one else has checked). Three annotations and an Auditor revision i
 appended to AUDIT.md, CHANGELOG.md, THEOREM_REGISTRY.md. Next slice: from line 790 (round 611: R123). A later pass
 should look at: G2 by a second reader; whether the paper (papers/partition_rank_hardness.tex) can restore the
 order >= 4 asymptotic statements with G2; R119 at q = 3 on 3x3x3x3 samples (needs C).
+
+## Audit pass 2026-12-12 (run 167, second item): lines 790 to 826 (rounds 611 to 617)
+
+Audited blob: proofs/SLICE_STRENGTH_FQ_CLAUDE.md at commit 0357ded (these lines unchanged since the research session).
+Scope: read completely and rederived by hand: R123, round 612 (definitions, assessment), R124 (reduction, soundness,
+completeness), round 614, R125 and the split bound. Not audited: r611_tighttest.txt, r613_oblique.txt, r615_ann.txt,
+r617_split.txt (not re-run); CGLV Section 2.1 and Chlebik-Chlebikova not looked up (taken as stated). No script
+this pass: every check was by hand, nothing was tested by machine.
+
+### Findings
+
+- R123. MINOR (M1): the field of the bases. As written ('input over Q', 'some bases') the statement reads as
+  tightness over Q, for which the test is wrong (Q(i) multiplication tensor: accepted, not tight over Q). Over the
+  algebraic closure the statement is correct; registry already reworded in round 619. Annotated. N1: integer
+  weights follow from R122 applied to the eigenvalue labels, without cocharacters.
+- Round 612. Definitions only. The unfinished sentence about k = 2 is settled in R124 (partial matching).
+- R124. OK. Atomic facts verified; triples share at most one group; position sums K make cross pairs incomparable
+  (no common group: three nonzero differences with sum 0; one common group: two nonzero opposite differences).
+  Injectivity per part holds for generic positions (N2).
+- Round 614. OK; explicit instance for 'oblique but not tight' added: (x, y, z), (x, y, not z).
+- R125. OK conditional on the quoted constants. Split bound: T_G = T_A + T_(E minus A), Q(T_A) = nu(A) (R118, k = 2),
+  sr of the rest <= tau, and Q(S + R) <= Q(S) + sr(R).
+
+### Verdict
+
+Second AI audit: no gap found (R123 over the algebraic closure, R124, R125, split bound). One MINOR and notes in
+the proof file; nothing appended to the shared files. Next slice: from line 827 (round 618: F049). A later pass
+should look at: R124 by machine on a few formulas (antichain orderability by SAT or brute force on tiny instances);
+the Chlebik-Chlebikova constants at the source.
