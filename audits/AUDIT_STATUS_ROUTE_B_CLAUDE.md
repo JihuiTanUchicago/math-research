@@ -414,3 +414,84 @@ audited in its own file. Statuses unchanged; W_k, mixed Lemma F and the read-off
 
 Next slice: from round 856 (search for 'Round 856 '): parameterized subrank (rounds 856 to 859), then the subrank
 paper (860 onward; papers/subrank_complexity.tex has its own rows), R211 in round 872.
+
+## Audit pass 6 (run 188, 2026-12-12): rounds 856 to 892 (lines 1118 to 1398)
+
+Audited file state: blob 64a7a8e569 (last commit touching the file: a05fef9, an auditor commit; no research commit
+since pass 5). Scope: the log text of rounds 856 to 892 read completely. Following lesson 121, proofs that sit in
+files with their own audits were not re-read; the slot went to the statements of the log that no earlier audit
+had tested: the computational claims of rounds 868, 869 (Q(<2,2,2>) = 2 over F_2, F_3), of round 872 (largest
+induced matching of supp <3,3,3>) and R213 of round 873 (nu_ind of supp <n,n,n>, n = 4, 5, obtained by SAT and
+listed as 'NOT checked' in row 26c-5f).
+
+### Findings by round
+
+- Rounds 856 to 859 (queue item 10). R210, the bounded-value-degree argument of round 858 and F113 are in
+  SUBRANK_PARAMETERIZED_CLAUDE.md (run 34: no gap found; clean version of round 858 (c) appended there). The
+  literature statements (Yang 2024, Chen-Ye 2025, AVZ) are not verified, as before. OK.
+- Rounds 860 to 867 (queue items 11, 12). Reports on writing papers/subrank_complexity.tex; no proof text in the
+  log. The paper has its own rows (26c-5e to 26c-5h, 30a onward). OK.
+- Rounds 868, 869. Claim: no restriction of <2,2,2> to <3> over F_2 (38700 pairs) and over F_3 (79 orbit
+  representatives), both through the uniform form R186. Tested here WITHOUT R186, by a different criterion derived
+  from the definition: with the rows of the first two maps written as 2 x 2 matrices A_1..A_3, B_1..B_3, the
+  restricted tensor is tr(A_i B_j C_k), and a third map giving <3> exists iff for each k the product A_k B_k is not
+  in the span of the other eight products A_i B_j. Exhaustive over all unordered triples of projective A's and all
+  triples of projective B's: no witness over F_2, F_3, F_5. With A_1 restricted to the two orbit representatives
+  E_11, I of X -> g X h^{-1} (the reduction agrees with the full enumeration for p = 2, 3, 5): no witness over F_7.
+  Positive control (same code, product replaced by the coordinatewise product of F^4, that is <4>): witnesses found.
+  So Q(<2,2,2>) = 2 over F_2, F_3, F_5, F_7, consistent with rounds 868, 869 and with thm:mm of the paper. OK.
+  (p = 7 without the orbit reduction and p = 11 with it did not finish in 400 s; not claimed.)
+- Round 872. (a), (b): citations and a consistency check; not reproduced. (c): largest induced matching of
+  supp <3,3,3> is 6: confirmed by two independent exhaustive programs (2800 induced matchings in all, 36 of size
+  6, none of size 7). R211 / R212 themselves: row 26c-5f (run 179: no gap found). OK.
+- Round 873 (scheduled part), R213. nu_ind(supp <4,4,4>) = 9: CONFIRMED by exact backtracking without a SAT
+  solver (all induced matchings containing cell (0,0,0): 226999 search nodes, 648 of size 9, none of size 10;
+  the restriction to matchings containing (0,0,0) is justified by the transitive action of S_n^3 on cells, and
+  the same program reproduces 2 and 6 for n = 2, 3 in both modes, with counts consistent: 8 * 27 / 6 = 36).
+  nu_ind(supp <5,5,5>) >= 12: confirmed (a matching of size 12 found). nu_ind(supp <5,5,5>) <= 12: NOT
+  reproduced (the exhaustive search for n = 5 did not finish in 280 s); it rests on the author's CaDiCaL run.
+  Reformulation recorded for a later pass: S is an induced matching of supp <n,n,n> iff the tripartite graph on
+  n + n + n vertices formed by the triangles of S has every edge in exactly one triangle, so nu_ind(supp <n,n,n>)
+  is the tripartite Ruzsa-Szemeredi (induced matching / (6,3)) extremal number; values or bounds for n = 5 may be
+  in that literature (not searched; no network use by the auditor).
+- Rounds 873 to 881 (queue item 13, G873). Reports on the repair of the assembly of Lemma F (Lemmas B-cons,
+  B-killer, B-killsib). The current proof is Appendix B of papers/subrank_complexity.tex (runs 41 to 44: no gap
+  found; unchanged since, see row 26c-5e); LEMMA_F_COMPLETE_CLAUDE.md as a standalone proof is OPEN GAP (run 181).
+  The pattern tests of rounds 876 to 881 (SAT) were not reproduced. No proof text in the log. OK.
+- Rounds 881 to 889 (queue item 14). R215 and the criterion of round 884 are in MMN_N4_CLAUDE.md (run 26c-5a: no
+  gap found). The numerical statement of round 882 (20 of 20 nonzero) and the searches of rounds 885 to 888
+  (annealing, SAT; F114, F115 are records of failures) were not reproduced. OK.
+- Rounds 890 to 892 (queue item 15). Citation and notation work on the paper; no proof text. Not checked against
+  the sources.
+
+### Tests run
+
+    gcc -O2 -o /tmp/q222 audits/scripts/audit_routeB_r856_872_q222.c
+    /tmp/q222 2 full   -> p=2 A-triples=455 full checks=2655 witnesses=0
+    /tmp/q222 2 sym    -> p=2 A-triples=210 full checks=864 witnesses=0
+    /tmp/q222 2 ctl    -> witnesses=394 (first: A = e_4, e_3, e_2, B the same)
+    /tmp/q222 3 full   -> p=3 A-triples=9880 full checks=64416 witnesses=0        (0.13 s)
+    /tmp/q222 3 sym    -> p=3 A-triples=1560 full checks=9680 witnesses=0
+    /tmp/q222 3 ctl    -> witnesses=5772
+    /tmp/q222 5 full   -> p=5 A-triples=620620 full checks=5149800 witnesses=0    (25 s)
+    /tmp/q222 5 sym    -> p=5 A-triples=24180 full checks=237492 witnesses=0      (1 s)
+    /tmp/q222 7 sym    -> p=7 A-triples=159600 full checks=2095424 witnesses=0    (17 s)
+    python3 audits/scripts/audit_routeB_r872_im333.py
+      n = 2 max induced matching = 2 counts by size = {1: 8, 2: 16}
+      n = 3 max induced matching = 6 counts by size = {1: 27, 2: 270, 3: 1062, 4: 1188, 5: 216, 6: 36}
+    gcc -O2 -o /tmp/im audits/scripts/audit_r213_im_nnn.c
+    /tmp/im 3 all      -> max=6, counts 0:1 1:27 2:270 3:1062 4:1188 5:216 6:36
+    /tmp/im 3 fix      -> max=6, counts 1:1 2:20 3:118 4:176 5:40 6:8
+    /tmp/im 4 fix      -> nodes=226999 max=9, counts 1:1 2:54 3:1134 4:11178 5:50760 6:94176 7:58464 8:10584 9:648
+                          example (0,0,0) (0,1,1) (0,2,2) (1,0,3) (1,3,1) (2,1,3) (2,3,2) (3,2,3) (3,3,0)   (0.05 s)
+    /tmp/im 5 fix 12   -> max=12, example (0,0,0) (0,1,1) (0,2,2) (0,3,3) (1,0,4) (1,4,1) (2,1,4) (2,4,0)
+                          (3,2,4) (3,4,3) (4,3,4) (4,4,2)
+    /tmp/im 5 fix      -> did not finish in 280 s (upper bound 12 for n = 5 not reproduced)
+
+### Verdict of pass 6
+
+second AI audit: no gap found. Q(<2,2,2>) = 2 confirmed independently of R186 over F_2, F_3, F_5, F_7; R213
+confirmed exactly for n <= 4, only the lower bound for n = 5. No text of the log changed; no entry in the shared
+files. Statuses unchanged.
+
+Next slice: from '## Round 893' (line 1399): rounds on the full referee report of the subrank paper, items 16 to 18.
