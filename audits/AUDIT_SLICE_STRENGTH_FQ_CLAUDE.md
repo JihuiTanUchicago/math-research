@@ -1007,3 +1007,108 @@ and M2 (heuristic sentence in round 650) annotated. Not PROVEN. Next slice: from
 R142 at 660, R143 at 661). A later pass should look at: Q(A) over F_3 for the R138 tensor (kernel enumeration needs
 121^3 triples: feasible in C, not done); C9 (3,3,3) over F_2 (63^3 triples, feasible in C).
 
+
+
+## Audit pass 2026-12-12 (run 171): lines 1168 to 1265 (rounds 656 to 665)
+
+Audited text: proofs/SLICE_STRENGTH_FQ_CLAUDE.md as of commit 7c66038 (lines 1168 to 1265 unchanged since the research
+session wrote them; the last commits to the file are auditor annotations elsewhere). Two checklist rows: 26c-21s
+(lines 1168 to 1207, rounds 656 to 660) and 26c-21t (lines 1208 to 1265, rounds 661 to 665). Read completely, line by
+line.
+
+### Scope
+
+Checked by hand: facts (i), (ii) of round 656; R141 (a) (degree count, reduction modulo x^q - x, monomial bound) and
+(b) (hyperdeterminant as discriminant of det(x A_0 + y A_1)); remarks of 658; R142 (three cases); R143 (both bounds);
+round 662 including the slice-space argument of the addendum; R144 (both directions); round 664 (both subdivision
+patterns rederived); R145 (closure under deletion, (a), (b), both directions).
+Checked by machine: see Tests. NOT checked: the author's programs (r656_w3.py, r657_iso.py, r661_check.py,
+r663_claw.py, r664_pc.py, r665_lstar.py) were not read or re-run; Q(W^(+)3) = 3 over F_2 by SAT (round 656) is not
+reproduced by computation (it follows from R142); the literature statements of round 659 and of round 660 (Chen-Ye,
+Derksen-Makam-Zuiddam, gap results) were not opened; the claim mu = sum 2k_x on the R136 gadgets (round 662) was not
+recomputed; the statistics '35 centres', '120 cubic graphs', '24 supports, 61 centres', 'L* failed 4 times' are not
+reproduced; that the R136 instances lie in Z* (round 665) was taken from the construction audited in run 169, not
+re-derived.
+
+### Findings
+
+R141 (a): OK. Q(T) >= r iff the indicator is not the zero function; each factor has degree 3(q-1); the reduced
+polynomial has degree <= D and at most (m+1)^D monomials, m = r(n1+n2+n3). T1 runs the algorithm for q = 2, r = 2.
+R141 (b): OK. Over an algebraically closed field the orbit of <2> in format 2x2x2 is {Det != 0} (pencil with two
+distinct roots). Remark U1: char != 2 is not needed (Det = b^2 in characteristic 2). Remarks for F_q (q odd) and Q(i): OK
+(T2).
+Round 656 (i), (ii): OK. Round 657 (F058): OK, reproduced (T8: 39 of 300 random instances with Q >= 3).
+R142: OK. Each of the three terms of a star contains two of u, u', w'; killing two of them with hyperplanes through
+index 1 and projecting plainly on the third factor kills the star, sends <r> to <r-1> (the index-1 term dies on the
+plain factor; e_l, l >= 2, are fixed by all three maps) and stars to stars. T3.
+R143: MINOR M1 in the statement: 'equivalently, cell graph of maximum degree <= 2' is false, and the theorem fails under
+that reading: Z = {(0,0,1), (0,1,1), (1,0,0), (1,1,0)}, 4-cycle, alpha = 2, Q = 1. Found by the class D search of
+T4 and by a separate search in format 3x3x3 (also a 5-cell example with Q = 2, alpha = 3). With the first hypothesis
+the proof is complete; annotated. Registry row R143 is correct as it stands.
+Round 662: OK (main text is a discussion; the addendum is a complete proof of Q(claw) <= 2 over every field: the two
+rank-one generators force b ~ e_i, c ~ e_j with i != j, and p p'^T + lambda E_ij diagonal with nonzero (k,k) entry has
+the nonzero 2x2 minor on rows i, k and columns j, k). T7.
+R144: OK. One implicit line supplied (y is not a centre, so it is not in the box of I).
+Round 664: MINOR M2: for m_e = 2 the formula P(K) = max_S |S| - #trees is false over all S (S = V gives n); it needs S
+independent in K or the term - e(S). Corrected formula proved in the Auditor revision (one detail: a path from S to an
+outside vertex may also be left empty, at the same cost as an empty path inside the tree component, so the count does
+not change). MINOR M3: for m_e in {1, 3} the description is wrong; nu_ind = n + #{e : m_e = 3} always. T6 confirms
+both on K4, K_{3,3}, the prism, and on a real support for K4. The conclusion F060 stands. MINOR M4: 'every centre has
+three non-centre neighbours' needs that two cells share at most one value.
+R145: OK. Closure of Z* under deletion: every component of Gamma - y is a component of Gamma or contains a neighbour of
+y, which is a non-centre after the deletion.
+
+### Tests
+
+Command: python3 audits/scripts/audit_slice_strength_fq_r656_665.py (about 20 s). Output:
+
+```
+T1 R141 (a): reduced indicator polynomial versus exact decision, q = 2, r = 2
+  [0s] all 256 tensors of format 2x2x2: disagreements 0, Q >= 2 for 108
+  [0s] 12 random tensors of format 3x2x3: disagreements 0, Q >= 2 for 11
+T2 R141 remark: 2x2x2 over F_p (p odd) is equivalent to <2> iff Det is a nonzero square
+  [0s] p = 3: 6561 tensors, 3456 equivalent to <2>, disagreements 0
+  [1s] p = 5: 20000 tensors, 11035 equivalent to <2>, disagreements 0
+  [1s] p = 7: 20000 tensors, 10860 equivalent to <2>, disagreements 0
+T3 R142: stars
+  [1s] p = 2: stars in F^2 equal to <2>: 0 (of 4096)
+  [2s] p = 3: stars in F^2 equal to <2>: 0 (of 531441)
+  [2s] p = 2: Q(W+W) >= 2: True, >= 3: False
+  [7s] p = 3: Q(W+W) >= 2: True, >= 3: False
+  [7s] substitution step verified on 1021 random stars with nonzero (1,1,1) entry (F2, F3, F5, F7; r = 3, 4)
+T5 R144 / R145: combinatorial facts about nu_ind (value degree <= 2)
+  [12s] 4000 random supports with centres (5900 centres, 3716 centre-centre neighbour pairs): all facts hold
+T6 round 664: subdivided cubic graphs
+  [12s] K4, m = 2: exact nu_ind = 7; |E| + P with all S (text, literal) = 10; S independent in K = 7; with - e(S) = 7
+  [12s] K33, m = 2: exact nu_ind = 10; |E| + P with all S (text, literal) = 15; S independent in K = 10; with - e(S) = 10
+  [12s] prism, m = 2: exact nu_ind = 10; |E| + P with all S (text, literal) = 15; S independent in K = 10; with - e(S) = 10
+  [12s] cube (formulas only): literal P = 8, independent S: P = 2 = n/4, with - e(S): 2
+  [12s] K4, m in {1, 3}: (exact nu_ind, n + #{e: m_e = 3}) = [(4, 4), (10, 10), (6, 6), (8, 8)]
+  [12s] K33, m in {1, 3}: (exact nu_ind, n + #{e: m_e = 3}) = [(6, 6), (9, 9), (8, 8), (9, 9)]
+  [12s] prism, m in {1, 3}: (exact nu_ind, n + #{e: m_e = 3}) = [(6, 6), (9, 9), (9, 9), (9, 9)]
+  [12s] K4, m = 2 as a support in format (10, 10, 10) with 16 cells: nu_ind by the box definition = 7
+T7 round 662 addendum: Q(claw) = 2 with arbitrary nonzero coefficients
+  [12s] 23 coefficient choices over F2, F3, F5: Q = 2
+T8 F058: symmetric slices vanishing on Z x Z, n = 4, d = 2, three slices, F2
+  [15s] 300 random instances: Q >= 3 > n - d = 2 in 39; first: [(0, 0, 1), (0, 0, 2), (0, 0, 3), (0, 1, 0), (0, 1, 2), (0, 1, 3), (0, 2, 0), (0, 2, 1), (0, 3, 0), (0, 3, 1), (1, 0, 1), (1, 0, 3), (1, 1, 0), (1, 1, 1), (1, 1, 3), (1, 3, 0), (1, 3, 1), (2, 0, 0), (2, 0, 1), (2, 0, 3), (2, 1, 0), (2, 1, 1), (2, 1, 3), (2, 3, 0), (2, 3, 1)]
+T4 R143: Q = alpha on supports of value degree <= 2 with a private value in every cell; variants
+  [15s] class D, F2: 60 supports, Q = alpha in 59, Q = nu_ind in 33; examples of failure (cells, Q, alpha, nu_ind): [([(0, 2, 0), (1, 0, 2), (2, 1, 1), (2, 2, 0)], 3, 3, 2), ([(0, 0, 0), (0, 1, 1), (1, 1, 1)], 2, 2, 1)]
+  [15s] class H, F2: 90 supports, Q = alpha in 90, Q = nu_ind in 90; examples of failure (cells, Q, alpha, nu_ind): []
+  [15s] class H, F3: 25 supports, Q = alpha in 25, Q = nu_ind in 25; examples of failure (cells, Q, alpha, nu_ind): []
+  [15s] class V, F2: 60 supports, Q = alpha in 37, Q = nu_ind in 58; examples of failure (cells, Q, alpha, nu_ind): [([(0, 2, 1), (0, 3, 0), (1, 0, 2), (1, 3, 2), (2, 0, 0), (2, 1, 1)], 2, 3, 2), ([(0, 0, 1), (0, 1, 1), (1, 2, 0), (1, 3, 2), (2, 0, 2), (2, 3, 0)], 3, 3, 2)]
+  [15s] example [(0, 0, 0), (0, 1, 1), (0, 2, 2)]: max degree 2, value degree 3, centres [], alpha 1, nu_ind 1, Q_F2 1
+  [15s] example [(0, 0, 0), (0, 0, 1), (1, 1, 0)]: max degree 2, value degree 2, centres [0], alpha 2, nu_ind 1, Q_F2 2
+all tests done
+```
+
+Classes of T4: H = hypothesis of R143; D = cell graph of maximum degree <= 2 but hypothesis of R143 violated; V = value
+degree <= 2 with a cell of degree 3. Extra search (not in the script, format 3x3x3, all-ones coefficients, F_2 and F_3):
+smallest class D supports with Q != alpha are {(0,0,1), (0,1,1), (1,0,0), (1,1,0)} (Q = 1, alpha = 2) and
+{(0,2,2), (1,0,1), (1,1,1), (2,0,0), (2,1,0)} (Q = 2, alpha = 3).
+
+### Verdict
+
+R141, R142, R143 (first hypothesis), R144, R145, F058, round 662 addendum: second AI audit: no gap found. Three false
+side statements annotated (M1 in the statement of R143; M2, M3 in round 664). Not PROVEN.
+A later pass should look at: the cited literature of rounds 659, 660; mu on the R136 gadgets; R136 instances in Z*
+re-derived from the gadget definition; Q(W^(+)3) over F_2 by a C enumeration (651^3 triples).

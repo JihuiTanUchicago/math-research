@@ -1208,6 +1208,7 @@ Remarks. (1) R140 is the case k = 2, now with a two-line proof. (2) The argument
 ## Round 661: subrank of supports with cell graphs of maximum degree 2 (R143)
 
 Theorem (R143). Let T be a 3-tensor over any field (any nonzero coefficients) whose support Z has every coordinate value in at most two cells and every cell with at least one private value (equivalently, its cell graph Gamma has maximum degree <= 2: disjoint paths and cycles, any edge colouring). Then Q(T) = alpha(Gamma) = nu(Z) (the largest set of cells with pairwise distinct coordinates). No tightness is needed.
+[Auditor note, 2026-12-12, run 171: the word 'equivalently' in the parenthesis is false and the theorem is to be read with the first hypothesis (value degree <= 2 and a private value in every cell), which is what the proof uses. That hypothesis implies maximum degree <= 2, not conversely: the support {(0,0,1), (0,1,1), (1,0,0), (1,1,0)} has value degree 2 and a 4-cycle as cell graph (alpha = 2), no cell has a private value, and T = (e0 (x) e1 + e1 (x) e0)_{a,c} (x) (e0 + e1)_b has Q = 1 over every field. The two hypotheses are equivalent when no value lies in three cells and no two cells share two values, in particular on tight supports of value degree <= 2. See the Auditor revision of run 171 at the end of the file.]
 Proof. Lower bound: an independent set S of Gamma is an induced matching, since a cell in the box of S would share all three coordinates with cells of S and so have degree 3; restrict to the box. Upper bound by substitution, induction on |Z|. If T >= <r>, then <r> = sum over cells x of a_x (x) b_x (x) c_x with a_x = a_y whenever x, y share their a-value, etc. (coordinate values are independent basis vectors, so a restriction sends them to arbitrary vectors). The (1,1,1) entry of <r> is 1, so some cell x has a_x(1), b_x(1), c_x(1) != 0. Let f, g be two coordinates containing all the shared values of x (x has at most two). On factor f use the functionals e_l^* - (v_l/v_1) e_1^* (l >= 2) for the f-vector v of x, similarly on factor g, and the plain projection onto indices 2..r on the third factor. This kills every cell whose f- or g-vector is that of x, in particular x and its neighbours in Gamma, maps <r> to <r-1>, and maps the remaining cells to a patterned decomposition over a sub-support of Z - N[x]. By induction r - 1 <= alpha(Gamma - N[x]) (alpha is monotone under deleting vertices), and alpha(Gamma - N[x]) <= alpha(Gamma) - 1 (add x). So r <= alpha(Gamma).
 Corollaries. R142 (disjoint triangles: Q(W^{(+)k}) = k), R137, R139 and all odd cycles with any colouring; C642 holds whenever no cell has degree 3.
 Degree 3 is genuinely different: for a claw (F052, e000 + e111 + e222 + e102) the substitution bound gives 3 when the covering cell is a leaf, while Q = 2 by the format argument. So the R136 gadgets (which need claws; claw-free instances are polynomial) remain exactly the open part of C642.
@@ -1243,7 +1244,9 @@ Remarks.
 
 In Z_cl every non-centre has degree <= 2 and every centre has three non-centre neighbours, so removing the centres leaves paths, and the cell graph is a cubic multigraph K on the centres with each edge e subdivided by m_e >= 1 vertices (plus pendant paths). Given S = I cap centres, each subdivided edge is solved independently, and the only coupling is that a centre outside S must have an incident path that does not point at it.
 m_e = 2 for all e: a path u - a - b - w contributes 1 unless both ends are in S (then 0); with both ends outside S it points at one or both ends. So nu_ind(Gamma) = |E(K)| + P(K), P(K) = max_S |S| - #(tree components of K - S). For cubic K, |E(K - S)| = 3n/2 - 3|S|, so #trees >= 2|S| - n/2 and P(K) <= min(|S|, n/2 - |S|) <= n/4, with equality iff |S| = n/4 and every component of K - S is unicyclic (a perfect code gives this, K - S being 2-regular). Numerically P(K) = n/4 for every random cubic graph tried (120 graphs, n = 8, 12, 16), including those without a perfect code, and nu_ind(Gamma) = |E| + P(K) by ILP in all cases (r664_pc.py).
+[Auditor note, 2026-12-12, run 171: in P(K) the maximum must be taken over sets S that are independent in K (as the next sentence assumes when it writes |E(K - S)| = 3n/2 - 3|S|), or the term - e(S) (number of edges of K inside S) must be added; the two versions have the same maximum. As literally written (all S) the formula is false: S = V(K) gives |E| + n, while the true value for K4 is 7 = |E| + 1, for K_{3,3} and the prism 10 = |E| + 1. Same slip as in round 643 (iv), corrected in run 169.]
 m_e in {1, 3} for all e: a path with both ends outside S gains 1 extra exactly when it points at both ends; feasibility asks for an independent S and a subgraph of K - S of maximum degree <= 2 with |S| + |F| = n, i.e. a 2-factor of K - S. Polynomial.
+[Auditor note, 2026-12-12, run 171: this sentence is inaccurate, the conclusion 'Polynomial' is right and in fact trivial. S need not be independent in K (centres are never adjacent in the cell graph), a path with an end in S loses nothing (m = 1 contributes 0, m = 3 contributes 1 in every case), and the extra edges F form a subgraph of K - S of maximum degree <= 2, so |F| <= n - |S|. Hence nu_ind = n + #{e : m_e = 3} for every cubic K and every pattern m in {1, 3}, attained by S = all centres; no 2-factor is needed. Confirmed exhaustively on K4, K_{3,3}, the prism.]
 So the hardness of R136 sits on the centre-centre edges and is not reproduced by uniform subdivision. Mixed subdivision patterns are not excluded.
 
 
@@ -3069,3 +3072,53 @@ Remarks without change of text:
 
 Verdict: R137, the proved cases of round 647, R138 (with F056), R139, R140: second AI audit: no gap found. One false
 parenthesis in the statement of R138 annotated. Not PROVEN.
+
+
+## Auditor revision 2026-12-12 (run 171): lines 1168 to 1265 (rounds 656 to 665)
+
+Second AI audit (same model family as the author; not an independent human review). Details, tests and outputs:
+audits/AUDIT_SLICE_STRENGTH_FQ_CLAUDE.md, section of run 171; script audits/scripts/audit_slice_strength_fq_r656_665.py.
+
+Changes made to the text above (three annotations, no original text deleted):
+1. R143 (round 661): 'equivalently, its cell graph has maximum degree <= 2' is false, and with that reading the theorem
+   is false: Z = {(0,0,1), (0,1,1), (1,0,0), (1,1,0)} has a 4-cycle as cell graph, alpha = 2, Q = 1 over every field
+   (T is a rank-2 matrix in the coordinates a, c tensored with one vector in b; exact enumeration over F_2, F_3 agrees).
+   The theorem as proved needs: every value in at most two cells, every cell with a private value. Under these
+   hypotheses the proof is complete (lower bound: a cell in the box of an independent set would have no private value;
+   upper bound: the two killed factors contain all shared values of x, so x and all its neighbours die, and what is left
+   is a restriction of T with the cells N[x] removed, which satisfies the same hypotheses). The registry row of R143
+   states the hypotheses correctly. All later uses (R144 base case, R145 base case) are inside value degree <= 2 with
+   no centre, so they are not affected.
+2. Round 664 (F060), m_e = 2: P(K) must be a maximum over independent S (or carry - e(S)). Proof of the corrected formula
+   nu_ind = |E| + max_S (|S| - e(S) - #tree components of K - S): a path u - a - b - w with both ends in S contributes 0.
+   With u in S and w outside it contributes 1 through b, which points at w. With both ends outside S it contributes 1 and
+   points at exactly one end. A centre outside S needs an incident path that does not point at it, and paths from S point at
+   it, so the used paths inside K - S must form an orientation of out-degree >= 1 at every vertex. A component with a
+   cycle has one; a tree component has one after leaving a single path empty (orient towards it), and not otherwise.
+   Removing from S a vertex with a neighbour in S changes |S| - e(S) by at least 0 and does not create a tree component
+   unless all three neighbours were in S (then e(S) drops by 3), so it never
+   lowers the value, so the maximum is attained at an independent S. The bound P <= n/4 and its equality case are correct
+   for this P.
+3. Round 664, m_e in {1, 3}: the description (independent S, 2-factor) is wrong; nu_ind = n + #{e : m_e = 3} always.
+   The conclusion of F060 (uniform or {1,3} subdivisions give no hardness) is unaffected.
+
+Remarks without change of text:
+- R141 (b): the restriction to characteristic != 2 is not needed over an algebraically closed field (in characteristic 2
+  Det is the square of the middle coefficient b of det(x A_0 + y A_1), and the pencil has two distinct roots iff b != 0);
+  not used anywhere. The remark for F_q, q odd (Det a nonzero square) was confirmed on all 6561 tensors over F_3 and
+  20000 random ones over F_5, F_7.
+- R142: every case of the substitution step was rechecked by hand and on 1021 random stars over F_2, F_3, F_5, F_7.
+  Remark (4) uses Q(A (+) B) <= Q(A) + sr(B), proved in round 648 (audited in run 170).
+- R144, R145: the proofs are complete. In R144 (<=) the cell y itself cannot lie in the box of I because it is not a
+  centre (one line the text leaves implicit). R144 does not use tightness, R145 states it; R144 is the special case of
+  R145 only up to that. The combinatorial facts (induced matching = independent set surrounding no centre;
+  nu_ind(Z) <= max_y nu_ind(Z - y); (a), (b) of R145) hold on 4000 random supports of value degree <= 2.
+- Round 664, first sentence: 'every centre has three non-centre neighbours' needs that two cells share at most one value
+  (true on tight supports); otherwise a centre can have two neighbours.
+- L (C663) and L* (C665) are conjectures; nothing in this audit supports or refutes them. A small non-tight support of
+  value degree 2 with Q_F2 = 3 > nu_ind = 2 (consistent with 'tightness matters' of round 663):
+  {(0,0,1), (0,1,1), (1,2,0), (1,3,2), (2,0,2), (2,3,0)}.
+
+Verdict: R141, R142, R143 (with the first hypothesis), R144, R145, F058, the round 662 addendum: second AI audit: no gap
+found. False 'equivalently' in the statement of R143 and two false formulas in round 664 (unregistered) annotated.
+Not PROVEN.
