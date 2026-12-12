@@ -1546,7 +1546,7 @@ computations not reproduced. The SAT statements over F2 are implied by R155.
 
 ## Run 175 (2026-12-12): rounds 708 to 713 (F070, C708, F071, R156, R157, R158, R159, F072)
 
-Audited commit of the proof file: f376d2c (last research commit touching it: ). Proofs of R156 to R159 are in
+Audited commit of the proof file: f376d2c (last research commit touching it: 10e0184, as recorded in run 174). Proofs of R156 to R159 are in
 the rows of THEOREM_REGISTRY.md and were read there in full. Author programs (experiments/s22/r708_* to r713_*)
 were not read and their data counts were not reproduced.
 
