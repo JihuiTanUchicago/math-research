@@ -307,3 +307,94 @@ second AI audit: no gap found (R193, R194, R195, round 811 argument, deletion in
 807 are conditional on Lemma F). One MINOR bracketed note (characteristic 2 in R195 / F100). The d = 5 statements R196,
 R197 are computations that were not reproduced. Statuses unchanged. Next slice: from round 816 (R198 to R200 are
 audited in their own files: read rounds 816 onward for proof content not covered there).
+
+## Pass 5, 2026-12-12 (run 187): rounds 816 to 843 (items 3, 5, 6, 7 of the queue; F104 to F108, W_k, mixed Lemma F)
+
+Audited text: blob at HEAD a05fef9 (last research commit of the file unchanged since pass 1; only auditor commits
+since), from 'Round 816 ' to the end of round 843 (lines 625 to 960), and the entries it points to: F104 to F108 of
+FAILED_APPROACHES.md, 'W_k' and 'Mixed Lemma F' of OPEN_PROBLEMS.md. These rounds are reports: the proofs they
+announce live in other files with their own audit files (R198, R199, R202, R203: AUDIT_COVER_RIGIDITY_CLAUDE.md;
+R200: AUDIT_CLAUSE_GADGET_CLAUDE.md; R201: AUDIT_ORDER3_CONDITIONAL_CLAUDE.md; R136 package of rounds 830, 831: row
+26c of the checklist; Lemma F, A1, R204 to R206, G4 of rounds 832 to 843: AUDIT_LEMMA_F_COMPLETE_CLAUDE.md and the
+SLICE_STRENGTH passes). So this pass checks only what is stated in the log and in the F / conjecture entries
+themselves.
+Not checked: every SAT-based number (W_k evidence 78 + 80 cases, mixed Lemma F 25 and 226 cases, Q_F2 of X and X' by
+r572_subrank.py, R196 d = 5 certification), F104 local search (14 > 12, 55 > 47), F107 (ILP over 52488
+decompositions, maximum 8), the A1 / G4 censuses of rounds 835 to 843, the Derksen-Makam-Zuiddam citation of F104
+(not compared with the source), topic checks, literature remarks, self-critiques.
+
+### Findings
+
+- Round 816, 'deciding nu_ind = slice cover number is 2-SAT'. Pointer to R146 (audited, checklist row of
+  SLICE_STRENGTH rounds with R146, R147). Not re-derived here.
+- Round 818 (i) to (iii). Analysis without a claim, except (ii), which the author marks as unproved. OK as recorded.
+- F104, logic. OK: every tensor is supported on the slices of any one leg, so the leg-split statement applied to
+  T (+) S with T in leg 1 and S in leg 2 would give Q(T (+) S) <= Q(T) + Q(S); this contradicts non-additivity of
+  the subrank (citation not checked against the source). The combinatorial data are upper bounds from a local search,
+  as the entry says.
+- Round 822 and F105, condition C_k. OK. Logic: W_k gives k parts whose removal keeps Q = q - k; the remainder is a
+  sum of q - k slice parts with subrank q - k, so by R199 each leg part is full, and by Lemma F (which allows
+  singleton groups: LEMMA_F_COMPLETE 0.2 (a)) it has a perfect induced matching; C_k contradicts this. The parts of a
+  structured decomposition in one leg lie in pairwise different slices of that leg, so 'nu_ind(part) < number of
+  parts' is the right test (the caveat of the round's self-critique is met). Numbers: one-clause gadget rebuilt from
+  the cell list of CLAUSE_GADGET_CLAUDE.md with a brute-force nu_ind (direct definition of induced matching): 24
+  decompositions, C_0 in 14, C_1 in 0 (test T3). The two-clause numbers (72; C_0 50, C_1 6, C_2 0) were only rerun
+  with the author's r822_cond.py (10 s), not rebuilt. Conditional on W_1 (open), Lemma F (OPEN GAP as a written
+  proof for d >= 7, run 181) and R199.
+  Remark (not an error): the 7-part decomposition of R200 Step 1 itself satisfies C_0, its leg-1 part having
+  nu_ind = 5 < 6. So R199 + Lemma F already exclude Q = 7 there; R200 Step 3 is what makes the gadget independent of
+  Lemma F, as that note says.
+- W_k entry, 'for 0/1 supports W_k follows from C642'. OK when the parts are sets of cells: an induced matching of
+  size q - k meets at most q - k parts; remove k parts that it does not meet; it stays an induced matching of the
+  smaller support, so the remainder has subrank >= q - k, and <= q - k since it is a sum of q - k slice parts.
+- F106. OK, reproduced independently over F_2 and F_3 with a pure-Python enumeration (test T1): 82 (resp. 705)
+  tensors of slice rank <= 1, orbit of <2> of size 108 = 216 / 2 (resp. 3456 = 48^3 / 32), 1062 pairs with 63 bad
+  (resp. 27100, 1368). One counterexample checked by hand over F_2:
+  Y_1 = e_1 (x) (e_0 e_1 + e_1 e_0 + e_1 e_1), Y_2 = (e_0 + e_1) (x) (e_0 e_1 + e_1 e_0),
+  Y_3 = e_0 (x) (e_0 e_0 + e_0 e_1 + e_1 e_0) (all in leg 1) sum to <2>, and e.g. <2> - Y_1 has leg-1 slices E_00 and
+  E_01 + E_10, a pencil with determinant y^2 (a double point), so it is not equivalent to <2>.
+  MINOR (bracketed note inserted in F106): '1062 decompositions' counts unordered pairs {Y_1, Y_2} with Y_3
+  determined; as multisets there are 354 decompositions, 21 bad (F_2) and 9060, 456 (F_3). The script's own output
+  line says 'unordered pairs'. Conclusion unchanged.
+- Mixed Lemma F entry, 's(Z) = n - mu(cell graph)'. OK: with every value in at most two cells, every slice holds at
+  most two cells, a cover can be trimmed to singletons and disjoint pairs, and pairs in a common slice are edges of
+  the cell graph. Brute force on the gadget: n = 13, mu = 6, cover number 7 (test T3).
+- F108. OK over every field for both halves, without the SAT runs: X' has the perfect induced matching {z, c4, c7} =
+  {(0,0,0), (1,1,1), (2,3,3)} (the other two cells have third value 2, outside {0, 1, 3}), so Q(X') = 3 over every
+  field; Q(X) <= 2 over every field is Step 3 of R200 (audited in run 38). nu_ind(X) = 2 (test T2). X' is X with
+  the second value of c7 made private, as described.
+- Rounds 824 to 829, R202, R203, read-off conjecture. Statements only; the proofs are in COVER_RIGIDITY (audited).
+  The read-off conjecture is recorded as open, and its Lemma F analogue C707 (a) with 'carrier' read-off is false
+  (F071), which the entry does not hide (it speaks of 'some choice').
+- Rounds 830 to 843. No proof text in the log; they record the author's own audit of Lemma F (gap A1 = F109, the
+  false rules of F110, R204 to R206). The sentence of round 843 'Lemma F proof complete as written' must be read
+  with the later second AI audit: LEMMA_F_COMPLETE_CLAUDE.md is OPEN GAP as a standalone proof (run 181, ERROR in 4.1
+  and in the cycle sentences of 4.2 / 4.3); Appendix B of papers/subrank_complexity.tex is the audited version. No
+  new note was inserted: the files concerned already carry the auditor revisions.
+
+### Tests
+
+    python3 audits/scripts/audit_routeB_r816_829.py 3        (under 1 s; without the argument only F_2 in T1)
+    T1 p = 2: slice rank <= 1 tensors 82, orbit of <2> 108; pairs Y1 <= Y2 with Y3 of slice rank <= 1: 1062, without a redundant term: 63; ordered pairs 2124, bad 126; multisets {Y1, Y2, Y3}: 354, bad 21
+       <2> - Y_s in the orbit of <2>: [False, False, False]   (first bad decomposition, the one checked by hand)
+    T1 p = 3: slice rank <= 1 tensors 705, orbit of <2> 3456; pairs Y1 <= Y2 with Y3 of slice rank <= 1: 27100, without a redundant term: 1368; ordered pairs 54120, bad 2736; multisets {Y1, Y2, Y3}: 9060, bad 456
+    T2 nu_ind(X) = 2  nu_ind(X') = 3  {z, c4, c7} induced in X': True
+    T3 gadget: cells 13 nu_ind 6
+       maximum matching of the cell graph 6  n - mu = 7  slice cover number (brute force) 7
+       structured decompositions 24  satisfying C_0: 14  satisfying C_1: 0
+       R200 decomposition: every leg part has a perfect induced matching: False  (nu_ind of its leg-1 part = 5 < 6 slices)
+
+    cd experiments/s22 && python3 r822_cond.py               (author script, 10 s; rerun, not independent)
+    1 clause cells 13 q 7 k 0 decompositions 24 satisfying C_k 14
+    1 clause cells 13 q 7 k 1 decompositions 24 satisfying C_k 0
+    2 clauses (satisfiable) cells 26 q 14 k 0 decompositions 72 satisfying C_k 50
+    2 clauses (satisfiable) cells 26 q 14 k 1 decompositions 72 satisfying C_k 6
+    2 clauses (satisfiable) cells 26 q 14 k 2 decompositions 72 satisfying C_k 0
+
+### Verdict of pass 5
+
+second AI audit: no gap found (logic of F104, C_k / F105, W_k from C642, F106, cover number formula, F108). One MINOR
+bracketed note (F106: the counts are of unordered pairs). The log of rounds 816 to 843 contains no proof that is not
+audited in its own file. Statuses unchanged; W_k, mixed Lemma F and the read-off conjecture are open, as recorded.
+Next slice: from round 844 (search for 'Round 844 '): rounds 844 to 849 point to LEMMA_F_COMPLETE and the paper
+appendix (audited); proof content to look for starts with K1 (rounds 850 to 855) and the subrank paper (860 onward).

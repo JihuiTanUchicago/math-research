@@ -528,7 +528,10 @@ for the two-clause instance over every field. Not a failure of the route; the bu
 
 W_1 would follow from: if <r> = Y_1 + ... + Y_{r+1} with each Y_s of slice rank <= 1, then Q(<r> - Y_s) = r for some s.
 False already for r = 2: exhaustive enumeration over F_2 (1062 decompositions, 63 with no such s) and F_3 (27100, 1368)
-(experiments/s22/r823_img.py; e.g. over F_2 the decomposition printed first there). So a proof of W_k must use the
+(experiments/s22/r823_img.py; e.g. over F_2 the decomposition printed first there). [auditor note, run 187: reproduced
+independently; 1062 and 27100 count unordered pairs {Y_1, Y_2} with Y_3 determined, so a multiset {Y_1, Y_2, Y_3} is
+counted up to three times; as multisets: 354 decompositions, 21 without a redundant term over F_2, and 9060, 456 over
+F_3. The conclusion is unchanged. audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, pass 5.] So a proof of W_k must use the
 freedom of T before restriction (the parts are coordinate slices of T), not only the image decomposition of <r>.
 
 ## F107 (round 823): per-leg perfect matchings are too weak for unsatisfiable instances
