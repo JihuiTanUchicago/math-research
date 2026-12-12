@@ -396,5 +396,21 @@ decompositions, maximum 8), the A1 / G4 censuses of rounds 835 to 843, the Derks
 second AI audit: no gap found (logic of F104, C_k / F105, W_k from C642, F106, cover number formula, F108). One MINOR
 bracketed note (F106: the counts are of unordered pairs). The log of rounds 816 to 843 contains no proof that is not
 audited in its own file. Statuses unchanged; W_k, mixed Lemma F and the read-off conjecture are open, as recorded.
-Next slice: from round 844 (search for 'Round 844 '): rounds 844 to 849 point to LEMMA_F_COMPLETE and the paper
-appendix (audited); proof content to look for starts with K1 (rounds 850 to 855) and the subrank paper (860 onward).
+
+### Addendum to pass 5 (same run): rounds 844 to 855 (lines 961 to 1117), read for proof content
+
+- Rounds 844 to 849 (queue item 8). Reports on the consolidation of Lemma F into LEMMA_F_COMPLETE_CLAUDE.md and
+  into Appendix B of the paper. No proof text in the log. Recorded verdicts elsewhere: LEMMA_F_COMPLETE as a
+  standalone proof is OPEN GAP (run 181); Appendix B of papers/subrank_complexity.tex, the current proof, was read
+  completely in runs 41 to 44 with no gap found. 'Item 8 DONE' (round 849) therefore describes the appendix, not the
+  markdown file.
+- Rounds 850 to 855 (queue item 9, K1). R207, R208 and the converse of round 853 are in proofs/LEMMA_K1_CLAUDE.md
+  (AUDIT_LEMMA_K1_CLAUDE.md, run 36: no gap found; one ERROR in the wording of R208 (1), first half, corrected by
+  annotation; the log sentence of round 852 '(b) R208: with X != 0 no deletion keeps B, C (the group matrices are
+  independent)' repeats that wording and is to be read with the same annotation). R209 is Theorem thm:condK of
+  papers/partition_rank_hardness.tex (run 185: no gap found, conditional on Lemma K and Lemma F). F111, F112 and
+  the data of round 851 are SAT results over F_2 and were not reproduced (as in run 36). K1 is open, as recorded.
+- No finding. No new test.
+
+Next slice: from round 856 (search for 'Round 856 '): parameterized subrank (rounds 856 to 859), then the subrank
+paper (860 onward; papers/subrank_complexity.tex has its own rows), R211 in round 872.
