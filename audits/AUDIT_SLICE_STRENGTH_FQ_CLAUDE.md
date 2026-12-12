@@ -398,3 +398,92 @@ Lines 498 to 538. R107, R109: second AI audit: gap repaired (G3: the upper-bound
 unchanged). F038, R108, round 579: second AI audit: no gap found. Not PROVEN. Next slice: from line 539 (round 580).
 A later pass should look at: papers/partition_rank_hardness.tex Theorem R107 (line 210 onward) for the same
 upper-bound wording; the n = 4 gap supports; KMZ Theorem 3.2 and Lemma 5.5 in the original.
+
+## Audit pass of run 165 (2026-12-12): lines 539 to 633 (rounds 580 to 588: R110, R111, R112, F039, R113, R114)
+
+Audited blob: 2d92d7b6d0 (file as of commit 28c4fcc, which is an auditor commit; last research commit 10e0184).
+Two items: lines 539 to 588 (rounds 580 to 583) and lines 589 to 633 (rounds 584 to 588). Read line by line.
+NOT read: the cited theorems (Strassen 1991 Lemma 5.1 / Prop 5.4, Christandl-Vrana-Zuiddam Thm 4.4 / Cor 4.5,
+Tao-Sawin entropy bound, Kopparty-Moshkovitz-Zuiddam, Gowers arXiv:2105.08394, Sachdeva-Saket, Guruswami-Saket).
+NOT re-run: the author scripts experiments/s22/r58*.py, every SAT / z3 computation (rounds 584 to 588: all
+subrank values over F_2, F_3, F_5; the 512 and 8192 cases of R113 (c)), the 20 random graphs of r580_asym.txt,
+the random graphs of r582_sq.txt and the 36 pairs of r583_prod.txt other than those listed under Tests.
+
+### Findings by statement
+
+- Round 580, tool: tight = injective u_i with u_1 + u_2 + u_3 = 0 on the support; R100 cells have a private
+  index, so the labelling lemma gives tightness. OK (formula itself quoted).
+- Example T: 3 x 3 x 3, four cells; labels of the note sum to 0 and are injective (test). (a) OK. (b) OK:
+  exhaustive maximum induced matching of supp(T) x supp(T) is 6; for n = 3 an induced matching of size 14 found
+  and verified. (c) OK given Q <= GR <= SR. (d) OK; MINOR: h* = 3/2 holds exactly (hand proof N1 in the
+  Auditor revision; the note says "numerically").
+- Data lines: path and cycle values and K_{3,3} reproduced by an independent optimiser (lower bounds 3.9667,
+  4.7379 against 3.9685, 4.7397: my optimiser is cruder; all other values agree to 4 digits). The ranges for the
+  20 random graphs: not re-run.
+- R111: squeeze Q(T^n) <= GR(T^n) <= SR(T^n) with the tight formula below and the Tao-Sawin support bound above.
+  OK, conditional on the three citations. The limits exist by the squeeze. Over a non-closed field: Q is taken
+  over F, GR over the closure, Q_F <= Q_closure <= GR; the lower bound is by Strassen over F. OK.
+- Exact values: tight implies antichain (if a <= b coordinatewise in the label orders and both sum to 0 then
+  a = b); powers of tight supports are tight; hence SR = slice covering number. sc = 2, 6, 14 reproduced by an
+  exact branch and bound, and the induced matchings give Q = GR = SR = 2, 6, 14. OK.
+- Round 581 "Cycles: upper bound checked numerically only": superseded by the proof in round 582. Annotated.
+- R112: T^{(x)n} = direct sum of binom(n,j) m^{n-j} copies of A^{(x)j}: OK. Additivity: for SR nothing beyond
+  the covering number is needed (all supports are antichains); GR additive (product of zero sets): OK. Digits:
+  binom(n,j) R(A^j) <= 2^n N^n < m, and the terms with j >= 2 sum to less than m^{n-1}: OK. T tight: OK (labels
+  of the diagonal block far away, e.g. (M + i, M + 2i, -2M - 3i)). MINOR: "computable in polynomial time" for the
+  limit means to any additive accuracy; the reduction is many-one. Annotated. Tests: n = 2, m = 3, 7 (27, 83)
+  and n = 3, m = 2 (82 = 8 + 24 + 36 + 14).
+- Cycle formula: averaging over the rotation by three positions, H(P_0) = log2 k + h(kb) etc.: recomputed, OK.
+- Round 583 lemma: OK (restriction, additivity). Q(T_H) >= nu(H): OK (an edge outside the matching has its
+  private index outside the chosen coordinates). F039: the bound VC |E| had no justification; supplied (N2).
+- Round 584: evidence only, no claim audited. Reading note: "odd cycles reduce to the W tensor" is shown only
+  for the triangle. The spectral bound 1.89 k for W^{(+)k}: OK (spectral points are additive).
+- R113: both directions of the reformulation checked: (=>) the maps [id | phi_i] send A (+) W to A + S (no
+  cross terms); (<=) Q(A) >= Q(S1) = Q(<r> - S2). OK. Case (a): OK (also when S2 = 0). Case (b): OK. Both
+  constructions tested on 2357 random instances over F_2, F_3, F_5, F_7. Case (c): data only, not re-run.
+  The target (L) itself: false over F_2 by R138 (round 648; SAT-based, not audited): annotated at line 598.
+  Interface check: the R138 instance has supp p0 = {0}, supp q0 = {2,4}, supp s0 = {1,3}, pairwise disjoint, so
+  R138 is consistent with cases (a), (b).
+- Round 586, r = 3: OK; the restriction tested on all 512 instances over F_2, all 19683 over F_3, 400 over F_7.
+  r >= 4 (F040): "a direct computation shows no maps X, Z make all slices E_mm": not checked (no claim follows).
+- Round 587: the substitution and the three remainder coefficients verified on 200 random instances modulo
+  1000003 (no other term appears). N3: lambda = 0 is also allowed when p_3 = 0.
+- R114: (i) OK. (ii) OK (private labels injective because distinct hyperedges differ in a vertex and labels
+  are generic). (iii) GAP: the projection to {1, 2, D} is not an antichain when two hyperedges agree on parts
+  1 and 2 (102 of 150 random test hypergraphs). Already corrected by the author in round 634 (GR_D <= prk <= sr);
+  that argument rechecked (G1). (iv) OK; point count over F_3 equals the sum over vertex covers C of
+  (q-1)^(N-|C|) on 150 hypergraphs. MINOR: NP factor k/2 - 1 + 1/(2k) is 2/3 at k = 3 (known, registry row).
+  Comparison line: 1.6 (k = 5), 2.08 (k = 6), limit D/2 - 3/2: arithmetic OK.
+
+### Tests
+
+    python3 audits/scripts/audit_slice_strength_fq_r580_583.py        (under 1 s)
+
+      tight labels sum to 0: True injective: True
+      n=1: sc 2 max induced matching 2
+      n=2: sc 6 max induced matching (exhaustive) 6
+      n=3: induced matching found 14 verified True ; sc 14
+      path h*: max_t min(1 + h(t)/2, h(t) + t) on a grid = 1.5
+      path 2..7 edges: Q~ >= 1.0, 1.9999, 2.8284, 3.0, 3.9667, 4.7379
+      C3, C6, C9, C12: 1.8899, 3.7798, 5.6696, 7.5595 = (k/3) 2^h(1/3);  K33: 3.0
+      m = 3: sc((A + <m>)^2) = 27 predicted 27;  m = 7: 83 predicted 83;  m = 2, n = 3: 82 predicted 82
+      C3 sc(Phi^2) = 3; C6: 12; path5: 9; path6: 13; path8: 22;  P6 x C3: 6 >= max(VC nu) = 6
+
+    python3 audits/scripts/audit_slice_strength_fq_r584_588.py        (11 s)
+
+      t1: R113 (a), (b): restriction equals <r-1> in 2357 instances (p = 2, 3, 5, 7; r <= 6)
+      t2: round 586, r = 3: restriction equals <2> in 20595 instances
+      t3: round 587: substituted tensor equals <3> plus exactly the three stated remainder terms in 200 random instances mod 1000003
+      t4: R138 instance: supp p0, q0, s0 = {0} {2, 4} {1, 3} pairwise disjoint: True
+      t5: R114 (i) sc = VC, (ii) private labels injective, (iv) zero-set count over F_3: ok on 150 random hypergraphs (k = 3, 4); 102 of them have two hyperedges equal on parts 1, 2
+
+### Verdict
+
+Lines 539 to 588: R110, R111, R112, lemma of round 583: second AI audit: no gap found (R110, R111 conditional on the
+quoted theorems). Lines 589 to 633: R113 (equivalence, cases (a), (b)), round 586 (r = 3): second AI audit: no gap
+found. R114: second AI audit: gap repaired (step (iii); the repair is the author's own later correction, rechecked).
+Not PROVEN. Next slice: from line 634 (round 589: F041, R115).
+A later pass should look at: Strassen's tight formula and its field hypotheses in the original; R138 (the SAT
+bound Q(A) <= 3 over F_2 decides whether (L) is false); R113 (c) for r = 4; whether papers/ still carry step (iii).
+Papers: papers/partition_rank_hardness.tex Theorem R114 (line 136) already has the corrected proof (GR_D <= prk <= sr) and
+the NP factor for k >= 4 only: nothing to change there.

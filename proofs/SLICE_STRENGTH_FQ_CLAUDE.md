@@ -549,7 +549,7 @@ Tight: labels v0=0, p12=1, v3=2; v1=0, p23=-1, v4=1; p01=0, v2=-1, p34=-3 (all s
 (a) sr(T) = GR(T) = Q(T) = 2: the slices at x_{v3}, y_{v1} cover, and {e1, e4} is an induced matching (Q >= 2); Q <= GR <= sr.
 (b) Q(T (x) T) >= 6: the six support elements listed in experiments/s22/r580_verify.txt pairwise differ in all three coordinates and are the only support elements in the product of their coordinate sets, so restriction gives the unit tensor <6>. (No induced matching of size 7; n = 3: induced matching of size 14 > 8.)
 (c) Hence GR(T (x) T) >= 6 > 4 = GR(T)^2 and sr(T (x) T) >= 6 > sr(T)^2, over every field.
-(d) Uniform P gives H(P_i) = 3/2 for all i, so Q~(T) >= 2^{3/2}; numerically h* = 1.5000 (Clarabel), so lim GR(T^n)^{1/n} >= 2^{3/2} > GR(T) = 2.
+(d) Uniform P gives H(P_i) = 3/2 for all i, so Q~(T) >= 2^{3/2}; numerically h* = 1.5000 (Clarabel), so lim GR(T^n)^{1/n} >= 2^{3/2} > GR(T) = 2. [Auditor annotation, run 165: h* = 3/2 exactly, by hand: see N1 of the Auditor revision of run 165 at the end of the file.]
 KMZ show GR is not submultiplicative across different factors (matrix multiplication factored as <m,1,1>(x)<1,m,1>(x)<1,1,m>, Remark 6.3) and that asymptotic GR can be below GR (W tensor, Remark 6.5). (c)-(d) give the opposite direction for powers of a single tight tensor; we did not find this stated.
 
 Graph-tensor data (r580_asym.txt, 20 random 3-partite graphs of max degree 3 with 4 to 20 vertices per part): Q~/nu in [1.35, 1.47], VC/Q~ in [0.71, 0.85]. So the asymptotic quantities exceed VC = sr = GR by about 25 percent and are polynomial-time computable on this family: the NP-hardness of R100/R103 does not survive regularization (assuming P != NP, no reduction through these families can make Q~ or asymptotic slice rank hard).
@@ -564,13 +564,13 @@ Corollary. For the R100 graph tensors (tight by the labelling lemma) the asympto
 
 Exact values for the path tensor T (r581.txt). Powers of a tight support are tight, hence antichains, so SR(T^n) = slice covering number (Sawin-Tao). ILP: sc = 2, 6, 14 for n = 1, 2, 3, equal to the induced matching sizes of round 580. Hence Q = GR = SR on T^n for n <= 3: GR(T (x) T) = 6, GR(T^{(x)3}) = 14 (versus 2^n = 2, 4, 8 and Q~^n = 2.83, 8, 22.6).
 
-Cycles: C_{3k} (k = 1..6) give Q~ = k * 2^{h(1/3)} to 4 decimals, h(1/3) = log2 3 - 2/3; uniform P attains it (each part: k vertices of mass 2/(3k), k private indices of mass 1/(3k)). Upper bound checked numerically only.
+Cycles: C_{3k} (k = 1..6) give Q~ = k * 2^{h(1/3)} to 4 decimals, h(1/3) = log2 3 - 2/3; uniform P attains it (each part: k vertices of mass 2/(3k), k private indices of mass 1/(3k)). Upper bound checked numerically only. [Auditor annotation, run 165: the upper bound is proved in round 582 (cycle formula); the last sentence here is superseded.]
 
 ## Round 582: fixed powers stay hard (R112); cycle formula
 
 Data (r582_sq.txt): SR(T_G (x) T_G) = sc(Phi_G x Phi_G) is not a function of VC(G) and |E| (two 13-edge graphs with VC = 5 give 25 and 26) and can be below VC^2 (C3: 3 < 4; random 6-vertex graphs: 12 < 16) or above (path with 8 edges: 22 > 16).
 
-Theorem (R112). For every fixed n >= 1, computing SR(T^{(x)n}) and GR(T^{(x)n}) of tight 0/1 3-tensors T is NP-hard (exact computation), while lim SR(T^n)^{1/n} = lim GR(T^n)^{1/n} is computable in polynomial time (R111).
+Theorem (R112). For every fixed n >= 1, computing SR(T^{(x)n}) and GR(T^{(x)n}) of tight 0/1 3-tensors T is NP-hard (exact computation), while lim SR(T^n)^{1/n} = lim GR(T^n)^{1/n} is computable in polynomial time (R111). [Auditor annotation, run 165: "computable in polynomial time" means: to additive accuracy eps in time poly(size, log 1/eps), as in round 580. The reduction is many-one: VC(G) <= k iff R(T^{(x)n}) < m^n + (nk + 1) m^{n-1}.]
 Proof. Take A = T_G (R100, SR(A) = GR(A) = VC(G)) and T = A (+) <m>, a tight 0/1 tensor (direct sums of tight supports are tight). Then T^{(x)n} is, up to permuting factors, the direct sum over j of binom(n,j) m^{n-j} copies of A^{(x)j}. Slice rank is additive over direct sums (arXiv:2105.08394) and so is geometric rank (the zero set of a direct sum is the product of the zero sets). Hence
   R(T^{(x)n}) = sum_j binom(n,j) m^{n-j} R(A^{(x)j}),  R in {SR, GR}.
 Every term satisfies binom(n,j) R(A^j) <= 2^n N^n with N = max dimension of A. Choose m = 2^n N^n + 1 (polynomial for fixed n); the base-m digits of R(T^{(x)n}) are binom(n,j) R(A^{(x)j}), and the digit of m^{n-1} is n VC(G).
@@ -595,7 +595,7 @@ Consequence for strategy: if C572 holds, subrank is polynomial-time on graph ten
 
 ## Round 585: W-additivity lemma, reduction (R113)
 
-W = e1 f0 g0 + e0 f1 g0 + e0 f0 g1. Target lemma (L): Q(A (+) W) <= Q(A) + 1 for every tensor A.
+W = e1 f0 g0 + e0 f1 g0 + e0 f0 g1. Target lemma (L): Q(A (+) W) <= Q(A) + 1 for every tensor A. [Auditor annotation, run 165: the target lemma (L) is false over F_2 according to R138 (round 648, below): an instance of case (c) with r = 5 has Q(<5> - S) = 3; that upper bound rests on an exhaustive SAT run, not audited here. The reformulation and cases (a), (b) below are unaffected; the R138 instance has pairwise disjoint supports, as it must.]
 Reformulation. (L) holds iff for every r and every restriction S of W into F^r (x) F^r (x) F^r, Q(<r> - S) >= r - 1.
 (=>) take A = <r> - S: then A (+) W restricts to A + S = <r> (apply [id | maps of S] on each factor), so Q(A (+) W) >= r and (L) gives Q(A) >= r - 1. (<=) if A (+) W restricts to <r>, write <r> = S1 + S2 with S1 a restriction of A and S2 = p1 q0 s0 + p0 q1 s0 + p0 q0 s1 a restriction of W (p_i, q_i, s_i the images of e_i, f_i, g_i); Q(A) >= Q(S1) = Q(<r> - S2) >= r - 1.
 Proved cases of Q(<r> - S2) >= r - 1:
@@ -624,11 +624,11 @@ So T restricts to <3> whenever q_2 = s_1 = 0 and the quadratic s_3 q_3 lambda^2 
 (L) field test (r588_f3.txt): all 40 F_3 instances with q_2 = s_1 = 0 whose quadratic s_3 q_3 L^2 + (q_1+s_2+p_0) L + p_3 has no nonzero root still satisfy Q >= 3; no field dependence seen. F_5: one instance sat (148 s), one unknown (timeout) (r587_f5.txt). (L) left open; direction switched.
 
 Theorem (R114). Let k >= 3 and D = k + 1. Over every field, the slice rank of {0,1} D-tensors, the slice strength S_{D-1,1} of D-forms, the order-D geometric rank GR_D (codimension of {T(x_1,...,x_{D-1},.) = 0}), and (for D >= 4) the partition rank of D-tensors are
-  NP-hard to approximate within k/2 - 1 + 1/(2k) - eps, and UG-hard within k/2 - eps.
+  NP-hard to approximate within k/2 - 1 + 1/(2k) - eps, and UG-hard within k/2 - eps. [Auditor annotation, run 165: at k = 3 the NP factor is 2/3 < 1, so the NP clause has content only for k >= 4 (already recorded by the author: registry row R114, round 942); the UG clause holds for k >= 3.]
 Proof. Source: vertex cover on k-uniform k-partite hypergraphs H with the partition given is NP-hard to approximate within k/2 - 1 + 1/(2k) - eps (Sachdeva-Saket; Guruswami-Sachdeva-Saket) and UG-hard within k/2 - eps (Guruswami-Saket). Build T_H with one cell per hyperedge e, coordinates the k vertices of e in parts 1..k and a fresh private index p_e in part D.
 (i) Covers: a private index covers only its own cell and can be replaced by a vertex of e, so the slice covering number of supp T_H equals VC(H).
 (ii) Antichain: every cell has a private coordinate, so the constant-sum labelling lemma (labels for vertices injective and generic, private label = constant minus the sum) makes the support an antichain; Sawin-Tao (Karam, Prop. 1.3, any field and order) gives sr = VC(H); R099 gives S_{D-1,1} = sr.
-(iii) Partition rank: the projection to parts {1, 2, D} is injective (private index), and the labelling lemma on those three coordinates makes it an antichain; R097 gives prk = VC(H).
+(iii) Partition rank: the projection to parts {1, 2, D} is injective (private index), and the labelling lemma on those three coordinates makes it an antichain; R097 gives prk = VC(H). [Auditor annotation, run 165: this step does not follow: two hyperedges with the same vertices in parts 1 and 2 project to comparable cells, so the projection is not an antichain. The author corrected this later (round 634, "Correction (proof of R114, prk part)"): GR_D <= prk <= sr with (i), (ii), (iv). The auditor rechecked that argument: see G1 of the Auditor revision of run 165.]
 (iv) Geometric rank: the coefficient of the private variable z_{p_e} in T_H(x_1, ..., x_k, .) is the monomial prod_{v in e} x_v, so the zero set is the union over vertex covers C of the coordinate subspaces {x_v = 0, v in C}; its codimension is VC(H).
 Comparison: R101/R102 give factors below 2 (UG) and 1.36 (NP) for graphs; R114 gives factors growing linearly in the order, e.g. NP: 1.6 at D = 6, 2.1 at D = 7 (k = 6: 3 - 1 + 1/12 = 2.08), and approaching D/2 - 3/2.
 
@@ -2699,3 +2699,40 @@ and Theorem 3.2, Sawin-Tao.
 
 Verdict for lines 498 to 538: R107, R109: second AI audit: gap repaired (G3, upper-bound step). F038, R108: second
 AI audit: no gap found. Not PROVEN.
+
+## Auditor revision (second AI audit, run 165, 2026-12-12): lines 539 to 633 (rounds 580 to 588: R110 to R114)
+
+Original text is kept; six annotations were appended in place (lines 552, 567, 573, 598, 627, 631). Details and tests:
+audits/AUDIT_SLICE_STRENGTH_FQ_CLAUDE.md (run 165), audits/scripts/audit_slice_strength_fq_r580_583.py,
+audits/scripts/audit_slice_strength_fq_r584_588.py.
+
+G1. (GAP in step (iii) of the proof of R114, already corrected by the author in a later round; statement unchanged.)
+   The projection of supp T_H to parts {1, 2, D} is injective but not an antichain as soon as two hyperedges have
+   the same vertices in parts 1 and 2 (cells (v1, v2, p), (v1, v2, p') are comparable for any orders), so R097
+   does not apply. Valid replacement (author, later "Correction (proof of R114, prk part)"; rechecked here): a
+   partition-rank-one term a(x_S) b(x_{S^c}) with D in S^c vanishes, as a function of x_D, wherever the form a
+   vanishes; a is a nonzero multilinear form of positive degree in the variables x_1, ..., x_{D-1}, so over the
+   algebraic closure its zero set is a hypersurface through 0. For prk(T) = r the set {T(x_1, ..., x_{D-1}, .) = 0}
+   contains an intersection of r hypersurfaces through 0, hence has a component of codimension <= r: GR_D <= prk.
+   Partition rank does not increase under field extension, so GR_D <= prk_F for every field F. With (i), (ii), (iv):
+   VC(H) = GR_D <= prk <= sr = VC(H).
+
+N1. (Round 580 (d): h*(path with 4 edges) = 3/2 exactly; the note only says "numerically".) With weights
+   (a, b, c, d) on e1, ..., e4 the marginals are x: (a, b, c + d), y: (a + b, c, d), z: (a, b + c, d). The
+   reversal e1 <-> e4, e2 <-> e3 exchanges the x- and y-marginals and fixes the z-marginal up to relabelling, so by
+   concavity an optimum can be taken with a = d, b = c. Put t = 2a in [0, 1]: H_x = H_y = 1 + h(t)/2 and
+   H_z = h(t) + t. For t <= 1/2, H_z <= h(1/2) + 1/2 = 3/2 (h(t) + t is increasing on [0, 2/3]); for t >= 1/2,
+   H_x <= 3/2. At t = 1/2 all three equal 3/2. Hence Q~(T) = 2^{3/2} exactly (given Strassen's tight formula).
+
+N2. (Round 583, F039.) The upper bound SR(T_G (x) T_G) <= VC(G) |E| used there: for a cover vertex c in part i and
+   an edge e take the slice (c, e_i) of part i, where e_i is the coordinate of the cell of e in part i; these
+   at most VC |E| slices cover supp(T_G) x supp(T_G).
+
+N3. (Round 587.) The condition "nonzero root" can be relaxed: if p_3 = 0 the root lambda = 0 also gives <3>
+   (X0 = 0, and the X'3 slice is Y'3 Z'3). No consequence (the round is a partial construction).
+
+Verdict. R110, R111 (conditional on the quoted theorems of Strassen / Christandl-Vrana-Zuiddam, Tao-Sawin,
+Kopparty-Moshkovitz-Zuiddam, not read by the auditor), R112, the lemma of round 583, R113 (the equivalence and
+cases (a), (b) only; the target lemma (L) is refuted over F_2 by R138 if its SAT computation is right), round 586
+(r = 3): second AI audit: no gap found. R114: second AI audit: gap repaired (by the author's later correction,
+rechecked; conditional on the quoted hardness of vertex cover on k-partite hypergraphs). Not PROVEN.
