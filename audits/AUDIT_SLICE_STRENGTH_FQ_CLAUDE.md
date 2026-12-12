@@ -1543,3 +1543,98 @@ Tests (audits/scripts/audit_slice_strength_fq_r704_707.py).
 Verdict: R153 (a) census, R155 and with it 'Lemma F for d <= 4 over every field, given R149': second AI audit:
 no gap found (computer part reproduced independently). R152, R154: deduction no gap found, Groebner
 computations not reproduced. The SAT statements over F2 are implied by R155.
+
+## Run 175 (2026-12-12): rounds 708 to 713 (F070, C708, F071, R156, R157, R158, R159, F072)
+
+Audited commit of the proof file: f376d2c (last research commit touching it: ). Proofs of R156 to R159 are in
+the rows of THEOREM_REGISTRY.md and were read there in full. Author programs (experiments/s22/r708_* to r713_*)
+were not read and their data counts were not reproduced.
+
+Findings by statement.
+- Round 708 (F070, plan C708): a record of data and a plan, nothing to prove. Not reproduced.
+- Round 709 (F071): the integer example was recomputed (T1): M_0 = E_00, M_1 = E_11 over Z, the carriers are
+  (0,0,0) and (1,0,2) and share the b-value 0, all four cells are non-vanishing. MINOR: the text says 'the
+  perfect induced matching consists of the two non-carriers'; the support has three perfect induced matchings
+  (also carrier + non-carrier in both ways); only the carrier pair fails. Inline note added. OK otherwise.
+- R156: OK. (i) and (ii) follow from case zeroing alone; the partners of a cell lie in other groups by
+  linearity. The closing sentence ('unsatisfiable instance contains an alternating cycle') is the 2-SAT
+  implication cycle; in graph terms it is a Hall-violating sub-path with forced ends (see R157). Tested (T3).
+- R157: OK. Rederived without the text first. Step (2) is stated tersely; the complete Hall argument (interior
+  groups free, end groups forced inward, the cycle case cut at an unusable vertex) is written in the Auditor
+  revision of the proof file (MINOR, no change of statement).
+- R158: OK. (1), (2), (3) rederived; the three implicit facts (a surrounded cell is non-vanishing; distinctness
+  of values across types; freedom of the type of a group that is of both types) are written in the Auditor
+  revision. The forced-end support claim {i_p, r} and the end contradiction (i_p not in {i_s, r'}) hold.
+  Scope note (MINOR): R157 / R158 need all-pairs supports; the status sentence of round 712 was annotated.
+- R159 (Laplace deletion): OK (cofactor expansion; principal submatrices of diagonal matrices). Tested (T4).
+- Round 713, basis changes: OK; the conclusion is already rank invariance under invertible G, H.
+- F072: the phenomenon (a perfect induced matching of Z - G_q that does not extend) occurs often in T4; the
+  author's percentages were not reproduced (different sampling).
+
+Tests (audits/scripts/audit_slice_strength_fq_r708_713.py; own sampler: all-rank-1 full restrictions with
+prescribed types are constructed directly, pinned vectors random, free vectors from two linear systems;
+supports random all-pairs linear value-degree-2, not necessarily tight or connected).
+
+    python3 -u audits/scripts/audit_slice_strength_fq_r708_713.py t1
+    M_0 = [[1, 0], [0, 0]]  M_1 = [[0, 0], [0, 1]]  carriers: [[(0, 0, 0)], [(1, 0, 2)]]
+    all PIMs: [[(0,0,0), (1,2,3)], [(0,1,1), (1,0,2)], [(0,1,1), (1,2,3)]]
+    python3 -u audits/scripts/audit_slice_strength_fq_r708_713.py t2 1500   (p = 2, 3 finished in 7 minutes)
+    p = 2: restrictions 1500 (d = 2: 1149, 3: 314, 4: 35, 5: 2), type assignments 2348 (mixed 1053), bad cells 243,
+           two_bad 0, bad_mate_unusable 0, choices 2541, choice_not_pim 0, no_choice 0, R157 form: 0 failures
+    p = 3: restrictions 1500 (946, 439, 100, 15), type assignments 1960 (mixed 909), bad cells 441, choices 2347,
+           all failure counters 0
+    python3 -u audits/scripts/audit_slice_strength_fq_r708_713.py t2 300    (all four primes)
+    p = 5: restrictions 300 (148, 114, 32, 6), mixed 199, bad cells 136, choices 491, all failure counters 0
+    p = 7: restrictions 300 (130, 107, 49, 14), mixed 183, bad cells 133, choices 475, all failure counters 0
+    python3 -u audits/scripts/audit_slice_strength_fq_r708_713.py t3 300
+    supports 300 (153 with PIM), all-rank-1 cases 8704, consistent 1563, b_share_bad 0, c_share_bad 0,
+    surround 0, consistent_no_pim 0, pim_no_consistent 0
+    python3 -u audits/scripts/audit_slice_strength_fq_r708_713.py t4 300
+    p = 2 / 3 / 5: 300 restrictions each (any ranks), 650 / 647 / 681 index checks, no_q 0, q_fail 0;
+    pairs (i, q) with a PIM of Z - G_q that does not extend: 326 of 650, 427 of 765, 362 of 787
+    python3 -u audits/scripts/audit_slice_strength_fq_r708_713.py t5       (exhaustive d = 2)
+    p = 2: all 21 supports, 3240 full restrictions, 1728 all-rank-1, 2824 type assignments, 3496 choices, 0 failures
+    p = 3: supports with at most 6 values: 19232 full restrictions, 4160 all-rank-1, 4800 choices, 0 failures;
+           full_no_pim 1 (a NON-TIGHT support that is full over F3 and has no PIM; consistent with the 4-cycle
+           {(0,0,0),(0,1,1),(1,0,1),(1,1,0)}, full in characteristic != 2 by b_0 = c_0 = (1,1), b_1 = c_1 = (1,-1);
+           the script did not print the support; no contradiction with Lemma F, which assumes tightness)
+
+Limits: d >= 4 is thinly covered by T2 (random supports rarely admit the prescribed all-rank-1 form); a run
+restricted to d in {4, 5} did not finish in 7 minutes and is not counted.
+
+Verdict: R156, R157, R158, R159: second AI audit: no gap found. Two MINOR wording points annotated.
+
+## Run 175 (2026-12-12), second item: rounds 714 to 729 (F073 to F082, C710 to C713, R160, R161, round 729 remark)
+
+Same audited commit. Scope: the hand statements only. The data of F073 to F082, C711, C713 and the d = 5 census
+of R160 (SAT, pysat) were NOT reproduced: there is no SAT library in the audit environment.
+
+- Round 715 (R4 badness 'safe for rank-1 groups'): same computation as R158 (1). OK.
+- Round 718 (Laplace reduction: if q != p the group p becomes rank one, other ranks do not increase): OK.
+- R160 (a), soundness of the zero-pattern conditions of r724_sat.py / the registry row (read from the encoder
+  source lines 1 to 60): case zeroing; diagonal carrier; a vanishing two-term sum has both terms zero or both
+  nonzero (off-diagonal and out-of-support diagonal entries); rank-2 groups have nonzero vectors, the two b's
+  (c's) not supported on one common coordinate, and each of the two coordinates is used by some b (some c);
+  SDR. All are necessary conditions of a full restriction over any field. OK. (b) census: NOT reproduced.
+  Reproduced: numbers of partial matchings 513, 6345, 93255, 1584555 (d = 4 to 7), group orders 384, 3840,
+  46080, orbit numbers 10, 16, 29 (T2).
+- R161: OK. Rederived at the pattern level: every step of R158 uses only case zeroing, the diagonal carrier at
+  i_p and the pairing of entries (j, i_p), j != i_p (forced end: a vanishing or bad mate has zero product at
+  every (j, i_p) with j outside {i_p, r}, so the usable cell has b supported in {i_p, r} with b[i_p] nonzero;
+  interior: both c[i_q] nonzero, so b_{v_{j-1}}[i_p] nonzero iff b_{v_j}[i_p] nonzero). Tested (T1 below) with
+  an own complete backtracking solver of the reduced system.
+- Round 729 remark (Lemma K for all subsupports <=> block-fullness; a PIM of a full r-subset of groups is an
+  induced matching of Z): OK (cells of the other groups have a-values outside the matching).
+- Rounds 714, 716, 717, 719, 721, 723 to 728: experiment records and conjectures; nothing claimed as proved.
+
+Tests (audits/scripts/audit_slice_strength_fq_r714_729.py).
+
+    python3 -u audits/scripts/audit_slice_strength_fq_r714_729.py t2      (about 20 s)
+    d = 4: matchings 513, group order 384, orbits 10;  d = 5: 6345, 3840, 16;  d = 6: 93255, 46080, 29;  d = 7: 1584555
+    python3 -u audits/scripts/audit_slice_strength_fq_r714_729.py t1 150  (about 1 minute)
+    supports 150 (d = 2: 26, 3: 90, 4: 34; 74 with PIM), type vectors 1368, solvable 198, solutions examined 1036
+    (mixed 726), bad cells 371, two_bad 0, bad_mate_unusable 0, choices 1167, choice_not_pim 0, no_choice 0,
+    solvable_no_pim 0, pim_not_solvable 0
+
+Verdict: R161 and the round 729 remark: second AI audit: no gap found. R160: rules sound, census not reproduced
+(the author's own rechecks of two orbits in rounds 906 / 907 are not an independent audit).
