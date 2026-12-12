@@ -1056,7 +1056,7 @@ Reformulations. For the cell graph Gamma (max degree 3, proper 3-edge-colouring)
 (i) nu_ind = max |S| over independent S such that every degree-3 vertex outside S has a neighbour outside S; equivalently |V| minus the minimum vertex cover D in which no degree-3 vertex of D is isolated in Gamma[D] (a degree-restricted 'total vertex cover'; Fernau-Manlove: t-total vertex cover is NP-hard on general graphs).
 (ii) The hard constraint equals a penalty: OPT = max over independent I of (|I| - s(I)), s(I) = number of degree-3 vertices outside I with all neighbours in I (dropping one neighbour of a surrounded vertex fixes it and creates no new surrounded vertex).
 (iii) If every degree-3 vertex lies in a triangle the graph is claw-free and the constraint is vacuous, so nu_ind = alpha(Gamma) is polynomial (Minty, Sbihi). Hardness must use claws.
-(iv) Double subdivision of a cubic H maps alpha(H) to |E(H)| + max_I (|I| - s(I)) on H, i.e. the problem reproduces itself; so the standard subdivision reduction from independent set does not remove the constraint.
+(iv) Double subdivision of a cubic H maps alpha(H) to |E(H)| + max_I (|I| - s(I)) on H, i.e. the problem reproduces itself; so the standard subdivision reduction from independent set does not remove the constraint. [Auditor annotation, run 169: the formula of (iv) is false as written. Counterexamples: H = K_{3,3} and the prism, where max_I (|I| - s(I)) = 2 but the optimum on the double subdivision is |E(H)| + 1. Correct value: |E(H)| + max over ALL subsets I of V(H) of (|I| - e(I) - c(I)), with e(I) the number of edges inside I and c(I) the number of tree components of H - I all of whose vertices have degree 3 in H. The conclusion (subdivision does not remove the constraint) is unchanged. See the Auditor revision of run 169, second item, at the end of the file.]
 
 Status: NP-hardness of (i) on realisable subcubic 3-edge-coloured graphs remains open; needs a 3-SAT gadget with claws whose leaves are never all chosen in an optimum, or a literature result on total vertex cover in subcubic graphs. Not registered.
 
@@ -3004,3 +3004,39 @@ No gap found in the round 631 lemma, R130, R131, the correction of R114 in round
 notes, no change of statement: (N1) in R134 the reduction lemma gives GR(T) >= (1 - eps) n under (*) (the '- 1' is
 slack: strata with r > r0 contribute at most 2n - r0 - 1 < n + eps n), and n0(eps) = ceil(1 / eps^2) suffices;
 (N2) R133 at j = 1 is R131 (a) with the constant 18 in place of 3.
+
+
+## Auditor revision 2026-12-12 (run 169, second item): lines 1012 to 1075 (rounds 639 to 644)
+
+Second AI audit (same model family as the author; not an independent human review). Full report:
+audits/AUDIT_SLICE_STRENGTH_FQ_CLAUDE.md, pass of run 169 (second item). Original text is kept; one annotation was
+added at item (iv) of round 643.
+
+E1 (ERROR in an unregistered remark, no consequence; round 643 (iv)). 'Double subdivision of a cubic H maps alpha(H)
+to |E(H)| + max_I (|I| - s(I))' is false: for H = K_{3,3} (and for the prism) max_I (|I| - s(I)) = 2, while the
+largest non-surrounding independent set of the double subdivision has |E(H)| + 1 vertices (exhaustive).
+Correct statement, with proof. Let H'' replace each edge ab by a path a, p_ab, p_ba, b, and let S be independent in
+H'' with I = S cap V(H). An edge ab contributes at most one subdivision vertex, and none when a, b are both in I; if
+a is in I and b is not, the only possible one is p_ba (on the side of b). For an edge ab inside V(H) minus I either
+side can be chosen; call the edge 'directed away from a' when p_ba is chosen. A vertex v of degree 3 outside I is
+not surrounded iff some edge at v contributes nothing or is directed away from v; edges from v to I never help.
+In a component K of H - I each edge can help one endpoint, so all degree-3 vertices of K can be helped at no cost
+iff K contains a cycle or a vertex of degree < 3 in H (orient a spanning tree towards a root on the cycle, or
+towards the vertex of small degree); otherwise K is a tree with |K| - 1 edges and |K| vertices to help, and exactly
+one edge must be given up. Hence
+  OPT(H'') = |E(H)| + max over all subsets I of V(H) of (|I| - e(I) - c(I)),
+e(I) = number of edges inside I, c(I) = number of tree components of H - I with all vertices of degree 3 in H.
+For independent I one has c(I) >= s(I) (an isolated vertex of H - I is such a component), with strict inequality
+possible (K_{3,3}, I = two vertices of one side: H - I is a star). Confirmed exhaustively on six graphs. The
+sentence that follows in the text (the subdivision reduction does not remove the constraint) remains true.
+
+No gap found in R135 (T1, T2, Lemmas A and B), in F055 (round 641), in the graph reformulation of round 642, in
+items (i) to (iii) of round 643 and in R136. Two reading notes on R136, no change of statement: (N1) the proper
+edge colouring exists for every instance without search: the two cycle edges at an attachment take the two colours
+other than the free one in either order, and consecutive attachments are joined by a path of at least three edges,
+whose inner edges can always be coloured; (N2) tightness holds for every instance, not only numerically: take the
+labels of the first two edges of every clause cell and of one cycle edge at every attachment and of every cycle edge
+not at an attachment as free parameters; the remaining labels (third clause edge, second cycle edge of each
+attachment, private values) are then linear forms that are pairwise distinct and distinct from the free ones,
+because two attachments are never at distance 2 and two cells never share two edges, so generic integer values give
+injective labels.

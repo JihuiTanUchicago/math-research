@@ -875,3 +875,66 @@ Second AI audit: no gap found (round 631 lemma, R130, R131, correction of R114, 
 annotation (stale R097 remark in round 633), two reading notes. R133 is conditional on the cited linear
 Cauchy-Davenport theorem; R134 on the main theorem of elimination theory over Z. Not PROVEN. Nothing appended to the
 shared files. Next slice: from line 1012 (round 639).
+
+
+## Audit pass 2026-12-12 (run 169, second item): lines 1012 to 1075 (rounds 639 to 644)
+
+Audited blob: lines unchanged since the research session (HEAD 857f2bb, before the auditor commits of this run).
+Scope: rounds 639 (data), 640 (R135), 641 (F055), 642 (C642, graph reformulation), 643 (reformulations (i) to (iv)),
+644 (R136), read line by line; proofs of R135 and R136 redone by hand. Author scripts r639 to r644 not read or
+re-run; the 'Q_F2 >= 6' and SAT statements about the one-clause gadget not re-run.
+
+### Tests
+
+Command: `python3 audits/scripts/audit_slice_strength_fq_r639_644.py` (46 s). Output:
+
+    t1: 2102 random tight supports: (T1), (T2) hold; 508 with nu_ind <= 1, all in a slice or a star (stars have <= 3 cells)
+    t1: Lemma B over F_2: 4096 star tensors in format 2x2x2, equal to <2>: 0
+    t1: Lemma B over F_3: 531441 star tensors in format 2x2x2, equal to <2>: 0
+    t2: F055: tight (labels ([2, 1, -13, -6], [-2, 27, -19, -9, -10], [23, 8, None, 17])), nu = 3, nu_ind = 2, restriction = <3> over Z
+    t2: degree-3 example of round 642: tight, nu_ind = 2, restriction (auditor's functionals) = [((0, 0, 0), 1), ((1, 1, 1), 1), ((2, 2, 2), 1)]
+    t3: 300 random tight supports of degree <= 2: induced matchings = non-surrounding independent sets, all subsets
+    t4: K4: OPT = 1, penalty form (ii) = 1; double subdivision: OPT = |E| + 1; text (iv) predicts |E| + 1; auditor's formula |E| + 1
+    t4: K33: OPT = 2, penalty form (ii) = 2; double subdivision: OPT = |E| + 1; text (iv) predicts |E| + 2; auditor's formula |E| + 1
+    t4: prism: OPT = 2, penalty form (ii) = 2; double subdivision: OPT = |E| + 1; text (iv) predicts |E| + 2; auditor's formula |E| + 1
+    t4: K4 minus an edge: OPT = 2, penalty form (ii) = 2; double subdivision: OPT = |E| + 1; text (iv) predicts |E| + 2; auditor's formula |E| + 1
+    t4: claw: OPT = 2, penalty form (ii) = 2; double subdivision: OPT = |E| + 2; text (iv) predicts |E| + 2; auditor's formula |E| + 2
+    t4: K33 minus an edge: OPT = 2, penalty form (ii) = 2; double subdivision: OPT = |E| + 2; text (iv) predicts |E| + 2; auditor's formula |E| + 2
+    t4: statement (iv) of round 643 fails on 3 of 6 graphs
+    t5: one-clause gadget: 13 cells, format (7, 8, 9) (sorted [7, 8, 9]), nu_ind by brute force on the support = 6, DP = 6, tight: True
+    t5: exact method (clause choices x cycle DP) = brute force on 25 small gadgets
+    t5: 129 gadgets (123 satisfiable, 6 unsatisfiable): subcubic, properly coloured, degree 2, tight (129 of 129), OPT <= sum 2k, equality iff satisfiable
+
+### Findings
+
+- Round 639. Data and a heuristic conclusion; no claim to check. Not re-run.
+- Round 640 (R135). OK. (T1), (T2) as stated (labels in a torsion-free group). Lemma A redone: with centre x and
+  e = (x1, x2, e3), f = (x1, f2, x3), g = (g1, x2, x3), a further cell h sharing exactly one coordinate with each of
+  e, f, g is impossible if it shares coordinate 1 or 2 with e, and equals (g1, f2, e3) if it shares coordinate 3:
+  the Fano quadruple. So a tight support with nu_ind <= 1 outside a slice has exactly three cells (sharper than
+  'in a star'). Lemma B redone: the three cases (y', v' and u', z' independent; v' in span(y') or y' = 0; u' in
+  span(z') or z' = 0) are exhaustive; exhaustive machine confirmation over F_2 and F_3.
+- Round 641 (F055). OK. Labels found, nu = 3 (three c-values, so also sr <= 3), nu_ind = 2, and the displayed
+  functionals give exactly <3> over Z.
+- Round 642. OK. The degree-3 example: nu_ind = 2, and Q = 3 over every field by an explicit restriction found by
+  the auditor (a0, a2, a1; b3, b2 - b0, b1; c1 + c3, c0, c2). Graph reformulation confirmed on all subsets of 300
+  supports. The counts 1090, 804, 5 of 260 not re-run.
+- Round 643. (i), (ii), (iii): OK. (iv): ERROR (E1), no consequence. The formula
+  OPT(H'') = |E(H)| + max_I (|I| - s(I)) is false for K_{3,3} and the prism (cubic) and for K4 minus an edge.
+  Correct formula |E(H)| + max over all subsets I of (|I| - e(I) - c(I)), c = number of all-degree-3 tree
+  components of H - I; proof in the Auditor revision of the proof file; confirmed exhaustively on six graphs.
+  The Fernau-Manlove citation was not opened.
+- Round 644 (R136). OK. Forward direction and upper bound redone (runs, sum (g_i - 1) = 2 d_x also when S misses
+  the cycle; attachments pairwise at distance >= 3; 3 #(clause cells in S) <= 2 sum d_x). N1: the colouring exists
+  without search. N2: tightness holds for every instance by a triangular parametrisation (the text gives a sketch
+  and a numerical check). Machine: 129 gadgets, of which only 6 unsatisfiable (the 8-clause formula on three
+  variables and five formulas with repeated variables, which the graph argument allows); exact optimum by
+  enumeration of clause choices and a cycle DP validated against brute force.
+
+### Verdict
+
+R135, F055, R136: second AI audit: no gap found. Round 643 (iv): ERROR in an unregistered remark (counterexample
+K_{3,3}), corrected formula supplied, conclusion unchanged. Not PROVEN. Pointers appended to AUDIT.md and
+CHANGELOG.md. Next slice: from line 1076 (round 645: R137). A later pass should look at: more unsatisfiable
+instances for R136 (needs a faster exact solver); E1's formula by a second reader; the SAT statements about Q on
+the one-clause gadget.
