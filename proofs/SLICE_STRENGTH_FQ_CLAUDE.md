@@ -639,7 +639,7 @@ Order 3, no private index. For a 3-uniform 3-partite H let T_H = sum_{(u,v,w) in
 Theorem (R115). For the R114 tensors (k-uniform k-partite H, private index per hyperedge in part D = k+1) over F_q, with N = |V(H)| and AR_q the analytic rank (AR_q = N - log_q |{(x_1, ..., x_k) : T(x_1, ..., x_k, .) = 0}|):
   VC(H) - N log_q 2 <= AR_q(T_H) <= VC(H) + N log_q (q/(q-1)).
 Proof. T(x, .) = 0 iff every hyperedge has a vertex with x_v = 0. Grouping points by their zero set Z (necessarily a vertex cover), |Z(F_q)| = sum over covers Z of (q-1)^{N-|Z|}, which is at most 2^N q^{N-VC} and at least (q-1)^{N-VC}.
-Corollary. In the Sachdeva-Saket / Guruswami-Saket instances VC(H) >= c_k N for a constant c_k > 0 (a k-partite hypergraph with the partition given and every vertex in some edge has VC >= |E| / max degree; the hard instances have bounded degree after the standard regularization, else use VC >= N/k... if not available, pad with disjoint hyperedges, which preserves the ratio up to 1 + o(1)). Hence for every c below the R114 factors there is q_0 with analytic rank of {0,1} D-tensors over F_q, q >= q_0, NP-hard (resp. UG-hard) to approximate within c.
+Corollary. In the Sachdeva-Saket / Guruswami-Saket instances VC(H) >= c_k N for a constant c_k > 0 (a k-partite hypergraph with the partition given and every vertex in some edge has VC >= |E| / max degree; the hard instances have bounded degree after the standard regularization, else use VC >= N/k... if not available, pad with disjoint hyperedges, which preserves the ratio up to 1 + o(1)). Hence for every c below the R114 factors there is q_0 with analytic rank of {0,1} D-tensors over F_q, q >= q_0, NP-hard (resp. UG-hard) to approximate within c. [Auditor annotation, run 166: this Corollary is not proved as written. None of the three suggested routes to VC >= c_k N is carried out (bounded degree is not in the quoted sources; VC >= N/k is false in general; padding destroys the factor, as the author's caveat below says). Two replacements, G1 (a) and (b) of the Auditor revision of run 166: (a) conditional transfer from the gap form of the sources; (b) an unconditional statement with q >= 2^N, where |AR_q - VC| <= 1.]
 Caveat recorded: the lower bound VC >= c_k N for the hard instances is asserted via padding: adding M disjoint hyperedges adds exactly M to VC and kN... (padding raises N by kM and VC by M, so VC/N >= M/(N + kM) -> 1/k) but also shrinks the hardness ratio; the clean statement is the two-sided bound above, with the hardness factor transferred whenever VC(H) / N is bounded below on the hard family.
 
 ## Round 590: strength of higher-degree forms (R116)
@@ -651,8 +651,8 @@ Lemma (singular locus bound; classical). If f = sum_{i<=r} g_i h_i with homogene
 Theorem (R116). Let H be a k-uniform k-partite hypergraph and f_H = sum_{e in H} (prod_{v in e} x_v) z_e (the block-multilinear form of the R114 tensor, degree D = k+1). Over every field,
   VC(H)/2 <= psi(H)/2 <= str(f_H) <= VC(H),
 where psi(H) = min over vertex covers S of |S| + #{v in S : some edge e has e cap S = {v}}.
-Proof. Upper: the VC slices give a partition-rank decomposition, and str <= prk. Lower: V(grad f) is defined by m_e(x) = prod_{v in e} x_v = 0 (derivatives in z_e) and, for each vertex v, sum_{e ni v} z_e prod_{u in e - v} x_u = 0. Stratify by the zero set S of x; S must be a cover. For v not in S every monomial prod_{u in e - v} x_u contains a zero (e meets S outside v), so the equation is trivial; for v in S the nonzero terms are the edges with e cap S = {v}, giving one nontrivial linear equation in z, and these involve disjoint sets of z-variables. So the stratum has codimension |S| + #{v in S with such an edge}, and codim V(grad f) = psi(H) >= VC(H).
-Corollary. With R114's sources, the strength of degree-D forms (D = k+1, {0,1} coefficients, block-multilinear) is, over every field, NP-hard to approximate within (k/2 - 1 + 1/(2k))/2 - eps (> 1 for k >= 7, e.g. 1.29 at D = 8, about D/4 - 3/4 in general) and UG-hard within k/4 - eps (> 1 for k >= 5, 1.25 at D = 6). Previously strength hardness was known (here, R098/R099 corollary) only for cubic forms with factor 1 + eps/(81B).
+Proof. Upper: the VC slices give a partition-rank decomposition, and str <= prk. Lower: V(grad f) is defined by m_e(x) = prod_{v in e} x_v = 0 (derivatives in z_e) and, for each vertex v, sum_{e ni v} z_e prod_{u in e - v} x_u = 0. Stratify by the zero set S of x; S must be a cover. For v not in S every monomial prod_{u in e - v} x_u contains a zero (e meets S outside v), so the equation is trivial; for v in S the nonzero terms are the edges with e cap S = {v}, giving one nontrivial linear equation in z, and these involve disjoint sets of z-variables. So the stratum has codimension |S| + #{v in S with such an edge}, and codim V(grad f) = psi(H) >= VC(H). [Auditor annotation, run 166: checked; also psi(H) >= 2 nu(H) (matching number), so nu <= str(f_H) <= VC: note N1 of the Auditor revision of run 166.]
+Corollary. With R114's sources, the strength of degree-D forms (D = k+1, {0,1} coefficients, block-multilinear) is, over every field, NP-hard to approximate within (k/2 - 1 + 1/(2k))/2 - eps (> 1 for k >= 7, e.g. 1.29 at D = 8 [Auditor annotation, run 166: also > 1 at k = 6, D = 7: (3 - 1 + 1/12)/2 = 25/24; the factor exceeds 1 iff k^2 - 6k + 1 > 0 iff k >= 6], about D/4 - 3/4 in general) and UG-hard within k/4 - eps (> 1 for k >= 5, 1.25 at D = 6). Previously strength hardness was known (here, R098/R099 corollary) only for cubic forms with factor 1 + eps/(81B).
 Stratification of V(grad f_H) verified exactly: brute-force point counts over F_7 equal sum_S (p-1)^{N-|S|} p^{E-c(S)} on 6 hypergraphs (r590_psi.txt); slow convergence of log-estimates is due to many top-dimensional strata.
 
 ## Round 591: factor 2 in R116 (analysis, F042); border versions (R117)
@@ -660,7 +660,7 @@ Stratification of V(grad f_H) verified exactly: brute-force point counts over F_
 Factor 2. (a) The variety route fails: V(g_1..g_r) in V(f) only bounds codim from above; V(f) itself is a multihomogeneous hypersurface, so no codim >= VC statement holds for subvarieties of V(f). For degree 3 there is no loss (R098: str = sr = VC on antichains, because one factor in each product is linear). For D >= 4, closing the gap for f_H is an instance of Question 6.1 of arXiv:2607.21015 (str(f_T) = prk(T)?), open. (b) psi(H) can be close to VC(H): complete graphs have psi = n, VC = n - 1; adding a pendant hyperedge per vertex makes psi = 2 VC but forces VC = N (F042). So R116's factor 2 stays.
 
 Theorem (R117, border ranks). For order-D tensors let GR_D(T) = codim {(x_1..x_{D-1}) : T(x_1, ..., x_{D-1}, .) = 0}. Then GR_D <= prk <= sr, the sets {GR_D <= r} are Zariski closed, hence GR_D <= border partition rank <= border slice rank. For a strength decomposition f = sum_{i<=r} g_i h_i, codim V(grad f) <= 2r and {f : codim V(grad f) <= 2r} is closed, hence border strength >= codim V(grad f) / 2.
-Proof. A partition-rank-one term G(x_I) H(x_{I^c}) has a factor not involving x_D, which vanishes on a hypersurface of (x_1..x_{D-1})-space where the term contributes nothing; r terms give an intersection of r hypersurfaces, codim <= r. Closedness: upper semicontinuity of fibre dimension of the incidence variety {(T, x) : T(x, .) = 0} -> T, and likewise for {(f, x) : grad f(x) = 0}.
+Proof. A partition-rank-one term G(x_I) H(x_{I^c}) has a factor not involving x_D, which vanishes on a hypersurface of (x_1..x_{D-1})-space where the term contributes nothing; r terms give an intersection of r hypersurfaces, codim <= r. Closedness: upper semicontinuity of fibre dimension of the incidence variety {(T, x) : T(x, .) = 0} -> T, and likewise for {(f, x) : grad f(x) = 0}. [Auditor annotation, run 166: semicontinuity holds on the source, not on the base, for a non-proper map; here the fibres are cones, which closes the argument: note N2 of the Auditor revision of run 166.]
 Corollary. On the R100/R101/R114 tensors GR = GR_D = VC = sr = prk, so border slice rank and border partition rank equal VC there; on the R114 forms border strength lies in [psi/2, VC]. Hence border slice rank (order 3: NP 100/99, UG 4/3; order D: the R101, R102, R114 factors), border partition rank (order D >= 4, same factors) and border strength (R116 factors) are hard to approximate over algebraically closed fields.
 
 ## Round 593: Chow rank of cubics (F043)
@@ -2736,3 +2736,66 @@ Kopparty-Moshkovitz-Zuiddam, not read by the auditor), R112, the lemma of round 
 cases (a), (b) only; the target lemma (L) is refuted over F_2 by R138 if its SAT computation is right), round 586
 (r = 3): second AI audit: no gap found. R114: second AI audit: gap repaired (by the author's later correction,
 rechecked; conditional on the quoted hardness of vertex cover on k-partite hypergraphs). Not PROVEN.
+
+## Auditor revision (second AI audit, run 166, 2026-12-12): lines 634 to 665 (rounds 589 to 591: F041, R115, R116, F042, R117)
+
+Provenance: recurring audit session (an AI session of the same family as the author; this is not the independent
+human review required for PROVEN). Original text kept; four annotations inserted in rounds 589 to 591. Details and
+tests: audits/AUDIT_SLICE_STRENGTH_FQ_CLAUDE.md, pass of run 166; script audits/scripts/audit_slice_strength_fq_r589_591.py.
+
+G1 (GAP in the Corollary of R115, round 589; the two-sided bound of R115 itself is correct). The Corollary needs
+VC(H) >= c N on the hard instances and offers three routes, none of which is a proof: "bounded degree after the
+standard regularization" is not a property stated in the quoted sources; "VC >= N/k" is false (a star: all edges
+through one vertex); padding with disjoint hyperedges lowers the hardness factor (the author's own caveat). The
+registry row R115 is worded conditionally ("on hard families with VC(H)/N bounded below") and is correct as worded;
+papers/partition_rank_hardness.tex does not state this Corollary. Replacements:
+
+(a) Conditional transfer. Suppose the source theorem is a gap statement at linear scale: for constants 0 < a < b it
+is NP-hard (UG-hard) to distinguish VC(H) <= a N from VC(H) >= b N on unweighted k-uniform k-partite H with N
+vertices and the partition given. Then by R115, AR_q(T_H) <= (a + log_q(q/(q-1))) N in the first case and
+AR_q(T_H) >= (b - log_q 2) N in the second, so for every c < b/a there is q_0(a, b, c) such that approximating AR_q
+within c is hard for every fixed q >= q_0. No lower bound on VC/N for all instances is needed. Status of the
+hypothesis: the auditor had the reduction of Sachdeva-Saket (arXiv:1105.4175, Section 4) looked up in this run; its
+completeness and soundness are indeed fractions of the total weight (about 1/k and k/(2(k+1)) for (k+1)-partite
+instances), but the instances are vertex-WEIGHTED. Weights are removed by replicating a vertex v into w(v) copies
+(every edge replaced by all choices of copies): if a cover of the blow-up misses one copy of each vertex of an edge
+then it misses an edge, so {u : all copies of u are in the cover} is a cover of H and VC(blow-up) = min weight of a
+cover of H; k-partiteness is kept. This needs integer weights of polynomial size, which the auditor did not verify
+in the source (nor the UG source at all). So (a) is: second AI audit: gap repaired conditionally on (i) gap form at
+linear scale and (ii) polynomially bounded integer weights in the sources.
+
+(b) Unconditional variant with growing field. For q >= 2^N the bound of R115 gives VC(H) - 1 <= AR_q(T_H) <= VC(H) + 1
+(N log_q 2 <= 1; and N log_q(q/(q-1)) <= 1). Instances with VC <= 1/eps are solved by enumeration in time
+N^{O(1/eps)}; on the others AR_q is within a factor 1 +- eps of VC. Hence: analytic rank of {0,1} D-tensors over
+F_q, with q >= 2^N part of the input (for instance q = 2^s, s = N; the input is the {0,1} tensor and s, and AR_q
+depends on q only), is NP-hard to approximate within k/2 - 1 + 1/(2k) - eps (k >= 4) and UG-hard within k/2 - eps,
+with no hypothesis beyond the R114 sources. This is weaker than "every fixed q >= q_0" in the field and stronger in
+that it is unconditional.
+
+M1 (MINOR, Corollary of R116). The NP factor (k/2 - 1 + 1/(2k))/2 exceeds 1 already at k = 6 (25/24 at D = 7), not
+only for k >= 7; "(> 1 for D >= 8)" in the registry row R116 is true but not sharp. No consequence.
+
+N1 (auditor note, sharpening of R116; statement of R116 unchanged). psi(H) >= 2 nu(H) for every hypergraph, where
+nu is the matching number: let S be a cover and M a matching. For e in M, either |e cap S| >= 2, contributing 2 to
+|S|, or e cap S = {v}, and then v contributes 1 to |S| and 1 to #{v in S : some edge meets S only in v}; the
+contributions of different edges of M are disjoint. Hence max(VC, 2 nu) <= psi <= 2 VC and
+nu(H) <= str(f_H) <= VC(H) over every field. For k = 2 (bipartite graphs, Koenig) this gives str(f_H) = VC(H)
+exactly, in agreement with R098. Confirmed on 400 random hypergraphs (88 of them with psi < 2 VC).
+
+N2 (MINOR, proof of R117). "Upper semicontinuity of fibre dimension" gives closedness of
+{(T, x) : dim_x of the fibre >= m} in the incidence variety; to descend to the base one uses that every fibre is a
+cone in x (stable under scaling each x_i, resp. under scaling x), so every irreducible component of a fibre contains
+x = 0 and the fibre dimension equals the local dimension at (T, 0); the set {T : GR_D(T) <= r} is then the preimage
+of a closed set under the section T -> (T, 0). Same for f -> (f, 0). With this the proof is complete.
+
+Checked without finding: F041 (the all-ones 2x2x2 example: rank one, VC = 2); the two-sided bound of R115 (exact
+count sum over covers Z of (q-1)^{N-|Z|}); the singular-locus lemma; R116 (upper bound identity, stratification,
+codimension |S| + c(S), disjointness of the z-equations, field independence); F042 examples (K_n: psi = n;
+pendant edge at every vertex: psi = 2 VC and VC = number of original vertices); R117 inequalities
+GR_D <= prk <= sr and the border versions; Corollary of R117 given R103, R106, R114 (as audited in runs 164, 165,
+including the OPEN GAP for the 1.36 clause at order 3, which the wording "order 3: NP 100/99, UG 4/3" avoids).
+
+Verdict. R115 (two-sided bound), R116, R117: second AI audit: no gap found (hardness corollaries conditional on the
+quoted vertex-cover theorems). Corollary of R115 as written in round 589: second AI audit: gap repaired in the forms
+(a) (conditional) and (b) (unconditional, q >= 2^N); the form "every fixed q >= q_0" without the hypotheses of (a)
+stays an OPEN GAP. Not PROVEN.

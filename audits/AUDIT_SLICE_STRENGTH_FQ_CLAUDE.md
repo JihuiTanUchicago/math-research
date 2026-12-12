@@ -487,3 +487,78 @@ A later pass should look at: Strassen's tight formula and its field hypotheses i
 bound Q(A) <= 3 over F_2 decides whether (L) is false); R113 (c) for r = 4; whether papers/ still carry step (iii).
 Papers: papers/partition_rank_hardness.tex Theorem R114 (line 136) already has the corrected proof (GR_D <= prk <= sr) and
 the NP factor for k >= 4 only: nothing to change there.
+
+## Audit pass of run 166 (2026-12-12): lines 634 to 665 (rounds 589 to 591: F041, R115, R116, F042, R117)
+
+Audited file: blob 797967ca49 (HEAD 7c8c0be, before the auditor revision of this run). Checklist row 26c-21i.
+Scope: lines 634 to 665 read line by line; every statement rederived by hand. Also read: registry rows R115 to
+R117, the later mentions of R115 to R117 in the file (lines 739, 759, 836, 979, 986), the table and Theorems R116,
+R117 of papers/partition_rank_hardness.tex (headers only, not the paper proofs: row 26c-5 still lists the paper).
+NOT checked: experiments/s22/r589_gr.py, r590_psi.py (not read, replaced by an independent script; r590_psi.txt
+compared: same formula); the hardness theorems of Sachdeva-Saket, Guruswami-Sachdeva-Saket, Guruswami-Saket (a
+web lookup of arXiv:1105.4175 Section 4 and ECCC TR13-071 was made through a fetch agent in this run: gap in
+normalized weight, weighted instances; this is a second-hand reading, not an audit of those papers); the literature
+sentences of round 590 (Bik-Draisma-Lampert-Ziegler, Baily-Lampert) and "previously strength hardness was known
+only for cubics"; exact strength of any f_H with k >= 3 (no test: only the two bounds).
+
+### Findings
+
+- F041 (round 589). All-ones 2x2x2 tensor: rank one, GR = sr = 1, VC({0,1}^3) = 2 (a cover must contain a whole
+  part). OK. The rest is an assessment, no claim.
+- R115, two-sided bound. T(x, .) = 0 iff the zero set of x is a cover; |Z(F_q)| = sum over covers of
+  (q-1)^{N-|Z|}, between (q-1)^{N-VC} and 2^N (q-1)^{N-VC}. AR = N - log_q|Z| is the usual analytic rank when the
+  part D variables are averaged out. Bounds follow (the upper one even with N - VC in place of N). OK.
+- R115, Corollary. GAP (G1). The claim "VC >= c_k N on the hard instances" is supported by three half-sentences,
+  none of which works (see G1 in the proof file); the author's own caveat says so. Registry row R115 is conditional
+  and correct. Repair (a): gap form at linear scale suffices (no bound on VC/N needed), conditional on the form of
+  the sources (weighted; replication argument written out; polynomial weights not verified). Repair (b):
+  unconditional with q >= 2^N, |AR_q - VC| <= 1. "Every fixed q >= q_0" unconditionally: OPEN GAP.
+- Lemma (singular locus bound). d(sum g_i h_i) in the ideal (g, h); 2r forms of positive degree vanish at 0, every
+  component of their zero set has codimension <= 2r (over the closure). OK in every characteristic.
+- R116. Upper bound: f_H = sum_{v in C} x_v g_v with g_v of degree k >= 1. Lower bound: d/dz_e = m_e, d/dx_v =
+  sum_{e ni v} z_e m_e / x_v (multilinear, so no characteristic issue). On the stratum zero(x) = S: v outside S
+  trivial; v in S: one linear equation in z supported on {e : e cap S = {v}}, with nonzero coefficients, and these
+  supports are disjoint for different v. Codimension |S| + c(S); psi = min over covers; VC <= psi <= 2 VC (minimal
+  covers). OK. Corollary: factors are half of R114's. M1: NP factor > 1 from k = 6 on (25/24), text says k >= 7.
+  N1 (sharpening): psi >= 2 nu, so nu <= str(f_H) <= VC.
+- Round 591, F042. (a) is a discussion. (b): K_n has psi = n; pendant edges at all vertices give psi = 2 VC with
+  VC = number of original vertices (so no hardness). Confirmed. OK.
+- R117. A partition-rank-one term has a factor free of x_D, vanishing on a hypersurface through 0 of
+  (x_1..x_{D-1})-space; r such hypersurfaces meet in codimension <= r, inside {T(x, .) = 0}. prk <= sr. OK.
+  Closedness: N2 (cone argument missing, supplied). Border strength bound: same. OK.
+  Corollary: follows from R103, R106, R114 (iv) and R116 as audited; order-3 constants are the ones repaired in
+  run 164 (100/99, 4/3), the 1.36 clause is not used here.
+
+### Tests
+
+    python3 audits/scripts/audit_slice_strength_fq_r589_591.py ar       (8 s)
+      ar: 1160 (hypergraph, q) cases, count != formula or bound violated: 0; AR - VC ranged in [-2.098, -0.020]
+      ar: q = 2^N: 300 instances, |AR_q - VC| <= 1 violated: 0
+      (k in {2,3,4}, N <= 9, q in {2,3,5}: brute-force count of {x : all coefficients prod x_v = 0}; second line:
+      exact integer comparison q^(N-VC-1) <= |Z| <= q^(N-VC+1) from the cover formula)
+    python3 audits/scripts/audit_slice_strength_fq_r589_591.py psi      (11 s)
+      psi: 143 (hypergraph, p) cases with p in {2,3,5}; brute count of V(grad f_H) != stratum formula, wrong
+      exponent, psi outside [VC, 2 VC] or decomposition identity failing: 0
+      psi: (VC, psi) histogram: [((1, 2), 123), ((2, 4), 20)]
+      (gradient computed from the polynomial f_H by formal differentiation mod p, all points of F_p^(N+E)
+      enumerated; small instances only, all with psi = 2 VC: the case psi < 2 VC is exercised only by 'nu' and
+      'f042', through the combinatorial formula, not by point counts)
+    python3 audits/scripts/audit_slice_strength_fq_r589_591.py f042     (37 s)
+      K_n, n = 2..7: VC = n - 1, psi = n.  K_{n,n}, n = 1..4: VC = n, psi = 2n.
+      pendant edge at every vertex (graphs, n <= 6): 200 instances, VC != n or psi != 2n: 0
+      pendant hyperedge at every vertex (k = 3): 60 instances, VC != N or psi != 2N: 0
+    python3 audits/scripts/audit_slice_strength_fq_r589_591.py nu       (2 s)
+      nu: 400 random k-uniform hypergraphs (not partite), max(VC, 2 nu) <= psi <= 2 VC violated: 0; psi < 2 VC in
+      88 of them
+  Not tested numerically: R117 (hand only); any lower bound on strength itself.
+
+### Verdict
+
+R115 (bound), R116, R117, F041, F042: second AI audit: no gap found (hardness corollaries conditional on the quoted
+vertex-cover theorems). Corollary of R115: second AI audit: gap repaired in forms (a) (conditional on the gap form
+and polynomial weights of the sources) and (b) (unconditional, q >= 2^N); the original form is an OPEN GAP. Four
+annotations and an Auditor revision (G1, M1, N1, N2) in the proof file; pointers appended to AUDIT.md,
+CHANGELOG.md, THEOREM_REGISTRY.md. Next slice: from line 666 (round 593: F043, Chow rank of cubics). A later pass
+should look at: the weights in Sachdeva-Saket Section 4 and the UG source (for G1 (a)); Theorems R116, R117 in the
+paper against these notes; a point-count test of R116 on an instance with psi < 2 VC.
+
