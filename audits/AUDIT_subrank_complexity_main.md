@@ -120,3 +120,61 @@ individual steps. The proof depends on the equality case of Dieudonne's theorem 
 
 Verdict of pass 2: second AI audit: no gap found (Section 4); one misprint fixed. Q(<3,3,3>) = 6 is the result of
 this paper that most deserves a human reader: the proof is one page and rests on one cited classical theorem.
+
+## Pass 3, 2026-12-12 (run 179, third item): Section 5 (lines 137 to 189 after the auditor comment lines) and Appendix A (lem:A0, lem:A1, lem:A2, proof of thm:r136)
+
+Audited text: blob 6587326cb4 (the research text; the two auditor comment lines of this run are outside these
+sections). Read completely. The underlying notes were audited before (R136: run 33, row 26b; R218: row 26c-7a;
+R221: row 26c-17b); this pass follows the paper text only and rebuilds the construction from it.
+
+### Findings
+
+- Definitions. OK: tight implies linear (injectivity of u_3). Q(T_Z) >= nu_ind(Z).
+- lem:A0. OK: a cell sharing two values with y equals y by linearity, so the three sharing cells are three
+  neighbours. Test A0 (definition against the criterion on 20000 subsets).
+- lem:A1 and the variant in prop:acyclic. OK: segments have 3, 4 or 5 edges (positions 4j, 4j + 1), d = 4 for
+  k_x = 1; the rule 'first interior edge of colour 1 when neither end has colour 1' is compatible with properness
+  for d = 3 (the middle edge) and d >= 4. Test c1.
+- Z(phi). OK: linear, degree two, cell graph G(phi). Test c2.
+- lem:A2. OK. Every shape rederived: the five edges in the definition of a dependent edge are free (dependent
+  edges lie at first-literal attachments only, and no cycle edge meets two attachments); the private label next
+  to a dependent edge g_1 involves a sixth edge that meets no attachment (distance >= 3), so 'five positive, one
+  negative'; no cell has two dependent edges. Test c4 (zero sums, the five shapes and no other, all labels
+  distinct as forms, injectivity at a random integer point).
+- Proof of thm:r136. OK. Run count: sum (g_i - 1) = 4k_x - 2s_x = 2d_x; at most ceil(g / 3) <= g - 1 attachments in
+  a run of length g >= 2; each attachment belongs to one clause, so 3 m_S <= sum 2 d_x. Equality case OK.
+  Test c5 (exact nu_ind on small instances, including the unsatisfiable 26-cell instance: 11 < t = 12).
+- thm:condK. OK: Q <= d; if Q = d, Lemma F; otherwise Q(T_Z) = Q(T_(Z-G)) = nu_ind(Z - G) <= nu_ind(Z) <= Q(T_Z).
+  Conditional on Lemma K (open) and on thm:lemmaF (Appendix B, rows 30a to 30d-2).
+- prop:acyclic. OK: cycles of the bipartite graph are cycles of the colour-{2,3} subgraph of the cell graph
+  (length-2 cycles excluded by linearity); a walk in that subgraph cannot cross a whole segment, passes a clause
+  vertex only as a_2, c, a_3, and never uses the clause edge at a_1. Test c3 (forest on 300 random formulas and
+  on the multiset instances, where the paper does not claim it).
+- Remark on <2,2,2> (tight, degree two, two cells per group, nu_ind = 2): test mm222. The conclusion about
+  bounds valid for border subrank is a correct implication, given Strassen's value 3 (cited).
+- prop:cert and the sentence after it. OK ('NP-hard' there means under Karp reductions; the last clause inherits
+  'unless NP = coNP' from the beginning of the sentence).
+- Graph tensor paragraph. Projection step OK (P a = 0; the term of index i_0 is removed by deleting coordinate
+  i_0 in the other two factors): test slice. Reduction to factor-critical components: OK given Gallai's lemma.
+- Small instances. OK: the properties listed are the ones used above (checked while reading lem:A1, lem:A2 and
+  the proof); 26 cells, t = 12, nu_ind = 11 reproduced.
+- NOT checked: the SAT counts of the remark after thm:lemmaF; the statements quoted from the term-rank paper
+  [TR2] ('Matchings in characteristic two'); the F_3 computations for graph tensors; the unsatisfiable direction
+  for clauses with three distinct variables (needs 8 clauses; done with a cycle DP in run 33).
+
+### Tests (audits/scripts/audit_subrank_paper_sec5.py)
+
+    $ python3 audit_subrank_paper_sec5.py           (about 10 s)
+    A0 OK: lem:A0 == definition on 20000 random subsets of a 13-cell instance ( 2848 induced matchings )
+    mm222 OK: support of <2,2,2> tight (explicit labels), degree two, two cells per group, nu_ind = 2
+    slice OK: projection step of the graph tensor paragraph (200 random decompositions over Q)
+    c1-c5 OK: (x v x v x) -> cells, t, nu_ind, satisfiable = (13, 6, 6, True)
+    c1-c5 OK: (x v x v x)(~x v ~x v ~x) -> cells, t, nu_ind, satisfiable = (26, 12, 11, False)
+    c1-c5 OK: (x v x v ~x)(~x v ~x v x) -> cells, t, nu_ind, satisfiable = (26, 12, 12, True)
+    c1-c5 OK: (x v y v y)(~x v ~y v ~y) ... -> cells, t, nu_ind, satisfiable = (26, 12, 12, True)
+    c1-c5 OK: 12 formulas with distinct variables (1 or 2 clauses on x, y, z), last: (26, 12, 12, True)
+    c1-c4 OK: 300 random formulas with 3 to 6 variables and up to 10 clauses (colouring, linearity, forest, labels)
+
+Verdict of pass 3: second AI audit: no gap found (Section 5, Appendix A). No text changed in these sections.
+With passes 1 to 3 and the Appendix B passes, the whole paper has been read by the auditor except Appendix C
+(Computations, lines 626 onward) and the bibliography.
