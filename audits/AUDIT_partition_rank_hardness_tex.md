@@ -408,3 +408,98 @@ second AI audit: no gap found; two MINOR parentheses added in the tex (cell grap
 R135); the case check that the paper leaves unwritten in R135 is written out above. The tex compiles (19 pages).
 Next slice: from Proposition R138 (line 441 of blob 8eea620) to Theorem R209, then the two deferred paragraphs of
 Section 7, Sections 12 to 13 and the appendix.
+
+## Audit pass 7, 2026-12-12 (run 185): Section 11, second half (R138, R145, R146 / R147, Lemma F statement, R209), the two deferred paragraphs of Section 7, Sections 12, 13 and the appendix
+
+Audited text: papers/partition_rank_hardness.tex as of commit 4df4671 (last commit touching the file), lines 441
+to 508 (Proposition R138 to the end of the appendix 'Computational checks'), and in Section 7 the paragraph
+'Restrictions that meet the slice cover bound' from 'Applied to the one-clause gadget' on and the paragraph
+'Order three: the exact missing inequality' (lines 292 to 296). Read line by line; R145, R146, R147 and R209 were
+rederived by hand before looking at the notes. There is no Lemma F appendix in this paper (Lemma F is quoted from
+the companion paper), so the 'appendix by diff' item of the earlier Next lists is void.
+Not checked: Q(A) <= 3 over F_2 for the tensor of R138 was not re-run here (it was re-run by the auditor in
+run 48: no restriction to <4>, audits/AUDIT_SUBRANK_GAIN_CLAUDE.md); geometric / analytic rank of A in other
+characteristics; the 61 cases of L*; the random tight supports over F_2, F_3; the Wagner-graph example; the 226
+cases; the 104-cell instance (only its counts 104, t = 48 were recomputed); the removal-lemma tests; the
+forest remark and the two sentences quoted from [Sub] after R209; Sections 12 and 13 were read for consistency
+with the theorems of the paper only (they are summaries and open problems; the bullets on Chow rank and
+tau(H x H') restate earlier sections and were not rederived in this pass); bibliography not checked.
+
+### Findings
+
+- Proposition R138. OK. With W = e0 e0 e1 + e0 e1 e0 + e1 e0 e0 the stated basis images give exactly S, and
+  S + A = <5> over Z, hence over every field (T1); a direct sum has no cross terms. Upper bound from Lemma
+  lem:Qsr with sr(W) = 2; then 5 <= Q(A) + 2 gives Q(A) >= 3, so the only computer input is Q(A) <= 3 over F_2
+  (see 'Not checked'). Reading note: over Z the entries of A are -3, -2, -1, 1 (the paper does not claim
+  otherwise; the registry row R138 still says 'entries in {-1, 0, 1}', M1 of run 171). The sentence after the
+  proposition ('geometric rank at least 4 ... so the example is specific to characteristic 2 as far as known')
+  only says that the bound Q <= GR does not give Q(A) <= 3 there; it is not a proof that Q(A) >= 4. No change.
+- Proposition R145. OK, complete rederivation:
+  (1) on degree-2 supports a cell lies in the box of a set I iff each of its three values is shared with a cell
+  of I, so induced matchings are the independent sets I of Gamma such that no centre outside I has its three
+  neighbours in I (T2);
+  (2) class Z is closed under deletion: a component of the smaller graph is either an old component (its
+  non-centre stays a non-centre) or contains a neighbour of a deleted cell, which now has a private value (T2);
+  (3) nu(Z_y) <= nu(Z): centres of Z outside I either are centres of Z_y with the same neighbours, or lost a
+  neighbour to the deleted set (so not all neighbours are in I), or are the deleted pair y, z, each with the
+  other as a neighbour outside I;
+  (4) an optimal I of Z lies in some Z_y and is valid there (a centre of Z_y is a centre of Z with the same
+  neighbours): if z in I, a non-centre neighbour is outside I by independence; if z is outside I, some
+  neighbour y is outside I, and Z_y removes y, and z as well when y is a centre. Hence max_y nu(Z_y) = nu(Z) (T2);
+  (5) (i) => (ii) and (ii) => (i) as in the paper; the base case is R143; a component with a centre contains a
+  centre adjacent to a non-centre by connectivity. (ii) must be read for every choice of nonzero coefficients,
+  with T_{Z_y} the restriction of the same coefficients: this is how the proof uses it.
+  MINOR (M5, annotated in the results table of the introduction): 'Conjecture (Q) (equivalently L*)' is
+  inexact. L* is equivalent to Q = nu_ind on the class Z of the proposition (every component has a
+  non-centre), not on all tight supports of degree 2; (Q) implies L*, and L* suffices for NP-hardness because the
+  R136 instances lie in Z. The same looseness is in the last sentence of the second open problem
+  ('Equivalently: prove Conjecture (Q)'): (Q) is sufficient, not equivalent. Not changed there (route (A) is
+  stated correctly two sentences earlier).
+- Proposition R146 / R147. OK. (i): a perfect induced matching has one cell per group; an unpicked cell has a
+  picked group partner, so it is in the box iff its second- and third-coordinate partners are both picked; the
+  clause 'u, v are the partners of a common cell y' is vacuous when y is picked (y conflicts with both). u = v is
+  impossible (two cells share at most one value). Pairwise constraints with at most two choices per group:
+  2-SAT. (ii): subsets of induced matchings are induced matchings (the dropped cells are outside the smaller
+  box), so nu >= d - k gives a matching of size exactly d - k; cells of unused groups are never in the box (T3).
+  MINOR (M6, repaired by a parenthesis): the sentence after the proof says that the case Q = d 'is expected to
+  be polynomial (it is if Q = d always implies nu_ind = d ...)'. It predates Lemma F: by Theorem thm:lemmaF,
+  stated a few lines below as proved in the companion paper, the implication holds on tight supports of degree
+  2, so there Q = d is decided by the 2-SAT instance (given Lemma F).
+- Theorem (Lemma F). Quoted from the companion paper (audited there; black box here). Its hypotheses (tight,
+  degree 2, d first-coordinate values, Q = d) are exactly those used in R209.
+- Theorem R209. OK. Induction on d; Q <= d always; if Q = d Lemma F gives nu = d; if Q < d, Lemma K gives G with
+  Q(Z - G) = Q(Z), Z - G is tight of degree 2 with d - 1 groups, and
+  Q(Z) = Q(Z - G) = nu(Z - G) <= nu(Z) <= Q(Z). Conditional on Lemma K (open) and Lemma F (quoted).
+- Open problems, second bullet. MINOR (M7, annotated): 'Lemma K is equivalent, for fixed B, C, to the linear
+  dependence of the group matrices' drops one alternative of R150 (a restriction (A', B, C) with a zero column
+  exists iff A already has a zero column or the group matrices are dependent). Explicit instance: support
+  {(0,0,0), (1,1,1), (2,0,1)} (tight: labels alpha = (0,-4,-3), beta = (0,1), gamma = (0,3)), d = 3, Q = 2 by
+  B = C = identity, a_0 = e_1, a_1 = e_2, a_2 = 0; the group matrices E_11, E_22, E_12 are independent and
+  group 2 is deletable. Same misquotation as found in LEMMA_K1_CLAUDE (run 33) and in round 703 (run 174).
+- Section 7, one-clause gadget (deferred from pass 4). Consistent summary of proofs/CLAUSE_GADGET_CLAUDE.md
+  (R200, audited earlier: no gap found): 13 cells, slice cover number 7 (each slice holds at most two cells),
+  nu_ind = 6, clause cell alone in its part, X = z + c4 + c5 + c6 + c7 with three leg-1 values. Not re-audited.
+  The conjectured three-leg Lemma F and the 226 cases are declared as conjecture and data.
+- Section 7, 'the exact missing inequality' (deferred from pass 4). OK: satisfiable gives
+  Q >= nu_ind = t; (H_F) gives Q <= t - 1 otherwise; so Q >= t iff satisfiable; membership in NP over a finite
+  field by the three matrices. (Q) implies (H_F) on this family. Counts of the 8-clause instance: 3 cycles of
+  length 4 * 8 plus 8 clause cells = 104, t = 3 * 16 = 48: OK. nu_ind = 47 not recomputed.
+- Sections 12, 13, appendix. No contradiction with the theorems found. 320 + 30 + 5 + 115 = 470: OK. All the
+  script names of the appendix exist in experiments/s22.
+
+### Tests
+
+    python3 audits/scripts/audit_prk_paper_sec11b.py          (a few seconds)
+    T1 R138: image of W under the stated maps = S: True ; S + A = <5> over Z: True ; entries of A over Z: [-3, -2, -1, 1] ; |supp A| = 27
+    T2 R145: 200 random supports; 19960 sets: box definition = graph characterisation; 1234 single deletions keep the class; 402 centres with a non-centre neighbour, 1206 pairs (z,y): nu(Z_y) <= nu(Z) and max_y nu(Z_y) = nu(Z): all True
+    T3 R146 (i): conflict-graph criterion = brute force on 1500 supports ( 110 with a perfect induced matching ); R147 (ii): nu_ind >= d - k iff k groups can be removed, all k, on 300 supports: True
+
+T2 and T3 use random supports with every value in at most two cells and two cells sharing at most one value
+(tightness is not used by the combinatorial statements). nu_ind by brute force from the box definition.
+
+### Verdict of pass 7
+
+second AI audit: no gap found; three MINOR points annotated in the tex (M5 table row, M6 stale sentence on
+fullness, M7 misquotation of R150 in the open problems). R209 stays conditional on Lemma K and on Lemma F of
+the companion paper. The tex compiles (20 pages); PDF in papers/ not rebuilt.
+With this pass every line of the paper has been read in runs 182 to 185 (scopes and exclusions per pass above).
