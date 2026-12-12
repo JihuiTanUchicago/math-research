@@ -497,3 +497,7 @@ Section 6.5 is stale.
 
 Verdict for this file: second AI audit: OPEN GAP (items 1 to 5), all five resolved in Appendix B of
 papers/subrank_complexity.tex. Status of Lemma F unchanged.
+
+Note added in the same run: items 1 and 2 are the sentences of rounds 747, 748 of proofs/SLICE_STRENGTH_FQ_CLAUDE.md,
+already marked ERROR in the audit of those rounds (audits/AUDIT_SLICE_STRENGTH_FQ_CLAUDE.md) and, for item 1, in
+proofs/REVIEW_SUBRANK_PAPER_AGENT.md (Issue 5.8); they were copied here uncorrected.

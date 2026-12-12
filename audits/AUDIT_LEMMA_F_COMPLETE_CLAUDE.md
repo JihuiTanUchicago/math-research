@@ -134,3 +134,16 @@ the assembly 6.2 = G873). Every one of these five points is corrected or proved 
 papers/subrank_complexity.tex (lem:B-onepath, lem:B-toggle, lem:B-G1, lem:B-killsib, lem:B-cons, lem:B-many),
 whose audit (runs 41 to 44) found no gap. So no registered result loses support; the file should be cited as
 history only. An Auditor revision with these pointers was appended to the proof file; no original text changed.
+
+### Cross-reference added in the same run
+
+The two ERROR items are not new: they are the sentences of rounds 747 and 748 of proofs/SLICE_STRENGTH_FQ_CLAUDE.md,
+copied into this file without the correction. The audit of those rounds (audits/AUDIT_SLICE_STRENGTH_FQ_CLAUDE.md, lines
+1666 to 1684: 'Round 747, Lemma (one path): ERROR in the last three sentences', 'Round 748, both-cycles paragraph:
+ERROR') found both, with its own examples and brute-force counts (8274 of 8274 one-sided paths have the value
+covered; 1646 of 3035 cycles contain a third group), and the independent review proofs/REVIEW_SUBRANK_PAPER_AGENT.md
+(Issue 5.8) found the first. This pass found them again without knowledge of those notes, with a different example
+(e1 / e2), so the two audits agree. The registry row R165 still carries the clause 'cycles through p contain only
+p and q'; it is true for cycles without forced groups only (lem:B-toggle), and the conclusion of R165 is not affected.
+The three GAP items (mixed case of G1, siblings of a killer group, 6.2) concern text that exists only in this file
+and in Appendix B.
