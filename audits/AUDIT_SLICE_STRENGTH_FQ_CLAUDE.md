@@ -1870,3 +1870,58 @@ Limits: d <= 5; d = 5 thin (392 solutions); the counts of the round (60972, 5310
 Verdict: R169, R170, Corollary: second AI audit: no gap found (sketch level; one line added for walks with
 non-free interior groups).
 
+## Audit pass 2026-12-12 (run 178): rounds 755 and 756 (structure lemma, R171, C718, RC5 / R172, R173)
+
+Audited text: proofs/SLICE_STRENGTH_FQ_CLAUDE.md at commit 3ef78d4, from 'Round 755: owner cycles of length >= 3'
+to the end of 'Round 756: d = 6 census complete (R173)'. Read line by line. Not re-run: r755_*.py, r756_*.py (SAT
+based), the coverage table, the d = 6 census. proofs/LEMMA_F_PROOF_CLAUDE.md (round 757) NOT read.
+
+Findings.
+- Structure lemma S1 to S3: OK. Rederived by hand; complete enumeration (7 admissible patterns of 256). Extra fact:
+  an i-cell exists iff a j-cell exists.
+- R171: OK for linear supports. MINOR: linearity is used ('cannot share both values with one cell') and the text
+  says only 'tightness is not used'. Without linearity the statement is false (6-cell example, t1; it has no PIM).
+  Inline note added.
+- Corollary (C718, all-cycle case): OK relative to R169, R170.
+- R172 (sketch, status line says so): OPEN GAP as a written proof. Two sentences false as written:
+  (a) 'no R166 segment through a typed group reaches the values of p': a free g = q_{q_p} joins the j-cell of p to a
+      cell of q_p (a1 = 1333 at d = 3, 4; 20 at d = 5; 8 at d = 6; always of this form, as Lemma T predicts);
+  (c) 'the unpicked j-cell has values only toward its owner and siblings': typed groups hold its values on the edge
+      side (x_typed_share 4307); only 'not forced' is proved, the orientation compatibility is missing.
+  Same gap as F109 / A1 of the research session (round 835; R204, R205, R214 claimed repairs, not audited).
+  (b) OK (share_fail 0 of 56604). Cross contact with shielded groups: 0.
+- RC5 as a rule: no failure on tight supports (see tests). 'Either cell' readings are all feasible without 2-cycles.
+- R173: 93255 and 29 confirmed by hand formulas; census not reproduced.
+- Negative check of 755: reproduced qualitatively (t3).
+
+Tests (audits/scripts/audit_slice_strength_fq_r755_756.py).
+
+    python3 audit_slice_strength_fq_r755_756.py t0
+    patterns satisfying carrier + pairing: 7  failures: S1 0, S2 0, S3 0  (#i-cells, #j-cells) seen: (0, 0), (1, 1)
+    python3 audit_slice_strength_fq_r755_756.py t1
+    four rules hold: True  rule picks are a PIM: False  support has a PIM: False  tight: False
+    python3 -u audit_slice_strength_fq_r755_756.py t2 6000 344 4 150       (85 s)
+    supports 6000 (tight 5271), cases 900000, sol 223433, rank2_groups 356082, S_fail 0, cycles3 6851 (len 3: 6657,
+    len 4: 194), cyc_rule_choices 7026, cyc_rule_fail 0, flip 20575, flip_pim 7852, share_pairs 56604, share_fail 0,
+    shielded 165575, cross_contact 0, edge_typed 15490, a1 1333, a1_ok 1333, a1_other 0, x_typed_share 4307,
+    rc5_sol 194293, rc5_meets 194293, rc5_all 165791, rc5_fail 0, rc5_sol_2cyc 34314, rc5_sol_chain3 26667,
+    killers 185, rc5_notall_no2cyc 0, Fempty_tight 0, Fempty_nontight 226
+    python3 -u audit_slice_strength_fq_r755_756.py t2 1500 5 3 150         (25 s)
+    supports 1500 (tight 1334), sol 5639, S_fail 0, cycles3 117 (len 4: 15), cyc_rule_fail 0, flip 365, flip_pim 146,
+    share_fail 0 of 1747, shielded 4015, cross_contact 0, a1 20 = a1_ok, x_typed_share 161, rc5_sol 5030,
+    rc5_meets 5030, rc5_fail 0, rc5_sol_2cyc 408, rc5_sol_chain3 653, killers 3, rc5_notall_no2cyc 0, Fempty 0
+    python3 -u audit_slice_strength_fq_r755_756.py t2 300 6 2 200          (10 s)
+    supports 300 (tight 282), sol 434, S_fail 0, cycles3 10, cyc_rule_fail 0, share_fail 0 of 116, cross_contact 0,
+    a1 8 = a1_ok, rc5_sol 404, rc5_meets 404, rc5_fail 0, killers 2, rc5_notall_no2cyc 0
+    python3 audit_slice_strength_fq_r755_756.py t3 1500 345
+    d = 3: tight 1319, tight without PIM 551; d = 4: 1342, 535; d = 5: 1481, 409 (of 1500 sampled each)
+
+Limits: the sampler draws random case assignments (rank 2 with probability 0.55 per group, random owner), up to 4
+solutions per case; owner cycles of length 5 or more not seen; d = 6 thin; few killers (190). The 'dangerous' A1
+sub-case of F110 (the j-cell's other value held by a typed group of the opposite type) is not counted separately.
+The author's counts are not reproduced (different sampler).
+
+Verdict: structure lemma, R171 (linear supports), Corollary: second AI audit: no gap found. R172: second AI audit:
+OPEN GAP as a written proof in this file (a sketch; the assembled proof is in LEMMA_F_PROOF_CLAUDE.md, not audited).
+R173: logic no gap found, computation not reproduced.
+
