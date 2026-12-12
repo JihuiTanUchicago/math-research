@@ -275,3 +275,11 @@ review* directories were not run (PySAT missing) and, except review866/pat.py, n
 Verdict of pass 4: second AI audit: no gap found (the Remark is outside the proofs; its d <= 5 part is reproduced
 without SAT, its d = 6 part partially); three inexact statements of Appendix C corrected (MINOR). The PDF was not
 rebuilt (the changed tex compiles with pdflatex: 27 pages).
+
+Addendum to pass 4 (same run): partial full run of the d = 6 pattern search. 6 of the 40 consecutive pieces of
+the dump file were finished in 9.5 minutes on 2 cores: 200932 of the 1337124 no-PIM instances (15 percent),
+20 patterns, all 20 re-checked: {'model ok': 20, 'connected': 20, 'no PIM': 20, 'tight (exact)': 0}
+(max search nodes 91080). With the sample of 40000 (which overlaps this part) no tight support with a pattern was
+found. The measured speed is about 5.7 ms of CPU per instance, so the complete d = 6 census needs about 65 minutes
+on 2 cores, not 40 as estimated above: more than one run. The order of the lines of the dump file is not
+deterministic (multiprocessing); a later run should sort the dump file, and record finished pieces in audits/.
