@@ -1438,3 +1438,54 @@ coordinates).
 
 Verdict: second AI audit: no gap found (R149, corollary of round 693, cancellation deletion lemma); four
 MINOR wording points recorded in the Auditor revision of run 174 of the proof file; data lines not reproduced.
+
+## Run 174 (2026-12-12), second item: lines 1518 to 1563 (rounds 699 to 703: Lemma K', R150, R151, the claim of round 703)
+
+Line numbers after this run's annotations (round 704 starts at line 1564). Audited commit: 5b2f2d9 (research:
+10e0184). Scope: every proved statement of rounds 699, 701, 702 and the first sentence of round 703. Rounds 697,
+698 are not in the file (Lemma K = C698 is stated in proofs/STATUS_ROUTE_B_CLAUDE.md: if Q(Z) = r < d, some
+a-group can be deleted without lowering Q). NOT reproduced: every data line (rounds 699, 700, 701, 702, F069).
+
+Findings.
+
+- Round 699, description of the valid A for fixed (B, C) and Lemma K': OK (image of Psi is the diagonal space,
+  of dimension r < d; a kernel vector with k_p != 0 clears column p).
+- Round 701, R150: no gap found. A m_jk = delta_jk e_j (entry (j, k) of sum_p A[i, p] M_p = E_ii); W in ker A;
+  the m_jj are independent modulo ker A, so S = <m_jj> (+) W; ker Psi = S^perp; with no zero column in A, column p
+  can be cleared iff some kappa in S^perp has kappa_p != 0 (needed because A[:, p] != 0, sufficient by the
+  formula of the file) iff e_p not in S; (c) and (d) by dimension. Corollaries (1), (2), (3): OK.
+- Round 702, R151, normal form: OK (rank A = r, ker A = <kappa>, m_jk = lambda_jk kappa, L != 0, basis
+  m_11, ..., m_rr, kappa, image = <r> + e_0 (x) L, |supp kappa| >= 2).
+- ERROR, round 702 last clause ('a zero column needs (B, C) with a different row space'; also in registry row
+  R151) and round 703 first sentence ('every restriction of the image ... has invertible B', C' and hence
+  (R150) no zero column'). False: the alternative 'A has a zero column' of R150 is forgotten; the unique A' of
+  (G B, H C) can have a zero column. Counterexample over F2: Z = {(0,0,0), (1,1,1), (2,2,1)}, tight, Q = 2,
+  d = 3; b-vectors e1, e2, e1 + e2; c-vectors e1 + e2, e2; A = [[1,1,1],[0,1,0]] (hard case, L = E_12,
+  kappa = (1,0,1)); H = [[1,0],[1,1]] gives the restriction ([[1,0,0],[0,1,0]], B, H C) with zero column 2.
+  Classification ERROR (false statement in a registered row, not used by any later proof found by grep for
+  'row space'); corrected by two inline notes and by a criterion proved in the Auditor revision of run 174:
+  for L = E_jk a zero column p is reachable with (G B, H C) iff e_p is in span(m_jj, m_kk, kappa) and not in
+  span(m_jj, m_kk). Consequence: for r = 2 it is always reachable. The F069 data are not affected (the basis
+  changes are special cases of its row moves).
+
+Tests (audits/scripts/audit_slice_strength_fq_r699_703.py).
+
+    python3 -u audits/scripts/audit_slice_strength_fq_r699_703.py t1
+    p = 2: tested 4000, A_zero_col 3847, a_true 3847, mismatch 0, W_not_in_kerA 0, dimS_wrong 0
+    p = 3: tested 2000, A_zero_col 1866, a_true 1866, mismatch 0, W_not_in_kerA 0, dimS_wrong 0
+  (weak test of the hard direction: only 153 + 134 instances without a zero column in the solver's A; in all
+  of them the four conditions agree with the brute force over all valid A'.)
+
+    python3 -u audits/scripts/audit_slice_strength_fq_r699_703.py t2
+    image of T_Z under (A, B, C): [(0,0,0), (1,1,1)]; M_0, M_1, M_2 of rank 3; image under (A', B, H C):
+    [(0,0,0), (1,1,1)] with A' = [[1,0,0],[0,1,0]]
+
+    python3 -u audits/scripts/audit_slice_strength_fq_r699_703.py t3     (about 90 s)
+    p = 2, r = 2: hard_cases 400, columns 1200, reachable 621, mismatch 0, cases_with_reachable 400
+    p = 3, r = 2: hard_cases 150, columns 450, reachable 296, mismatch 0, cases_with_reachable 150
+    p = 2, r = 3: hard_cases 40, columns 160, reachable 25, mismatch 0, cases_with_reachable 24
+  (t3 works on images (random D, kappa), not on supports; the counterexample t2 is on a support.)
+
+Verdict: Lemma K', R150, normal form of R151: second AI audit: no gap found. Last clause of R151 and first
+sentence of round 703: ERROR (counterexample), annotated; corrected criterion in the Auditor revision (auditor
+text, needs an independent reader).

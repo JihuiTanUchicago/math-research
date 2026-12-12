@@ -93,7 +93,7 @@ def t2():
     A2 = [[1,0,0],[0,1,0]]
     print('  H =', H, 'invertible; C\' = H C =', C2)
     print('  image of T_Z under (A\', B, H C) with A\' =', A2, ':', image(A2, B, C2), '-> zero column p = 2 with the same row spaces')
-    print('  nu_ind and Q: second... c-dimension is 2, so Q(T_Z) <= 2 = r, d = 3: an optimal restriction, codimension one')
+    print('  the c-dimension of Z is 2, so Q(T_Z) = 2 = r < d = 3: an optimal restriction, codimension one; Z is tight (labels a = 0, 1, 2; b = 0, 5, 4; c = 0, -6)')
 
 def t3():
     print('T3 single-entry hard case L = E_jk: criterion vs brute force over (G, H) in GL_r x GL_r')
