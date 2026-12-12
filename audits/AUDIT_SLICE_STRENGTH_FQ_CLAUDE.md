@@ -562,3 +562,62 @@ CHANGELOG.md, THEOREM_REGISTRY.md. Next slice: from line 666 (round 593: F043, C
 should look at: the weights in Sachdeva-Saket Section 4 and the UG source (for G1 (a)); Theorems R116, R117 in the
 paper against these notes; a point-count test of R116 on an instance with psi < 2 VC.
 
+## Audit pass of run 166, second item (2026-12-12): lines 666 to 716 (rounds 593 to 599)
+
+Audited file: blob after the first auditor revision of run 166 (commit 399ca8f); the audited lines are unchanged
+since the research session wrote them. Checklist row 26c-21j.
+Scope: lines 666 to 716 read line by line. Proof content: sandwich R/6 <= Chow <= R (593), permanent
+characterization and Glynn bound (596), derivative bound (597), Lemma R118 with corollaries and the C598
+counterexample (598), exact reformulation of Q(T_H) (599). The rest (C594, F043, F044, C597, data lines) is
+conjecture, assessment or SAT report.
+NOT checked: all SAT / z3 scripts and outputs r594 to r599 (not read, not rerun; partly replaced by exhaustive
+computations below); Hastad's construction as summarized in round 595; the literature sentences (Shitov,
+Brand-Kaski-Wang Remark 1, Hazan-Safra-Schwartz, depth-3 separations); the Jordan pencil data of round 596.
+
+### Findings
+
+- Round 593. Chow <= R: each rank-one term is a product of three linear forms. R <= 6 Chow: the block-trilinear
+  component of l_1 l_2 l_3 is sum over the 6 bijections, a formal identity over any field. Chow >= str >= sr;
+  R(T_G) = |E| (flattening on the private factor); S_{d-2,1,1}(f_H) in [VC, |E|] (>= S_{d-1,1} >= sr = VC by
+  R099; each monomial is a product of linear forms). OK.
+- Round 596. Block-trilinear part = permanent of M (column k in block k). Glynn with n = 3: four terms, the k-th
+  factor a combination of column k, so 4 rank-one tensors when 2 is invertible. OK.
+- Round 597. Second partials of l_1 l_2 l_3 lie in span(l_1, l_2, l_3) (formal derivatives, any characteristic);
+  for f_T the mixed second partials are the slices T(., y, z) etc. and span V_1* + V_2* + V_3* when T is concise.
+  OK. Pencil value (2n + 2)/3: OK.
+- Round 597 (cont.). nu <= Q <= GR = VC <= k nu: OK (Q <= GR is quoted from KMZ). M1: "(k = 2 is C572)" inaccurate.
+- R118. The functional lambda with all lambda_i != 0 turns <q> of order k + 1 into a tensor equivalent to <q> of
+  order k and T_H into S_mu, mu_e = sum_i lambda_i C_ie. OK. (a): rank <= term rank = nu (Koenig). OK.
+  (b) and the consequence chain: correct implications between conjectures.
+- Correction of round 598 (F045). Support of F[Z/2] pairwise intersecting (all six pairs checked), Q = 2 in
+  characteristic != 2, Q = 1 over F_2. OK.
+- Round 599, reformulation. (A_1 (x) ... (x) A_k (x) C) T_H = sum_j (sum_e c_je a_e) (x) e_j, which equals <q> iff
+  sum_e c_je a_e = e_j^{(x)k} for every j; C is unconstrained because the z_e are private. Both directions OK.
+
+### Tests
+
+    python3 audits/scripts/audit_slice_strength_fq_r593_599.py perm     (under 1 s)
+      perm: 160 random triples of linear forms over F_2, F_3, F_5, F_7; block-trilinear part != permanent or Glynn
+      (4 rank-one terms, p odd) != permanent: 0
+    python3 audits/scripts/audit_slice_strength_fq_r593_599.py chow     (1 s)
+      chow: 43680 products of three linear forms; max rank of 2x2x2 over F_2: 3
+      chow: (R, Chow) histogram over all 255 nonzero 2x2x2 tensors over F_2: [((1, 1), 27), ((2, 2), 162),
+      ((3, 3), 66)]  Chow != R: 0
+      (Chow <= 2 decided exactly: f + p in P for some product p; Chow = 3 otherwise since Chow <= R <= 3)
+    python3 audits/scripts/audit_slice_strength_fq_r593_599.py q        (13 s)
+      q: parity configuration P, nu = 1: Q_F2(T_P) >= 2: False; Q_F3(T_P) >= 2: False
+      q: positive control {000, 111}: Q_F2 >= 2: True
+      q: k = 2, all bipartite graphs with nu = 1 on parts (2,2), (2,3) over F_2, F_3 and (3,3) over F_2: 83 cases,
+      Q >= 2: 0
+      q: k = 3, all 80 supports H in [2]^3 with nu = 1 over F_2: Q(T_H) >= 2 in 0 cases
+      (exhaustive over all vectors u^f_v in F_p^2, span membership by Gaussian elimination)
+  Not tested: the derivative bound (hand only); anything at nu >= 2.
+
+### Verdict
+
+Second AI audit: no gap found (R118, corollary (a), sandwiches and bounds of rounds 593, 596, 597, F045, the
+reformulation). One MINOR annotation (M1) and two data notes (N1, N2) in the proof file. Nothing appended to the
+shared files. Next slice: from line 717 (round 600: R119, subrank of hypergraph tensors = matching number,
+NP-hardness of subrank). A later pass should look at: C594 on 2 x 2 x 3 and 2 x 3 x 3 over F_2 by the same
+exhaustive method (needs C); R118 at k = 2 with nu = 2.
+

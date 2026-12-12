@@ -693,7 +693,7 @@ Bound. All second partial derivatives of a product l1 l2 l3 lie in span{l1, l2, 
 ## Round 597 (cont.): subrank of hypergraph tensors with private index
 
 T_H for 3-partite 3-uniform H with a private index per edge in part 4 (the R114 tensors, D = 4). SAT over F_2 (r597_q4.py): 16 random H with nu(H) < VC(H) (n = 2: nu = 1, VC = 2; n = 3: nu = 2, VC = 3) all have Q_F2(T_H) = nu(H) (Q >= nu + 1 unsatisfiable; Q >= nu from the matching with its private indices).
-Conjecture C597: Q(T_H) = nu(H) for k-partite k-uniform H with private indices (k = 2 is C572). Consequence if true: subrank of order-(k+1) {0,1} tensors is NP-hard exactly for k = 3 (3-dimensional matching) and hard to approximate within the factors known for k-dimensional matching (Hazan-Safra-Schwartz, Omega(k / log k)); this would be the first hardness result for subrank, a quantity whose complexity is described as largely unknown. Available sandwich: nu <= Q <= GR = VC <= k nu, too weak for transfer.
+Conjecture C597: Q(T_H) = nu(H) for k-partite k-uniform H with private indices (k = 2 is C572). [Auditor annotation, run 166: the parenthesis is inaccurate. For k = 2 (bipartite H between parts 1 and 2, private index in part 3) the statement is a theorem: nu <= Q <= GR = VC = nu by Koenig, or R118 (a) below. C572 concerns the R100 tensors T_G, whose edges lie between all three pairs of parts, and is not the k = 2 case; it stays a conjecture.] Consequence if true: subrank of order-(k+1) {0,1} tensors is NP-hard exactly for k = 3 (3-dimensional matching) and hard to approximate within the factors known for k-dimensional matching (Hazan-Safra-Schwartz, Omega(k / log k)); this would be the first hardness result for subrank, a quantity whose complexity is described as largely unknown. Available sandwich: nu <= Q <= GR = VC <= k nu, too weak for transfer.
 
 ## Round 598: reduction of C597 to a term-rank inequality (R118)
 
@@ -2799,3 +2799,31 @@ Verdict. R115 (two-sided bound), R116, R117: second AI audit: no gap found (hard
 quoted vertex-cover theorems). Corollary of R115 as written in round 589: second AI audit: gap repaired in the forms
 (a) (conditional) and (b) (unconditional, q >= 2^N); the form "every fixed q >= q_0" without the hypotheses of (a)
 stays an OPEN GAP. Not PROVEN.
+
+## Auditor revision (second AI audit, run 166, 2026-12-12, second item): lines 666 to 716 (rounds 593 to 599: F043, C594, F044, permanent characterization, derivative bound, C597, R118, C598 / F045, reformulation of Q(T_H))
+
+Provenance: recurring audit session (same family as the author; not the independent human review required for
+PROVEN). Original text kept; one annotation inserted in round 597 (cont.). Details and tests:
+audits/AUDIT_SLICE_STRENGTH_FQ_CLAUDE.md, second pass of run 166; script audits/scripts/audit_slice_strength_fq_r593_599.py.
+
+M1 (MINOR, round 597 cont.). "(k = 2 is C572)" is inaccurate: see the annotation. The k = 2 case of C597 is proved
+(R118 (a); also directly from nu <= Q <= GR = VC and Koenig); C572 is about graphs on three parts.
+
+N1 (auditor data for C594, no claim changed). Chow(f_T) = R(T) holds for ALL 255 nonzero 2 x 2 x 2 tensors over F_2
+(formal polynomial identities; exhaustive, by a set of all 43680 products of three linear forms in six variables;
+no SAT solver): 27 tensors of rank 1, 162 of rank 2, 66 of rank 3, Chow equal in every case.
+
+N2 (auditor data for C597, no claim changed). By the exact reformulation of round 599, exhaustively over all
+choices of the vectors u: Q_{F_2}(T_H) = 1 for all 80 supports H in [2]^3 with nu(H) = 1, and Q_{F_3}(T_P) = 1 for
+the parity configuration P (in agreement with the z3 report of round 598).
+
+Checked without finding: R/6 <= Chow <= R and the two "other sandwiches" of round 593; the permanent
+characterization and the Glynn bound R/4 <= Chow in characteristic != 2 (round 596); the second-derivative bound
+Chow(f_T) >= (n_1 + n_2 + n_3)/3 for concise T (round 597); R118 and its corollary (a); the counterexample to C598 in
+characteristic != 2 (the support of F[Z/2] is pairwise intersecting, Q = 2 by the two idempotents; over F_2 the
+algebra is local); the logic of the consequence chain; the reformulation of Q(T_H) (both directions).
+Rounds 594, 595 and the data sentences are conjectures, assessments and SAT reports: read, not proofs, SAT runs not
+repeated.
+
+Verdict. R118 with corollary (a), the sandwiches and bounds of rounds 593, 596, 597, the refutation of C598 outside
+characteristic 2 (F045) and the reformulation of round 599: second AI audit: no gap found. Not PROVEN.
