@@ -283,3 +283,33 @@ the dump file were finished in 9.5 minutes on 2 cores: 200932 of the 1337124 no-
 found. The measured speed is about 5.7 ms of CPU per instance, so the complete d = 6 census needs about 65 minutes
 on 2 cores, not 40 as estimated above: more than one run. The order of the lines of the dump file is not
 deterministic (multiprocessing); a later run should sort the dump file, and record finished pieces in audits/.
+
+## Pass 5, 2026-12-12 (run 181): the d = 6 pattern census of the Remark after Lemma F, completed
+
+This closes the open part of pass 4. No text of the paper was read again or changed.
+
+    $ gcc -O2 -DBRMIN=1 -o appC_search audits/scripts/audit_subrank_paper_appC_search.c
+    $ python3 audits/scripts/audit_subrank_paper_appC.py dump 6 d6.txt          (84 s)
+    TOTAL D 6 dump {'connected linear': 1711989, 'no PIM': 1337124}
+    $ LC_ALL=C sort d6.txt > d6s.txt; sha256sum d6s.txt
+    45730726a9885bc229333b304ff13757bd4881f6ceb625439da1985e134870d2  d6s.txt
+    $ split -d -n l/40 d6s.txt piece_; for each piece: ./appC_search 6 strong < piece_NN > out_piece_NN.txt   (2 processes)
+    sum of the 40 COUNT lines: instances 1337124 pattern 60 (max search nodes 130500)
+    $ cat out_piece_*.txt | grep '^SAT' > sat6.txt; python3 audits/scripts/audit_subrank_paper_appC.py checksat 6 sat6.txt
+    D 6 checksat sat6.txt {'model ok': 60, 'connected': 60, 'no PIM': 60, 'tight (exact)': 0}
+
+All 40 pieces finished in this run (about 29 minutes of wall clock on 2 cores, not the 65 estimated in pass 4:
+the pieces of the sorted file differ much in cost; the first 20 took 5 minutes). The 60 pattern lines are kept in
+audits/data/appC_d6_patterns_run181.txt. Result: among the 1337124 connected linear supports with d = 6 and no
+perfect induced matching (pairs of an orbit representative and a second matching) exactly 60 admit a zero
+pattern under (Z)(D)(O)(S), and none of the 60 is tight (exact test over Q). With pass 4 this reproduces every
+number of the Remark for d = 5 and d = 6 without a SAT solver, by a program written from the paper text.
+Pass 4 had already shown that the 60 supports of the research outputs are re-found by the audit search; a line by
+line comparison of the two lists of 60 was not made in this run (both are sets of 60 inside the same 1337124).
+
+Also from run 181 (audits/AUDIT_LEMMA_F_COMPLETE_CLAUDE.md): the '6-cell non-tight obstruction' of the outline of
+thm:lemmaF is the support of lem:B-G1, six cells in four groups (a 2-cycle and one child j-cell on each side); it
+is a sub-support, which is why the census has no pattern at d = 3.
+
+Verdict of pass 5: second AI audit: no gap found; the computer verification of the Remark (d <= 6) is reproduced
+completely and independently.
