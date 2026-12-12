@@ -203,3 +203,66 @@ Nemhauser-Trotter; text added at the end of the proof of R104 and one sentence i
 comment lines). Everything else in the slice: no gap found. Not PROVEN. The tex compiles (19 pages); the PDF in
 papers/ was not rebuilt. Next slice: from line 263 (Section 7 subrank remarks, Section 8 border versions,
 Section 9 asymptotic versions).
+
+## Pass 4, 2026-12-12 (run 183): Sections 7 to 9 (subrank remarks, border versions R117, asymptotic versions R111, R110, example, R112, remarks R122 to R124); lines 263 to 328 of blob 2865321
+
+The notes behind these statements were audited in runs 165 to 167. Paper text read alone; every argument that is
+written in the paper was rederived. Not in scope: the statements quoted from the companion paper [Sub]
+(Q <= m(T), Q(T_H) = nu(H), the listed factors), the two paragraphs 'Restrictions that meet the slice cover
+bound' (from 'Applied to the one-clause gadget' on) and 'Order three: the exact missing inequality', which
+depend on Theorem R136 of Section 11 and go with that slice.
+
+### Findings
+
+- Remark R120 / R121. OK: sr = prk = GR = tau(H) is R114; nu additive on disjoint unions and
+  (H + m edges)^(x)n = disjoint union of binom(n,j) m^(n-j) copies of H^(x)j give the digit extraction.
+  Aharoni (tau <= 2 nu, 3-partite 3-uniform) quoted.
+- Remark R126. OK: regularity gives equal part sizes n and a fractional perfect matching, so tau = n; the
+  product hypergraph is again 3-partite, 3-uniform and regular, so tau(H^(x)N) = n^N and Aharoni gives
+  nu >= n^N / 2; hence Q~ = n. Conditional on the quoted NP-completeness of 3DM with exactly three occurrences
+  and on Q(T_H) = nu(H) from [Sub].
+- Fullness statement (first two sentences of the paragraph 'Restrictions that meet the slice cover bound'). OK;
+  the parenthesis is a sketch, written out: for phi in the annihilator A of the leg-1 vectors, contracting
+  <q> with phi gives a diagonal matrix of rank |supp phi| that is a sum of |I_2| + |I_3| = q - |I_1| <= dim A
+  matrices of rank one; over an infinite field a subspace all of whose vectors have support at most its
+  dimension is a coordinate subspace F^U with |U| = dim A = q - |I_1|, so the leg-1 vectors are a basis of
+  F^(J_1), J_1 the complement of U. Disjointness of J_1, J_2, J_3 (not argued in the paper): if they were not
+  disjoint, some j lies in none of them; contracting legs 1 and 2 with e_j^* (which annihilates the leg-1 and
+  leg-2 vectors) gives e_j in the span F^(J_3) of the leg-3 vectors, a contradiction. Test T3 (q = 2).
+- Theorem R117. OK. A partition-rank-one term has a factor in a nonempty set of the groups 1..D-1; the two
+  loci are closed (fibres are cones). The claim for R100 at order d >= 4 is covered by the R101 tensors of a
+  3-coloured graph (R106), not by the copy tensors C_(d-3)(T_G), whose GR_d is not computed in the paper:
+  reading note, no change.
+- Theorem R111, Corollary R110. OK given the two quoted theorems (Strassen / CVZ for tight tensors, Sawin-Tao
+  entropy bound); not opened. The numerical range [1.18, 1.41] was not re-run.
+- Example. OK, reproduced (T1): slice cover numbers 2, 6, 14 (exact) and induced matchings of the same sizes
+  for n = 1, 2, 3; H = 3/2 (the x- or the y-marginal has an atom >= 1/2 on three points).
+- Theorem R112. OK: tightness of A + <m> (shift the labels of the second block); additivity of slice rank is
+  the quoted theorem of Gowers (arXiv:2105.08394), of GR the product of zero sets; all 'digits' are at most
+  2^n N^n < m. The two related facts and H(C_3k) = log2 k + h(1/3) (T4; the rotation by one vertex permutes
+  the three parts, and min_i H(P_i) is concave and invariant): OK.
+- Remark R122 / R123. First sentence OK (a rational vector space is not a finite union of proper subspaces).
+  The RP statement is quoted from the literature: not checked.
+- Remark R124. The paper gives a one-sentence sketch; the proof is in the notes (audited in run 167, no gap
+  found). Nothing to check in the paper text.
+
+### Test
+
+    python3 audits/scripts/audit_prk_paper_sec7to9.py     (T1: see time below; T2 to T4: under 10 s)
+    T1 n = 1 : cells 4 ; slice cover number 2 ; induced matching found of size 2
+    T1 n = 2 : cells 16 ; slice cover number 6 ; induced matching found of size 6
+    T1 n = 3 : cells 64 ; slice cover number 14 ; induced matching found of size 14
+       marginal entropies of the uniform distribution: 1.5 1.5 1.5 (Q~ = 2^1.5 = 2.8284; 6^(1/2) = 2.4495, 14^(1/3) = 2.4101)
+    T2 sc((A + <m>)^(x)2) = m^2 + 2 m sc(A) + sc(A^(x)2) for m = 1, 2 with sc(A) = 2 , sc(A^(x)2) = 4
+    T3 fullness for <2> = sum of 2 slice terms, (p, ordered decompositions, statement holds): [(2, 66, True), (3, 576, True)]
+    T4 C_6: uniform gives 1.918296 = log2 k + h(1/3); best of 20000 random distributions 1.905739
+    T4 C_9: uniform gives 2.503258 = log2 k + h(1/3); best of 20000 random distributions 2.474983
+
+(T2 with m = 3 did not finish in 6 minutes with this naive branch and bound and was dropped.)
+
+### Verdict of pass 4 (Sections 7 to 9)
+
+second AI audit: no gap found (conditional on the quoted theorems and on the companion paper); two sketches
+written out in this file (fullness statement, with the disjointness step). No change to the tex.
+Next slice: Section 10 (R128 to R134; the proof of R133 (b) is declared a sketch by the paper itself), then
+Section 11 with the two deferred paragraphs of Section 7, then the Lemma F appendix by diff.
