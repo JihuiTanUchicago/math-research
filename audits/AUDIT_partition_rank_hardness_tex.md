@@ -266,3 +266,82 @@ second AI audit: no gap found (conditional on the quoted theorems and on the com
 written out in this file (fullness statement, with the disjointness step). No change to the tex.
 Next slice: Section 10 (R128 to R134; the proof of R133 (b) is declared a sketch by the paper itself), then
 Section 11 with the two deferred paragraphs of Section 7, then the Lemma F appendix by diff.
+
+## Audit pass 5, 2026-12-12 (run 184): Section 10 (R128 / R129, R130 to R132, R133 / R134)
+
+Audited text: papers/partition_rank_hardness.tex, blob 76a5fd8 (commit 6329602), lines 342 to 373 (Section
+'One-shot versus asymptotic values, and natural proofs'). Read line by line; every argument written in the paper
+was rederived by hand before looking at the notes. The notes behind these statements were audited in runs 168
+and 169 (rows 26c-21m, 26c-21o); following lesson 114 their findings were listed first (G1 of run 168: order 4
+of R128; M1 of run 168: t = n - 1 in R129) and checked against the paper. Not opened: Strassen / CVZ, Sawin-Tao,
+Bachoc-Serra-Zemor / Eliahou-Lecouvey (linear Cauchy-Davenport), Razborov-Rudich.
+
+### Findings
+
+- Theorem R128 / R129 (statement). OK. The paper claims order 3 only ('we do not claim' an order-4 analogue),
+  so G1 of run 168 does not arise here.
+- Proof of R128 / R129. MINOR (M1, missing case, repaired by one parenthesis): the paper allows every t < n.
+  For t = n - 1 the set Y is empty, an isolated vertex of G_0 lies in no cell of the tensor, part one has fewer
+  than 2k indices in use, and the equivalence 'sr = asymptotic sr iff VC(G_0) > t' fails. Counterexample to the
+  text as written: n = 2, no edge, t = 1; the tensor is two stars with 4 cells each, sr = asymptotic sr = 2,
+  while VC(G_0) = 0 is not > 1. Same point as M1 of run 168 in the notes; it had not been carried into the
+  paper. Repair: assume t <= n - 2 (t = n - 1 is a trivial instance since VC(G_0) <= n - 1); then Y is nonempty
+  and every vertex of G_0 lies in an edge of G.
+  Everything else rederived, OK:
+  VC(G) = min(n, |Y| + VC(G_0)) (a cover contains V(G_0), or misses a vertex of it and then contains Y and a
+  cover of G_0); double subdivision adds one per edge; the colouring given is proper (paths A B C A and
+  A C A B); in the hypergraph of Theorem R100 part one consists of V(G_0), the vertex y' of each join path and
+  the private vertex of the B-C edge of each G_0 path, so |part one| = k := n + |E(G)| and
+  VC = VC(G) + |E(G)| <= k with equality iff VC(G) = n. After adding k stars (centre in part one, 2k cells,
+  each cell with fresh indices in parts two and three) part one has 2k indices, VC = VC(G) + |E(G)| + k,
+  Lemma 2.1 applies (every cell has a private vertex and no two cells share two vertices), so
+  sr = GR = VC <= 2k with equality iff VC(G_0) > t. Entropy: the 2k^2 star cells have mass 1 / (4k^2) each and
+  distinct indices in parts two and three, which alone contribute (1/2) log2(4k^2) = log2(2k) to each of the two
+  marginal entropies; the first marginal is uniform on 2k points. Hence Q~ = 2k (R111, order 3).
+- Theorem R130 to R132, part (1). OK. MINOR (M2, repaired by one parenthesis): 'a vertex cover instance
+  (G, t)' must come with a proper 3-colouring, since T_G is only defined then. Choice of m and n: the map
+  n -> ceil((1 - eps) n) is nondecreasing with steps 0 or 1 and unbounded, so starting from n_0 + m, where its
+  value is at most m + t + 1, some n >= n_0 + m gives exactly m + t + 1; m <= n_0 / eps + 1 (T2). Then
+  sr(S) = VC(G) + m >= ceil((1 - eps) n) iff VC(G) > t. GR: Theorem R107 (or additivity over direct sums).
+  Order D: GR_D is additive over direct sums and GR_D(<m>) = m.
+- Part (2). OK: fraction <= 3^r q^(r(n + n^2) - n^3) with r < (1 - eps) n, exponent <= -eps n^3 + n^2;
+  n^a + n^(D-a) <= n^(D-1) + n (T2).
+- Part (3). OK: E[bias] <= 2 q^(-n) + q^(-n); Markov gives 3 q^(-eps n). AR(<1>) = 2 - log_q(2q - 1) lies in
+  (1 - log_q 2, 1); with R104 (upper error n_12 log_q(q / (q-1)) <= n_12 log_q 2) all errors are at most
+  (n_12 + m) log_q 2 <= 1/4 for q >= 2^(4(n_12 + m)), so AR(S) >= m + t + 3/4 if VC(G) > t and
+  AR(S) <= m + t + 1/4 otherwise. Zero padding does not change the analytic rank.
+- Theorem R133 (a). OK. Pr_T[T(x, y, .) = 0] = q^(-n dim XY) (for each third index the map T_c -> sum T_abc x_a y_b
+  is F_q-linear onto XY). Each (a, b) term with a, b >= 1 is at most 16 Q^(-n): the needed inequality
+  a(j-a) + b(j-b) + (a+b) n - n min(j, a+b-1) <= j n holds for n >= j (case a + b - 1 <= j: j^2 / 2 <= j (j-1)
+  for j >= 2, trivial for j = 1; other case: a a' + b b' <= (a' + b') n with a' = j - a, b' = j - b). At most
+  j^2 such terms, plus 2 Q^(-n) for x = 0 or y = 0. Conditional on the quoted linear Cauchy-Davenport
+  inequality (checked exhaustively for F_4, F_8 over F_2 in T3).
+- Theorem R133 (b) = R134. The paper itself declares the proof a sketch. The reduction step is correct and
+  gives slightly more than stated (GR >= (1 - eps) n): if a subspace L of x-space of dimension n - floor(eps n)
+  contains no nonzero x with rank T(x, ., .) <= r := floor((1 - eps) n), the low-rank locus has dimension
+  <= floor(eps n) and every stratum has dimension + n - rank <= n + eps n. The genericity step (not written):
+  the rank <= r locus has codimension (n - r)^2 >= eps^2 n^2 >= n for n >= 1 / eps^2, so a generic L avoids it;
+  a bound D(n, eps) uniform in the characteristic needs the degree of the image of the incidence variety, which
+  is the unwritten part. Status unchanged: sketch.
+- Closing remarks ('large and not constructive unless P = NP'; AR over F_Q versus GR). OK as remarks.
+
+### Tests
+
+    python3 audits/scripts/audit_prk_paper_sec10.py          (4 s)
+    T1 instances 110 : equivalence sr = 2k = Q~ iff VC(G0) > t holds on 98 ; degenerate (a part-one vertex in no cell, all with t = n - 1): 12
+       degenerate example: n = 2 E0 = [] t = 1 : sr = 2 , first dimension actually used = 2 , 2k of the paper = 4 (VC(G0) > t is false, yet sr equals the true Q~ = 2 )
+    T2 choice of (m, n) verified on 3900 triples (eps, n0, t); n^a + n^(D-a) <= n^(D-1) + n; |{xy = 0}| = 2q - 1
+    T3 exponent inequality for j <= 13, n in [j, j+7]; Gaussian binomials <= 4 q^(a(j-a));
+       exact E[bias over F_(2^j)] * Q^n for (j, n): [(2, 2, 3.7656), (2, 3, 3.707), (2, 4, 3.4518), (3, 3, 4.3405)] (bound 2 + 16 j^2)
+
+T1 builds the tensor literally from the paper text (n <= 4; exact hitting set of the part without stars only
+when it has at most 21 cells, otherwise the formula VC(G) + |E(G)| is used), checks the hypotheses of Lemma 2.1
+and the three marginal entropies of the distribution of the proof. In T1 'sr' is the vertex cover number, i.e.
+Sawin-Tao is assumed, not tested.
+
+### Verdict of pass 5 (Section 10)
+
+second AI audit: no gap found, two MINOR points repaired by parentheses in the tex (t <= n - 2 in R129;
+3-colouring in R130 (1)); R133 (b) remains a declared sketch. The tex compiles (19 pages); PDF not rebuilt.
+Next slice: Section 11 (R135 to R209, lines 380 on) with the two deferred paragraphs of Section 7, then the
+Lemma F appendix by diff.
