@@ -1638,3 +1638,91 @@ Tests (audits/scripts/audit_slice_strength_fq_r714_729.py).
 
 Verdict: R161 and the round 729 remark: second AI audit: no gap found. R160: rules sound, census not reproduced
 (the author's own rechecks of two orbits in rounds 906 / 907 are not an independent audit).
+
+## Audit pass 2026-12-12 (run 176): rounds 731 to 748 (C714: R162, R163, R164, R165)
+
+Audited file: proofs/SLICE_STRENGTH_FQ_CLAUDE.md at commit f6d06a3 (last commit touching it, an auditor commit;
+last research commit 10e0184; repository HEAD 58d0a46). Scope: from the heading 'Round 731: one rank-2 group
+(C714)' to the end of round 748 (before 'Round 749'), read line by line; registry rows R162 to R165 read in
+full. Definitions used: reduced C712 system = case zeroing, diagonal carrier, SDR, off-diagonal pairing
+(OPEN_PROBLEMS.md C712); bad / forced / H_c, H_b as in R158.
+
+Findings.
+- Rounds 731, 733, 734, 736 to 741, 745: experiment records, conjectures (C713 to C716), plans. Nothing claimed
+  as proved. Data NOT reproduced.
+- R162 (round 735 synthesis, registry row; pattern-level Laplace deletion): OK. Hand check: a group r != q keeps
+  its representative; S_r = {j, k} leaves all four vectors in {k}; carrier at the remaining indices, pairing of
+  entries not involving j, SDR unchanged. Tested (t6).
+- R163 (pairing-free subsystem, type problem is 2-SAT): OK by hand (a coordinate i_p of a b-value is forbidden
+  exactly when the b-partner's group has type b; own type irrelevant; (A1 and A2) or (B1 and B2) is 2-CNF).
+  Not tested by machine. The data sentence (43306 of 78909 etc.) not reproduced.
+- Round 747, (F1): OK, including 'both cells of p are non-vanishing' (a vanishing cell would leave the other
+  cell carrying i and j, and then the (i, j) entry has exactly one nonzero product). (F2), (F3): OK (R158).
+- Round 747, Observation 1: OK. Tested (obs1_fail 0).
+- Round 747, selection rule ('the only remaining condition is (ii)'): OK; all surround cases involving p were
+  enumerated by hand (an unpicked typed cell with one partner in p and one typed partner: the typed partner is
+  bad or a vector is pinned to two unit vectors). MINOR: 'a PIM exists iff' should read 'a PIM of this form
+  exists iff'. Tested: 'pick is a PIM <=> (ii)' on 179207 picks, no exception.
+- Round 747, Lemma (one path): parts 'some z is allowed', 'not one-sided: both z, b_zbar can stay uncovered',
+  'one-sided: the blocking group is q of type c': OK. ERROR in the last three sentences: 'if p is one-sided
+  ... b_y can still be left uncovered ... in every case some z is allowed with b_zbar uncovered' is false; in
+  a one-sided path the value of the excluded cell is covered in every orientation. Example and proof in the
+  Auditor revision (A). Tested by brute force over all orientations (t4): 8274 of 8274 one-sided paths.
+- Round 747, Theorem R164: Case 1 OK as written. Case 2, free-cycle sub-case, quotes the false part of the
+  Lemma: GAP, repaired by Lemma C of the Auditor revision (q lies on every cycle through e_c, so q has type c
+  and P_b is not one-sided; forced groups on a cycle point the same way). Lemma C also shows that the
+  hypothesis 'not both on cycles' is vacuous. Statement of R164 unchanged.
+- Round 748, Lemma S: OK. Tested: 33898 cross-type solutions, lemS_fail 0, two_contact_cells 0.
+- Round 748, selection, H_c' part and H_b' path case: OK line by line (c_w = {j} or {j, r}; k = 0 violates
+  linearity; k >= 1: i_1 reaches supp c_x; i_1 != r because r is the index of a type-c group).
+- Round 748, H_b' cycle case: conclusion correct, argument incomplete (the toggling argument presupposes that
+  no cell of the cycle is vanishing): GAP, repaired by Lemma D of the Auditor revision. Tested: 966 cross-type
+  cycles, all equal to p, q.
+- Round 748, both-cycles paragraph: ERROR in 'a cycle through e_c contains only p and possibly q' (false with
+  vanishing cells: 3-group example Z1, verified by t5; 1646 of 3035 cycles in random data contain a third
+  group). The needed consequence (q on the cycle, of type c) holds: Lemma C. The '(sketch)' for vanishing
+  cells is replaced by Lemmas C and D.
+- Theorem R165: statement stands. No tightness hypothesis is needed in the proof; complete search (t3) finds
+  no one-rank-2 solution on supports without PIM, tight or not.
+- Addenda of rounds 747 and 748 (two rank-2 groups, census progress): data, not reproduced.
+
+Tests (audits/scripts/audit_slice_strength_fq_r731_748.py; own complete backtracking solver of the four rules
+with exactly one rank-2 group; all cases (p, j, types), identity SDR after relabelling coordinates; up to 3
+randomly ordered solutions per case).
+
+    python3 -u audit_slice_strength_fq_r731_748.py t2        (under 1 s)
+    Z0 (non-tight support of C707) tight: False PIM: False; cases with a solution on Z0: 0 of 96
+    python3 -u audit_slice_strength_fq_r731_748.py t3 6000 344   (43 s)
+    supports without PIM 6000 (tight 4719, non-tight 1281): solvable_tight 0, solvable_nontight 0
+    python3 -u audit_slice_strength_fq_r731_748.py t3 4000 5     (about 4 minutes)
+    supports without PIM 4000 (tight 3464, non-tight 536): solvable_tight 0, solvable_nontight 0
+    (also t3 300 5: 0 of 300)
+    python3 -u audit_slice_strength_fq_r731_748.py t1 3000 344   (39 s)
+    supports 3000 (d = 3: 1005, d = 4: 1995), solutions 36435 (all on tight supports with PIM), obs1_fail 0,
+    contact 13751, nocontact 22684, two_contact_cells 0, both_cycles 0, lemS_fail 0, contact_cycle 748,
+    contact_cycle_not_pq 0, picks 63050, pick_pim_neq_ii 0, no_pick_pim 0
+    python3 -u audit_slice_strength_fq_r731_748.py t1 2500 5     (about 4 minutes)
+    solutions 58018, contact 19302, nocontact 38716, both_cycles 0, lemS_fail 0, contact_cycle 212,
+    contact_cycle_not_pq 0, picks 112388, pick_pim_neq_ii 0, no_pick_pim 0     (also t1 150 5: 2227 solutions, 0 failures)
+    python3 -u audit_slice_strength_fq_r731_748.py t4 1500 344   (9 s)
+    solutions 18932, nocontact 11542, cyc 1945, cyc_not_pq 1165, cyc_q_missing_or_wrong_type 0,
+    cyc_with_forced 1725, cyc_free 220, cyc_free_not_pq 0, path 21139, no_z 0, one_sided 3048,
+    one_sided_zbar_uncoverable 0, one_sided_zbar_always_covered 3048, one_sided_q_wrong 0, two_sided 18091,
+    two_sided_zbar_not_uncoverable 0, both_one_sided 0
+    python3 -u audit_slice_strength_fq_r731_748.py t4 1200 5     (about 2 minutes)
+    solutions 27045, nocontact 17889, cyc 1090, cyc_not_pq 481, cyc_q_missing_or_wrong_type 0, cyc_with_forced 913,
+    cyc_free 177, cyc_free_not_pq 0, path 34688, no_z 0, one_sided 5226, one_sided_zbar_uncoverable 0,
+    one_sided_zbar_always_covered 5226, one_sided_q_wrong 0, two_sided 29462, two_sided_zbar_not_uncoverable 0
+    python3 -u audit_slice_strength_fq_r731_748.py t5
+    Z1: 2 solutions of the predicted shape; PIM True; tight True
+    python3 -u audit_slice_strength_fq_r731_748.py t6 600 344
+    solutions 6523, deletions 30663, fail 0
+
+Limits of the tests: d <= 5; at most 3 solutions per case (random variable order, so not uniform); the selection
+rule is tested in the form 'some admissible pick is a PIM' and 'PIM <=> (ii)', the orientation argument itself
+only through t4. Lemmas C and D of the Auditor revision are hand proofs by the auditor (same model family as the
+author); their conclusions agree with t1 / t4 (cyc_q_missing_or_wrong_type 0, cyc_free_not_pq 0,
+contact_cycle_not_pq 0) but they have not been read by anyone else.
+
+Verdict: R162, R163: second AI audit: no gap found. R164, R165: second AI audit: gap repaired (two false
+auxiliary claims annotated, Lemmas C and D added; theorem statements unchanged).
