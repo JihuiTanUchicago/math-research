@@ -3655,7 +3655,7 @@ that is not an auditor commit.
   decompositions of <2>).
   (2) rounds 844 to 855 (lines 961 to 1117) read in the same run: pointers only (Lemma F consolidation, K1 with
   R207, R208, R209), every proof audited in its own file (runs 36, 41 to 44, 181, 185); no finding, no test.
-  Timing: about 8 minutes of wall time (date -u 22:21 at start, 22:28 at the last read).
+  Timing: date -u showed 22:24 after the first read and 22:25 at the second commit (start 22:21 by the trigger).
   Lesson (121): in this log, from round 816 on, a round's 'Done:' line names the file that holds the proof; grep
   audits/ for that file name and for the R numbers before reading the round closely, and spend the slot on the
   F entries and data sentences that no other audit covers.
