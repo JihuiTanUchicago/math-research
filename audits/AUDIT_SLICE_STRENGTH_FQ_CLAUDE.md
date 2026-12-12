@@ -1726,3 +1726,46 @@ contact_cycle_not_pq 0) but they have not been read by anyone else.
 
 Verdict: R162, R163: second AI audit: no gap found. R164, R165: second AI audit: gap repaired (two false
 auxiliary claims annotated, Lemmas C and D added; theorem statements unchanged).
+
+## Audit pass 2026-12-12 (run 176, second item): rounds 749 and 750 (R166, R167; C717)
+
+Audited file: proofs/SLICE_STRENGTH_FQ_CLAUDE.md at commit 948edc7 (auditor commit of the first item; last
+research commit 10e0184). Scope: from 'Round 749' to the end of 'Round 750 (cont.)' (before 'Round 751'), line
+by line; registry rows R166, R167.
+
+Findings.
+- R166 (Lemma T): OK. MINOR: 'walk' must be a path (distinct groups). Tested (walk_fail 0 of 45062).
+- Round 749, consequence (1): OK, and it covers only cycles without forced groups (compare Lemma C (2) of the
+  first item). Consequence (2): a plan, nothing proved. Data not reproduced.
+- Round 750, C717 and the bullet list: data and conjecture, not reproduced.
+- R167 step (1) (shared values): OK. Tested (shared_fail 0 of 3078; two_degenerate 0).
+- R167 step (2), length 1 and 0: OK. Length 2: GAP (the order g_1 = q_p', g_2 = q_p is not treated and occurs:
+  52 cases, all crossed, both ends degenerate). Repaired in the Auditor revision (item 2) with an example.
+- R167 step (3): the last sentence omits cross-type contact (b_x taken directly by q_p's cell); covered by the
+  R165 argument. Cycles / vanishing cells: Lemmas C, D of the first item. Not written anywhere: simultaneous
+  orientation of a component with several rank-2 edges separated by forced groups. The auditor believes it
+  follows from R158 but did not write a full proof: R167 remains a sketch at this point.
+- R167 as a statement: no counterexample (rule_fail 0 of 9318; complete search on 3150 supports without PIM).
+- Side observation: reduced C712 solutions without PIM exist on a NON-tight d = 3 support with a mutual owner
+  pair (27 sampled solutions, all on non-tight supports, none without owner relation). Relevant for R169 to R172.
+
+Tests (audits/scripts/audit_slice_strength_fq_r749_750.py).
+
+    python3 -u audit_slice_strength_fq_r749_750.py t1 1500 344   (31 s)
+    supports 1500, norel_sol 8022, rel_sol 12868, sol_no_pim 27, sol_no_pim_tight 0, sol_no_pim_norel 0,
+    two_degenerate 0, shared 2688, shared_fail 0, walks 42558, walk_fail 0, walks_norel_pp 5542, walk_len2 52,
+    walk_len2_not_crossed 0, walk_end_not_degenerate 0, rule_fail 0;
+    solutions by (norel, |P|): (False, 2) 5669, (False, 3) 5626, (False, 4) 1573, (True, 2) 7306, (True, 3) 716
+    python3 -u audit_slice_strength_fq_r749_750.py t1 250 5      (16 s; at most 250 sampled cases per support and class)
+    norel_sol 1296, rel_sol 498, sol_no_pim 0, two_degenerate 0, shared 390, shared_fail 0, walks 2504,
+    walk_fail 0, walks_norel_pp 804, walk_len2 0, walk_end_not_degenerate 0, rule_fail 0
+    python3 -u audit_slice_strength_fq_r749_750.py t2 3000 344   (15 s)
+    supports without PIM 3000 (tight 2333, non-tight 667), 231640 cases without owner relation, solvable 0
+    python3 -u audit_slice_strength_fq_r749_750.py t2 150 5      (13 s)
+    supports without PIM 150 (tight 133, non-tight 17), 157500 cases, solvable 0
+
+Limits: d <= 5, at most 2 solutions per case; d = 5 is thin (1296 solutions, no length-2 segment seen there).
+
+Verdict: R166: second AI audit: no gap found. R167: second AI audit: gap repaired (length-2 crossed order;
+contact wording); one step of the sketch (several rank-2 edges in one component) is still unwritten: OPEN as a
+written proof, no counterexample found.
