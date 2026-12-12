@@ -1112,3 +1112,142 @@ R141, R142, R143 (first hypothesis), R144, R145, F058, round 662 addendum: secon
 side statements annotated (M1 in the statement of R143; M2, M3 in round 664). Not PROVEN.
 A later pass should look at: the cited literature of rounds 659, 660; mu on the R136 gadgets; R136 instances in Z*
 re-derived from the gadget definition; Q(W^(+)3) over F_2 by a C enumeration (651^3 triples).
+
+
+## Run 172 (2026-12-12): lines 1269 to 1330 (rounds 666 to 672) and 1331 to 1374 (rounds 674 to 677)
+
+Audited file state: proofs/SLICE_STRENGTH_FQ_CLAUDE.md at commit 0a6f59a (text of these rounds unchanged since the
+research session; line numbers after the annotations of this run). Scope: every sentence of the two slices was read.
+Proof-like content checked by hand: Observation 1 and the remark of round 666; the substitution step of round 667;
+the rules and the pivot lemma of round 669; the reformulation and the kill certificates of round 670; the soundness
+of the projection certificates and the example of round 671; the step of round 672; the value-deletion rule and the
+meta-observation of 674; the format reduction of 675; the structure paragraph of 676; steps (1) to (8) of 677.
+NOT checked: every SAT / ILP data line (rounds 666 Observation 3, 667, 669 F2 lines, 670 to 672 counts, 675 gadgets,
+676, 677 counts), mu and nu_ind of the one-clause R136 gadget, the 'padding obstruction' paragraph of 676 (needs the
+R136 gadget definition), the literature sentence of 674. Author programs were not read except the header of r668_mu.py.
+No conjecture (C665 L*, C667, C669 / claw lemma, C676 Lemma F) is supported or refuted beyond the small tests below.
+
+### Findings, slice 1 (rounds 666 to 672)
+
+- Round 666, Observation 1 (tight implies two cells share at most one value): OK.
+- Round 666, Observation 2 (F061, W8): linear, every value in exactly two cells, all 8 cells centres, cell graph
+  isomorphic to the Wagner graph, alpha = 3, nu_ind = 2, not tight: all confirmed (T1). Q: over F2, Q = 3 (Q >= 3 true,
+  Q >= 4 false). Over F3 the all-ones tensor has Q = 3. MINOR (M1, annotated): over F3 the statement depends on the
+  coefficients. Value rescalings change the sign vector of the cells by even-weight vectors only, so there are two
+  classes; the class with an odd number of -1 has Q = 2 = nu_ind (6 random patterns and the pattern with one -1, exact
+  search), the even class Q = 3 (4 random patterns and all-ones). So W8 is a counterexample for 0/1 tensors over F2 and
+  F3, which is what the consequence paragraph needs; it is not one for 'all nonzero coefficients' over F3.
+- Round 666, remark (value deletions never increase nu_ind): OK, and true for every support (a deleted cell contains
+  the deleted value, which no surviving cell has, so it is never in the box of surviving cells); 3000 random supports
+  of arbitrary value degree, no violation (T3). The reason given in the text ('protect each other') is not needed.
+- Round 667, substitution with free covering cell: OK as a restatement of R143's step. Data and C667 not rerun.
+- Round 668: mu = nu_ind = 1 (W), 2 (C5); claw mu = 3, nu_ind = 2: reproduced with an independent recursion on cell
+  lists (T3; also W8: mu = 3). Wagner paragraph: the author's witness (A, B, C) maps W8 to the unit tensor <3>; the
+  a-columns 2, 3 of A and the b-columns 0, 2 of B coincide; merging gives exactly the listed support, with the two
+  doubled pairs, nu_ind = 2 and Q >= 3 over F2 and F3 (T2). OK.
+- Round 669: tau = |Z| - maximum matching holds on value degree <= 2 (400 linear and 131 non-linear random supports,
+  T4); Q(claw) <= 2 over F2 and over F3 for all 16 sign patterns (T4); the hybrid value 5 for claw (+) claw follows by
+  hand from the stated rules (split: 2 + tau = 5; substitution through a leaf: 1 + 4; through the centre: 1 + 3).
+  Pivot lemma: OK. Checked by hand (the three projections with pivot i kill the claw image and send <r> to <r-1> plus
+  the rank-one pivot term; a second projection along its first factor with pivot m, dropping m in the other factors,
+  leaves <r-2>) and literally by matrices on random claw images (T5).
+- Round 670: the equivalence C669 <=> claw lemma: OK in both directions (a claw-patterned C is a restriction of the
+  claw; a restriction of a direct sum by block maps is a sum of restrictions). The four kill triples are exactly the
+  minimal one-vector-per-factor hitting sets of the four cells (hand enumeration). The cost-2 rule (two pivots at a
+  common index i, third pivot k; drop {i, k}; all three equal: pivot lemma; zero vector: free) is OK: T5 builds the
+  maps and compares the image of <r> - C with the unit tensor on r - 2 or more coordinates, 14000 random images over
+  F2 (r = 4, 5, 6) and F3 (r = 4, 5), no failure. Claw lemma itself at r = 4: 250 (F2) and 25 (F3) random images and
+  79 sparse F2 images without kill-triple or drop2 certificate, exact search: Q(<4> - C) >= 2 in all (T6, T8).
+  The author's counts were not reproduced.
+- Round 671: soundness of general projection certificates: OK (hand). The explicit example: C and <5> - C as stated;
+  no kill triple with intersecting supports, no drop2; no general projection certificate (exhaustive over the 10 pairs
+  U and all 64^3 triples of subspaces, by signatures); the merge restriction gives <3> over F2, and over F3 with the
+  sign change a-value 2 -> -x_1 (T7). OK.
+- Round 672: the step is OK. MINOR (recorded, not annotated in place): the numbers of hard sparse cases differ between
+  rounds 670 (479; 1101), 671 (624; 2745) and 672 (653; 1026); 44 = 26 + 18 is consistent within round 672.
+
+### Findings, slice 2 (rounds 674 to 677)
+
+- Round 674: value-deletion rule and leaf rule: OK (one slice; Q(S + R) <= Q(S) + sr(R)). Meta-observation: OK as
+  stated (it is the trivial implication; it is not a theorem about proofs).
+- Round 675, format reduction: OK (the a-flattening of <r> has rank r, so the r x r matrix A is invertible; D = A^-1).
+  Tested on witnesses (below). Sanity lines: Q(<3> + e_012) = 2 over F2 and F3, Q(claw) = 2: reproduced. Gadget lines
+  not rerun.
+- Round 676, structure in the full case: OK (the expansion of det D is multilinearity in the rows). Lemma F is a
+  conjecture; on 2885 full random tight supports (d <= 3, at most 5 b-values, F2) nu_ind = d in all.
+- Round 677 (1) to (5), (7): OK. Hand check of the points the text leaves implicit: y is not in x's a-group; y != w by
+  linearity; a patterned sum over a sub-support is a restriction of its support tensor; I'' + x is an induced
+  matching of Z unless y or w is in its box (a deleted cell other than y, w has a deleted value different from
+  x's values, which no cell of I'' + x contains).
+- Round 677 (6): MINOR (M2, annotated): the case c_{y2} = 0 has to be excluded (it is, by invertibility of D).
+- Round 677 (8): MINOR (M3, annotated): 'c_y has support {i, j}' is false in general; the support is {j} or {i, j}
+  (c_y = (M_ii e_i - b_{y2}(i) mu e_j) / lambda). In the test all 388 instances of case (8) had support {j}. Nothing
+  later depends on it. (8) ends with 'Not yet proved', which is accurate: Lemma F stays open.
+- Test on witnesses: for each full support the search returns (B, C) (normalised so that every a-slice is diagonal);
+  checked on 2972 singleton a-groups: (1) b_x, c_x multiples of one e_i; (2) partners have 2-cell groups (1079);
+  (3) y, w in different groups, Z - {x, y, w} and Z - x full with d - 1 a-values; (6) dichotomy with c_{y2} != 0;
+  (7) (691 cases); (8) t's group has two cells when t survives (388 cases). No failure.
+
+### Tests
+
+```
+$ python3 audits/scripts/audit_slice_strength_fq_r666_672.py        (about 40 s)
+T1 round 666 (F061): the support W8
+  linear True  value degrees [2]  centres 8  Wagner graph True  alpha 3  nu_ind 2
+  tight: (False, [(0, 0, 3), (0, 1, 2), (1, 1, 2), (2, 0, 1)])
+  F2: Q >= 3 True, Q >= 4 False
+  F3: Q >= 3 True, Q >= 4 False
+  F3, 10 random coefficient patterns, (number of coefficients -1 mod 2, Q >= 3): count = {(0, True): 4, (1, False): 6}
+  (the line 'one coefficient -1' is printed after it; an earlier variant of T1 with 6 random patterns gave 4 failures)
+T2 round 668: merged support
+  merging a: 3 -> 2, b: 2 -> 0 gives the listed support: True
+  doubled pairs [((0, 0, 0), (0, 0, 3)), ((2, 1, 2), (2, 1, 3))]  nu_ind 2
+  F2: Q(merged) >= 3 True  dims (3, 3, 4)
+  F3: Q(merged) >= 3 True  dims (3, 3, 4)
+  author witness of r668_wagner.txt maps W8 to [(0, 0, 0), (1, 1, 1), (2, 2, 2)] (a permuted unit tensor: True)
+  columns of A for a = 2, 3 equal: True ; columns of B for b = 0, 2 equal: True
+T3 round 668: mu and nu_ind (independent recursion on cell lists)
+  W     cells 3  max degree 2  nu_ind 1  mu 1  muhat 1
+  C5    cells 5  max degree 2  nu_ind 2  mu 2  muhat 2
+  claw  cells 4  max degree 3  nu_ind 2  mu 3  muhat 3
+  W8    cells 8  max degree 3  nu_ind 2  mu 3  muhat 3
+  value deletion increases nu_ind: 0 of 3000 random supports (arbitrary value degree)
+T4 round 669: tau and matchings
+  value degree <= 2, linear: tau != |Z| - matching in 0 of 400;  non-linear: 0 of 131
+  claw: tau 3  Q >= 3 over F2: False  over F3 (all signs): False
+T5 rounds 669 / 670: kill certificates applied literally (random claw images, F2 and F3)
+  F2 r = 4: 4000 images, certificate found 4000, image equals the unit tensor on >= r - 2 coordinates in 4000, no certificate 0  {'pivot': 906, 'drop': 3094}
+  F2 r = 5: 4000 images, certificate found 4000, image equals the unit tensor on >= r - 2 coordinates in 4000, no certificate 0  {'pivot': 715, 'drop': 3285}
+  F2 r = 6: 2000 images, certificate found 2000, image equals the unit tensor on >= r - 2 coordinates in 2000, no certificate 0  {'drop': 1754, 'pivot': 246}
+  F3 r = 4: 2000 images, certificate found 2000, image equals the unit tensor on >= r - 2 coordinates in 2000, no certificate 0  {'drop': 1583, 'pivot': 417}
+  F3 r = 5: 2000 images, certificate found 2000, image equals the unit tensor on >= r - 2 coordinates in 2000, no certificate 0  {'drop': 1672, 'pivot': 328}
+T6 round 670: claw lemma Q(<4> - C) >= 2, exact search
+  F2: 250 random claw images (185 with the centre off the diagonal, 0 without a kill-triple certificate): failures 0
+  F3: 25 random claw images (20 with the centre off the diagonal, 0 without a kill-triple certificate): failures 0
+T7 round 671: explicit example, r = 5
+  C = [(1, 0, 3), (2, 2, 2), (2, 4, 3), (4, 4, 4)]  <5> - C = [(0, 0, 0), (1, 0, 3), (1, 1, 1), (2, 4, 3), (3, 3, 3)]
+  kill-triple certificate: None  drop2: []
+  F2 merge image: [(0, 0, 0), (1, 1, 1), (3, 3, 3)]
+  F3 merge image with sign: [((0, 0, 0), 1), ((1, 1, 1), 1), ((3, 3, 3), 1)]
+  general projection certificates (U, W_1, W_2, W_3) covering the example: 0 signature triples
+T8 round 670: claw lemma at r = 4 on sparse images without a kill-triple or drop2 certificate (F2, exact Q >= 2)
+  79 certificate-free sparse images (from 400000 draws): failures 0
+
+$ python3 audits/scripts/audit_slice_strength_fq_r674_677.py 3000
+rounds 675 to 677 on Qge witnesses over F2:
+  {'supports': 3000, 'full': 2885, 'lemmaF_fail': 0, 'slices_not_diag': 0, 'singletons': 2972, 's1_fail': 0, 's2_checked': 1079, 's2_fail': 0, 's3_fail': 0, 's6_groups': 1079, 's6_fail': 0, 's6_Mii0': 388, 's7_cases': 691, 's7_fail': 0, 's8_cases': 388, 's8_fail': 0, 'zminus_x_fail': 0, 'fmt_fail': 0}
+  Q(<3> + e_012) >= 3 over F2: False  over F3: False
+```
+
+Weakness of T5 / T6: random dense or semi-sparse claw images almost always have a kill-triple certificate, so these
+tests exercise the certificates, not the hard cases of the claw lemma; T8 reaches only r = 4. Qge returns restrictions
+equivalent (not equal) to <r>; the second script normalises them through the rank-one members of the slice pencil.
+
+### Verdict
+
+Rounds 666 to 672 and 674 to 677 (F061, F062, pivot lemma and kill certificates, format reduction, steps (1) to (8) of
+round 677): second AI audit: no gap found in the proved parts. Three MINOR annotated (W8 over F3 depends on the
+coefficients; c_{y2} != 0 in 677 (6); support of c_y in 677 (8)). C665, C669, C676 remain conjectures. Not PROVEN.
+A later pass should look at: the data lines with a SAT solver; mu = 7 and nu_ind = 6 of the one-clause gadget; the
+padding obstruction of round 676 from the R136 definition; whether W8 with an odd number of -1 has Q = 2 over other
+odd characteristics (only F3 tested).
