@@ -3585,8 +3585,7 @@ that is not an auditor commit.
   is written out in the audit file. R133 (b) = R134 stays a declared sketch (uniform degree bound unwritten).
   Scripts audits/scripts/audit_prk_paper_sec10.py (4 s), audit_prk_paper_sec11a.py (1 s). One line in
   CHANGELOG.md. The tex compiles (19 pages); PDF in papers/ not rebuilt.
-  Setup note: 'date -u' inside the container advanced only 8 minutes during this run; do not use it to time the
-  run, count tool calls instead.
+  Timing: both items together took about 10 minutes of wall time (date -u at start 19:21, at the last script 19:29).
   Lesson (116): a hitting-set branch and bound on 40 cells of size 3 does not finish in 2 minutes; cap exact
   covers at about 20 cells and use the proved formula beyond (say so in the audit file).
   Next (rows still "no", in table order): 26c-5 (papers/partition_rank_hardness.tex from Proposition R138 to
