@@ -178,3 +178,100 @@ R221: row 26c-17b); this pass follows the paper text only and rebuilds the const
 Verdict of pass 3: second AI audit: no gap found (Section 5, Appendix A). No text changed in these sections.
 With passes 1 to 3 and the Appendix B passes, the whole paper has been read by the auditor except Appendix C
 (Computations, lines 626 onward) and the bibliography.
+
+## Pass 4, 2026-12-12 (run 180): Appendix C (Computations, lines 626 to 634) and the Remark after Lemma F (line 155: the computer verification for d <= 6)
+
+Audited blob of the paper before this pass: 5aa5dd0c88 (the text of run 179). Scripts and outputs read:
+experiments/s22/r722_sat.py, r722_chunk.py (head), r723_chunk.py, r724_sat.py, r737_drive.py, r906_recheck.py,
+r666_lin.py (tight_lp), review866/pat.py (first 120 lines), the DONE / PATTERN lines of r722_out/ and r723_out/.
+PySAT is not installed here, so the SAT scripts themselves were NOT run. Instead the census was rebuilt from
+the paper text with no SAT solver.
+
+### Findings
+
+- Logic of the Remark. OK. A minimal counterexample with d <= 6 groups is connected and has two cells in every
+  group (lem:B-red; groups have at most two cells in the setting); linear + degree two + two cells per group is
+  exactly 'two matchings on the 2d cells, no edge inside a group, no common edge'; the wreath product of order
+  2^d d! (46080 for d = 6) acts on pairs of matchings and preserves connectedness, PIM, patterns and tightness, so
+  one b-matching per orbit with all c-matchings suffices. The numbers of the Remark are therefore counts of pairs
+  (orbit representative, second matching), not of supports up to isomorphism; they do not depend on the choice
+  of representatives. Vanishing cells are allowed in the pattern search (weaker rules), which is the safe side.
+- Encoding versus rules. OK. r722_sat.py / r724_sat.py add to (Z)(D)(O)(S) three necessary conditions (equal
+  diagonal terms outside S_p; in a rank-2 group four nonzero vectors, and the two b's (c's) not on one line).
+  All are sound, so UNSAT is a valid certificate. They are also redundant: the set of local solutions of a
+  two-cell group is the same with and without them (28, 63, 126, 245, 476 solutions with i_p = p for
+  d = 2, ..., 6 in both versions of the audit search), i.e. (Z)(D)(O) alone force them.
+- MINOR (fixed in the tex, with an auditor comment). Three statements of fact in Appendix C were inexact:
+  (1) the d = 5 census driver is r722_chunk.py, r722_sat.py is the encoder;
+  (2) the d = 6 census calls r724_sat.py, which uses MiniSat (the text named CaDiCaL and Glucose only);
+  (3) 'tightness of the support is checked by exact linear algebra over Q': the census scripts call tight_lp
+  (r666_lin.py), a floating-point test at five random points of the null space (numpy / scipy). The verdict
+  'not tight' of that test is not exact. The exact test of review866/pat.py (sympy) was applied by
+  r906_recheck.py to two d = 5 orbits only. The audit script now confirms exactly (fractions: two labels of one
+  coordinate coincide on the whole rational solution space) that all 6 + 60 supports with patterns are not tight,
+  so the conclusion of the Remark stands.
+- Outputs. Coverage complete: d = 5, 16 orbits, 16 DONE lines, every orbit covers the 6345 matchings once
+  (r722_out/o1_3200.txt is an empty leftover file); d = 6, 29 orbits, 696 DONE lines, every orbit covers the
+  93255 matchings once, no gap, no overlap. Totals of the DONE lines = numbers of the Remark.
+- 'd <= 4 is smaller': the files r694_d3.txt, r705_d4.txt list tight supports only (19 and 312); the audit census
+  below covers d = 2, 3, 4 completely and independently.
+- Observation for a later pass (not an error): the outline of thm:lemmaF speaks of 'a 6-cell non-tight
+  obstruction'; the census has no pattern at d = 3, so that obstruction is not a connected 3-group support of the
+  census type (patterns without PIM occur at d = 2 (one, the 4-cell parity support), d = 4 (one), d = 5 (6),
+  d = 6 (60), all non-tight). Appendix B was audited in runs 41 to 44; a later pass could identify the 6-cell
+  configuration explicitly.
+
+### Tests (audits/scripts/audit_subrank_paper_appC.py, audit_subrank_paper_appC_search.c; standard library and gcc only)
+
+Method of the pattern search (independent of the SAT encodings): by the symmetry of the output coordinates take
+i_p = p in (S); enumerate all quadruples of supports (b_x, c_x, b_y, c_y) of one group satisfying (Z)(D)(O);
+a pattern is a choice of one quadruple per group with equal supports at shared values; arc consistency and
+backtracking. Every pattern found is re-checked against the rules by check_model().
+
+    $ python3 audit_subrank_paper_appC.py orbits 5
+    D 5 matchings 6345 group order 3840 orbits 16 orbit sizes sum 6345
+    $ python3 audit_subrank_paper_appC.py orbits 6
+    D 6 matchings 93255 group order 46080 orbits 29 orbit sizes sum 93255
+    $ python3 audit_subrank_paper_appC.py outputs 5
+    D 5 matchings 6345 orbits with output 16 DONE lines 16 coverage problems (gap or overlap) []
+    totals of DONE lines {'connected linear': 64341, 'no PIM': 43095, 'pattern SAT, no PIM': 6, ('pattern SAT, no PIM, tight', False): 6}
+    PATTERN lines 6 distinct 6 reported tight 0
+    re-test of PATTERN supports {'linear': 6, 'connected': 6, 'no PIM': 6, 'pattern (strong) found by audit search': 6, 'pattern (literal) found by audit search': 6, 'tight (exact, fractions)': 0}
+    $ python3 audit_subrank_paper_appC.py outputs 6
+    D 6 matchings 93255 orbits with output 29 DONE lines 696 coverage problems (gap or overlap) []
+    totals of DONE lines {'connected linear': 1711989, 'no PIM': 1337124, 'pattern SAT, no PIM': 60, ('pattern SAT, no PIM, tight', False): 60}
+    PATTERN lines 60 distinct 60 reported tight 0
+    re-test of PATTERN supports {'linear': 60, 'connected': 60, 'no PIM': 60, 'pattern (strong) found by audit search': 60, 'pattern (literal) found by audit search': 60, 'tight (exact, fractions)': 0}
+
+Full independent census (filters by brute force: connectivity by search, PIM by the 2^d choices and the
+definition of line 140; then the C search; 'dump' writes the no-PIM supports, 'checksat' re-checks the patterns):
+
+    $ gcc -O2 -DBRMIN=1 -o appC_search audit_subrank_paper_appC_search.c
+    $ for D in 2 3 4 5; do python3 audit_subrank_paper_appC.py dump $D d$D.txt; ./appC_search $D strong < d$D.txt > r$D.txt; tail -1 r$D.txt; python3 audit_subrank_paper_appC.py checksat $D r$D.txt; done
+    TOTAL D 2 dump {'connected linear': 15, 'no PIM': 1}
+    COUNT D 2 strong instances 1 pattern 1 ...        checksat {'model ok': 1, 'connected': 1, 'no PIM': 1, 'tight (exact)': 0}
+    TOTAL D 3 dump {'connected linear': 171, 'no PIM': 54}
+    COUNT D 3 strong instances 54 pattern 0 ...
+    TOTAL D 4 dump {'connected linear': 3321, 'no PIM': 1745}
+    COUNT D 4 strong instances 1745 pattern 1 ...     checksat {'model ok': 1, 'connected': 1, 'no PIM': 1, 'tight (exact)': 0}
+    TOTAL D 5 dump {'connected linear': 64341, 'no PIM': 43095}
+    COUNT D 5 strong instances 43095 pattern 6 ...    checksat {'model ok': 6, 'connected': 6, 'no PIM': 6, 'tight (exact)': 0}
+    (the same counts with 'literal'; d = 5 also with the first, slower branching rule: same 6 supports)
+    $ python3 audit_subrank_paper_appC.py dump 6 d6.txt            (82 s)
+    TOTAL D 6 dump {'connected linear': 1711989, 'no PIM': 1337124}
+
+So for d <= 5 the Remark is reproduced completely (all three numbers, and 'none tight' exactly), and for d = 6
+the two filter counts are reproduced completely. The d = 6 pattern search with the audit program needs about
+40 minutes on the two cores available (about 1.7 ms per instance), more than this run had left:
+
+    $ shuf -n 40000 d6.txt | ./appC_search 6 strong      (random sample of the 1337124 instances, in 80 pieces)
+    instances 40000 pattern 2 (expected from 60 / 1337124: 1.8); checksat: {'model ok': 2, 'connected': 2, 'no PIM': 2, 'tight (exact)': 0}
+    (partial full run: see the addendum at the end of this pass)
+
+Scope not covered: the d = 6 census is NOT fully re-run (sample and partial run above; the 60 pattern supports
+of the research outputs all re-found); the SAT scripts themselves, r896_toggle.py, r899_cycledir.py and the
+review* directories were not run (PySAT missing) and, except review866/pat.py, not read.
+
+Verdict of pass 4: second AI audit: no gap found (the Remark is outside the proofs; its d <= 5 part is reproduced
+without SAT, its d = 6 part partially); three inexact statements of Appendix C corrected (MINOR). The PDF was not
+rebuilt (the changed tex compiles with pdflatex: 27 pages).
