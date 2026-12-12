@@ -456,3 +456,44 @@ the propagation lemma (dual form) the other cell would have c_{u_2} on e_j, j = 
 Pi_r = span(e_{i_r}, e_{i_p}) and j = j_p is neither i_r nor i_p, so c_{x_r} = 0, contradicting that rank-2 cells are
 non-vanishing. If u_1 were bad, c_{u_2} would be supported in {j, r'} and contain j: the same contradiction. Hence o is
 free, u_1 is admissible, and the (<=) argument applies; the case "o forced onto u_2" does not occur.
+
+## Auditor revision (second AI audit, run 181, 2026-12-12)
+
+No original text was changed. Details, examples and tests: audits/AUDIT_LEMMA_F_COMPLETE_CLAUDE.md and
+audits/scripts/audit_lemma_f_complete.py. This file was read completely against Appendix B of
+papers/subrank_complexity.tex (the current proof of Lemma F, audited in runs 41 to 44: no gap found). As a
+standalone proof this file has the following defects; each is corrected or proved in Appendix B, so the file
+should be cited as history only, and the line 'the proof of Lemma F ... is complete as written here' of
+Section 6.5 is stale.
+
+1. ERROR (4.1, last clause; not used later). 'if p is one-sided, say only z = x, then b_y can still be left
+   uncovered' is false: one-sided means that an edge of the other part is forced toward p, and then b_y is
+   covered. Example (d = 3, tight support, full restriction with entries 0, 1): p = {x = (A, c1), y = (C, c2)}
+   with b_A = c_c1 = e_1, b_C = c_c2 = e_0; o = {(A, c3), (B, c4)} of type c with c_c3 = e_1, c_c4 = 0, b_B = e_2;
+   f = {(B, c5), (C2, c6)} with c_c5 = e_2, c_c6 = 0, b_C2 = e_0. Then p must take y and the value A of x is
+   covered by o. Correct statement: lem:B-onepath ('then b_{z-bar} is covered, and z-bar must be kept safe
+   through its value in the other graph').
+2. ERROR (4.2, 'a forced group on the cycle propagates by 3.1 to a vertex of p, so it is q', 'a cycle through e_c
+   contains only p and possibly q'; 4.3, cycle case, 'every group on it other than p has index in {i, j}').
+   Propagation runs through free groups only. In the example of item 1 with C2 = C the cycle of H_c' through the
+   edge of p is p, o, f with f != o forced (f points toward o, o toward p). The statements of 4.2 and 4.3 remain
+   true by lem:B-toggle: o lies on the cycle and has its type; a free cycle is {p, o}; forced groups all point the
+   same way and the one nearest to p in that direction is o, adjacent to p at the value of the j-cell.
+3. GAP (5.6, Lemma G1), closed in lem:B-G1: 'all four choices fail' does not give at once 'p and p' both have
+   children'; the case 'x, y share a value and (xb, yb) is killed by a child of p'' (and its mirror) is missing.
+   It is impossible: the sharings x-y, x-yb, xb-y leave only the two b-values of xb, yb free. Census of all
+   sharing patterns: the only failing configurations are the 4-cell parity support and the 6-cell support, both
+   not tight.
+4. GAP (4.5, 6.3), closed in lem:B-killsib: when p picks its j-cell w-bar by the killer rule, nothing here shows
+   that a sibling does not also pick its j-cell at the same value, nor that the sibling's unpicked j-cell is safe.
+5. GAP (6.2; this is G873 of the header), closed in lem:B-cons and lem:B-many. In addition: not every walk from a
+   child's j-cell through the owner of p is a killer route (type (W3) of lem:B-many(a)); forced groups inside a
+   part beyond the first one and the case (b0) are not treated here.
+6. MINOR. The Definitions paragraph of Section 3 is printed twice. The clause 'sigma is not closed ...' of 3.4 has
+   no proof in the text (it holds: a closed walk would put every I_t into the support at gamma). 3.5 uses labels
+   that are not defined in this file (h, z, A1'(a) to (c), R158, R164, R165); its step 'R165 leaves that cell
+   unpicked' needs that the killer rule and cross contact exclude each other (lem:B-cons(b); here from 4.4 (c)
+   and (S2)). '5.1'', '5.2'' mean 5.1, 5.2; 'Lemma 4.2' in 5.1 means 4.4. In 0.1 the choice is A = D^{-1}.
+
+Verdict for this file: second AI audit: OPEN GAP (items 1 to 5), all five resolved in Appendix B of
+papers/subrank_complexity.tex. Status of Lemma F unchanged.
