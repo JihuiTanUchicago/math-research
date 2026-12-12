@@ -250,7 +250,11 @@ Round 783: R181, linear substitution propagator (PENDING AUDIT; experiments/s22/
 entry equation (fewest terms first) that is linear in a variable v with a MONOMIAL coefficient, solve v = -rest/coeff
 (exact, monomials are invertible), substitute everywhere, repeat. Contradiction when an equation becomes a single
 monomial, a required-nonzero SDR entry becomes 0, or a solved variable becomes 0. Divisions by integers other than +-1
-are recorded (none occurred on the dumps, so these conclusions hold over every field). Results:
+are recorded (none occurred on the dumps, so these conclusions hold over every field)
+[auditor note, run 186: the code records the integer coefficient of each pivot but not that of the closing one-term
+equation; a closing term c m with |c| > 1 is no contradiction in characteristics dividing c. For the five dumps the
+every-field conclusion is confirmed independently; see the Auditor revision of run 186 at the end of this file].
+Results:
 r773_dump_0 infeasible (zero entry), r773_dump_1 infeasible (zero entry), r778_dump_4_171_1 infeasible (monomial),
 r778_dump_4_181_1 infeasible (zero entry), r783_dump_4_191_1 infeasible (monomial): every timeout pattern so far except
 r777_dump_4_171_1, whose relaxed system really has an exact point (the propagator stalls, correctly, as it does not use
@@ -279,7 +283,9 @@ an exact independence check of the seed 191 dump has been started. No whole supp
 Round 785: R182, reduced exact check (PENDING AUDIT; experiments/s22/r785_reduce.py). When R181 stalls, the remaining
 equations in the remaining (free) variables are sent to sympy Groebner with one Rabinowitsch variable for the product of
 the free variables, the numerators of all solved values, the SDR entries after substitution and (optionally) the
-independence determinant of the diagonals. Sound because the substitutions are exact on the torus. Both round 784
+independence determinant of the diagonals. Sound because the substitutions are exact on the torus [auditor note, run
+186: sound over Q; a Groebner basis {1} computed over Q proves infeasibility in characteristic 0 and in all but
+finitely many (unrecorded) characteristics, not over every field]. Both round 784
 stalled dumps are decided in seconds: r785_dump_4_191_1 (|K| = (1, 3)): reduced system 12 free variables, 2 equations;
 infeasible WITH independence (1.9 s) and FEASIBLE without (1.5 s), so it is a second relaxed-feasible pattern like
 r777_dump_4_171_1; r785_dump_4_181_1 (|K| = (1, 2, 3), no non-circuit group): 14 free variables, 6 equations,
@@ -332,7 +338,10 @@ Round 790: R183, factor-and-split propagator (PENDING AUDIT; experiments/s22/r79
 stalls after 9 substitutions leaving 8 equations of degree up to 15; factoring shows they are all products of a few
 recurring factors (for example b0_2 c1_1 c3_2 + b2_2 c2_1 c3_2 - b3_2 c1_1 c2_2, b0_0 c0_2 c1_1 + b1_0 c1_1 c2_2 +
 b2_0 c0_2 c2_1 and the binomial b0_2 c3_2 - b3_2 c2_2). Dropping monomial factors and factors that divide a
-required-nonzero quantity, pivoting on linear factors and case-splitting on products decides the pattern in 3.1 s
+required-nonzero quantity, pivoting on linear factors and case-splitting on products [auditor note, run 186:
+r790_split.py discards the integer content of each factorization and does not record pivot or closing coefficients,
+so a verdict holds over every field only when these integers are +-1; the three verdicts below are confirmed over
+every field independently, see the Auditor revision of run 186] decides the pattern in 3.1 s
 (the reduced Groebner check had timed out at 300 s, and a 2400 s run was still going). It also decides
 r789_dump_4_191_1 (4.2 s) and r785_dump_4_181_1 (2.4 s), stays undecided on the relaxed-feasible r785_dump_4_191_1
 and r777_dump_4_171_1 (correct: they need independence), and fires on none of the 215 random feasible instances
@@ -4090,3 +4099,29 @@ for the conclusion of Lemma K, not equivalent to it (instance: support {(0,0,0),
 group matrices E_11, E_22, E_12 independent, third first-leg vector zero). (3) Round 775 (b): with c_y = mu c_z the
 matrix is (mu b_beta + b_beta') c_z^T; the conclusion (rank at most one) and the application to dump 0 are unaffected.
 R175 to R178 and the explicit points of rounds 774 and 777: second AI audit: no gap found. Statuses unchanged.
+
+## Auditor revision (second AI audit, run 186, 2026-12-12): rounds 780 to 806
+
+Scope and details: audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md (passes 2 and 3). Three bracketed auditor notes were inserted
+in rounds 783, 785 and 790; no original text deleted.
+(1) Characteristic of the machine verdicts. R181 (r783_subst.py and its later versions) flags every one-term equation
+as a contradiction without recording its integer coefficient; R183 (r790_split.py) takes the factors of
+sympy.factor_list and discards the integer content, and records no pivot coefficient; R182 is a Groebner computation
+over Q. A one-term equation c m, a pivot c m or a content c with |c| > 1 proves nothing in characteristics dividing c,
+and a rational Groebner certificate can have denominators. So the sentences 'over every field' for R181 and R183 are
+justified only when all these integers are +-1, which the code does not check, and R182 verdicts are verdicts over Q.
+(2) The recorded verdicts are nevertheless correct over every field. An independent division-free implementation of
+the R181 propagator with integer coefficients (audits/scripts/audit_routeB_r780_790.py) closes r773_dump_0,
+r773_dump_1, r778_dump_4_171_1, r778_dump_4_181_1, r783_dump_4_191_1, r785_dump_4_181_1 and r789_dump_4_181_1 with
+all pivot and closing coefficients equal to +-1, and closes them again with coefficients reduced modulo 2 and modulo 3.
+The remaining dump decided by R183, r789_dump_4_191_1 (c_3 = 0, supp b_2 = {0, 2}, K = {1, 2, 3}, SDR 1 -> 1, 2 -> 0),
+has a four-line proof over every field: row 1 of D_1 = b_2 c_0^T + N_1 (b_1 c_2^T + b_3 c_1^T) is
+N_1 (b_1[1] c_2 + b_3[1] c_1)^T because b_2[1] = 0, so c_1[j] = kappa c_2[j] for j = 0, 2 with kappa = -b_1[1] / b_3[1],
+and c_1[1] != kappa c_2[1] because D_1[1,1] != 0. Row 0 of D_2 = u c_1^T + w c_2^T (u = b_0 + N_2 b_3,
+w = b_2 + N_2 b_1) at the columns 2 and 1 gives w[0] = -kappa u[0] and then u[0] (c_1[1] - kappa c_2[1]) = 0, so
+u[0] = w[0] = 0 and D_2[0,0] = 0, against SDR 2 -> 0.
+(3) The pattern r785_dump_4_191_1 (feasible only without independence) has no point over F_3 and 24576 x 64 points
+over F_5, all with dependent diagonals, in agreement with round 786.
+R179 (statement and hand derivation), R180, R184, R185, R186, R187, the method of R188 and R189: second AI audit: no
+gap found. The CEGAR machinery of these rounds is superseded at d = 4 by R190 to R192 (round 805), so point (1) has no
+consequence for a registry statement other than the wording of R181 to R183. Statuses unchanged.

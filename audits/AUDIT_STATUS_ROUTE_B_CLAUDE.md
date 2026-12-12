@@ -79,3 +79,168 @@ second AI audit: no gap found (header, round 774, R175, R176, R177, F098, R178).
 proof file (two on the quotation of R150, one misprint in R175 (b)) and an 'Auditor revision' section at its
 end. Statuses unchanged (PENDING AUDIT). Next slice: from round 780 (line 197 after the notes): R179 binomial
 lattice rule, round 781 soundness test, R181 (round 783), R182 (785), R183 (790).
+
+## Pass 2, 2026-12-12 (run 186): rounds 780 to 790 (R179 to R183)
+
+Audited text: proofs/STATUS_ROUTE_B_CLAUDE.md, last research commit 12764f4 (the file was last touched by the auditor
+commit 7a4da2e), lines 197 to 344 (rounds 780 to 790): R179 (statement, hand derivation on r778_dump_4_181_1), round
+781 (core argument), R180 (hand proof on r783_dump_4_191_1), R181, R182, R183 (soundness statements and the verdicts on
+the recorded dumps). Code read: experiments/s22/r780_binom.py (first 80 lines), r783_subst.py, r785_reduce.py,
+r790_split.py, for what they record, not for correctness of every line.
+Not checked: every CEGAR run, timing and iteration count; the sympy Groebner verdicts as such (sympy is not installed);
+the lattice code of R179 (integer Hermite insertion); the soundness generator r781_sound.py and its counts (1134, 215);
+the core sizes (14, 24, 23, 18, 20, 24, 21 of 24) and random completions; rounds 786 to 789 (engineering); the pequalnp
+lines.
+
+### Findings
+
+- R179 (round 780), statement. OK. The entries are sums of monomials with coefficient 1 (cells of one list give distinct
+  monomials; the cells of q carry the extra factor N_p), so every binomial relation is m1/m2 = -1 and an integer
+  combination gives m1/m2 = +-1 for the SDR entry; if it is -1 the entry vanishes in every characteristic (in
+  characteristic 2 the sign is immaterial, and then every implied relation kills the entry). The code's extra test
+  '1 = c with c in {0, 2, 1/2}' cannot fire with constants +-1 and correctly does not flag 1 = -1. The lattice
+  implementation was not audited.
+- R179, hand derivation on r778_dump_4_181_1. OK, rederived from the dump (supports b_0 = b_1 = {0,2}, b_2 = {0,1},
+  b_3 = {1,2}, c_0 = c_2 = {0,2}, c_1 = {0,1}, c_3 = {1,2}). D_1 = b_3 x^T + y c_3^T with x = c_0 + N_1 c_1,
+  y = b_1 + N_1 b_2; row 0 and column 0 give y[0] = 0 and x[0] = 0; D_2 = v c_1^T + b_2 z^T with v = b_0 + N_2 b_3,
+  z = c_2 + N_2 c_3, row 2 and column 2 give v[2] = z[2] = 0. M_3(0,2) with b_1[0] = -N_1 b_2[0], c_2[2] = -N_2 c_3[2]
+  reads b_0[0] c_0[2] = -N_1 N_2 b_2[0] c_3[2]; D_2(0,1) reads b_0[0] c_1[1] = -N_2 b_2[0] c_3[1]; the quotient is
+  c_0[2] c_3[1] = N_1 c_3[2] c_1[1]. D_1(2,1) is N_1 b_3[2] c_1[1] + b_1[2] c_3[1] = 0. Then
+  D_1[2,2] = b_3[2] c_0[2] + b_1[2] c_3[2] = 0. (Reading note: the first relation also uses the forced zeros
+  y[0] = 0 and z[2] = 0, which the text mentions one line earlier.) The implementation reports M_3[0,0] forced zero; that
+  is also true: M_3[0,0] = -N_1 D_2[0,0], and with M_3(2,0), D_2(1,0) one gets D_2[1,1] = 0 as well, in agreement
+  with 'the binomial solution family has D1 = D2 = M3 = 0'. Test C1.
+- Round 781 (2), cores. OK as an argument: a pattern that agrees with the literals deciding the two-monomial entries
+  used (both monomials present, every other term absent by one zero witness) and with those of the SDR entry has the
+  same relations. Sizes and completions not reproduced.
+- R180 (round 782). OK, every step rederived. D_2 = u c_1^T + w c_2^T; row 2 gives w[2] = 0 (c_2[0] != 0); column 2 is
+  c_1[2] u + c_2[2] w with u[2] = w[2] = 0, so the whole column vanishes and w = lambda u with
+  lambda = -c_1[2] / c_2[2]; D_2 = u (c_1 + lambda c_2)^T diagonal with D_2[1,1] != 0 gives u = u[1] e_1 and
+  c_1 + lambda c_2 = mu e_1. u[0] = 0 and M_3(0,1) = b_3[0] (c_3[1] - N_2 c_0[1]) give c_3 = N_2 c_0 + tau e_0
+  (supports of c_0, c_3 in {0,1}). The identity for D_1 holds (test C2); column 2 gives b_1 = lambda b_3 on {0,1}
+  (N_1 c_2[2] != 0); row 2 is b_1[2] (tau e_0 + N_1 c_2)^T (u[2] = b_3[2] = 0), whose entry 1 is N_1 b_1[2] c_2[1] != 0.
+  Only D_2[1,1] != 0 of the SDR is used; no independence. Over every field.
+- R181 (round 783), statement. OK as mathematics: v m + rest = 0 with m a monomial gives v = -rest/m on the torus;
+  after clearing monomial denominators a one-term equation, an identically vanishing SDR numerator or an identically
+  vanishing numerator of a solved variable is a contradiction.
+  GAP in the clause 'these conclusions hold over every field' as justified by the code (repaired by note and by an
+  independent run): r783_subst.py (also r785, r788, r792) records the integer coefficient of each pivot (badconst) but
+  flags ANY one-term equation, whatever its integer coefficient; c m with |c| > 1 vanishes in characteristics dividing
+  c. Whether such a coefficient occurred on the dumps is not recorded anywhere. Independent check (test B): a
+  division-free implementation with integer coefficients closes the five dumps named in round 783 with pivot
+  coefficients in {1, -1} and closing coefficient -1 (r778_dump_4_171_1), +1 (r783_dump_4_191_1) or by a vanishing SDR
+  entry (the other three), and closes all five again with coefficients reduced mod 2 and mod 3. It stalls on
+  r777_dump_4_171_1 and r785_dump_4_191_1 (the two relaxed-feasible patterns), as it must. So the five verdicts do
+  hold over every field. (My implementation divides each equation by its monomial gcd and may choose other pivots;
+  it also closes r785_dump_4_181_1 and r789_dump_4_181_1, on which the repository code stalls and needs R182 / R183.)
+- R182 (round 785). MINOR (note inserted): 'sound' is sound over Q. A reduced Groebner basis {1} over Q is a
+  Nullstellensatz certificate with rational coefficients, valid in characteristic 0 and in all characteristics not
+  dividing its denominators, which are not recorded. The text of round 785 does not claim every field; the registry
+  row says 'decides the pattern'. Confirmation in two positive characteristics (test A): r785_dump_4_181_1 has no
+  point over F_3; r785_dump_4_191_1 has no point over F_3 and 24576 points with c_0 = (1,1,1) over F_5 (one per orbit
+  of the diagonal torus on c_0), all with linearly dependent diagonals: 'feasible without independence, infeasible
+  with it' holds over F_5.
+- R183 (round 790). The rule (a product vanishes iff a factor does; a factor of a nonzero quantity is nonzero) is OK.
+  GAP in the registry clause 'sound on the torus over every field' as implemented (repaired by note and independent
+  confirmation): r790_split.py uses sympy.factor_list(e)[1] and discards the integer content factor_list(e)[0];
+  it records neither pivot coefficients nor the coefficient of a closing monomial. A content divisible by the
+  characteristic makes the equation void. (Dropping factors that divide a required-nonzero numerator is sound in
+  every characteristic: if c prod g_i != 0 then every g_i != 0.) The three verdicts: r785_dump_4_181_1 and
+  r789_dump_4_181_1 are closed over every field by test B; for r789_dump_4_191_1 (c_3 = 0) a hand proof over every
+  field: row 1 of D_1 is N_1 (b_1[1] c_2 + b_3[1] c_1)^T (b_2[1] = 0), so c_1[j] = kappa c_2[j] for j = 0, 2,
+  kappa = -b_1[1] / b_3[1], and c_1[1] != kappa c_2[1] (D_1[1,1] != 0); row 0 of D_2 = u c_1^T + w c_2^T at the columns
+  2 and 1 gives w[0] = -kappa u[0], u[0] (c_1[1] - kappa c_2[1]) = 0, so D_2[0,0] = u[0] c_1[0] + w[0] c_2[0] = 0,
+  against SDR 2 -> 0. No point over F_3 on any of the three (test A).
+
+### Tests
+
+    python3 audits/scripts/audit_routeB_r780_790.py --f5        (about 20 s; without --f5 about 3 s)
+    C1 R179 hand derivation (r778_dump_4_181_1): on 200 random rational points of the family cut out by the binomial entries used, the two relations hold and D1[2,2] = 0: True
+    C2 R180 step 3: D1 identity and D2 = mu u e1^T on 200 random rational parameter values: True
+    B. propagator (verdict, coefficient of the closing monomial, pivot coefficients, substitutions):
+       r773_dump_0 | Z: ('zero entry', None, [-1, 1], 8) | mod 2: ('zero entry', 8) | mod 3: ('zero entry', 8)
+       r773_dump_1 | Z: ('zero entry', None, [-1, 1], 5) | mod 2: ('zero entry', 5) | mod 3: ('zero entry', 5)
+       r777_dump_4_171_1 | Z: ('stuck', None, [-1, 1], 9) | mod 2: ('stuck', 9) | mod 3: ('stuck', 9)
+       r778_dump_4_171_1 | Z: ('monomial', -1, [-1, 1], 7) | mod 2: ('monomial', 7) | mod 3: ('monomial', 7)
+       r778_dump_4_181_1 | Z: ('zero entry', None, [-1, 1], 9) | mod 2: ('zero entry', 9) | mod 3: ('zero entry', 9)
+       r783_dump_4_191_1 | Z: ('monomial', 1, [-1, 1], 7) | mod 2: ('monomial', 7) | mod 3: ('monomial', 7)
+       r785_dump_4_191_1 | Z: ('stuck', None, [-1, 1], 10) | mod 2: ('stuck', 10) | mod 3: ('stuck', 10)
+       r785_dump_4_181_1 | Z: ('zero entry', None, [-1, 1], 5) | mod 2: ('zero entry', 5) | mod 3: ('zero entry', 5)
+       r789_dump_4_181_1 | Z: ('zero entry', None, [1], 6) | mod 2: ('zero entry', 6) | mod 3: ('zero entry', 6)
+       r789_dump_4_191_1 | Z: ('stuck', None, [-1, 1], 9) | mod 2: ('stuck', 9) | mod 3: ('stuck', 9)
+    A. F_3 points (exact pattern, off-diagonal equations, SDR entries nonzero): (points, with independent diagonals, max nullity)
+       r773_dump_0 (0, 0, 2)   r773_dump_1 (0, 0, 3)   r777_dump_4_171_1 (512, 0, 3)   r778_dump_4_171_1 (0, 0, 3)
+       r778_dump_4_181_1 (0, 0, 3)   r783_dump_4_191_1 (0, 0, 2)   r785_dump_4_191_1 (0, 0, 3)   r785_dump_4_181_1 (0, 0, 4)
+       r789_dump_4_181_1 (0, 0, 6)   r789_dump_4_191_1 (0, 0, 5)
+    A'. F_5 points with c_0 = (1,1,1): r785_dump_4_191_1 (24576, 0, 3)
+
+Limits of the tests: A is one characteristic (two for one dump) and cannot confirm feasibility claims over Q; B is my
+own propagator, validated only by agreement with the repository verdicts, by A, and by stalling on the two patterns with
+known exact points; the 512 points of r777_dump_4_171_1 agree with the count of pass 1 (a different program).
+
+### Verdict of pass 2
+
+R179, R180: second AI audit: no gap found. R181, R183: second AI audit: gap repaired (the every-field clause was not
+supported by what the code records; all recorded verdicts confirmed over every field by an independent division-free
+run and one hand proof; the clause is now annotated). R182: no gap as a statement over Q; note inserted.
+Statuses unchanged (PENDING AUDIT).
+
+## Pass 3, 2026-12-12 (run 186): rounds 791 to 806 (R184 to R189; pointers to R190 to R192)
+
+Audited text: same blob, lines 346 to 515 before the notes of pass 2 (rounds 791 to 806): R184, R185 and the round 793
+observation, R186, R187, the method of R188 and of round 800, R189. R190 to R192 live in
+proofs/SEGRE_SUBRANK_CLAUDE.md (audited in run 34, row 26c-2) and were not re-read.
+Not checked: CEGAR and finite-field runs as such (r795 to r800 scripts, the F_3 batch, the F_5 run in three segments
+with two restarts, 'nothing skipped'); the numerical exploration F099; the count '30 sampled supports, 2 isomorphism
+types, 60 labeled supports' of round 805 and the identification of the second type with <2,2,2>; round 806 (d = 5
+sampling, gcd of minors); literature sentence on Kopparty-Moshkovitz-Zuiddam.
+
+### Findings
+
+- R184 (round 792). OK. A has rank d - 1 and kernel F v; the columns other than q are independent iff v_q != 0. With
+  N_p = -v_p / v_q the form is D_p = M_p - (v_p / v_q) M_q. For another anchor q' in C:
+  D'_p = D_p - (v_p / v_q') D_q' for p outside {q, q'} and D'_q = -(v_q / v_q') D_q', a triangular invertible change, so
+  the new matrices are diagonal and independent (test T2). Skipping (q, K) with K nonempty and q > min K is therefore
+  complete; the case K empty (zero column) is kept by the rule.
+- R185 and the observation of round 793. OK: M_g - (N_g / N_h) M_h = D_g - (N_g / N_h) D_h and
+  M_q + (1 / N_p) M_p = D_p / N_p.
+- R186 (round 795). OK, proof completed in both directions. (=>) The rows lambda^(i) of A satisfy
+  sum_g lambda^(i)_g M_g = E_ii, so they are independent and span v^perp; the linear map lambda -> offdiag(sum lambda_g M_g)
+  vanishes on this hyperplane, hence equals (lambda . v) X, and offdiag(M_g) = v_g X. With P = [diag(M_g)]_g
+  ((d-1) x d) one has P A^T = I; choosing w with v . w = 1 (possible over every field; v . v may vanish),
+  [P; v^T] [A^T | w] is block triangular with determinant 1, so det[P; v^T] != 0. (<=) The determinant forces u != 0;
+  the unique lambda^(i) with P lambda = e_i, u . lambda = 0 gives sum_g lambda_g M_g = E_ii. Exhaustive for d = 3 over
+  F_2 and sampled for d = 4 over F_2, F_3 (test T1). The check on the round 777 point (u = (1, -N1, -N2, 0),
+  determinant 0 because D_1, D_2 are dependent) is consistent with pass 1.
+- R187 (round 797). OK: M_g = u_g (X + diag(e_g)) with e_g = diag(M_g) / u_g; the R186 determinant is
+  (prod u_g) det[e_g; 1]; rank M_g <= 2 for two-cell groups gives det(X + diag(e_g)) = 0.
+- R188 and round 800 (method only). OK: for fixed (b, u) the system is linear in (c, X); row scalings and
+  permutations are symmetries; a scaling lambda of the b-values is a symmetry exactly when some mu makes
+  lambda_v mu_w constant on the cells of each group (then M_g and u_g are rescaled by kappa_g), which is the group
+  Lambda; |Lambda| = 64 (seed-191 support) and 128 (control) over F_5 reproduced (test T4). The determinant has total
+  degree d - 1 = 3 in c, so for p >= 5 it has a nonzero point on the solution space iff it is a nonzero polynomial
+  there (degree 3 <= p - 1 in every variable). The implementation and the runs were not audited; the conclusion
+  Q < 3 over F_2 for the seed-191 support is reproduced by a different criterion (test T3).
+- R189 (round 803). OK. The seed-191 support is isomorphic to the support of S((a, b), (d, c)) = a c^T + d b^T
+  (explicit isomorphism found by search, test T3). Zero set: the four components of dimension 4 and the family
+  d = s a, b = -c / s of dimension 5, so the geometric rank is 8 - 5 = 3. Criterion: three functionals phi_l on the
+  4-dimensional third leg with phi_l(N_ij) = [i = j = l] are independent, their common kernel is a line F k, every
+  N_ij with i != j lies on it and N_11, N_22, N_33, k form a basis; conversely such a basis gives the phi_l. The action
+  N -> g N h^T has the two orbits of nonzero matrices (rank 1, rank 2). Nothing in the criterion is special to S.
+
+### Tests
+
+    python3 audits/scripts/audit_routeB_r791_806.py        (about 2 s)
+    T1 R186, d = 3 over F_2, all 4096 triples: equivalence holds; (no restriction, restriction) = [3550, 546]
+    T1 R186, d = 4 over F_2, 6000 sampled 4-tuples of 3 x 3 matrices: equivalence holds; (no, yes) = [4735, 1265]
+    T1 R186, d = 4 over F_3, 6000 sampled 4-tuples of 3 x 3 matrices: equivalence holds; (no, yes) = [3915, 2085]
+    T2 R184 change of anchor (300 random rational instances): identities hold: True
+    T4 round 800, |Lambda| over F_5 (seed-191 support, control): [64, 128]
+    T3 R189: seed-191 support isomorphic to the polarized Segre support: True ((1, 0, 2), (0, 3, 1, 2), (1, 3, 0, 2), (0, 2, 3, 1))
+    T3 generic criterion over F_2: Q >= 3 for the seed-191 support: False ; for the control: True
+
+### Verdict of pass 3
+
+second AI audit: no gap found (R184, R185, R186, R187, method of R188, R189). No change to the proof file for this
+slice. Statuses unchanged (PENDING AUDIT). Next slice: from round 807 (exact F_2 checker for general d, d = 5 types),
+proof content only.
