@@ -244,3 +244,66 @@ sampling, gcd of minors); literature sentence on Kopparty-Moshkovitz-Zuiddam.
 second AI audit: no gap found (R184, R185, R186, R187, method of R188, R189). No change to the proof file for this
 slice. Statuses unchanged (PENDING AUDIT). Next slice: from round 807 (exact F_2 checker for general d, d = 5 types),
 proof content only.
+
+## Pass 4, 2026-12-12 (run 186, third item): rounds 807 to 815 (R193, R194, R195, F100, round 811, deletion inequality)
+
+Audited text: same blob, from 'Round 807.' to the end of round 815 (lines 526 to 612 after the notes of pass 2), and
+the entries F100, F102 of FAILED_APPROACHES.md for the statements they prove. R198 to R200 (rounds 816, 817) live in
+proofs/COVER_RIGIDITY_CLAUDE.md and proofs/CLAUSE_GADGET_CLAUDE.md, which have their own audit files.
+Not checked: the d = 5 computations (R196: r807_ffd.py, r811_ffd.py, the coordinator, 'both parts DONE, found 0'), the
+classification R197 (r812_enum5.py, 10 types), the data sentence 'deleting any one group leaves a d = 4 support with
+nu_ind = 3', F101 (point counts), F103 (GR algorithm), the protocol paragraphs (topic checks, self-critiques,
+literature), the search of F102 (91 subproblems).
+
+### Findings
+
+- Round 807 (2), logic. OK: in the class with nu_ind = 3 at d = 5 a counterexample to C642 has Q >= 4; Q = 5 would give
+  a perfect induced matching (Lemma F), so Q = 4 = d - 1; a deletable group would leave a full d = 4 support, hence
+  (Lemma F) nu_ind = 4 for it, against the data sentence. Conditional on Lemma F (R172) and on that sentence.
+- Round 808, inductive bound. OK. Deleting a slice lowers Q by at most one: if (A, B, C) T = <q> and T - v = T - e_v (x) S,
+  then (A, B, C)(T - v) = <q> - a (x) M with a = A e_v; if a != 0 take alpha_i != 0 in a = sum alpha_i e_i, a map L of
+  rank q - 1 with kernel F a, and drop the index i in the other two legs: the L e_j (j != i) are independent, so the
+  result is equivalent to <q - 1>. This is the deletion inequality of F102 (round 814). Random test T3.
+- R193 (round 809). OK. supp(u) = {h} gives offdiag(M_g) = 0 for g != h; the expansion of det[diag(M_g); u] along the
+  last row is +-u_h times the determinant of the diagonals of the other d - 1 groups; they span the diagonal matrices,
+  so (B, C) restrict T_{Z - G_h} to <d - 1>. An induced matching of Z - G_h is induced in Z (the cells of G_h carry a
+  first-leg value that the matching does not use). Conditional on Lemma F.
+- R194 (round 809). OK. For Phi in u^perp, R(Phi) is diagonal (R186) and t: u^perp -> F^r, Phi -> diag R(Phi), is an
+  isomorphism; with kappa . u = 1, e_w = pi(e_w) + u_w kappa, so R(e_w) = diag(t(pi e_w) + s_w kd) + s_w K0 with
+  s_w = u_w, K0 = X; pi is onto u^perp, so the t(pi e_w) span F^r. Rank <= 2 because a value in at most two cells
+  gives a slice that is a sum of at most two rank-one matrices. 'Codimension >= 4 per value' for r >= 4: the variety of
+  r x r matrices of rank <= 2 has codimension (r - 2)^2.
+- R195 (round 810). OK: 4 = rank diag(tau) <= rank A + rank A'; im diag(tau) = F^4 lies in im A + im A'; ker A and
+  ker A' meet in ker diag(tau) = 0; for v in ker A, tau v = A' v, and diag(tau) is injective between spaces of
+  dimension 2. Exhaustive over F_2 and sampled over F_3 (test T1).
+  MINOR (bracketed note): 'such pairs exist in characteristic != 2' (R195), 'false in characteristic != 2' (F100) and
+  '(char != 2 example)' suggest that characteristic 2 is different. It is not: every idempotent A of rank 2 with
+  tau = (1, 1, 1, 1) is such a pair (A' = A + I is the complementary idempotent up to sign), e.g. the non-diagonal
+  A = E_11 + E_12 + E_33 over F_2; over F_2 there are 560 pairs, 554 with A not diagonal; the F100 family
+  tau = (a, b, -a/(1+a), -b/(1+b)) needs only a, b outside {0, -1}, i.e. a field with more than two elements. So the
+  conclusion of F100 (no support bound from rank alone) holds over every field, F_2 included. The statements as
+  written are true.
+- Round 811, evaluation at points of weight <= r. OK: over F_2 the determinant restricted to the solution space
+  (linear parametrisation) is a polynomial of degree <= r = d - 1; reduced modulo x^2 = x it is multilinear of degree
+  <= r, it is the zero function iff it is the zero polynomial, and its coefficients are the Moebius sums of its values
+  on the points of weight <= r. Test T2 (exhaustive for degree <= 2 in 5 variables). Agreement of r811_ffd.py with
+  r807_ffd.py not re-run.
+
+### Tests
+
+    python3 audits/scripts/audit_routeB_r807_815.py        (about 5 s)
+    T1 R195 over F_2, exhaustive (tau = (1,1,1,1)): 560 pairs with rank A, rank A' <= 2, of which 554 with A not diagonal; all conclusions hold
+    T1 R195 over F_3: 300 sampled pairs (A = P Q of rank <= 2, all tau in {1,2}^4 with rank(A + diag tau) <= 2): conclusions hold
+    T1 F100 family A = [[I,I],[I,I]], tau = (a, b, -a/(1+a), -b/(1+b)) over Q: rank(A + diag tau) = 2: True
+    T1 over F_2: non-diagonal idempotent A of rank 2 with rank(A + I) = 2 (full-support difference in characteristic 2)
+    T2 round 811: nonzero multilinear polynomials of degree <= 2 in 5 variables over F_2 vanishing on all points of weight <= 2: 0 of 65535
+    T3 deletion inequality over F_2, 120 random 3 x 3 x 3 tensors, all 9 slice deletions: holds; (Q, Q after deletion) counts: {(2, 1): 75, (2, 2): 816, (3, 2): 189}
+
+(560 is the number of idempotents of rank 2 in M_4(F_2), |GL_4(F_2)| / |GL_2(F_2)|^2 = 20160 / 36.)
+
+### Verdict of pass 4
+
+second AI audit: no gap found (R193, R194, R195, round 811 argument, deletion inequality; R193 and the logic of round
+807 are conditional on Lemma F). One MINOR bracketed note (characteristic 2 in R195 / F100). The d = 5 statements R196,
+R197 are computations that were not reproduced. Statuses unchanged. Next slice: from round 816 (R198 to R200 are
+audited in their own files: read rounds 816 onward for proof content not covered there).

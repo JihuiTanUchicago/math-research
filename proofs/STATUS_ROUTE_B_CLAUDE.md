@@ -556,7 +556,10 @@ Round 810: d = 5 F_2 checks now run through a resumable coordinator (experiments
 r807_out/seg_p{part}_t{type}_s{start}.txt, coverage = contiguous union of segments). Type 2 resumed from 14001 / 13401 and
 finished: both parts DONE, found 0, so type 2 has Q < 4 over F_2 (exact), like type 1. Type 3 running. R195 (full-support
 diagonal differences of rank-two 4 x 4 matrices: complementary images and kernels, diag(tau) ker A = im A'); F100: no
-support bound follows from rank alone (char != 2 example). pequalnp recheck: no overlap.
+support bound follows from rank alone (char != 2 example) [auditor note, run 186: such pairs exist over every field,
+also in characteristic 2: any idempotent A of rank 2 with tau = (1, 1, 1, 1), for instance the non-diagonal
+A = E_11 + E_12 + E_33 over F_2; and the F100 family works over every field with more than two elements]. pequalnp
+recheck: no overlap.
 
 Round 811: r811_ffd.py replaces the symbolic determinant expansion by evaluation at 0/1 points of Hamming weight <= r
 (exact, Moebius inversion; validated against r807_ffd.py: identical 490 FOUND pairs on a d = 4 test support, none on the
@@ -4125,3 +4128,7 @@ over F_5, all with dependent diagonals, in agreement with round 786.
 R179 (statement and hand derivation), R180, R184, R185, R186, R187, the method of R188 and R189: second AI audit: no
 gap found. The CEGAR machinery of these rounds is superseded at d = 4 by R190 to R192 (round 805), so point (1) has no
 consequence for a registry statement other than the wording of R181 to R183. Statuses unchanged.
+(4) (third item of run 186, rounds 807 to 815) One more bracketed note in round 810: full-support diagonal differences
+of rank-two 4 x 4 matrices (R195, F100) exist over every field, not only in characteristic != 2 (idempotents of rank 2
+with tau = (1, 1, 1, 1); 560 pairs over F_2, 554 of them with A not diagonal). R193, R194, R195, the evaluation
+argument of round 811 and the deletion inequality of rounds 808 and 814: second AI audit: no gap found.
