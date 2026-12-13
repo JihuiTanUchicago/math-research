@@ -6,7 +6,10 @@
      probability a), psi_g(K) = Pr_W[g(W + E(K)) = 1], L_v = a^v sum_{|U| = v} Dpsi_g(U).  For random monotone graph
      functions g and every v_0:  E_K psi_g(K) = sum_v L_v;
          |sum_{v >= v_0} L_v| <= E[2^v0 C(|K|, v0) 1_{B'}] <= 2^v0 sqrt(E C(|K|, v0)^2) sqrt(Pr[B'])     (ULR')
-     and counts of violations of the two displayed bounds of the original ULR (b)."""
+     and counts of violations of the two displayed bounds of the original ULR (b).
+ (3) The table of r1256 (Section 116, Lemma CNFH (b)), recomputed without mpmath (rows 2+ were 'not recomputed' in run 81):
+     least v_0 with 2 n^2 sum_{v >= v_0} (w* kappa / n)^v <= 1, w* = n^(1 - eps), kappa = 3 t(n, p'),
+     t(n, p') = least t with C(n, t) p'^C(t, 2) <= 1/n."""
 import itertools, random, math
 from math import comb
 from fractions import Fraction as Fr
@@ -122,5 +125,24 @@ def part2():
           f"violations of the final ULR' bound: {viol_new} (max ratio {maxr:.4f}); "
           f"of the original middle term: {viol_mid}; of the original e^(3 kappa/2) Pr[B']^(1/2): {viol_rhs}")
 
+def part3():
+    from math import lgamma, log, exp
+    def tcrit(n, p):
+        t = 2
+        # log C(n, t) = sum_{i < t} log(n - i) - log t!  (lgamma(n + 1) - lgamma(n - t + 1) cancels badly for n >= 1e18)
+        while sum(log(n - i) for i in range(t)) - lgamma(t + 1) + (t * (t - 1) // 2) * log(p) > -log(n): t += 1
+        return t
+    for pp in (0.5, 0.25):
+        for e in (6, 9, 12, 18, 24):
+            n = 10.0 ** e; kappa = 3 * tcrit(n, pp); out = []
+            for eps in (1 / 2, 1 / 3):
+                r = n ** (-eps) * kappa
+                if r >= 1: out.append("ratio >= 1"); continue
+                v0 = next(v for v in range(1, 400) if log(2) + 2 * log(n) + v * log(r) - log(1 - r) <= 0)
+                out.append(str(v0))
+            lw = 3 * log(n * (n - 1) / 2) - pp * n ** 0.5
+            print(f"(3) p' = {pp}, n = 1e{e}, kappa = {kappa}: v_0 = {out[0]} (eps = 1/2), {out[1]} (eps = 1/3); "
+                  f"log10 of the wide-clause term at eps = 1/2, L = N^2: {lw / log(10):.2f}")
+
 if __name__ == "__main__":
-    part1(); part2()
+    part1(); part2(); part3()

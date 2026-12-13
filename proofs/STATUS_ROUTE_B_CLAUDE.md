@@ -2888,7 +2888,7 @@ Topic check: Lemma SQR (R320) shows that the minimal-repair sum and the repair p
 Self-critique (research gaps): (1) Most serious: the depth-3 counting statement remains unproved beyond the sparse-term (R318) and anchored (R319) regimes; next try a two-type decomposition of each minimal repair into anchored steps (R319 weights) and steps through 'outside' present pairs (DNFH weights p'^((m - v)/2)), bounding the expected number of minimal repairs by a product of per-step expected weights with the core cost paid once. (2) Low part (3 <= v < v_0, relative allowance) and reverse direction for DNFs and CNFs, needed for a complete conditional theorem in round 1264. (3) Hypothesis (S).
 
 ## Round 1261 (item 68, round 7/10)
-Topic check: Lemma ULR (R321) bounds the high U-layers of any monotone g by e^(3 kappa/2) Pr[B']^(1/2), where B' asks for minimal repairs inside K with large union, so with R311/R312 two-sided marginal (SPR) follows from one condition (C1261) and the low missing-set part and reverse direction disappear. Direct bearing: the closing conditional theorem of item 68 has its final form.
+Topic check: Lemma ULR (R321) bounds the high U-layers of any monotone g by e^(3 kappa/2) Pr[B']^(1/2), where B' asks for minimal repairs inside K with large union, so with R311/R312 two-sided marginal (SPR) follows from one condition (C1261) and the low missing-set part and reverse direction disappear. [auditor note, run 193, carried from audit run 81 (MILESTONE_B_FILTERS Section 121): the proof of ULR (b) had a gap; the repaired bound (auditor Lemma ULR') is min((6 max(1, kappa))^(v_0), e^(4 kappa)) Pr[B']^(1/2), and the condition is (*') with the factor (6 max(1, kappa))^(-2 v_0); the display e^(3 kappa/2) Pr[B']^(1/2) holds when (6 max(1, kappa))^(v_0) <= e^(3 kappa/2). Round 1264 / Theorem CT68 already uses (*').] Direct bearing: the closing conditional theorem of item 68 has its final form.
 Self-critique (research gaps): (1) Most serious: C1261 for DNFs: unions of several small repairs inside K on {D(W) = 0}; use failure coupling (every term incomplete; R319-type independence over disjoint pair sets) to show that on {D(W) = 0} the expected number of K-completable terms with new vertices is small; target Pr[B'] <= poly(n)(C kappa n^(-1/2))^(v_0). (2) CNFs and depth 3 in the union form. (3) Hypothesis (S); write the conditional theorem in round 1264.
 
 ## Round 1262 (item 68, round 8/10)
@@ -4232,3 +4232,28 @@ AND gives 0.5674, 0.5815, 0.5908, and 0.6382 = sup_q (1 - q)/sqrt(log(1/q)) in t
 Not re-run: r1248 at n = 3000, r1249, r1250 (n = 6 tables), r1251, r1253, r1254.
 Verdict: second AI audit: no gap found (beyond the findings of rows 26c-42m to 26c-42o). Not PROVEN: this is an AI
 audit of the same family as the author.
+
+## Auditor revision (second AI audit, run 193, second part, 2026-12-13): rounds 1255 to 1264
+Scope: rounds 1255 to 1264 (queue item 68; lines 2866 to 2905 of the file as of blob 48ae4ad749). Original text
+unchanged except for one bracketed note (round 1261). Details: audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, pass 20. The
+proved statements named in these rounds (R316 DNFH, R317 CNFH, R318 ADH, R319 ANC, R320 SQR, R321 ULR, R322 ANCs,
+R323 KFD, R324 LOC, R325 CT68; F181; C1257 to C1263) have their audit passes on proofs/MILESTONE_B_FILTERS_CLAUDE.md
+(runs 81, 82; checklist rows 26c-42p, 26c-42q, 26c-42r); verdicts unchanged: R316 to R320, R322 to R324 no gap found;
+R321 (b) gap repaired (Lemma ULR'); R325 no gap found as an assembly, conditional on (H1) and (H2); F181 confirmed
+with a wrong quoted repair cost. The status text agrees with those sections, except that round 1261 still quoted the
+unrepaired constant of ULR (note added). Reading notes, no change needed: the event B' of round 1263 (Section 123: all
+sets V(F_t(W)) inside K) contains the event of round 1261 (Section 121: minimal repairs), so KFD bounds both; C1263 is
+refuted by the author in round 1265 (F182); the threshold in Lemma LOC is v_0 > (4 + o(1))/eps (run 82), which the
+status text does not quote. No new GAP or ERROR.
+New in this run (script audits/scripts/audit_r1261_ulr_end_to_end.py, standard library, exact rationals):
+(1) ULR (a) and the identity and bound of Lemma ULR' checked for all 7581 monotone functions on 5 points (run 81: 4).
+(2) Lemma ULR' checked end to end in the graph model on 4 vertices (W ~ G(4, p'), binomial K, 400 monotone graph
+functions, 4 parameter pairs, v_0 = 1..4; 6400 cases): the U-expansion is exact, and
+|sum_{v >= v_0} L_v| <= E[2^(v_0) C(|K|, v_0) 1_{B'}] <= 2^(v_0) (E C(|K|, v_0)^2)^(1/2) Pr[B']^(1/2) in every case; the
+original middle term of ULR (b) is violated in 117 cases (as found in run 81), its final display in none.
+(3) The table of r1256 (round 1256, Lemma CNFH (b)) recomputed in all 20 cells and the wide-clause term 8.91e-183:
+reproduced exactly (run 81 had recomputed one row).
+(4) Lemmas DNFH, CNFH (a), (b) and KFD reread and rederived by hand: no gap found.
+Not re-run: r1255 beyond the values of run 81, r1258, the grouping of Section 122.
+Verdict: second AI audit: no gap found beyond the repaired gap of R321 (run 81). Not PROVEN: this is an AI audit of
+the same family as the author.

@@ -1322,3 +1322,56 @@ NOT reproduced: r1248 at n = 3000; r1249, r1250 (n = 6 tables); r1251, r1253, r1
 second AI audit: no gap found (beyond the findings of rows 26c-42m to 26c-42o); three MINOR, annotated.
 
 Next slice: from '## Round 1255 (item 68, round 1/10)'.
+
+## Audit pass 20 (run 193, 2026-12-13): rounds 1255 to 1264 (lines 2866 to 2905)
+
+Same blobs as pass 19 (STATUS_ROUTE_B_CLAUDE.md 48ae4ad749 before the notes of run 193); Sections 115 to 124 of
+MILESTONE_B_FILTERS_CLAUDE.md. Queue item 68 (repairs: R316 DNFH, R317 CNFH, R318 ADH, C1257, F181, C1258, R319 ANC,
+C1259, R320 SQR, R321 ULR, C1261, R322 ANCs, R323 KFD, C1263, R324 LOC, R325 CT68).
+
+Scope: the ten status entries read line by line against Sections 115 to 124 and the earlier verdicts. Sections 115,
+116, 121, 123, 124 and the run 81 revision (Lemma ULR') read completely and rederived by hand; Sections 117 to 120 and
+122 only compared with the status text.
+
+Covered by earlier passes (not redone): rows 26c-42p (R316 to R321, F181), 26c-42q (R322), 26c-42r (R323 to R325).
+
+### Findings
+
+- Round 1255 / Lemma DNFH: OK. Rederived: if F_T(W) spans exactly V', the edges of T not inside V' are present, each
+  of the m - v support vertices outside V' lies on one, an edge covers at most two.
+- Round 1256 / Lemma CNFH: OK. Branching rederived (every minimal repair is a leaf: follow pairs of E(U); the set
+  reached is a repair inside U, hence U). Table of r1256 reproduced in all 20 cells.
+- Round 1261 / Lemma ULR: MINOR in the status file only: the entry quoted the unrepaired constant e^(3 kappa/2); the
+  repair of run 81 (Lemma ULR') is in the proof file; note added. The auditor's own Lemma ULR' was rechecked as a
+  hostile reader: coefficient identity sum_{i >= s} (-1)^i C(r, i) = (-1)^s C(r - 1, s - 1) (r >= 1); T = 0 off B';
+  E C(|K|, v)^2 <= 2^v max(1, kappa)^(2v) / v! (the printed 4^v 2^v is weaker, still correct); 2^v C(k, v) <= 3^k.
+  No error found; confirmed end to end on 4 vertices.
+- Round 1263 / Lemma KFD: OK (Harris with a decreasing and an increasing event of W' given (K, omega)); the event of
+  Section 123 contains that of Section 121 (run 82), so the reduction 'C1261 for DNFs from C1263' is valid as an
+  implication; C1263 itself is refuted in round 1265.
+- Round 1264 / LOC, CT68: OK as stated in the status text ((H1), (H2) named, no constants quoted).
+- Rounds 1257 to 1260, 1262: status text agrees with Sections 117 to 120, 122 and the verdicts of run 81.
+- No GAP, no ERROR.
+
+### Tests
+
+    python3 audits/scripts/audit_r1261_ulr_end_to_end.py        (6 s)
+    (1) monotone functions on 5 points: 7581; with f(empty) = 0: 7580; at most 10 minimal elements; ULR (a), truncation
+        identity and |T_v| <= 2^v C(k, v) hold for all (max ratio 0.1875)
+    (2) n = 4: 6400 cases (400 functions x 4 parameter pairs x v_0 = 1..4): expansion identity exact;
+        |tail| <= E[2^v0 C(|K|, v0) 1_B'] <= 2^v0 sqrt(E C^2) sqrt(Pr B') in all; tail = 0 when Pr[B'] = 0; violations of
+        the final ULR' bound: 0 (max ratio 0.0450); of the original middle term: 117; of the original
+        e^(3 kappa/2) Pr[B']^(1/2): 0
+    (3) p' = 0.5: n = 1e6, 1e9, 1e12, 1e18, 1e24: kappa = 105, 162, 219, 333, 450; v_0 = 13, 8, 7, 6, 6 (eps = 1/2);
+        ratio >= 1, 24, 15, 11, 10 (eps = 1/3); wide-clause term 10^(-182.05) = 8.91e-183 at n = 1e6
+        p' = 0.25: kappa = 57, 87, 117, 174, 231; v_0 = 10, 8, 7, 6, 6; 52, 18, 13, 10, 9
+    (a first version of part 3 used lgamma(n + 1) - lgamma(n - t + 1), which cancels for n >= 1e18 and gave kappa = 36;
+     replaced by sum log(n - i); recorded so that nobody reuses the bad formula)
+
+NOT reproduced: r1255 beyond run 81, r1258, Section 122 computations; (H1) against the literature.
+
+### Verdict of pass 20
+
+second AI audit: no gap found beyond the gap of R321 repaired in run 81; one MINOR carry-over note (round 1261).
+
+Next slice: from '## Round 1265 (item 69, round 1/10)'.

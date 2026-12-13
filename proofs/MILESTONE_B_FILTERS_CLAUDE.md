@@ -4720,6 +4720,8 @@ Computation (experiments/s41/r1256_cnf_bound.py, r1256_out.txt; kappa = 3 t(n, p
 2 n^2 sum_{v >= v_0} (w* kappa/n)^v <= 1: for eps = 1/2: p' = 0.5: 13 (n = 1e6), 8 (1e9), 7 (1e12), 6 (1e18), 6 (1e24); p' = 0.25: 10, 8, 7,
 6, 6; for eps = 1/3: p' = 0.5: ratio >= 1 at n = 1e6, then 24, 15, 11, 10; p' = 0.25: 52, 18, 13, 10, 9. The wide-clause term is at most
 8.91e-183 (p' = 0.5, n = 1e6, eps = 1/2) and far smaller elsewhere.
+    [Auditor note, run 193: all 20 cells of this table and the value 8.91e-183 reproduced without mpmath (kappa = 105, 162, 219, 333,
+    450 for p' = 0.5 and 57, 87, 117, 174, 231 for p' = 0.25); script audits/scripts/audit_r1261_ulr_end_to_end.py, part 3.]
 Status of C1252 in the missing-set / repair grouping: high part negligible for polynomial-size DNFs (R316), all CNFs with
 sub-exponentially many clauses (R317), and OR-of-CNFs of polynomial fan-in (depth 3, R317 (c)). Open: AND of DNFs (depth 3,
 the dual shape: a failing DNF is repaired by completing one of its up to N^(O(1)) terms, so the branching factor is the number of
@@ -4824,6 +4826,7 @@ allowance for EVERY monotone g (given the p-biased level-k inequalities), and by
 So the one-sided marginal (SPR) at scale tau/N holds for g as soon as
     Pr[B'_{v_0}(g)] <= e^(-3 kappa) (tau (1 + Delta I(g)) / (2N))^2        (*)
 [Auditor, run 81: with Lemma ULR' the sufficient condition is (*') Pr[B'_{v_0}(g)] <= (6 max(1, kappa))^(-2 v_0) (tau (1 + Delta I(g)) / (2N))^2, weaker than (*) for constant v_0 and large kappa; (*) is sufficient when (6 max(1, kappa))^(v_0) <= e^(3 kappa/2).]
+[Auditor, run 193: Lemma ULR' checked by another route: ULR (a), the truncation identity and |T_v| <= 2^v C(k, v) for all 7581 monotone functions on 5 points; and end to end in the graph model on 4 vertices (400 monotone graph functions, 4 pairs (a, p'), v_0 = 1..4): exact U-expansion, |sum_{v >= v_0} L_v| <= E[2^(v_0) C(|K|, v_0) 1_{B'}] <= 2^(v_0) (E C(|K|, v_0)^2)^(1/2) Pr[B']^(1/2) in all 6400 cases; the original middle term fails in 117 of them. Script audits/scripts/audit_r1261_ulr_end_to_end.py.]
 for some constant v_0. The missing-set 'low part' of Sections 113-117 is not needed; what remains is (*), a statement about unions of
 minimal repairs of polynomial-size monotone circuits. For a single repair (union = one minimal repair) (*) reduces to the high parts already
 bounded for DNFs (R316) and CNFs (R317) up to squaring; unions of several small repairs are new: they occur only on {g(W) = 0} and require
