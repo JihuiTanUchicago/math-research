@@ -2772,3 +2772,110 @@ One new MINOR (M1). Not PROVEN: AI audit of the same family as the author.
 
 Next slice: from '- Round 1585 (topic check)'.
 
+
+
+## Audit pass 41 (run 204, 2026-12-13): rounds 1585 to 1604 (queue items 101 and 102; carry-over check, exact end-to-end test of RANK-CODE SELECTION, ball inequality of R643 to n = 40)
+
+Audited blobs: proofs/STATUS_ROUTE_B_CLAUDE.md b75dcf4ccd, proofs/MILESTONE_B_FILTERS_CLAUDE.md 720b9822d5 (HEAD 5c1ca05).
+Content: R627 to R646, F325 to F335, C1460 to C1473.
+
+Scope: the twenty status entries read line by line against the verdicts of runs 127 to 130. In
+MILESTONE_B_FILTERS_CLAUDE.md, Sections 450 to 469 (lines 16618 to 17256) were read completely, author text and auditor notes.
+The proof documents S4_CHAIN, S5_CHAIN, S6_CHAIN were NOT reread in this pass (audited in runs 127, 128, 130); OPEN_PROBLEMS.md
+was only grepped at rounds 1594 to 1596 and 1601. No author script rerun; the tables 459.3, 460.3, 461.5, 462.3, 463.4, 466.4
+not reproduced. No proof was rederived from scratch in this pass except: RANK-CODE SELECTION (462.1) and its sharp form (465.3),
+the proofs of 466.2 (i) to (iv) and the corrected remark 466.3, the monomial values of the note after 451.2, and the degree
+argument of 468.1 (all short; rederived by hand and tested, T1 to T5). The other 'no gap found' verdicts are those of runs 127
+to 130.
+
+### Findings
+
+| round | result | verdict carried / note |
+|---|---|---|
+| 1585 | R627, F325 | S4_CHAIN: no gap found, conditional on R574 (degree 4), R575; p in (0, 1/2]; planted k <= n/8 |
+| 1586 | R628, C1460, F326 | BIASED-ARANK no gap found; NEW MINOR M1: C1460 is sufficient, not 'exact'; 'C1460 gives cubic C1373': OPEN GAP of 447.3; T3 |
+| 1587 | R629, C1461, F327 | no gap found; C1461 proved later by R631 / R632 |
+| 1588 | R630, C1462, F328 | lemma: no gap found; reduction 453.2 valid without S-masks only, superseded |
+| 1589 | R631, F329 | no gap found (unmasked); masks discharged in S5_CHAIN |
+| 1590 | R632, F330 | S5_CHAIN: no gap found, conditional on R574 (degree 6), R575; two MINOR repaired (run 128) |
+| 1591 | R633, F331, C1463 | no gap found |
+| 1592 | R634, F332, C1464 | no gap found; C1464 proved later (R642, R645) |
+| 1593 | R635 | Monte Carlo reproduced (run 128); evidence for the typical rank only |
+| 1594 | R636, C1465 | APEX-FACTOR no gap found; single-apex C1465 false as stated (run 129); reading note on 'growing clique degree' |
+| 1595 | R637, R638, F333, C1466 | no gap found; C1466 false as stated, corrected (run 129) |
+| 1596 | R639, C1467 | gap repaired (461.3 (a), run 129); C1467 false as stated, corrected form C1467' |
+| 1597 | R640, C1468 | no gap found; NEW: exact end-to-end test T2 |
+| 1598 | R641, C1469 | no gap found as conditional statements; rho <= R/(72 m) |
+| 1599 | R642 | no gap found; S6_CHAIN: no gap found, conditional on R574 (degree 9), R575, R622, R643; three MINOR (run 130) |
+| 1600 | R643, F334 | no gap found; NEW: T1 (to n = 40, negative control) |
+| 1601 | R644, C1471 | (i) to (iv) no gap found; ERROR in the constant of 466.3 carried (run 130), rechecked T4; NEW MINOR M2 |
+| 1602 | R645, C1472 | no gap found (S6_CHAIN Section 10; one S-mask added in run 130) |
+| 1603 | R646 | no gap found; degree count T5; hand check of the inner-edge monomials |
+| 1604 | F335, C1473 | summary consistent with the audited statements; F335 script not rerun |
+
+### M1 (NEW, MINOR): 'an exact biased analytic-rank question C1460' (status line of round 1586, 451.4 item 1)
+
+451.1 is an identity followed by an inequality: E_S 2^(-arank_S(T)) equals the expectation of the product
+prod_(pair = 00) (1 - theta 1[w_v != 0]) prod_(pair != 00) 1[w_v = 0], which is bounded by the support probability
+P(w_v = 0 on supp(x1) u supp(y1)). C1460 is a bound on the support probability. So C1460 implies C1458; the converse is not
+shown, and the two quantities differ already for one monomial (1 - 3 q^3/8 against 1 - 21 q^3/32, test T3; hand count: the
+event fails iff all three pairs are nonzero and not all equal, 24 of 64 configurations, each of probability (q/4)^3; the exact
+value is 1 - q^3 (1 - 22/64), 22 = number of linearly dependent pairs (x, y) in F2^3). The author's own item 451.4 (2) says
+that the bound loses information. No theorem is affected; C1458 was proved later by another route (R679).
+
+### M2 (NEW, MINOR): 'the open part is forms whose rank is concentrated on few coordinates' (status line of round 1601)
+
+By the corrected remark 466.3 the open case of C1471 is arank(T) < 2 log2(1 + 7 (1 - q0)) N, a condition on the size of the
+analytic rank relative to N. It contains forms with concentrated rank (the star form of run 130) and forms with spread rank and
+many idle coordinates (a diagonal form on a small part of [N]; the author's 466.5 item 2 names the diagonal and induced-matching
+examples). The status line describes one sub-case. Annotated.
+
+### Carry-over not made by the author (recorded, not edited)
+
+OPEN_PROBLEMS.md rounds 1594, 1595, 1596 print C1465 (single-apex form), C1466, C1467, which are false as literally stated (run
+129), and round 1601 prints the threshold 6 (1 - q0) N (ERROR of run 130), all without a note; the file contains no auditor
+annotation at all (grep 'Auditor' gives 0). The corrections are in AUDIT.md (entries of runs 129, 130) and after Sections 461
+and 466.3 of the milestone file. All four statements are superseded (R642 proves C1464 directly through typical apices; R679
+proves C1458), so nothing downstream depends on them. OPEN_PROBLEMS.md is a shared file and was not edited.
+
+### Tests (audits/scripts/audit_r1585_r1604_pass41_selection.py; python3, standard library, exact rationals, 10 s)
+
+Command: python3 audits/scripts/audit_r1585_r1604_pass41_selection.py
+Output:
+  T1 ball measure <= P(Bin(n,p) <= r): cases 14255, violations 0
+  T1 control p = 0.7, n = 10: violations 100 (expected > 0: hypothesis p <= 1/2 is needed)
+  T1 n = 200, P(Bin <= 30), p = 1/10: 0.99
+  T1 n = 200, P(Bin <= 30), p = 1/5: 0.043
+  T1 n = 200, P(Bin <= 30), p = 3/10: 6.52e-07
+  T1 n = 200, P(Bin <= 30), p = 1/2: 3.09e-25
+  T2 RANK-CODE SELECTION: 60 families, 488 (family, r, p) checks, crude bound violations 0, sharp bound (p <= 1/2) violations 0, informative (0 < P(low), sharp bound < 1): 366
+  T3 monomial: exact value 1 - 21 q^3/32 and support bound 1 - 3 q^3/8 at q = 0.3, 0.7, 1: agree
+  T4 corrected 466.3: 35 forms x 3 rates, violations of f_T(q0) <= 2^(-arank) (1 + 7(1-q0))^N: 0, max lhs/rhs 0.2845; MONOTONE: 3696 pairs, violations 0
+  T5 PLANTED-REDUCTION degree count, s = 3..40: sets meeting K with >= D free cross edges: 0
+
+T1. The distance from a center of weight w is Bin(n - w, p) + Bin(w, 1 - p); all (n, p, w, r) with n in {6, 10, 17, 25, 40},
+p in {0.01, 0.1, 0.2, 0.35, 0.5}. The author's check stops at n = 10. The control shows that for p > 1/2 the all-zeros center
+is not extremal (use the all-ones center, i.e. max(p, 1 - p), there).
+T2. What is tested: for a family (Lam_c) of n = 7, 8, 9 matrices (5 x 5, 6 x 6, 4 x 7; dense, half the rows zero, or sums of
+two rank-one matrices) the ranks of all 2^n subset sums are computed; for each r the smallest admissible beta n is
+1 + max{|Delta| : rank < 2r}; then P_p(rank sum gamma_c Lam_c < r), computed exactly, is compared with the bound of 462.1
+(sum over j < beta n of C(n,j) max(p,1-p)^(n-j); p = 0.1, 0.3, 0.5, 0.7) and with the sharp bound of 465.3
+(P(Bin(n,p) <= beta n - 1); p <= 1/2). The author's check of 462.3 tests only the pairwise-difference step. Limits: small n,
+so both bounds are often close to 1; the test is of correctness, not of strength. Reading point confirmed by the test: the
+low set lies in a ball of radius beta n - 1 (strict inequality |Delta| < beta n), which is what both displayed bounds use.
+T4. Symmetric trilinear forms of random cubics (35 nonzero forms in total, N = 5 and N = 6; densities 0.15, 0.3, 0.6), all S and all
+(x, y) enumerated; rates q0 = 0.9, 17/18, 0.5. Different forms and a different implementation from B2 of run 130.
+T5 is arithmetic: max over t <= s - 1 and i of i (t - i) is floor((s-1)/2) ceil((s-1)/2) < floor(s/2) ceil(s/2).
+Hand check for 468.1 (one point not written in the lemma): an s-set meeting K contributes, after conditioning on the K-incident
+edges, a monomial in the free edges of its part outside K, inner edges (L x L, R x R) included; the null chains condition on
+G_L, G_R before SPARSE-VDC, so only the cross degree matters, and it is < D; with S-masks (q = 2p < 1) the restriction to S does
+not raise degrees. So the quadratic part of D_h1 ... D_h(D-2) is that of the null model on V - K, as claimed.
+
+### Verdict of pass 41
+
+Second AI audit: no new gap beyond the findings of runs 127 to 130 (single-apex C1465, C1466, C1467 false as stated, corrected
+forms after Section 461; gap of 461.3 (a) repaired; ERROR in the constant of remark 466.3, corrected). Two new MINOR (M1, M2).
+The s = 4, 5, 6 statements of these rounds stand at the level 'second AI audit: no gap found', conditional on R574 (general
+degree: R668), R575, R622, R643. Not PROVEN: AI audit of the same family as the author.
+
+Next slice: from '- Round 1605 (topic check)'.
