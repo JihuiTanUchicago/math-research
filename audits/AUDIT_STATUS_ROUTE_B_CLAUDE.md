@@ -2392,5 +2392,81 @@ second AI audit: no new gap beyond the findings of runs 113 to 116; twenty carry
 to 1504 present C1402, C1403 as holding in all tests, both are false). F259: second AI audit: no gap found (one MINOR).
 C1376 as a consequence of R544 and R503: second AI audit: no gap found.
 
-Next slice: from '- Round 1505 (topic check)'.
+Next slice (done in pass 37): from '- Round 1505 (topic check)'.
+
+## Audit pass 37 (run 200, second part, 2026-12-13): rounds 1505 to 1524 (queue items 93 and 94; carry-over check, Theorem 377.2 and CUBIC-BIAS verified)
+
+Audited blobs: proofs/STATUS_ROUTE_B_CLAUDE.md 978848b85a, proofs/MILESTONE_B_FILTERS_CLAUDE.md 5834adaffe (working tree of pass 36 on top of
+HEAD 47786173). Content: R548 to R567, F264 to F274, C1405 to C1415.
+
+Scope: the twenty status entries read line by line against the verdicts of rows 26c-42zzzzzzzzzzzzz to
+26c-42zzzzzzzzzzzzzzzz and 26c-43a (runs 116 to 119, 125). In MILESTONE_B_FILTERS_CLAUDE.md, Sections 368 to 389 were read
+completely (author text and auditor notes). No author script rerun.
+
+### Findings
+
+| round | result | verdict carried / note |
+|---|---|---|
+| 1505 | R548, C1405 | implication correct; uses the false C1403 |
+| 1506 | R549, F265 | reproduced (author script) |
+| 1507 | R550, F266, C1406 | no gap found; C1406 false for general nu |
+| 1508 | R551 | no gap found; MINOR count |
+| 1509 | R552 | no gap found |
+| 1510 | R553, C1407 | reduction correct; C1407 false from m = 16 at s = 1/2 |
+| 1511 | R554 | reproduced, exact certificate |
+| 1512 | R555, F271, C1409 | F271 confirmed; C1409 false from m = 9 at s = 1/2 |
+| 1513 | R556 | reproduced |
+| 1514 | R557 | reproduced; NEW direct exact test of Theorem 377.2 |
+| 1515 | R558 | no gap found; heterogeneous R544 completed; MINOR constant |
+| 1516 | R559, C1410 | no gap found; MINOR inherited threshold |
+| 1517 | R560, C1411 | no gap found; conditional, superseded |
+| 1518 | R561, F273, C1412 | no gap found |
+| 1519 | R562 | no gap found; MINOR thresholds 837 / 1667 |
+| 1520 | R563, C1413 | no gap found; MINOR |
+| 1521 | R564 | no gap found; NEW exhaustive test of CUBIC-BIAS |
+| 1522 | R565, F274, C1414 | no gap found; MINOR rate |
+| 1523 | R566, C1415 | no gap found; multi-stars incomplete (author's F277) |
+| 1524 | R567 | reproduced; 'reduced to C1415' is an OPEN GAP as stated (run 125) |
+
+NEW test 1 (Theorem 377.2). W = sum_x (-1)^(C(x)) k^|x| (20-k)^(N-|x|), t = k(20-k); test
+W^2 (2*200^3)^nu <= (2*200^3 - t^3)^nu 20^(2N) in 128-bit integers; nu = 0, 1, 2 by direct search for two disjoint monomials.
+
+Command: gcc -O2 -o nu2 audits/scripts/audit_r1505_r1524_pass37_nu2_direct.c; ./nu2 6; ./nu2 7 200000 200; ./nu2 8 100000 200;
+./nu2 6 300000 200 4; ./nu2 7 100000 200 3; ./nu2 8 50000 200 4
+
+    N=6 monomial triples=20 cubics: nu=0:1 nu=1:59048 nu=2:989527  quadratic density 0/8
+      forms (L = 0, Q = 0; the statement of 377.2), p=k/20, k=1..10: pairs=10485760 violations=0 equalities=10 max ratio=1.000000000000 (nonzero cubics: 0.999929)
+      with all linear parts (not claimed by 377.2): triples=671088640 violations=0 max ratio=1.000000000000 (nonzero cubics: 0.999929)
+    N=7 monomial triples=35 cubics: nu=0:285 nu=1:13735 nu=2:185980  quadratic density 0/8
+      forms ...: pairs=2000000 violations=0 equalities=2850 max ratio=1.000000000000 (nonzero cubics: 0.999929)
+      with all linear parts (not claimed by 377.2): triples=256000000 violations=0
+    N=8 monomial triples=56 cubics: nu=0:3 nu=1:1323 nu=2:98674  quadratic density 0/8
+      forms ...: pairs=1000000 violations=0 equalities=30 max ratio=1.000000000000 (nonzero cubics: 0.999929)
+      with all linear parts (not claimed by 377.2): triples=256000000 violations=0
+    N=6 ... quadratic density 4/8: triples=192000000 violations=0 max ratio=0.998936038469
+    N=7 ... quadratic density 3/8: triples=128000000 violations=0 max ratio=0.990942639791
+    N=8 ... quadratic density 4/8: triples=128000000 violations=0 max ratio=0.959486468691
+
+(N = 3, 4, 5 exhaustive as well: 0 violations. The count 989527 of cubics with nu = 2 on 6 variables agrees with run 116.
+The equalities are the zero form.) Limits: p on the grid k/20; N = 7, 8 sampled; for N >= 9 (nu = 3 possible) nothing is claimed.
+
+NEW test 2 (Lemma CUBIC-BIAS, 385.1).
+
+Command: gcc -O2 -o cb audits/scripts/audit_r1505_r1524_pass37_cubic_bias.c -lm; ./cb N 1 (N = 3, 4, 5); ./cb 6 0; ./cb 6 2
+
+    N=5 mode=1: polynomials=33554432, values of p=12 (k/20 for k=1..10, e^-2, 0.01): violations=0, max ratio=1.000000000000, max ratio with nonzero cubic part=0.999996 (p=0.0100, cubic mask 1)
+    N=6 mode=0: polynomials=67108864, values of p=12 (...): violations=0, max ratio=1.000000000000, max ratio with nonzero cubic part=0.999996 (p=0.0100, cubic mask 1)
+    N=6 mode=2: polynomials=67108864, values of p=12 (...): violations=0, max ratio=0.999977020517, max ratio with nonzero cubic part=0.999977 (p=0.0100, cubic mask 492560)
+
+Limits: doubles with tolerance 1e-12 (the right side has half-integer powers); 12 values of p; at N = 6 one quadratic part
+per cubic part, not all.
+
+### Verdict of pass 37
+
+second AI audit: no new gap beyond the findings of runs 116 to 119 and 125; twenty carry-over notes added (status lines of
+rounds 1507 to 1514 name as targets the conjectures C1406, C1407, C1409, false for general nu; lines of rounds 1520 to 1524
+say the cubic case 'is reduced to' a structure statement, which is an OPEN GAP as stated). Theorem 377.2 (nu <= 2) and
+Lemma CUBIC-BIAS: second AI audit: no gap found.
+
+Next slice: from '- Round 1525 (topic check)'.
 

@@ -3845,44 +3845,64 @@ Topic check: R532 finds a local matching from the 4-drop configurations to rank-
 [Auditor, run 200 (audit pass 36), carry-over from run 116: CUBIC-REDUCE (R547): the implication is correct (no gap found), but it connects two false statements for nu >= 2 (C1403 is false), so it proves nothing beyond nu = 1; C1404 fails for about 10 percent of the pivots of denser random pairs (in agreement with the author's later F266). The quadratic line (R544, R545) stands as audited: no gap found in R544, threshold of R545 repaired.]
 
 - Round 1505 (topic check): on the cubic null-bias part of the bias chain behind C1373 (k = n^delta). C1404 reduces to the shifted domination C1405 at a good pivot (R548), which holds for some pivot in every test; the planted side is next after a pivot rule is found.
+[Auditor, run 200 (audit pass 37), carry-over from run 116: SHIFT (R548): the reduction is a correct implication, but it uses C1403 on fewer variables, which is false in general; the example of 368.3 is confirmed. 'Holds for some pivot in every test' is refuted in the next round (F265; the auditor's own sample has 517 of 49400 pairs with no good pivot).]
 
 - Round 1506 (topic check): on the cubic null-bias part of the bias chain behind C1373. The shifted domination C1405 is too strong (F265); the induction will use C1404 directly, which held in every test.
+[Auditor, run 200 (audit pass 37), carry-over from run 117: R549, F265: r1506_bad.py re-run, output agrees; the rule table 369.1 was not reproduced. 'C1404 held in every test' is refuted in the next round by the author's own F266.]
 
 - Round 1507 (topic check): on the cubic null-bias part of the bias chain behind C1373. C1404 is false (F266, e3 on 4 variables), so the pivot induction must use the off-D surplus; the j = 1 case is reformulated as a deletion injection (C1406), and the planted side is shown to need a separate correlation bound.
+[Auditor, run 200 (audit pass 37), carry-over from run 116 and 117: R550, F266: the e3 computations were rechecked, no gap found. C1406 is false for general nu: a weight-non-decreasing injection of B into G would give P(M_T = 0 on T) <= (1 - s^3)^nu, which fails for the product of three linear forms on blocks of size m >= 16 at s = 1/2.]
 
 - Round 1508 (topic check): on the cubic null-bias part of the bias chain behind C1373. The Deletion Lemma (R551) gives the key local step for the j = 1 case, and the deletion injection C1406 held in every test; a collision-free choice remains.
+[Auditor, run 200 (audit pass 37), carry-over from run 117: Deletion Lemma (R551): one-line proof rechecked, no gap found; MINOR: the count 384 is the sum of two scripts (36 + 348). 'C1406 held in every test': bad sets are rare in those tests (36 in total); C1406 is false for general nu (see round 1507).]
 
 - Round 1509 (topic check): on the cubic null-bias part of the bias chain behind C1373. The j = 1, nu = 1 case is proved (R552); for the product bound the canonical deletion map nearly works (3 bad images in 3330) and the remaining obstacle is isolated.
+[Auditor, run 200 (audit pass 37), carry-over from run 117: ONE-MONOMIAL (R552): proof rechecked step by step, no gap found (the image R + {b, c} has weight s^2 (1 - s) >= s^3 for s <= 1/2). The 'product bound' for general nu that the round aims at is false (C1407, next round).]
 
 - Round 1510 (topic check): on the cubic null-bias part of the bias chain behind C1373. The j = 1 product bound reduces to a finite pure fibre statement (C1407), which holds in all samples; the Deletion Lemma alone does not suffice (F269).
+[Auditor, run 200 (audit pass 37), carry-over from run 117: FIBRE (R553): the reduction 373.1 is correct. ERROR: C1407 is false for large nu (pure fibre from the complete tripartite hypergraph on three blocks of m vertices, q = 0: first failure m = 16 at s = 1/2, m = 76 at s = 0.3); it is true for nu <= 2 and open for 3 <= nu <= 15. 'Holds in all samples' concerns nu = 2, 3 only.]
 
 - Round 1511 (topic check): on the cubic null-bias part of the bias chain behind C1373. The j = 1 product bound is now established for nu <= 2 (R554, exhaustive), and the obstacle for a general induction is explicit (F270).
+[Auditor, run 200 (audit pass 37), carry-over from run 117: NU2-EXHAUST (R554): reproduced with an independent program (4172 classes, also by Burnside; 136708096 pairs; 1705 profiles), and the grid check replaced by an exact Bernstein certificate, so the j = 1 product bound for nu <= 2 holds for every s in [0, 1/2]. No gap found.]
 
 - Round 1512 (topic check): on the cubic null-bias part of the bias chain behind C1373. Domination by Bin(nu, s^3) fails at j = 2 (F271), so the target becomes the bias inequality C1409, which survives adversarial search at nu = 2, 3; its j = 1 part is proved for nu <= 2.
+[Auditor, run 200 (audit pass 37), carry-over from run 117: F271 confirmed by brute force. ERROR: C1409, 'the target', is false for general nu (the same product family: E_T[2^(-X_T)] >= 9/16 - o(1) while (1 - s^3/2)^m tends to 0; first failure m = 9 at s = 1/2, 27 variables). Adversarial search at nu = 2, 3 cannot see this.]
 
 - Round 1513 (topic check): on the cubic null-bias part of the bias chain behind C1373. The bias form C1409 holds exhaustively at nu = 2 (R556), giving the cubic null bias for cubics with at most two disjoint monomials; the general case needs a charging argument using off-D surplus.
+[Auditor, run 200 (audit pass 37), carry-over from run 117: NU2-BIAS (R556): reproduced independently. 'The general case needs a charging argument' is void: the general case of C1409 is false (round 1512 note); only nu <= 2 is true.]
 
 - Round 1514 (topic check): item 93 closed on the cubic null-bias part of the bias chain behind C1373: the domination route is refuted, the bias inequality C1409 is the target and is proved exactly for nu <= 2 (R557). Item 94 targets general nu and the planted side for cubics.
+[Auditor, run 200 (audit pass 37), carry-over from run 117 and NEW in run 200: NU2-CERT (R557): reproduced (73312 profiles, 33780 polynomials, exact Bernstein certificate); Theorem 377.2 has no gap as a computation, conditional on R512 (ii). 'The bias inequality C1409 is the target' must be withdrawn (false for nu >= 9 at s = 1/2). NEW end-to-end test of Theorem 377.2, using nothing of the chain (audits/scripts/audit_r1505_r1524_pass37_nu2_direct.c, exact integers, p = k/20, k = 1..10): |E_p[(-1)^C]|^2 <= (1 - s^3/2)^nu for all 1048576 cubic forms on 6 variables (989527 with nu = 2, 59048 with nu = 1) and for 200000 and 100000 random forms on 7 and 8 variables (where nu <= 2 always): 0 violations; largest ratio for a nonzero form 0.999929. Not claimed by 377.2 but also true in the test: the same inequality with every linear part added (all 64 at N = 6) and with random quadratic parts (N = 6, 7, 8).]
 
 - Round 1515 (topic check): planted side of the cubic case of C1373 (k = n^delta route). R558 reduces the planted advantage of a cubic to the null bias plus a high-rank condition on its derivatives outside the clique-touched coordinates; the low-rank-derivative cubics remain.
+[Auditor, run 200 (audit pass 37), carry-over from run 117: JUNTA-VDC (R558): lemma rechecked, no gap found. The heterogeneous form of R544 (379.3) was a one-line sketch; completed by the auditor with a monotone coupling (thin S to a q_min-random subset; principal ranks are monotone). MINOR: the constant 16 can be 4. With c = 1 the planted advantage is obtained directly, so 'the null bias plus a high-rank condition' is more than needed: no null-bias term and no use of the false C1409.]
 
 - Round 1516 (topic check): cubic case of C1373 (k = n^delta). Triangle parity has near-full-rank derivatives, so R558 handles it for large n; cubics built from few linear-times-quadratic terms reduce to the quadratic theorem (LOW-RANK-CUBIC). The missing link is a biased structure statement C1410.
+[Auditor, run 200 (audit pass 37), carry-over from run 118: R559: derivative matrix and dependence set of g_K verified; LOW-RANK-CUBIC correct. MINOR (inherited): the quoted threshold is the unrepaired one of R545 (to make 2^R eps small one needs eps < 2^(-R); use the repaired condition of the run 116 note). The rank table is sample data. C1410 is an open conjecture (not tested).]
 
 - Round 1517 (topic check): cubic case of C1373 (k = n^delta). For triangle parity the planted advantage is now bounded explicitly (R560) once n is a few hundred, conditional only on a random-matrix deficiency statement C1411.
+[Auditor, run 200 (audit pass 37), carry-over from run 118: KRON (R560): no gap found (verified; coprimality criterion confirmed exhaustively for sizes <= 4). TRI-PLANT: arithmetic correct (log = ln, safe constant 1748); it is conditional on C1411 and superseded by R562 (round 1519).]
 
 - Round 1518 (topic check): cubic case of C1373 (k = n^delta). The planted bound for triangle parity now rests only on a random-matrix deficiency statement C1411, strongly supported numerically; elementary rank bounds are too weak (F273).
+[Auditor, run 200 (audit pass 37), carry-over from run 118: BLOCK (R561): (a), (b), (c) no gap found. 'Strongly supported numerically' is 5 to 10 samples per size with deficiencies up to 14 (self-criticism 382.4 (2)); C1411, C1412 are conjectures and are no longer needed after R562.]
 
 - Round 1519 (topic check): cubic case of C1373 (k = n^delta). R562 gives the first unconditional planted bound for a cubic statistic (triangle parity), adv <= 1.012 exp(-0.00277 (n - 2k - 1)), pending audit of the van der Corput lemmas. The method should extend to all cubics with a structure statement for the rows of the derivative matrix in supp h.
+[Auditor, run 200 (audit pass 37), carry-over from run 118: TRI-UNCOND (R562): the chain VDC2, SUBSPACE, STAR is correct; second AI audit: no gap found ('pending audit' is answered by that, conditional on R511 (ii), R514, R558 as audited). Two clarifications (rows in R cap F; the centre v must be chosen from (K, K') only). MINOR: constants 1.012 and 0.00277 are right, the thresholds are n - 2k >= 837 (eps = 0.1) and 1667 (eps = 0.01), not 828 and 1659. An end-to-end numerical test is impossible at small n; the links were tested one by one.]
 
 - Round 1520 (topic check): cubic case of C1373 (k = n^delta). R563 bounds the planted advantage of every cubic by its support rank; generic cubics have large support rank, the exceptions are the L_i Q_i class of R559, and a structure statement C1413 plus a decomposition step would finish the cubic case.
+[Auditor, run 200 (audit pass 37), carry-over from run 118: SUPPORT-RANK (R563): no gap found. MINOR in 384.2 (for x_e Q the support rank is at most 1, not 0). C1413 is a conjecture, not tested; as the author notes in 384.4, it would not finish the cubic case without a bound on R (see round 1524 note).]
 
 - Round 1521 (topic check): cubic case of C1373 (k = n^delta). R564 bounds the advantage of every cubic by its support rank with only a C(k,2) loss, and handles low-rank parts by DECOMP; the single remaining gap is the structure statement C1413.
+[Auditor, run 200 (audit pass 37), carry-over from run 118 and NEW in run 200: CUBIC-BIAS, PLANT-BIAS, DECOMP (R564): no gap found; the loss in PLANT-BIAS is C(k,2) columns only. NEW: CUBIC-BIAS, the lemma under rounds 1521 to 1524, had been checked on 120 random polynomials only; now tested on ALL polynomials of degree <= 3 with at most 5 variables (33554432 at N = 5: every cubic, quadratic and linear part) and on every cubic part with 6 variables with all linear parts (67108864 polynomials, and again with one random quadratic part each), at p = k/20 (k = 1..10), e^(-2) and 0.01 (audits/scripts/audit_r1505_r1524_pass37_cubic_bias.c): 0 violations; the largest ratio with a nonzero cubic part is 0.999996 (one monomial, p = 0.01), so the bound is nearly tight as p -> 0. 'The single remaining gap is C1413': see round 1524 note.]
 
 - Round 1522 (topic check): cubic case of C1373 (k = n^delta). R565 gives an explicit combinatorial witness (induced families) for large support rank, so the remaining gap becomes the structure statement C1414; dense cubics need more general witnesses such as the stars of R562.
+[Auditor, run 200 (audit pass 37), carry-over from run 118: INDUCED-FAMILY (R565): no gap found (1000 constructed instances). MINOR: the rate is exp(-0.00328 t), not 0.00329. C1414 is a conjecture, not tested; the author's own condition '2^R exp(-0.0016 t) -> 0' is part of what must be proved.]
 
 - Round 1523 (topic check): cubic case of C1373 (k = n^delta). MULTI-STAR (R566) unifies the witnesses for large support rank and covers dense cubics like triangle parity; the remaining gap is the link-graph dichotomy C1415.
+[Auditor, run 200 (audit pass 37), carry-over from run 118: MULTI-STAR (R566): lemma, conditional independence and the triangle parity example rechecked, no gap found (120 cases). 'Unifies the witnesses': the author's later F277 (Steiner triple systems: maximal support rank, no clean star of size 2) shows multi-stars are not a complete witness. C1415 is a conjecture.]
 
 - Round 1524 (topic check): item 94 closed: the cubic case of C1373 (k = n^delta) is reduced to the structure statement C1415, triangle parity is proved unconditionally, and random cubics have linear support rank. Item 95 targets C1415 and higher degree.
+[Auditor, run 200 (audit pass 37), carry-over from run 118, 119 and 125: R567: numerical section, reproduced within sampling variation with independent code (seed of the table not recorded; MINOR: exp(-0.0053 N), not 0.0054). 'Triangle parity is proved unconditionally': second AI audit: no gap found (R562). 'The cubic case of C1373 is reduced to C1415': OPEN GAP as stated (run 125, row 26c-43a): C1415 gives no bound on R(t), and DECOMP costs a factor 2^(R(t)), so the implication needs R(t) = O(log t) or at least R(t) <= t/250; the same applies to C1413 and C1414 in the lines of rounds 1520 to 1522.]
 
 - Round 1525 (topic check): C1373 needs degree n^(c delta). Iterated biased van der Corput (R568) gives degree-d bias bounds without parameter decay but only up to degree about log2 N (F275), so higher degree needs a new mechanism.
 
@@ -4685,3 +4705,21 @@ and the auditor notes (read completely); Sections 346 to 356, 361, 363, 364 were
 exhaustive run of R539, 361.1, 361.2, 362.2 to 362.4, and every other author script.
 Verdict: second AI audit: no new gap beyond the findings of runs 113 to 116. F259 and C1376 (363.4 (ii)): second AI
 audit: no gap found. Not PROVEN: AI audit of the same family as the author.
+
+## Auditor revision (second AI audit, run 200, second part, 2026-12-13): rounds 1505 to 1524
+
+Scope: the twenty status entries of rounds 1505 to 1524 (items 93 and 94; R548 to R567, F264 to F274, C1405 to C1415) read
+line by line against the findings of audit runs 116 to 119 and 125 (Sections 368 to 389 of proofs/MILESTONE_B_FILTERS_CLAUDE.md,
+read completely in this pass, author text and auditor notes). Original text kept; twenty bracketed notes
+'[Auditor, run 200 (audit pass 37), ...]' inserted, one per round.
+Carried over (the status lines did not show them): ERROR: C1406, C1407, C1409 are false for general nu (rounds 1507 to
+1514 name them as targets); the heterogeneous form of R544 completed by a coupling (round 1515); MINOR thresholds 837 /
+1667 of TRI-UNCOND (round 1519); OPEN GAP as stated: 'the cubic case of C1373 is reduced to C1415' (no bound on R(t),
+DECOMP costs 2^(R(t)); rounds 1520 to 1524); 'pending audit' of R562 answered: no gap found (run 118).
+New in this run: (1) Theorem 377.2 (R557) tested directly and exactly on all cubic forms with 6 variables and samples with
+7, 8 variables (audits/scripts/audit_r1505_r1524_pass37_nu2_direct.c): 0 violations. (2) Lemma CUBIC-BIAS (R564) tested on all
+polynomials of degree <= 3 with at most 5 variables and all cubic parts with 6 variables
+(audits/scripts/audit_r1505_r1524_pass37_cubic_bias.c): 0 violations.
+Not re-run: every author script; the conjectures C1410 to C1415 were not tested.
+Verdict: second AI audit: no new gap beyond the findings of runs 116 to 119 and 125. Theorem 377.2 and Lemma CUBIC-BIAS:
+second AI audit: no gap found. Not PROVEN: AI audit of the same family as the author.
