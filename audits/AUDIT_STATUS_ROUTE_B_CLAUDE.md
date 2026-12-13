@@ -545,3 +545,39 @@ original text deleted. Statuses unchanged.
 
 Next slice: from '## Round 957' (line 1661).
 
+## Audit pass 8 (run 189, 2026-12-13): rounds 957 to 1073 (lines 1661 to 2133)
+
+Audited text: blob after the auditor note of pass 7 (no research commit to this file since a05fef9). Rounds 957 to
+997 read completely (topic lines and self-critiques); rounds 998 to 1073 are 'minimal mode' status lines with no
+mathematical content (round 1054 records the acceptance of the scope gap of audit run 51 on F131; a slip in the
+log: round 1055 says 'since round 1063').
+
+Covered by their own audit files (not redone): R227, F129 (AUDIT_PARITY_BOUND_CLAUDE.md, AUDIT_term_rank_char2.md);
+R228, C962 (AUDIT_PRIVATE_VALUE_CLAUDE.md); R229, R230 (AUDIT_CHARP_TERM_RANK_CLAUDE.md); R231 to R233
+(AUDIT_REAL_SUBRANK_HARDNESS_CLAUDE.md); R234, R235, lem:proj, thm:fptR (AUDIT_PARAMETERIZED_SUBRANK_CLAUDE.md,
+AUDIT_FPT_INFINITE_FIELDS_CLAUDE.md, AUDIT_subrank_complexity_main.md); C991
+(AUDIT_SUBRANK_Q_THRESHOLD2_CLAUDE.md); F131 (AUDIT_ALGEBRAIC_CERTIFICATES_CLAUDE.md).
+
+Independent spot checks of this pass (new script, no reading of the author's code):
+- rounds 989, 992: 'a 2 x 2 x 2 tensor is <2>-equivalent iff its hyperdeterminant is a nonzero square' (char != 2).
+  Over F_3 and F_5 the GL_2^3 orbit of <2> was computed by breadth-first search and compared with Cayley's
+  hyperdeterminant on all p^8 tensors: orbit sizes 3456 and 216000 (= |GL_2|^3 / (2 (p-1)^4)), 0 mismatches. OK.
+- rounds 971, 972 (R230): nu(supp F[Z/m]) = m - 1 for even m, m for odd m: exact search for m <= 9. OK.
+- round 980: {xy = 1, y = 0} has the degree-2 certificate 1 = -(xy - 1) + x y. OK.
+- round 987: 'a witness involves at most k^(d-1) vectors per factor' and round 978 'k^2 third-factor vectors':
+  consistent with each other at d = 3 (not rederived here; audited in the files above).
+
+NOT reproduced: SAT and numerical data (rounds 963 to 966, 973, 977, 979, 981, 985), referee reports, citations.
+
+Tests:
+    python3 audits/scripts/audit_routeB_r957_992.py
+    (a) p = 3: orbit of <2> has 3456 tensors; Delta nonzero square 3456, nonsquare 864, zero 2241; mismatches 0
+    (a) p = 5: orbit of <2> has 216000 tensors; Delta nonzero square 216000, nonsquare 96000, zero 78625; mismatches 0
+    (b) nu of supp F[Z/m]: {2: 1, 3: 3, 4: 3, 5: 5, 6: 5, 7: 7, 8: 7, 9: 9}
+
+### Verdict of pass 8
+
+second AI audit: no gap found. No text changed in this pass; no entry in the shared files.
+
+Next slice: from '## Round 1074 (item 40 opened)' (line 2134).
+
