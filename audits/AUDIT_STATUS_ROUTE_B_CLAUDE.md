@@ -1726,3 +1726,30 @@ second AI audit: ERROR in two data readings (rounds 1310, 1311; annotated, corre
 run 89 (R363 gap repaired; others no gap found). Six notes added to the status file.
 
 Next slice: from '## Round 1320 (item 74, round 6/10)'.
+
+## Audit pass 27 (run 196, 2026-12-13): rounds 1320 to 1324 (second half of queue item 74; a short slice, no new test)
+
+Audited blobs: proofs/STATUS_ROUTE_B_CLAUDE.md 0f033a75fb, proofs/MILESTONE_B_FILTERS_CLAUDE.md 626aa4b6cf (HEAD 3ec94c0, after the notes
+of pass 26). Content: F193, C1305, F194, C1306, the computations r1321, r1322, r1324, the synthesis of item 74. No R-numbered result.
+
+Scope: the five status entries read line by line against the verdict of row 26c-42zb (run 90). In MILESTONE_B_FILTERS_CLAUDE.md
+Section 182 was reread completely with its run 90 note; of Sections 180, 181, 183, 184 only the run 90 notes and the sentences
+they annotate. Nothing was recomputed in this pass (run 90 used ten seeds per row and fresh samples of the original circuits).
+
+### Findings
+
+- Round 1320 (F193, C1305): MINOR carried over (F193 is a statement about the classical error analysis, not a lower bound). Note added.
+- Round 1321 (F194, C1306): OK; remark of run 90 carried ((A) fails already at m = n). Note added.
+- Round 1322: the ERROR of run 90 (the m = n against m = 10 n contrast is a single-run fluctuation) had not been carried into the
+  status line, which still reports '3.0 se (16 percent)' and 'first numerical support for the mean-field reduction'. Note added,
+  with the cross-reference to the G2 finding of pass 26 (same kind of error: a signed tail with a few thousand samples).
+- Round 1323: status line already says the v_0 = 7 rerun 'does not confirm'; run 90 pooled values carried. Note added.
+- Round 1324: OK; MINOR of run 90 carried. Note added.
+- No new GAP or ERROR in this pass.
+
+### Verdict of pass 27
+
+second AI audit: no gap found beyond the findings of run 90 (ERROR in the reading of Section 182, annotated there in run 90 and now
+also in the status file). Five carry-over notes added.
+
+Next slice: from '## Round 1325 (item 75, round 1/10)'.
