@@ -1424,3 +1424,74 @@ second AI audit: no gap found beyond the gaps repaired in runs 82, 83; carry-ove
 reading and independent test, no gap found; it remains the statement of this stretch that most needs a human reader.
 
 Next slice: from '## Round 1275 (item 70, round 1/10)'.
+
+## Audit pass 22 (run 194, 2026-12-13): rounds 1275 to 1284 (lines 2946 to 2985 before this pass)
+
+Audited blobs: proofs/STATUS_ROUTE_B_CLAUDE.md and proofs/MILESTONE_B_FILTERS_CLAUDE.md as of commit 8d92f8e (last
+commits touching them are auditor commits of run 193). Queue item 70: R335 PDB', R336 PDB'', F185, C1277, F186, C1278,
+R337 SLS, R338 ENC-m, F187, R339 FM, R340 RMI, R341 CT68', F188, C1276 to C1283.
+
+Scope: the ten status entries read line by line against the verdicts of rows 26c-42t, 26c-42u, 26c-42v (runs 83, 84).
+Sections 139 to 143 of MILESTONE_B_FILTERS_CLAUDE.md and the run 84 revision were reread completely; of Sections 135,
+136, 144 only the statements and the auditor notes; Sections 137, 138 NOT reread. Angle of this pass (the checklist
+asked for one that differs from run 84): exact rational arithmetic for RMI, a full minimal-repair enumeration for the
+threshold, negation chains for SLS, and the one step of F188 that run 84 only rederived 'by orders of magnitude'.
+
+### Findings
+
+- Round 1275 (R335): OK as a status line, given the run 83 notes (step (2) is a sketch; for support n^(o(1)) the
+  statement follows from ENC').
+- Round 1276 (R336, C1276): MINOR in the status file: the repair of run 83 (v_0 >= 8, tail n^(eps/3)) was not carried;
+  note added.
+- Rounds 1277, 1278 (F185, C1277, F186, C1278): OK; the author records C1277 as false and C1278 as superseded (round
+  1280). The unjustified recursion inequality of C1278 (run 83, second part) is annotated in the proof file already.
+- Round 1279 (R337 SLS): OK. Rederived: [a* <=_lex b] = E_b OR OR_{b_i = 1} T_i^b in the three cases; [K >= 2r] and
+  [K >= 2r + 1]; g_j^b depends on b_(<j) only because the negations are listed in topological order; size
+  (2t + 1) s + O(t^2).
+- Round 1280 (R338 ENC-m, C1279): OK; C1279 is refuted by the author in round 1281.
+- Round 1281 (F187, R339): MINOR in the status file, ERROR already recorded in run 84: 'holds for the threshold
+  asymptotically' is false with one convention on both sides; not carried; note added. F187 against (*') stands.
+- Round 1282 (R340 RMI, R341 CT68'): OK. RMI proof reread: if g(W) = 0 and g(W + E(U)) = 1, adding the pairs of
+  E(U) - W in a fixed order produces an absent pair e pivotal at W + S, S inside E(U) - e; Pr[W + S = X] =
+  p'^(-|S|) Pr[W = X] for X containing S; the state of e is independent of the event 'e pivotal at W + S' because e is
+  not in S; C(n - 2, u - 2) sets U contain e; for u = 2 the correspondence is a bijection. The sentence 'every monotone
+  g has single-repair mass within a polylog factor of the allowance' compares a mixture average with a pointwise
+  allowance; Section 143 ('Allowance') says so itself. No change.
+- Round 1283 (F188): MINOR (new): the step Pr[B'] >= c E[#top ; maxdeg = d - 1] kappa / n is a lower bound for
+  Pr[some top vertex lies in K] and needs E[#top | maxdeg = d - 1] = O(1), which is not proved in Section 143. Notes
+  added in both files. Not a GAP in a registered theorem: F188 is a record of a failed approach, and its conclusion
+  ((H2') false at kappa = Theta(log n)) follows from the threshold example without it.
+- Round 1284: OK (computation; the run 84 notes on the factor 4.7 and on the false Moebius heuristic stand).
+- No GAP, no ERROR beyond those of runs 83, 84.
+
+### Tests
+
+    python3 audits/scripts/audit_r1275_r1284_pass22.py        (4 s; compiles audit_r1275_r1284_pass22_thr6.c with gcc)
+    rmi: 3540 exact tests (rational arithmetic); violations 0; u = 2 equality failures 0
+    rmi: max lhs/rhs by (n, u): (3,2) 1.0000, (3,3) 0.3058, (4,2) 1.0000, (4,3) 0.3058, (4,4) 0.1150, (5,2) 1.0000,
+         (5,3) 0.3058, (5,4) 0.1150, (5,5) 0.0471
+    thr (1): deficit 1: union of minimal repairs = vertices covered by absent pairs inside K: True (411840 pairs (W, K))
+    thr (2): n = 6, theta = 8, p' = 1/2, tau = 1, Delta = 0.1, I = 3.1421, right side of (**) 0.04381:
+             v0 = 3, kappa = 1: left 0.24947 (deficit-1 part 0.10614), ratio 5.69;  kappa = 3: 9.13818 (3.65707), 208.60
+             v0 = 4, kappa = 1: left 0.07575 (0.02953), ratio 1.73;                  kappa = 3: 7.00699 (2.74464), 159.95
+    thr (3): pointwise, q = 1/2, v0 = 3, kappa = log n: ratio >= 8.598e3, 2.079e4, 4.068e4, 7.026e4 at n = 1e3, 1e4, 1e5,
+             1e6; 2 (2 kappa)^3 / (3! Delta) = 8.790e3, 2.084e4, 4.069e4, 7.032e4
+             (run 84 script, same parameters, with c = 1/2: 4.305e3, 1.040e4, 2.034e4, 3.516e4: consistent)
+    sls: 300 chained-negation circuits (t <= 5), 4164 inputs: formula violations 0; K decreasing on a cube edge: 0;
+         largest K reached 63 (T <= 63)
+    top: n = 100, 3000 samples, median maxdeg 62: Pr[maxdeg = median] = 0.194; #top: mean 1.225, max 4; ratio 0.9901
+    top: n = 200, 1000 samples, median maxdeg 118: Pr[maxdeg = median] = 0.153; #top: mean 1.235, max 3; ratio 0.9943
+
+Limits of the tests: the RMI functions on 4 and 5 vertices are random DNFs with at most 6 minterms, not all monotone
+functions; thr (2) is at n = 6, far from the asymptotic regime, and only checks the structure of B'; thr (3) is a
+floating-point evaluation of a lower bound, not a proof; top is Monte Carlo at small n.
+
+NOT reproduced / not reread: Sections 137, 138; step (2) of Section 135; the author's scripts r1279 to r1284.
+
+### Verdict of pass 22
+
+second AI audit: no gap found beyond the gaps repaired in runs 83, 84; three carry-over or clarification notes added.
+The statement of this stretch that most needs a human reader is unchanged: auditor Lemma ENC / Corollary ENC' (run 83),
+on which the DNF part of (H2') rests.
+
+Next slice: from '## Round 1285 (item 71, round 1/10)'.

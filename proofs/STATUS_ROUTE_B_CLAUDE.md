@@ -2948,7 +2948,7 @@ Topic check: Theorem PDB' (R335) removes the support losses of R329, so with R33
 Self-critique (research gaps): (1) Most serious: pairs of degree n^(Omega(1)): combine R332's classification with R335 at threshold d = n^(epsilon): kind (ii) needs sum_h eta_h small; for residuals made of log-size terms eta_h can be n^(-O(1)); try a second application of R335 inside the residual DNFs (they are DNFs of pair-degree <= d after removing h) to bound the joint event 'h absent inside K, residual failing, repair union large' instead of the crude sum over h. (2) CNF / depth 3 in minimal-repair form. (3) Hypothesis (S).
 
 ## Round 1276 (item 70, round 2/10)
-Topic check: Theorem PDB'' (R336) extends R335 to pair-degree n^(1/2 - eps), and the decomposition by the completed term reduces (H2) for polynomial-size DNFs to type-(B) repairs through heavy pairs of degree above n^(1/2 - eps) (C1276), the single-heavy case being done. Direct bearing: the DNF part of (H2) has one remaining configuration.
+Topic check: Theorem PDB'' (R336) extends R335 to pair-degree n^(1/2 - eps), and the decomposition by the completed term reduces (H2) for polynomial-size DNFs to type-(B) repairs through heavy pairs of degree above n^(1/2 - eps) (C1276), the single-heavy case being done. Direct bearing: the DNF part of (H2) has one remaining configuration. [Auditor, run 194 (carry-over of audit run 83, row 26c-42t): Theorem PDB'' (R336) as proved needs v_0 >= 8 and the tail event |K| >= n^(eps/3) (gap repaired in run 83); step (2) of the proof of R335 is a sketch. For support n^(o(1)) both statements, and C1276, follow from auditor Corollary ENC' (an AI argument). See 'Auditor revision (run 194)' at the end of this file.]
 Self-critique (research gaps): (1) Most serious: C1276 for multi-heavy terms: bound E_P[exp(-sum_t 1[heavy(t) in P] w_t)] from above in terms of the heavy weights, e.g. by grouping terms by their heavy set and using that heavy pairs are few (<= N^c n^(-1/2+eps)), so heavy sets of size >= 2 force K to contain >= 3 vertices of a sparse heavy graph. (2) CNF / depth 3 in minimal-repair form. (3) Hypothesis (S).
 
 ## Round 1277 (item 70, round 3/10)
@@ -2968,7 +2968,7 @@ Topic check: audit run 83's Corollary ENC' closes the DNF part of (H2) without t
 Self-critique (research gaps): (1) Most serious: C1279: bound large minimal repairs inside K using circuit size; the minterm count is exponential, so a gate-by-gate (approximation-method style) count of minimal missing sets on j vertices is needed. (2) R338 needs short minterms; for long minterms the trace guess costs (q+1)^k = n^(O(k)): try guessing traces inside E(V(G_0) + one new vertex) so the choice count depends on vertices, not on q. (3) CNF / depth 3 in minimal-repair form is now subsumed by (2) for short clauses; state it.
 
 ## Round 1281 (item 70, round 7/10)
-Topic check: removing q from the encoding is impossible because E|Val_1| is the total influence (up to sqrt(N)); following this, the edge-count threshold violates (*') by a factor n^(Theta(1)) (F187), so (H2) of CT68 and C1279 are false. The loss is the Cauchy-Schwarz step of ULR'; the first-moment condition (**) suffices (R339), holds for the threshold asymptotically and for DNFs at v_0 >= 3. Direct bearing: CT68 is corrected to (H1) + (H2'); new target C1280.
+Topic check: removing q from the encoding is impossible because E|Val_1| is the total influence (up to sqrt(N)); following this, the edge-count threshold violates (*') by a factor n^(Theta(1)) (F187), so (H2) of CT68 and C1279 are false. The loss is the Cauchy-Schwarz step of ULR'; the first-moment condition (**) suffices (R339), holds for the threshold asymptotically and for DNFs at v_0 >= 3. Direct bearing: CT68 is corrected to (H1) + (H2'); new target C1280. [Auditor, run 194 (carry-over of audit run 84, row 26c-42v): 'holds for the threshold asymptotically' is FALSE with one convention on both sides. Pointwise at the central density the edge-count threshold violates (**) by a factor >= 2 c (2 kappa)^(v_0) / (v_0! tau Delta), which grows with kappa = log n; recomputed in run 194 with an exact cover probability: 8.6e3, 2.1e4, 4.1e4, 7.0e4 at n = 1e3 to 1e6 (v_0 = 3, Delta = 0.1, tau = 1). So the threshold refutes (H2') too at kappa = Theta(log n). Lemma FM (the implication) and the DNF statement are not affected. See 'Auditor revision (run 194)'.]
 Self-critique (research gaps): (1) Most serious: R339 is conditional on CT68 using (*') only through the ULR' tail; re-derive Section 124 with (**) explicitly and check that no other step squares the probability. (2) The threshold ratio in (**) is (log n)^(v_0+2)/(tau Delta^2 n): it beats the allowance only for n >~ 1e9; find whether a sharper description of B' (deficit r <= C(|K|,2) is crude) improves the constant. (3) C1280 must use I(g): look for a 'repair mass <= influence' inequality, e.g. E[#minimal repairs inside K with j vertices; g = 0] <= C(j) a^j I(g) N^(o(1)) for poly-size circuits via Russo applied along the repair.
 
 ## Round 1282 (item 70, round 8/10)
@@ -2976,7 +2976,7 @@ Topic check: in the proof of CT68 only the tail uses the repair event and only t
 Self-critique (research gaps): (1) Most serious: C1281: the factor kappa^u counts the u - 2 extra vertices of K; minimality should forbid most of them (computation: minimal repairs are far fewer than all repairs at u = 4); prove a minimal-repair version of RMI with n^(u-2) replaced by a smaller count. (2) The mixture-averaged influence C/Delta is compared with the pointwise allowance tau (1 + Delta min_q I_q); state the averaged allowance precisely (R300 uses which?). (3) Unions of several repairs (B' with v_0 > u) need a second-moment form of RMI; for two disjoint repairs the pivotal pairs can be chosen in different steps.
 
 ## Round 1283 (item 70, round 9/10)
-Topic check: minimality does not cut the factor n^(u-2): for the max-degree threshold minimal 3-repairs have mass Theta(n) I(g) (C1281 false), and a top vertex in K makes (H2') fail by kappa^(v_0+1)/(tau Delta) at kappa = Theta(log n) although (SPR) holds there (F188). Every repair-event (absolute-value) form of the tail condition is therefore insufficient in general; the target becomes the signed tail C1282. Direct bearing: corrective; the general-circuit part of milestone B is again a cancellation statement, and the repair-event results stand only for DNFs and localized circuits.
+Topic check: minimality does not cut the factor n^(u-2): for the max-degree threshold minimal 3-repairs have mass Theta(n) I(g) (C1281 false), and a top vertex in K makes (H2') fail by kappa^(v_0+1)/(tau Delta) at kappa = Theta(log n) although (SPR) holds there (F188). Every repair-event (absolute-value) form of the tail condition is therefore insufficient in general; the target becomes the signed tail C1282. Direct bearing: corrective; the general-circuit part of milestone B is again a cancellation statement, and the repair-event results stand only for DNFs and localized circuits. [Auditor, run 194: MINOR, one unwritten step in F188. 'Pr[B'] >= c E[#top ; maxdeg = d - 1] kappa / n' is a LOWER bound for the probability that some top vertex lies in K, which a first moment does not give by itself; it needs E[#top | maxdeg = d - 1] = O(1) (or a second moment of #top). This is true in practice (Monte Carlo, run 194: mean 1.23, at most 4 top vertices at n = 100, 200; ratio 0.99) but is not proved in Section 143. The conclusion does not depend on it: the edge-count threshold gives the same refutation of (H2') by an exact computation (note at round 1281).]
 Self-critique (research gaps): (1) Most serious: C1282 needs a cancellation mechanism; for max degree the cancellation is visible in Section 100's exact cherry computation; extract the identity that makes the layers L_v cancel for degree-type functions and test whether it is a general property of monotone functions of low 'vertex complexity'. (2) Check whether kappa can be reduced to O(1) in the planting (smaller planted structure plus amplification) so that (H2') becomes usable; F188 (b) leaves this open. (3) Item 70 closes next round: summarize what survived (R337 to R341; DNF (H2') via ENC') and what was refuted (F187, F188).
 
 ## Round 1284 (item 70, round 10/10; item 70 closed)
@@ -4284,3 +4284,34 @@ size-restricted form of ENC' (j_0 = 4) in all (ratio up to 0.981).
 Not re-run: the computations of Sections 125 to 134; R334 not rederived in this pass (run 83 did).
 Verdict: second AI audit: no gap found beyond the gaps repaired in runs 82, 83. Not PROVEN: this is an AI audit of
 the same family as the author, and Lemma ENC is itself an AI argument.
+
+
+## Auditor revision (second AI audit, run 194, 2026-12-13): rounds 1275 to 1284
+Scope: rounds 1275 to 1284 (queue item 70; the ten status entries after '## Round 1275'). Original text unchanged
+except for three bracketed notes (rounds 1276, 1281, 1283). Details: audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, pass 22.
+The statements named in these rounds (R335 PDB', R336 PDB'', R337 SLS, R338 ENC-m, R339 FM, R340 RMI, R341 CT68';
+F185 to F188; C1276 to C1283) have their audit passes on proofs/MILESTONE_B_FILTERS_CLAUDE.md (runs 83, 84; checklist
+rows 26c-42t, 26c-42u, 26c-42v); verdicts unchanged: R337, R338, R340 no gap found; R341 no gap found (conditional, its
+hypothesis (H2') is false at kappa = Theta(log n)); R339 implication no gap found, remark (a) on the threshold false;
+R336 gap repaired (v_0 >= 8); R335 sketch; recursion inequality of C1278 unjustified (superseded, as round 1280 says).
+The status entries were written before those audits; rounds 1279, 1280 adopt run 83, but the run 84 correction of
+round 1281 was not carried (note added). No new GAP or ERROR; one new MINOR (unwritten step in F188, round 1283).
+New in this run (audits/scripts/audit_r1275_r1284_pass22.py and audit_r1275_r1284_pass22_thr6.c, 4 s):
+(1) Lemma RMI (R340) reread as a hostile referee (the map (W, U) -> (e, S), the change of measure p'^(-|S|), independence
+of the state of e from pivotality at W + S since e is not in S, the count C(n - 2, u - 2) of sets U containing e) and
+tested in exact rational arithmetic: all 20 monotone functions on 3 vertices, 300 random ones on 4 vertices, 60 on 5
+vertices, p' in {1/10, 1/2, 9/10}, every u: 3540 tests, 0 violations, u = 2 an exact equality in every case; for u = 3,
+4, 5 the left side is at most 0.306, 0.115, 0.047 of the bound.
+(2) Edge-count threshold (F187 and run 84, item 1), exact enumeration on 6 vertices with ALL minimal repairs (every
+deficit): on deficit 1 the union of minimal repairs is exactly the set covered by absent pairs inside K (411840 pairs
+(W, K)); (**) fails already there (ratio 5.7 to 209 for v_0 = 3, 4, kappa = 1, 3, Delta = 0.1, tau = 1), and deficits
+>= 2 contribute more than half of the left side. Large n, pointwise, with the exact hypergeometric cover probability:
+ratio >= 8.6e3, 2.1e4, 4.1e4, 7.0e4 at n = 1e3 to 1e6, within 3 percent of 2 (2 kappa)^3 / (3! Delta); twice the run 84
+figures, which used the constant c = 1/2.
+(3) Lemma SLS (R337) on circuits where each negation feeds the next (the case that reaches the Markov bound): 300
+circuits with up to 5 negations, 4164 inputs, formulas of Steps 1, 2 equal [K >= j] everywhere, K monotone on every
+cube edge, K = 63 = 2^(t+1) - 1 reached.
+(4) F188: number of top vertices on {maxdeg = median}, Monte Carlo at n = 100, 200 (see the note at round 1283).
+Not reread in this pass: Sections 135 to 138 beyond their statements and auditor notes; the author's scripts not re-run.
+Verdict: second AI audit: no gap found beyond the gaps repaired in runs 83, 84. Not PROVEN: this is an AI audit of
+the same family as the author.
