@@ -7478,3 +7478,10 @@ text changed. Full record, commands and outputs: audits/AUDIT_STATUS_ROUTE_B_CLA
 - R723 (iii): no gap found. F363: N = 5, 6 rows reproduced; N = 7 not audited.
 Verdict: second AI audit: no gap found in proved statements; one conjecture refuted. Not an independent human review.
 
+## Pass of run 207, second unit (2026-12-13): Section 560.2 (R733 table), first audit
+
+Audited blob a82d3cd304 (HEAD 40d97016). One bracketed auditor note inserted after Section 560. MINOR in data: the tabulated best
+advantages at D = 2, 3 are not maxima (MAJ3: exactly 1.5 rho at n = 6, 7; three edge-disjoint triangle monomials:
+39/128 = 1.5234 rho at n = 6, D = 3, which also exceeds the D = 3 row of 568.2). Record and outputs:
+audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, audit pass 46. Verdict: second AI audit: no gap found (data only).
+

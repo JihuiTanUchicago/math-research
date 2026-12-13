@@ -3295,3 +3295,49 @@ second AI audit: no gap found in the proved statements of rounds 1665 to 1684. E
 d = 4 (new); C1502 is false at d = 5 (run 140, carried). Two MINOR (count 125 in R715; wording of R711 (iii)). The
 degree-4 barrier (R722) stays conditional on H-TZ and is an outline. Not an independent human review.
 
+## Audit pass 46 (run 207, second unit, 2026-12-13): rounds 1685 to 1704 (queue items 111 and 112; carry-over check, first audit of the R733 table)
+
+Audited blobs: proofs/STATUS_ROUTE_B_CLAUDE.md a0014788ba, proofs/MILESTONE_B_FILTERS_CLAUDE.md a82d3cd304 (HEAD 40d97016).
+Content: R725 to R744, F364 to F371, C1505 to C1512.
+
+Scope: the twenty status entries read line by line against the verdicts of runs 141 (Sections 551 to 557), 142 (558 to
+565 and FIXED_DEGREE_PLANTED_CLAUDE.md) and 143 (566 to 573) as recorded in audits/STATUS.md. In the milestone file the
+AUTHOR text of Sections 552 to 572 was read completely; the auditor notes of runs 141 to 143 were read only in their
+first part (this is weaker than the 'reread completely' of passes 42 to 45). No hand lemma rederived. First audit: table
+560.2 (R733). NOT audited, still: R730 / table 557.1, R737 table, random rows of 567.2, table 568.2, n = 7 rows of 569.2.
+NOT opened: any external paper.
+
+### Findings by round
+- 1685 (R725): OK (run 141). 1686 to 1688 (R726 to R728): gap at the classical / non-classical interface repaired in
+  run 141; conditional on Tao-Ziegler Theorem 1.20. 1689 (R729): OK, table entry corrected. 1690 (R730): no verdict.
+- 1691 (R731), 1692 (R732): OK (run 142).
+- 1693 (R733): first audit: MINOR in data (T1).
+- 1694 (R734): OK; ERROR in the conclusion about extremal examples (run 142, C1508b false).
+- 1695 (R735): OK, conditional (run 142, item 30). 1696, 1697 (R736, R737): numbers OK / not re-run; ERROR in the
+  conclusion D^(1/2) (run 142).
+- 1698 to 1701 (R738 to R741): OK (run 143); MINOR in data for the D = 3 row of 568.2 (T1).
+- 1702 (R742): OK; ERROR in the literature status of C1511 (run 143). 1703 (R743), 1704 (R744): OK (run 143).
+
+### Tests
+T1. python3 audits/scripts/audit_r1685_r1704_pass46_adv.py   (35 s)
+  n = 6 k = 3: single edge                      Adv = 1/5 = 0.2000 = 1.0000 rho
+  n = 6 k = 3: MAJ3 on a matching 01, 23, 45    Adv = 3/10 = 0.3000 = 1.5000 rho
+  n = 6 k = 3: MAJ3 on a triangle 01, 02, 12    Adv = 11/40 = 0.2750 = 1.3750 rho
+  n = 6 k = 3: MAJ3 on a star 01, 02, 03        Adv = 3/10 = 0.3000 = 1.5000 rho
+  n = 6 k = 3: MAJ3 on a path 01, 12, 23        Adv = 3/10 = 0.3000 = 1.5000 rho
+  n = 7 k = 3: single edge                      Adv = 1/7 = 0.1429 = 1.0000 rho
+  n = 7 k = 3: MAJ3 on a matching 01, 23, 45    Adv = 3/14 = 0.2143 = 1.5000 rho
+  n = 7 k = 3: MAJ3 on a triangle 01, 02, 12    Adv = 1/5 = 0.2000 = 1.4000 rho
+  n = 7 k = 3: MAJ3 on a star 01, 02, 03        Adv = 3/14 = 0.2143 = 1.5000 rho
+  n = 7 k = 3: MAJ3 on a path 01, 12, 23        Adv = 3/14 = 0.2143 = 1.5000 rho
+     maximizer found (monomials as products of edges ij): 12.14 + 14.35 + 25.35
+  n = 6 k = 3 D = 2: hill climbing best 19/80 = 0.2375 = 1.1875 rho (40 restarts, steepest ascent over 120 monomials)
+     maximizer found (monomials as products of edges ij): 01.03.13 + 04.05.45 + 12.24.25
+  n = 6 k = 3 D = 3: hill climbing best 39/128 = 0.3047 = 1.5234 rho (4 restarts, steepest ascent over 575 monomials)
+  Reading: table 560.2 (D = 2: 0.2250, 0.1571; D = 3: 0.2773) records values below explicit degree-2 and degree-3
+  polynomials. The MAJ3 triangle and matching values agree with the author's 567.2 and 571.2.
+
+### Verdict
+second AI audit: no new gap beyond runs 141 to 143; MINOR in data (R733 and the D = 3 row of 568.2). The fixed-degree
+theorem (R735) stays conditional on cited theorems that no auditor has opened. Not an independent human review.
+

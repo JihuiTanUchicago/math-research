@@ -19527,6 +19527,8 @@ GAP repaired by the auditor: the large-rank side (SPARSE-VDC, R686, R687) was cl
 3. C1508 is stated without a proof idea beyond R732.
 
 
+[Auditor note, run 207 (2026-12-13): Section 560.2 (R733), first audit of the table. Second AI audit: MINOR in data, the 'best advantage' values at D = 2, 3 are lower bounds that are not attained maxima. Exact values with independent code (truth tables as integers, 1 + C(n,k) popcounts): n = 6, k = 3: single edge 1/5; MAJ3 = e_2 of three edges on a matching, a star or a path: 3/10 = 1.5 rho; on a triangle 11/40; n = 7, k = 3: single edge 1/7; MAJ3 on a matching, star or path 3/14 = 1.5 rho; on a triangle 1/5. So at D = 2 the table should read at least 0.3000 (n = 6) and 0.2143 (n = 7) instead of 0.2250 and 0.1571. At n = 6, D = 3 the polynomial 01.03.13 + 04.05.45 + 12.24.25 (three edge-disjoint triangles) has advantage 39/128 = 0.3047 = 1.5234 rho (table 0.2773); this also exceeds the D = 3 row of 568.2 (1.375 / 1.500), since E_K abs(Delta_K) >= Adv. The auditor's own steepest-ascent search from small supports reaches only 19/80 at D = 2, which confirms that such searches underestimate. The D = 1 rows are exact (a parity of a set T of edges has advantage Pr[T inside E(K)] <= rho). Script audits/scripts/audit_r1685_r1704_pass46_adv.py (35 s).]
+
 ## 561. Item 111 summary (rounds 1685-1694)
 
 | Result | Content | Audit status |
