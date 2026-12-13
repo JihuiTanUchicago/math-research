@@ -7394,3 +7394,57 @@ The table of Lemma PC (not re-run in run 69) was recomputed exactly at first ord
 (audits/scripts/audit_routeB_r1174_pattern_ratios.py): all 15 ratios within 0.022 of the Monte Carlo values;
 triangle at m = 100, k = 6, alpha = 0.5 is 1.048. One bracketed annotation in Section 33. MINOR; second AI audit: no
 gap found. Details: audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, audit pass 12.
+
+## Pass of run 196 (2026-12-13): Sections 170, 171 (rounds 1310, 1311; first audit) and the G4 table of Section 172
+
+Audited text: proofs/MILESTONE_B_FILTERS_CLAUDE.md blob 13fcb8ba20 (HEAD 6b4acaa). Sections 170, 171 read completely (they were
+excluded from runs 88, 89 as computations); Section 172: the table and its reading only (the rest was audited in run 89).
+No lemma in this scope: the audit is of the reported Monte Carlo data and of the conclusions drawn from them (C1298, C1299).
+Not recomputed: G3 (Section 170), the influence estimates I(G2). Author scripts read: r1310_two_level.py, r1311_g2_scaling.py,
+header of r1312_g4.py (definition of c4). The truncated-Moebius formula used by the author was rederived
+(sum_{j < v_0} (-1)^(j - u) C(k - u, j - u) = (-1)^(v_0 - 1 - u) C(k - u - 1, v_0 - 1 - u)) and is correct.
+
+Findings.
+- Section 170: ERROR (data reading). The G2 row N E[tail] = -232.5 (se 46.5), '5.0 standard errors', '37 percent of the absolute
+  tail' is a sampling outlier: 10^6 samples give -46.5 (se 5.7), 7.1 percent. The estimator is heavy-tailed, the sample se of 8000
+  samples underestimates the spread (batch sd 60.5). The other three numbers of the row are reproduced. Arithmetic of the section: OK.
+- Section 171: ERROR (reading (i)): 'no decay with n is visible' is false with adequate samples: N E[tail] = -63.6, -46.5, -29.4 and
+  relative size 0.138, 0.071, 0.036 at n = 40, 60, 80 (v_0 = 5). Reading (ii) (v_0 = 7, n = 60: consistent with 0): confirmed with a
+  ten times smaller error, but the author's test had no power; at n = 40 the v_0 = 7 tail is +50.9 (se 14.0), not zero. Reading (iii)
+  (allowance comparison uninformative at these n): OK. Interpretation: 'G2 is not a counterexample' stands; 'the required v_0 grows
+  with the number of active thresholds' is not supported by the data. C1299: a conjecture, not contradicted. Arithmetic: OK.
+- Section 172 table (G4): reproduced within errors; MINOR: the rows v_0 = 7, 9 had no power (se 123, 436 against a signal near 60);
+  larger samples: -60.0 (8.2), +70.3 (36.6), -29 (106).
+- No lemma is affected (R362, R365, R366 do not use the data).
+
+Tests (binary built in a scratch directory; outputs abridged to the statistics):
+    gcc -O2 -o g2tail audits/scripts/audit_r1310_r1311_g2_tail.c -lm          (arguments: n S v0 seed d t [u [check]])
+    ./g2tail 40 1 5 1 0 0 ; same for 60, 80        pilot (2001 graphs): d = 23, t = 162;  d = 35, t = 354;  d = 46, t = 612
+    ./g2tail 40 20000 5 11 23 159 0 check          N*E[tail]=-70.12 (se 19.95) ...  full-Moebius check: 4032 samples, 0 mismatches
+    ./g2tail 60 20000 7 5 35 353 0 check           N*E[tail]=-129.92 (se 128.51) ... full-Moebius check: 2246 samples, 0 mismatches
+    ./g2tail 40 20000 5 3 23 147 2900 check        G4: N*E[tail]=-126.75 (se 32.49) ... full-Moebius check: 4272 samples, 0 mismatches
+    ./g2tail 60 1000000 5 201 35 355     Pr[non-constant]=0.1449 Pr[tail!=0]=0.0969 N*E[tail]=-46.53 (se 5.71) N*E|tail|=654.4 signed/abs=-0.0711 (se 0.0087)
+    ./g2tail 40 800000 5 202 23 159      Pr[non-constant]=0.1994 Pr[tail!=0]=0.1356 N*E[tail]=-63.62 (se 3.49) N*E|tail|=462.2 signed/abs=-0.1377 (se 0.0075)
+    ./g2tail 80 800000 5 203 46 612      Pr[non-constant]=0.1023 Pr[tail!=0]=0.0676 N*E[tail]=-29.41 (se 9.33) N*E|tail|=811.8 signed/abs=-0.0362 (se 0.0115)
+    ./g2tail 60 1000000 7 101 35 353     Pr[non-constant]=0.1090 Pr[tail!=0]=0.0637 N*E[tail]=18.66 (se 17.78) N*E|tail|=1317.8 signed/abs=0.0142 (se 0.0135)
+    ./g2tail 40 800000 7 204 23 159      Pr[non-constant]=0.1417 Pr[tail!=0]=0.0961 N*E[tail]=50.86 (se 14.01) N*E|tail|=1010.9 signed/abs=0.0503 (se 0.0139)
+    ./g2tail 80 600000 7 102 46 612      Pr[non-constant]=0.0808 Pr[tail!=0]=0.0425 N*E[tail]=-40.96 (se 42.42) N*E|tail|=1538.3 signed/abs=-0.0266 (se 0.0276)
+    ./g2tail 40 500000 5 301 23 147 2900 G4: Pr[non-constant]=0.2135 Pr[tail!=0]=0.1646 N*E[tail]=-59.96 (se 8.17) N*E|tail|=789.2 signed/abs=-0.0760 (se 0.0103)
+    ./g2tail 40 500000 7 302 23 147 2900 G4: Pr[non-constant]=0.1521 Pr[tail!=0]=0.1209 N*E[tail]=70.27 (se 36.59) N*E|tail|=2011.8 signed/abs=0.0349 (se 0.0182)
+    ./g2tail 40 400000 9 303 23 147 2900 G4: Pr[non-constant]=0.0632 Pr[tail!=0]=0.0567 N*E[tail]=-29.25 (se 106.36) N*E|tail|=2842.7 signed/abs=-0.0103 (se 0.0374)
+    for sd in $(seq 1001 1200); do ./g2tail 60 8000 5 $sd 35 355; done > batches.out; python3 audits/scripts/audit_r1310_batchstat.py batches.out
+        200 batches of 8000: mean of batch values -54.5, sd of batch values 60.5; reported se per batch: median 56.1, min 33.7, max 231.4
+        min -198.2, 5% -148.9, median -60.0, 95% 45.4, max 149.3; batches <= -232.5: 0; batches with |value| >= 5 reported se: 0; >= 3 se: 7
+        signed/abs: min -0.292, max 0.175; batches <= -0.37: 0
+    python3 experiments/s41/r1311_g2_scaling.py 60 8000 5 7      (author's script, new seed; about 5 minutes)
+        G2 n=60 v0=5 d=35 t=354 S=8000: I(G2)~14.75 N*E[tail]=-57.97 (se 49.9) N*E|tail|=611.5 allowance 2.48
+    python3 experiments/s41/r1311_g2_scaling.py 60 4000 7 8
+        G2 n=60 v0=7 d=35 t=350 S=4000: I(G2)~17.11 N*E[tail]=-364.2 (se 276) N*E|tail|=1277       (shows the size of the errors at v_0 = 7)
+    (each large run takes 1 to 5 minutes on one core)
+
+Limits: one threshold pair per n; p' = 1/2, kappa = 6; samples with more than 20 vertices in K skipped (probability below 10^(-5));
+no test at n > 80; the decay with n is an observation on three sizes.
+
+Verdict: second AI audit: ERROR in two data readings of Sections 170, 171 (annotated, corrected values in the run 196 revision at the
+end of the proof file); no gap in any lemma. A later pass should look at: G3; n = 120, 160 at v_0 = 5 with 10^6 samples (is the ratio to
+the allowance still falling); whether rounds after 1312 quote '37 percent' or 'does not cancel at v_0 = 5' as evidence.

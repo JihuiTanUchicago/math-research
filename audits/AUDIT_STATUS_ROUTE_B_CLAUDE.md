@@ -1685,3 +1685,44 @@ second AI audit: no gap found for R361 (independent route). R359, R360 as in run
 bound of R360 repaired by auditor Lemmas DEC1', DEC1''). Three carry-over notes added to the status file.
 
 Next slice: from '## Round 1310 (item 73, round 6/10)'.
+
+## Audit pass 26 (run 196, 2026-12-13): rounds 1310 to 1319 (second half of queue item 73, first half of item 74)
+
+Audited blobs: proofs/STATUS_ROUTE_B_CLAUDE.md a8baddc087, proofs/MILESTONE_B_FILTERS_CLAUDE.md 13fcb8ba20 (HEAD 6b4acaa).
+Content: C1298, C1299 (computations with G2, G4), R362 BAL, R363 CUM, C1300, R364 TAU, R365 MDIFF, R366 CTC, C1301 to C1304,
+R367 QENC, F192.
+
+Scope: the ten status entries read line by line against Sections 170 to 179 of MILESTONE_B_FILTERS_CLAUDE.md. Sections 170, 171
+(never audited) were read completely and their computations redone independently (pass of run 196 in
+audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, with all commands and outputs). Sections 173 to 175 (BAL, CUM, TAU, MDIFF, CTC) were
+reread completely with their run 89 notes; Sections 172, 176, 177: statements and notes only; Sections 178, 179: statement of QENC,
+the comparison of 179 and the notes. The lemmas were NOT retested in this pass (run 89 tests stand); the literature statements of
+rounds 1316, 1317 (Rossman, robust sunflowers) were not checked against the papers (the author says the same in round 1317).
+
+### Findings
+
+- Round 1310: ERROR (data): '5 standard errors, 37 percent at n = 60' not reproduced (true value about -46.5 (se 5.7), 7.1 percent).
+  Note added.
+- Round 1311: ERROR (reading): the signed tail of G2 at v_0 = 5 decays with n (13.8, 7.1, 3.6 percent), it does not 'stay at 12 to 37
+  percent'; v_0 = 7 at n = 60 consistent with 0: confirmed. The conclusion 'not a counterexample to C1282' stands; the sentence that
+  the required v_0 grows with k loses its numerical support. Note added.
+- Round 1312: MINOR: the v_0 = 7, 9 rows of G4 had no power; recomputed. Note added.
+- Round 1313 (R362, alignment with run 88): OK; the status line is consistent with the run 89 verdict.
+- Round 1314 (R363, C1300): the run 89 repair (CUM', window c / n to C sqrt(log n) / n) was not carried. Note added.
+- Round 1315 (R364, R365, R366): OK; hypotheses of CTC as in run 89. Note added.
+- Rounds 1316, 1317 (C1302, C1303): discussion, no statement to check beyond consistency with Sections 176, 177. OK.
+- Round 1318 (R367): OK; the range log L = o(log n (log n / log s)^(1/4)) is as in Section 178 (v_0 fixed). Note added (asymptotic only).
+- Round 1319 (F192): OK, consistent with Section 179 and its run 89 note.
+- No GAP in a lemma. Two ERRORs in data readings (rounds 1310, 1311).
+
+### Tests
+
+See the pass of run 196 in audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md (audits/scripts/audit_r1310_r1311_g2_tail.c,
+audit_r1310_batchstat.py).
+
+### Verdict of pass 26
+
+second AI audit: ERROR in two data readings (rounds 1310, 1311; annotated, corrected values recorded); lemmas R362 to R367 as in
+run 89 (R363 gap repaired; others no gap found). Six notes added to the status file.
+
+Next slice: from '## Round 1320 (item 74, round 6/10)'.

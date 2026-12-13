@@ -6795,6 +6795,7 @@ to activity bounds (auditor Lemma ACT').
 Bearing. Direct (warning): a two-level gate built from an AND of two correlated count thresholds at one vertex shows a signed tail at 37
 percent of the absolute tail at n = 60. If this does not decay relative to the allowance, it is a counterexample candidate for C1282 among
 polynomial-size monotone circuits (with the CT68' structure), and the signed route would need the higher layers handled differently.
+[Auditor, run 196: the G2 row is not reproduced. Independent C implementation (audits/scripts/audit_r1310_r1311_g2_tail.c), same n, kappa, v_0, d = 35, t = 355, 10^6 samples: Pr[non-constant] = 0.1449, Pr[tail != 0] = 0.0969, N E[tail] = -46.5 (se 5.7), N E abs(tail) = 654.4, ratio 0.071 (se 0.009). The first, second and fourth numbers agree with the row; the signed tail is 5 times smaller. Over 200 further batches of 8000 samples the batch values have standard deviation 60.5 (the row's se 46.5 underestimates it: the tail values are heavy-tailed), range -198 to +149, none reaches -232.5; the author's r1311 script with a new seed gives -58.0 (se 49.9). So '5.0 standard errors' and '37 percent' are a sampling outlier; the signed tail is real (8 se) but about 7 percent of the absolute tail. G3 was not rerun. See the run 196 revision at the end of the file.]
 
 ## 171. Round 1311: scaling test for G2 (computation); the order loss of composite gates and the role of v_0 (C1299)
 
@@ -6822,6 +6823,7 @@ statistics (deep compositions of distinct counts at the same vertex) would need 
 
 Bearing. Direct: the first non-cancelling signal (G2 at v_0 = 5) is explained by the composition order loss and disappears at v_0 = 7; the
 general-circuit question becomes how many independent count statistics can be simultaneously active at one vertex of K (C1299).
+[Auditor, run 196: first audit of Sections 170, 171. Reading (i) is not confirmed. Independent implementation, same d, t, 8 x 10^5 to 10^6 samples per row: v_0 = 5: N E[tail] = -63.6 (se 3.5), -46.5 (se 5.7), -29.4 (se 9.3) at n = 40, 60, 80, i.e. abs(E) / E abs = 0.138, 0.071, 0.036 (se 0.008, 0.009, 0.012): the signed tail is nonzero at v_0 = 5 and it DECAYS with n, both absolutely and relative to the absolute tail and to the allowance (ratios about 23, 14, 8). The n = 60 row (-232.5, 5.0 se, 0.37) is an outlier of a heavy-tailed estimator. v_0 = 7: +50.9 (se 14.0) at n = 40 (3.6 se: not zero, sign opposite to v_0 = 5), +18.7 (se 17.8) at n = 60, -41 (se 42) at n = 80. So (ii) holds at n = 60 with a ten times smaller error, 'G2 is not a counterexample to C1282' stands, and of the two alternatives of C1298 the data favour slow cancellation at fixed v_0; G2 gives no evidence that v_0 must grow (C1299 is not contradicted, only less motivated). See the run 196 revision at the end of the file.]
 
 ## Auditor revision (2026-12-07, second AI audit, run 88: Sections 165 to 169, rounds 1305 to 1309)
 Scope: Sections 165 to 169 (F191, R358 CHF, C1295, the computation of 166 read but not rerun, R359 MESO and its Fourier form, C1296,
@@ -6929,6 +6931,7 @@ counting in Janson-type inequalities, not a cited result.
 Bearing. Direct: three correlated statistics at one vertex cancel at v_0 = 7; the feared growth of v_0 with the number of statistics does not
 appear because activity is rare and the statistics share their source; the remaining quantitative question is whether the per-
 configuration loss is O(1) or polylog (affects tau only).
+[Auditor, run 196: G4 recomputed independently (d = 23, t = 147, u = 2900; 4 to 5 x 10^5 samples per row): v_0 = 5: N E[tail] = -60.0 (se 8.2), abs(E) / E abs = 0.076 (se 0.010); v_0 = 7: +70.3 (se 36.6), 0.035 (se 0.018); v_0 = 9: -29 (se 106), 0.010 (se 0.037). The rows above are confirmed within their errors, but their errors at v_0 = 7, 9 (123, 436) exceed the v_0 = 5 signal: 'consistent with 0' there had no power. With the larger samples the relative signed tail goes from 0.076 at v_0 = 5 to about 0.035 (1.9 se, opposite sign) at v_0 = 7; 'cancels at v_0 = 7' should read 'is about half as large and not separated from 0'. See the run 196 revision at the end of the file.]
 
 ## 173. Round 1313: alignment with audit run 88; the balance lemma for degree-type ANDs (Lemma BAL, R362); synthesis of item 73 (first part)
 
@@ -22902,3 +22905,59 @@ and does not decrease with m ((A) alone: 0.47 to 0.76, as reported). First order
 adjacent to the maximising neighbour is of order p B, so the product with n/|G| is of order 1. The searches of
 Sections 61 and 63 are confirmed on the points recomputed (all circulants with n <= 22; the three hosts quoted for
 n = 31, 33, 35); the random search r1204 itself was not re-run. Conclusions unchanged.
+
+## Auditor revision (2026-12-13, second AI audit, run 196: Sections 170, 171 and the table of Section 172; rounds 1310 to 1312)
+
+Scope: Sections 170, 171 (computations with G2, C1298, C1299; never audited before: runs 88, 89 excluded them) read completely, and the
+G4 table of Section 172 (not rerun in run 89). These sections contain no lemma; what is audited is the reported data and the readings
+drawn from them. Original text unchanged; three bracketed annotations '[Auditor, run 196: ...]' at the ends of Sections 170, 171, 172.
+G3 (Section 170) and the influence estimates I(G2) were not recomputed.
+
+Method. Independent implementation in C (audits/scripts/audit_r1310_r1311_g2_tail.c; bitset graphs, own generator): W = G(n, 1/2),
+K = each vertex with probability kappa / n, kappa = 6, f(U) = gate value on W plus the clique on U, Tail_{v_0} by the truncated formula
+f(K) - sum_{abs(U) < v_0} f(U) (-1)^(v_0 - 1 - abs(U)) C(k - abs(U) - 1, v_0 - 1 - abs(U)). The truncated formula was compared with the full Moebius
+transform over all subsets of K on 10550 non-constant samples (0 mismatches). Thresholds d, t (and u) are those printed in the sections;
+a pilot of 2001 graphs with the author's rule gives d = 23, 35, 46 and t = 162, 354, 612 at n = 40, 60, 80 (author: 159, 355 or 353, 612).
+
+Arithmetic of the sections (se multiples, ratios, allowances 1 + 0.1 I): correct as computed from the printed numbers.
+
+Data (N E[tail] with standard error; r = E[tail] / E abs(tail) with standard error; S samples).
+    G2, v_0 = 5:  n = 40 (S = 8 x 10^5): -63.6 (3.5),  r = -0.138 (0.008);   author: -55.57 (26.3)
+                  n = 60 (S = 10^6):     -46.5 (5.7),  r = -0.071 (0.009);   author: -232.5 (46.5), r = -0.37
+                  n = 80 (S = 8 x 10^5): -29.4 (9.3),  r = -0.036 (0.012);   author: -124.5 (93.7)
+    G2, v_0 = 7:  n = 40 (S = 8 x 10^5): +50.9 (14.0), r = +0.050 (0.014);   not in the sections
+                  n = 60 (S = 10^6):     +18.7 (17.8), r = +0.014 (0.014);   author: +90.27 (186)
+                  n = 80 (S = 6 x 10^5): -41.0 (42.4), r = -0.027 (0.028);   not in the sections
+    G4 (n = 40, d = 23, t = 147, u = 2900):  v_0 = 5: -60.0 (8.2), r = -0.076 (0.010);  v_0 = 7: +70.3 (36.6), r = +0.035 (0.018);
+                  v_0 = 9: -29 (106), r = -0.010 (0.037);   author: -97.11 (46.2), 66.73 (123), 225.9 (436)
+Pr[non-constant], Pr[tail != 0] and N E abs(tail) agree with the sections in every row (for example n = 60, v_0 = 5: 0.1449, 0.0969, 654.4
+against 0.1406, 0.09425, 631.7).
+
+Findings.
+(1) ERROR in a reported datum and its reading (Section 170; status line of round 1310; OPEN_PROBLEMS C1298 status). The value
+N E[tail] = -232.5 (se 46.5) for G2 at n = 60, v_0 = 5 ('5.0 standard errors from 0 and 37 percent of its absolute tail') is a sampling
+outlier. With 10^6 samples the value is -46.5 (se 5.7), 7.1 percent of the absolute tail. The tail values are heavy-tailed (binomial
+coefficients C(k - j - 1, v_0 - 1 - j) for the rare large K), so the sample standard error of 8000 samples is unreliable: over 200
+independent batches of 8000 samples the batch values have standard deviation 60.5, reported se between 33.7 and 231.4 (median 56.1),
+range -198.2 to +149.3; no batch reaches -232.5 or ratio -0.37, and 7 of 200 batches are beyond 3 of their own reported se. The
+author's script r1311_g2_scaling.py with a new seed (n = 60, S = 8000, v_0 = 5, seed 7; d = 35, t = 354) gives -57.97 (se 49.9).
+(2) ERROR in reading (i) of Section 171 ('no decay with n is visible over 40 to 80'; status line of round 1311: '12 to 37 percent').
+The signed tail of G2 at v_0 = 5 is nonzero (18 se at n = 40, 8 se at n = 60, 3.2 se at n = 80) and decays with n: in units 1/N
+-63.6, -46.5, -29.4; relative to the absolute tail 0.138, 0.071, 0.036 (roughly a factor 2 per step; three sizes cannot pin down a
+rate); relative to the allowance of Section 171 (2.79, about 3.3, 3.53) about 23, 14, 8. Of the two alternatives of C1298 (Section 170)
+this is 'slow cancellation', alternative (a), which is what Lemma COMP predicts.
+(3) Reading (ii) ('at v_0 = 7 the signed tail is consistent with 0') is confirmed at n = 60 with an error ten times smaller (r = 0.014,
+se 0.014, against r = -0.071 at v_0 = 5). It is not true at n = 40: +50.9 (se 14.0), 3.6 se, with the opposite sign. The original test
+(se 186 against a true v_0 = 5 signal of about 50) could not have detected anything. The same holds for the v_0 = 7, 9 rows of G4 in
+Section 172 (se 123, 436 against 60): they are confirmed within their errors but carry no information; with larger samples G4 has
+r = -0.076 at v_0 = 5 and +0.035 (1.9 se) at v_0 = 7.
+(4) Consequences. 'G2 is not a counterexample to C1282' stands and is better supported than before (decay with n at fixed v_0, and
+smaller relative values at v_0 = 7). The sentence 'the required v_0 grows with the number of simultaneously active thresholds'
+(Section 171, and the motivation of C1299) is NOT supported by these data: at v_0 = 5 the signed tail already decays relative to the
+allowance. C1299 and its refinement in Section 172 are conjectures and are not contradicted; R362 (BAL), R365 (MDIFF) and R366 (CTC) do
+not use the data. Whether the decay at v_0 = 5 is fast enough for C1282 (the ratios 23, 14, 8 to the allowance must fall below a
+constant) cannot be decided at n <= 80; remark (iii) of Section 171 on this point is correct.
+Limits. One threshold pair (d, t) per n (the author's); p' = 1/2 and kappa = 6 only; samples with abs(K) > 20 are skipped
+(probability below 10^(-5); they would add to the heavy tail). The decay is an observation on three sizes, not a fit.
+Verdict: second AI audit: ERROR in two data readings (annotated; corrected values above); no lemma affected. Not PROVEN: AI audit
+of the same family as the author.
