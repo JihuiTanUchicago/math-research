@@ -1798,7 +1798,7 @@ written without reading the script of run 93. No Monte Carlo or mpmath table rec
 
 ### Test
 
-Command: python3 audits/scripts/audit_r1325_r1344_pass28_layers.py   (16 s; rows for n = 1e15 and p = 0.8 omitted below)
+Command: python3 audits/scripts/audit_r1325_r1344_pass28_layers.py   (9 s; rows for n = 1e15 and p = 0.8 omitted below)
 
     part table: p, n, t, k, v_c, window, layers, t - v_c, max |logT_def - log(C(k,v)/sqrt(E_v))|
       0.5 1e+04 t=23 k=23 v_c=18 window 19..23 (5) t-v_c=5 dev=2.1e-14 = author row
@@ -1849,3 +1849,51 @@ repaired in the auditor Lemma LAYERS' (false arithmetic step, statement unchange
 correction; not PROVEN.
 
 Next slice: from '## Round 1345 (item 77, round 1/10)'.
+
+## Audit pass 29 (run 197, 2026-12-13): rounds 1345 to 1364 (queue items 77 and 78; carry-over check, one confirmation test)
+
+Audited blobs: proofs/STATUS_ROUTE_B_CLAUDE.md 63783f3a13, proofs/MILESTONE_B_FILTERS_CLAUDE.md f4abe7fffb (HEAD 4743d22, after
+the notes of pass 28). Content: R387 to R406, F200 to F207, C1314 to C1319.
+
+Scope: the twenty status entries read line by line against the verdicts of rows 26c-42zg, 26c-42zh, 26c-42zi (runs 94 to 96).
+In MILESTONE_B_FILTERS_CLAUDE.md only Lemma CIDW (Section 207) was reread completely; for Sections 206 and 208 to 226 the
+auditor notes of runs 94 to 96 were read in full, the author's text only where annotated. Nothing else recomputed.
+
+### Findings
+
+- Round 1345 (R387, F200): OK; MINOR of run 94 carried.
+- Round 1346 (R388 CIDW): the ERROR of run 94 had not been carried; the line states the withdrawn lemma as a result. Note added.
+  The counterexample was re-derived by hand in this run: E_W D(W + E(V)) = 1 - q [|V cap Y| <= 1], Moebius coefficient
+  q (-1)^u (u - 1) on u-subsets of Y (u >= 2), so c_v = q (-1)^v (v - 1) C(y, v); B_v = 1 at p = 0.02.
+- Round 1347 (R389 PROD): OK, nothing to carry.
+- Round 1348 (R390 CROSS): OPEN GAP of run 94 carried (the line says 'sketch'). Round 1349: over-claim, partly withdrawn by the
+  author in round 1350; note added. Round 1350 (R393 MU): OK; ERROR of run 94 in a reading of Section 211 carried.
+- Round 1351 (R394): OK. Round 1352 (R395): gap repaired in run 95; over-claim 'safe for polynomial size' carried.
+- Rounds 1353, 1354 (R396, synthesis of item 77): ERROR (sign) of run 95 and the unsupported synthesis carried.
+- Rounds 1355 to 1358 (R397 PREC, literature, R399, F203, R400 PREC1): OK; R399 valid through PREC1 only (note at 1357);
+  literature not checked. Rounds 1359, 1360 (F204, R402 HARRIS): OK, nothing to carry.
+- Round 1361 (R403, F205): OK, MINOR carried. Round 1362 (R404 COMP, F206): (ii) false, corrected by the author; note added.
+- Rounds 1363, 1364 (R405 SIGN, R406 TWODIR / FLOOR, F207, C1319): the ERRORs of run 96 had not been carried; the closing line
+  of item 78 states the 1.5 log2 n cap as established. Notes added.
+- No new GAP or ERROR in this pass.
+
+### Test
+
+Command: python3 audits/scripts/audit_r1345_r1364_pass29_cidw.py   (4 s)
+
+    part brute: c_v(D) = q (-1)^v (v-1) C(y,v) from the definition (exact)
+      n=5 y=3 p=1/2: agrees
+      n=5 y=5 p=1/3: agrees
+      n=6 y=4 p=1/2: agrees
+      n=6 y=5 p=2/5: agrees
+    part big:
+      n=1e8 p=0.02 t=k=11 v_c=7 y=30 L=435: |window| = 6249 x [k]_8/[n]_8, CIDW right side = 435 x the same; ratio 14.4
+      n=1e10 p=0.02 t=k=13 v_c=8 y=30 L=435: |window| = 1.746e+04 x [k]_9/[n]_9, CIDW right side = 435 x the same; ratio 40.1
+
+### Verdict of pass 29
+
+second AI audit: no new gap beyond the findings of runs 94 to 96; fifteen carry-over notes added (four of them correct status
+lines that state withdrawn or unsupported conclusions: rounds 1346, 1349, 1353 / 1354, 1364). second AI audit: OPEN GAP stands
+for R390 (Lemma CROSS) and for the absorption claim of R407 (ii).
+
+Next slice: from '## Round 1365 (item 79, round 1/10)'.

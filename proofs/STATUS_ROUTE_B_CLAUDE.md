@@ -3233,42 +3233,53 @@ Topic check: items 75-76 reduce the route to C1313, the high-layer conjecture of
 
 ## Round 1345 (item 77, round 1/10)
 Topic check: the window mass of m - A is controlled by approximation errors at precision polylog/N under both laws (Lemma WERR, R387), so localizing to the top window does not relax the approximation requirement (F200). The open question becomes whether CID's window bound survives the quasi-polynomially many terms that sunflower-based approximators have at l of order log n.
+[Auditor, run 197 (audit pass 29), carry-over from run 94: WERR (R387): no gap found. MINOR (scope of F200): WERR is an upper bound; it shows that errors polylog/N suffice for this technique, not that coarser approximators must fail.]
 
 ## Round 1346 (item 77, round 2/10)
 Topic check: on the top window CID tolerates quasi-polynomially many clique-indicator terms (R388), so term count is not what blocks the approximation route. The blocks are constant per-gate error at constant density (F193) and counting gates, which have no DNF approximation (F201). The route needs hybrid approximators (C1314), the C1305 structure with explicit window criteria.
+[Auditor, run 197 (audit pass 29), carry-over from run 94: ERROR: Lemma CIDW (R388) is withdrawn by the author in round 1350 (F202), and its displayed inequality is false at finite parameters (D = OR of all pairs inside a 30-set, p = 0.02, n = 1e10: window 40 times the right side; re-derived by hand and recomputed by a second program in run 197: c_v(D) = (1 - p)^C(y,2) (-1)^v (v - 1) C(y, v), ratios 14.4 at n = 1e8 and 40.1 at n = 1e10). 'CID tolerates quasi-polynomially many terms' is not a result.]
 
 ## Round 1347 (item 77, round 3/10)
 Topic check: composing a clique-indicator DNF with a count threshold splits the tail exactly into a tilted CIDW part and a cross term (Lemma PROD, R389). The cross term's trivial bound is too weak by a factor of about n, so its cancellation (C1315) is the first concrete composition obstacle for hybrid approximators.
 
 ## Round 1348 (item 77, round 4/10)
 Topic check: the cross term of D AND G factorises into a small density factor of G's statistic times a slightly shifted window of D (Lemma CROSS, R390, sketch). So C1315 holds for count thresholds modulo two smoothness hypotheses and a link version of CIDW. The low-span/high-span interaction costs only local shifts.
+[Auditor, run 197 (audit pass 29), carry-over from run 94: Lemma CROSS (R390): second AI audit: OPEN GAP (max over patterns L instead of the expectation; pointwise (SM) does not bound a signed tail; low-order link tails; Corollary CS is not available under conditioning). A corrected reduction with three requirements is in the Auditor revision of run 94; C1315 for count thresholds is not established.]
 
 ## Round 1349 (item 77, round 5/10)
 Topic check: the loose ends of CROSS close for clique-indicator DNFs: (SM) holds at the relative scale N/polylog (R391), and CIDW extends to slices and links (R392). So one DNF composed with one count threshold satisfies the top-window bound. What remains for the hybrid route is iterated composition and the precision-1/N approximation of circuits at constant density.
+[Auditor, run 197 (audit pass 29), carry-over from run 94, 95: 'one DNF composed with one count threshold satisfies the top-window bound' is not established: R390 is an OPEN GAP, R391 (SM) is proved only in the Poisson model and for r = 1, and R392 inherits the error of CIDW (single missing sets only). The author withdraws part of this in round 1350.]
 
 ## Round 1350 (item 77, round 6/10)
 Topic check: the regrouping gap of Section 113 is real. Window mass of clique-indicator DNFs comes from unions of small missing sets (Lemma MU, R393; F202), so CIDW and the first composition layer are now conditional on the union version C1316. This corrects last round's over-claim.
+[Auditor, run 197 (audit pass 29), carry-over from run 94: Lemma MU (R393): no gap found. The reading of Section 211 that pairs of missing sets suffice is false (three disjoint pairs on 6 vertices: window + 1/8 with no single or double contribution); the correct general statement is the all-family bound, Lemma CIDU-P (a).]
 
 ## Round 1351 (item 77, round 7/10)
 Topic check: a deterministic family bound plus a Poisson generating function shows the union version of CID (C1316) for polynomially many random clique-indicator terms (R394), restoring the DNF part of the hybrid route in that model. The remaining gap is a correlation inequality for overlapping terms, which is exactly where the structured approximators of real circuits live.
+[Auditor, run 197 (audit pass 29), carry-over from run 94: CIDU-P (R394): no gap found; (b) is an identity in the Poisson model, which is the whole content (nothing on overlapping terms, as the round says).]
 
 ## Round 1352 (item 77, round 8/10)
 Topic check: shared cores of sunflower DNFs raise the window bound by 1e9 to 1e30 but leave it 58+ orders of magnitude below the allowance (R395). So the clique-indicator part of hybrid approximators is safe for polynomial size. The route's open parts are the precision-1/N approximation at constant density and multi-layer composition.
+[Auditor, run 197 (audit pass 29), carry-over from run 95: CIDU-S (R395): gap repaired (terms with r = 0 were missing from the generating function; statement stands). 'Safe for polynomial size' is not supported: the lemma covers one sunflower with pairwise disjoint petals (at most n terms); unions of sunflowers are a sketch, overlapping petals are open.]
 
 ## Round 1353 (item 77, round 9/10)
 Topic check: sunflower plucking at constant density has an error that cannot be driven to 1/N (R396), which quantifies F193. Item 77 cleared the clique-indicator parts of hybrid approximators on the top window, but the precision-1/N approximation step, the obstacle of round 1252, is unchanged.
+[Auditor, run 197 (audit pass 29), carry-over from run 95: ERROR (sign) in the petal count of R396: the core factor helps; when C(c,2) >= log2 N plucking costs at most 1/N with no petal. Correct form: for cores with C(c,2) <= log2 N - 1, error 1/N needs about 2^e ln 2 disjoint petals. This is a statement about classical plucking, not an impossibility theorem. 'Item 77 cleared the clique-indicator parts' ignores the OPEN GAP of R390 and the scope of R395.]
 
 ## Round 1354 (item 77 closed)
 Topic check: item 77 cleared the clique-indicator parts of hybrid approximators on the top window, but the precision-1/N approximation step at constant density is the unchanged core obstacle. Item 78 asks whether a different planted distribution can relax constant density or precision 1/N while keeping constant-advantage NP separation.
+[Auditor, run 197 (audit pass 29), carry-over from run 95: same reservation as round 1353: one composition layer is not established (R390 OPEN GAP; R391 model; R395 one sunflower).]
 
 ## Round 1355 (item 78, round 1/10)
 Topic check: the precision/negation trade-off (Lemma PREC, R397) shows the B' target of precision 1/N is the hardest point on the curve. Precision (log n)^(-C) at superpolynomial size would already beat the known (1/6) log log n negations for CLIQUE. Item 78 re-targets to quantifying Rossman's threshold-density theorem with k growing (C1317).
+[Auditor, run 197 (audit pass 29), carry-over from run 95: PREC (R397): no gap found; its hypothesis is two-sided, so one-sided bounds (Rossman) need PREC1 and a dominating planted law. Literature statements not checked by the auditor (also rounds 1356, 1357).]
 
 ## Round 1356 (item 78, round 2/10)
 Topic check: the precision/negation mechanism is Rossman's negation lemma (CCC 2015), which gives (1/2 - eps) log n negations for NC^1. For general circuits the record found is still Amano-Maruoka's (1/6) log log n. C1317 is the unbounded-depth analogue of Rossman's result and would be new.
 
 ## Round 1357 (item 78, round 3/10)
 Topic check: C1317 reduces to one quantitative question, how the o(1) error term of approximation-method bounds decays as k grows (R399). The available sources give the bound's shape but not this k-dependence. That Amano-Maruoka's 1/6 has stood since 2005 suggests the decay is slow, so next round reconstructs the error terms by computation.
+[Auditor, run 197 (audit pass 29), carry-over from run 95: R399 is valid through PREC1 only, i.e. for positives N + K_k; the quoted theorem for uniformly planted cliques does not give it (F203).]
 
 ## Round 1358 (item 78, round 4/10)
 Topic check: the classical approximation bound is one-sided, and its negatives are denser than its positives, so it cannot be combined with the slice lemma (F203). That is why it does not give many negations. With a dominated planted law (Y = X + K_k) one-sided bounds do suffice (Lemma PREC1, R400), so C1317 must be set in Rossman's dominated threshold-density setting.
@@ -3281,15 +3292,19 @@ Topic check: Harris's inequality removes the term count from the advantage of cl
 
 ## Round 1361 (item 78, round 7/10)
 Topic check: dominated planted laws have an edge-count precision floor of about k^2/n, so they can give at most about half of Fischer's negation count, which matches the 'half' of Rossman's NC^1 result. Core conditioning fixes the sunflower case of HARRIS (R403). The approximation step fails with classical plucking at threshold density (F205), so C1317 needs quasi-sunflowers with explicit k-dependence.
+[Auditor, run 197 (audit pass 29), carry-over from run 96: HARRIS-S (R403): no gap found. MINOR on F205, as for R396: no petal is needed once C(c,2) >= k - 1; the conclusion stands for the quoted cores (c = 4, 8 at k = 32).]
 
 ## Round 1362 (item 78, round 8/10)
 Topic check: the planted-clique slice route has exactly two regimes. Dominated laws need only one-sided bounds but are capped near log2 n negations by the edge count; matched laws reach log2 N but need two-sided bounds, the old obstacle. Hybrids pay for every extra negation with two-sided precision (F206).
+[Auditor, run 197 (audit pass 29), carry-over from run 96: Lemma COMP (R404): (i) no gap found; (ii) is false (for 0 < d < d* edge and degree counts have positive first-order advantage), corrected by the author in round 1363; the edge-count advantage at d = d* is of order k^4/n^3, not exactly 0.]
 
 ## Round 1363 (item 78, round 9/10)
 Topic check: item 78 is synthesized: the slice route has a one-sided regime (C1317, about log2 n negations) and a two-sided regime (the round-1252 obstacle). Under hybrid laws every monotone advantage is nonnegative to first order and the negative side is suppressed by about sqrt(n) (R405). Whether this opens a middle regime (C1318) depends on an unproved one-direction form of the slice lemma.
+[Auditor, run 197 (audit pass 29), carry-over from run 96: SIGN (R405): (i) is a first-order identity; 'suppressed by about sqrt(n)' is the pre-asymptotic scaling of FLOOR (see the note at round 1364).]
 
 ## Round 1364 (item 78 closing round)
 Topic check: the negation-precision argument needs both advantage directions, and every planted-clique law has a monotone floor of about k^2 sqrt(log n)/n^(3/2) (edge count or min degree), so this family caps the slice route near 1.5 log2 n negations (R406, F207). The way beyond is a degree-corrected planted law (C1319), and C1313 must be rechecked against the min-degree statistic. Item 78 is closed; item 79 starts.
+[Auditor, run 197 (audit pass 29), carry-over from run 96: ERROR in the scaling law of FLOOR (R406): the floor k^2 sqrt(log n)/n^(3/2) is an extrapolation from n <= 800; in the same model the matched-law min-degree floor is of order k^3 log n/n^2 for large n, so the cap 'near 1.5 log2 n negations' (F207) and the claim that a different planted law is required (motivation of C1319) are unsupported. ERROR in TWODIR: the number of slices is 2^(t+1) - 1, not 2t + 1 (conclusions unaffected). The recheck of C1313 against min degree (R407) has an OPEN GAP (absorption by the allowance not verified).]
 
 ## Round 1365 (item 79, round 1/10)
 Topic check: the min-degree statistic that caps the negation count (F207) is a low-layer effect; its top-window U-tail is below polylog/N from n = 400, so C1313 and the milestone-B' chain are not affected (R407). The floor constrains only the PREC application to negation counts, which is where degree-corrected planting (C1319) is needed.
@@ -4381,7 +4396,7 @@ proofs/MILESTONE_B_FILTERS_CLAUDE.md (runs 90 to 93; checklist rows 26c-42zc to 
 and were not carried into this file before: ERROR in the scaling of R368 (round 1325), gap repaired in the reading of R369
 (1326), ERROR in the threshold-width sentence (1332), gap repaired in R379 (1336), ERROR in Lemma LAYERS (R385) for fixed
 epsilon > 0, repaired by auditor Lemma LAYERS' (1342 to 1344). R370, R371, R373, R375, R377, R378, R382, R383: no gap found.
-New in this run (audits/scripts/audit_r1325_r1344_pass28_layers.py, 16 s): (1) the table of Section 202 re-derived by a
+New in this run (audits/scripts/audit_r1325_r1344_pass28_layers.py, 9 s): (1) the table of Section 202 re-derived by a
 second program and extended to 240 settings: v_c <= t - 1 always, so the status phrase 'top O(log log n) layers' is right
 only for k = t + O(log log n); (2) the auditor's own proof of Lemma LAYERS' contained a false arithmetic step (k^15 n^(-5/2)
 is not below (ln n)^16 / N^2); repaired by splitting the range at v = 9; the statement of LAYERS' is unchanged and was tested
@@ -4390,3 +4405,19 @@ Not reread in this pass: Sections 186 to 189, 191 to 199, 203 to 205 beyond thei
 no Monte Carlo or mpmath table recomputed; the literature statements were not checked.
 Verdict: second AI audit: no new gap in the author's text beyond the findings of runs 90 to 93; gap repaired in an auditor
 lemma. Not PROVEN: this is an AI audit of the same family as the author.
+
+## Auditor revision (second AI audit, run 197, second part, 2026-12-13): rounds 1345 to 1364
+Scope: rounds 1345 to 1364 (queue items 77 and 78). Original text unchanged except for fifteen bracketed notes (rounds 1345,
+1346, 1348 to 1355, 1357, 1361 to 1364). Details: audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, pass 29. The statements named in
+these rounds (R387 to R406, F200 to F207, C1314 to C1319) have their audit passes on proofs/MILESTONE_B_FILTERS_CLAUDE.md
+(runs 94 to 96; checklist rows 26c-42zg, 26c-42zh, 26c-42zi); verdicts unchanged: R387, R389, R393, R394, R397, R400, R402,
+R403 no gap found; R388 ERROR (withdrawn by the author); R390 OPEN GAP; R391 model only; R395 gap repaired; R396 ERROR
+(sign); R404 (ii) false (author corrected); R406 ERROR in the scaling law of FLOOR and in the slice count of TWODIR.
+The status lines of rounds 1349, 1352 to 1354 and 1364 state conclusions that these verdicts do not support.
+New in this run (audits/scripts/audit_r1345_r1364_pass29_cidw.py, 4 s): the finite counterexample of run 94 to the CIDW
+inequality re-derived by hand (Moebius transform of [|V cap Y| <= 1]) and recomputed by a second program, with the formula
+for c_v checked from the definition on all graphs with 5 and 6 vertices. It is a confirmation, not a new angle.
+Not reread in this pass: Sections 206 to 226 beyond Lemma CIDW and the auditor notes of runs 94 to 96 with the sentences
+they annotate; no table recomputed; literature (Rossman, Amano-Maruoka, Fischer) not checked.
+Verdict: second AI audit: no new gap beyond the findings of runs 94 to 96; second AI audit: OPEN GAP stands for R390
+(Lemma CROSS) and for the absorption claim of R407. Not PROVEN: AI audit of the same family as the author.
