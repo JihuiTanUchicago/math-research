@@ -2200,3 +2200,58 @@ corrected (MINOR).
 
 Next slice: from '## Round 1445 (item 87, round 1/10)'.
 
+## Audit pass 34 (run 199, second part, 2026-12-13): rounds 1445 to 1464 (queue items 87 and 88; carry-over check, R507 verified exactly)
+
+Audited blobs: proofs/STATUS_ROUTE_B_CLAUDE.md and proofs/MILESTONE_B_FILTERS_CLAUDE.md as of HEAD e56cc7a (after the notes
+of pass 33; blob hashes in the checklist row). Content: R488 to R507, F237 to F243, C1364 to C1379.
+
+Scope: the twenty status entries read line by line against the verdicts of rows 26c-42zz to 26c-42zzzzz (runs 109 to 111).
+In MILESTONE_B_FILTERS_CLAUDE.md: Section 325 and Lemma COUPLING (i), (ii) of Section 321 were reread completely; for
+Sections 306 to 324 the auditor notes were read in their first 1000 characters; Sections 312, 322, 323 have no auditor note
+and were not reread (their verdict is taken from the checklist rows). No Monte Carlo table rerun.
+
+### Findings
+
+| round | result | verdict carried / note |
+|---|---|---|
+| 1445 | R488 | (ii) repaired for large nu; status line states (iv): OPEN GAP (ratio against excess), superseded by F237 |
+| 1446 | R489 | (i)-(iii) no gap found; status line states (iv): OPEN GAP |
+| 1447 | R490 | (ii) no gap found; (i), (iii), (iv) not checked |
+| 1448 | R491 | (i) no gap found (bookkeeping MINOR); (iv) and 'C1367 is not an obstruction' are a sketch, no verdict |
+| 1449 | R492, F237 | no gap found; constant 0.975 (MINOR) |
+| 1450 | R493, F238 | slice sentence ERROR (error 0 for T_m(x_(-e))); repaired with minterm width |
+| 1451 | R494, F239 | no finding recorded; not reread |
+| 1452 | R495 | (iii) withdrawn by the author (R496) |
+| 1453 | R496, F240 | (iv) MINOR; (v) GAP repaired (count resampling) |
+| 1454 | R497, F241 | (ii) OPEN GAP; F241 unaffected |
+| 1455 | R498, F242 | no gap found |
+| 1456 | R499 | no gap found; (k/n)^3 scaling (MINOR) |
+| 1457 | R500, F243 | no gap found |
+| 1458 | R501 | no gap found; max not sum; half-rank range |
+| 1459 | R502 | no gap found; planted side needs t >= C(k,2) + 27 C ln n |
+| 1460 | R503 | no gap found; wording of the path example |
+| 1461 | R504 | no gap found |
+| 1462 | R505 | no gap found |
+| 1463 | R506 | ERROR (i), GAP (ii), repaired by Lemma SUB (run 111) |
+| 1464 | R507 | no gap found; NEW exact check below |
+
+NEW test (R507). Rederived: f(A) = sum_S q^|S| (1-q)^(N-|S|) 2^(-rank(A_S)/2). Sets of size <= 1 have rank 0; a 2-set has
+rank 2 iff it is an edge; a 3-set has rank 2 iff it contains an edge (rank of an alternating 3 x 3 matrix is 0 or 2). So
+f = 1 - (1/2) [e q^2 (1-q)^(N-2) + T q^3] + O(q^4) = 1 - (e/2) q^2 + ((e (N-2) - T)/2) q^3 + O(q^4), and
+e (N-2) - T = sum over 3-sets of (number of edges - 1)^+ >= 0. Target (1 - q^2/2)^r has no cubic term.
+
+Command: python3 audits/scripts/audit_r1445_r1464_pass34_smallq.py   (6 s)
+
+    graphs tested (N = 2..5, nonempty): 1094  matchings: 38
+    (a) expansion 1 - e q^2/2 + ((e(N-2) - T)/2) q^3 violated: 0
+    (b) r <= nu <= e, e = r iff matching, f = target for matchings violated: 0
+    (c) C1377 violated at q = i/200: 0  max f/target: 1.0
+
+### Verdict of pass 34
+
+second AI audit: no new gap beyond the findings of runs 109 to 111; twenty carry-over notes added (status lines of rounds
+1445, 1446, 1448, 1450, 1452, 1454 state conclusions that the audits do not support or that the author later withdrew).
+second AI audit: OPEN GAP stands for R488 (iv), R489 (iv), R497 (ii). R507: second AI audit: no gap found.
+
+Next slice: from '## Round 1465 (item 89, round 1/10)'.
+

@@ -3621,63 +3621,83 @@ Topic check: item 86 is closed with the monotone line identified as known (R485,
 
 ## Round 1445 (item 87, round 1/10)
 Topic check: R488 shows that non-edge conditions on fewer than about n^2/k^2 edges change the planted/null ratio of a gate by at most a constant factor, so the slice threshold literals are not where the cut argument loses. The remaining slice question (C1365) is whether gates testing global non-edge conditions are needed, and the overlap term D for gates with non-edge literals is still to be done.
+[Auditor, run 199 (audit pass 34), carry-over from run 109: MIXED-RATIO (R488) (ii): ERROR for large nu (R = 22.75 > 20.09 at n = 6), repaired with the exponent nu K2/(M - f - K2 - nu + 1); the range nu = o(n^2/k^2) is unaffected. 'The slice threshold literals are not where the cut argument loses' is a statement about the ratio R, while the cut inequality uses the excess R - 1 (about N*_u), for which a multiplicative bound leaves an additive term of order nu K2/M: second AI audit: OPEN GAP for R488 (iv); superseded by Section 310 (F237).]
 
 ## Round 1446 (item 87, round 2/10)
 Topic check: R489 shows that gates sharing non-edges do not increase the planted excess overlap D, so the mixed cut inequality holds with the clique-part D for certificates with o(n^2/k^2) non-edges. The new cost sits in the null Janson term, multiplied by (1-p)^(-s) for s shared non-edges (C1366).
+[Auditor, run 199 (audit pass 34), carry-over from run 109: MIXED-OVERLAP (R489) (i) to (iii): no gap found. 'The mixed cut inequality holds with the clique-part D' is (iv), a statement without proof and false as displayed (R(g) >= 1 - o(1) for a clique piece against N*_u = n^(-Omega(k))): second AI audit: OPEN GAP; nothing later depends on it (Section 310).]
 
 ## Round 1447 (item 87, round 3/10)
 Topic check: R490 shows the null Janson blow-up from shared non-edges is removable when the shared part is a common core (exact conditioning gives a smaller slice), and sunflowers plus plucking reduce general families to sunflower-free blocks. The obstruction is now isolated in C1367: polynomial families of global (Theta(n^2/k^2)) non-edge sets with large pairwise intersections.
+[Auditor, run 199 (audit pass 34), carry-over from run 109: CORE-COND (R490) (ii): no gap found, the factorisation is exact and C_X was recomputed (last entry 8.26e64 against 7.8e64). Parts (i), (iii), (iv) (theta_F table, sunflower and plucking reduction to C1367) were not checked.]
 
 ## Round 1448 (item 87, round 4/10)
 Topic check: R491 proves Janson's inequality for mixed conjunctions (with Delta/(1-mu)) and shows the null side of the slice cut argument costs at most polynomial factors, so C1367 is not an obstruction. Every super-polynomial loss is now located in one quantity, the planted/null ratio of gates with global mixed implicants (C1368).
+[Auditor, run 199 (audit pass 34), carry-over from run 109: MIXED-JANSON (R491) (i): no gap found with one bookkeeping repair (incompatible meeting pairs go to the dependent group); 2347 random mixed families, no violation. The 'extended form' (iv) and the conclusion 'the null side costs at most polynomial factors, so C1367 is not an obstruction' are a sketch (1/(1 - mu_S) for the random subfamily is not controlled, no cut inequality is specified): not checked, no verdict.]
 
 ## Round 1449 (item 87, round 5/10)
 Topic check: R492 shows that the slice cut argument, even after all mixed repairs, is additive over gates and is capped at n^(3/2+o(1)) by the triangle-count threshold gate (F237). Item 87 now turns to non-additive mechanisms (C1369): which part of the monotone approximation or quasi-sunflower merging can be stated on the slice, and where threshold gates break it.
+[Auditor, run 199 (audit pass 34), carry-over from run 109: PER-GATE-CAP (R492) (i): no gap found; MINOR: the slice correction is a constant factor, delta holds with sqrt((1-p)^2 (1+2p)) = 0.975 in place of sqrt(1 - p^3). The exponent n^(-3/2 + o(1)) and F237 stand. (ii) Monte Carlo not rerun; (iii) is about the form of an argument, no verdict.]
 
 ## Round 1450 (item 87, round 6/10)
 Topic check: R493 shows that any increasing approximator errs by at least min(p,1-p) on a negated literal, so the approximation method breaks on slice circuits at the first threshold literal (F238), matching Razborov 1989. Both monotone mechanisms now fail at precise points on the slice (F237, F238), and the remaining question C1370 asks for a non-monotone approximator class that avoids both.
+[Auditor, run 199 (audit pass 34), carry-over from run 110: SLICE-LITERAL-ERROR (R493) (i): no gap found on the product space G(n,p). On the slice the sentence 'any increasing approximator errs by at least min(p, 1-p) on a negated literal' is an ERROR: T_m(x_(-e)) is increasing and equals NOT x_e there, with error 0. Gap repaired: unions of clique terms on at most l vertices err by at least p - (1-p) C(l,2)/m, which is p - o(1) for l = o(n); approximators with minterms of order m edges are not covered. F238 stands in that form.]
 
 ## Round 1451 (item 87, round 7/10)
 Topic check: R494 tests the two natural non-monotone approximator classes and finds they fail C1370 for opposite reasons (PTFs contain the triangle threshold, width-bounded DNFs fail at NOT gates), and any constructive class makes the argument natural (F239). The slice line has thus reached the known barriers (Razborov 1989, Razborov-Rudich), which is the expected endpoint of item 87.
+[Auditor, run 199 (audit pass 34), carry-over from run 110: R494: no finding recorded by run 110 (row 26c-42zzz: no gap found, numbers reproduced); the section carries no auditor note and was not reread in this pass. 'Reached the known barriers' is the author's reading (F239), not a theorem.]
 
 ## Round 1452 (item 87, round 8/10)
 Topic check: R495 shows that the planted slice sampler has stretch exactly -log2 E_X[cl_k], positive at route B's threshold, so the strong form of route B's target is itself a pseudorandomness statement and natural proofs of it are self-defeating. This explains F237-F239 and points item 88 to hardness magnification (C1371).
+[Auditor, run 199 (audit pass 34), carry-over from run 110: STRETCH-IDENTITY (R495) (i), (ii): no gap found; (iii) (SELF-NATURAL) is withdrawn by the author in round 1453 (R496, F240), so 'natural proofs of it are self-defeating' no longer stands.]
 
 ## Round 1453 (item 87, round 9/10)
 Topic check: R496 corrects R495: the planted slice generator has seed Theta(n^2) and only quasi-polynomial security, so the self-referential natural-proofs barrier is void (F240), and only the standard Razborov-Rudich barrier applies. Self-reductions move instances off the threshold, so magnification (C1371) must compare different threshold constants.
+[Auditor, run 199 (audit pass 34), carry-over from run 110: PARAM-CHECK (R496): no gap found in the correction of R495. MINOR in (iv): Yao's XOR lemma gives hardness of the t-sample XOR problem, not negligible advantage on one sample. GAP in (v), repaired: padding an n-slice graph does not give the N-slice law (total variation 2/21 at N = 5, n = 3); the inner edge count must be resampled.]
 
 ## Round 1454 (item 87 closed)
 Topic check: item 87 is closed: on the slice, the rebuilt cut argument costs only polynomial factors on the null side but fails at the additive cap, at negated literals and at the natural-proofs barrier, and self-reduction magnification only gives polynomial relations (R497, F241). Item 88 turns to a natural, unblocked frontier: low-degree GF(2) correlation with the planted slice, aiming at AC0[parity] lower bounds for planted clique.
+[Auditor, run 199 (audit pass 34), carry-over from run 110: R497 (i): repaired with the count resampling of round 1453. (ii) (shrinking, S_(N,K) <= O(N/n) S_(n,k) ...): second AI audit: OPEN GAP (induced subgraphs of a slice graph, and a distinguisher for clique size exactly k applied to a hypergeometric size); 'self-reduction magnification only gives polynomial relations' rests on that sketch. F241 is a negative record and is not affected.]
 
 ## Round 1455 (item 88, round 1/10)
 Topic check: R498 computes the exact GF(2) character biases of the planted slice (polynomially small, zero for single edges) and shows that the clique-count parity is a GF(2) polynomial of degree C(k,2) with advantage about 1, so the degree route fails at k = Theta(log n) (F242). Item 88 is redirected to k = n^delta, where a degree bound below C(k,2) would give exponential-type AC0[parity] bounds (C1373).
+[Auditor, run 199 (audit pass 34), carry-over from run 110: GF2-BIAS (R498): no gap found; exact character biases and the clique-count parity reproduced.]
 
 ## Round 1456 (item 88, round 2/10)
 Topic check: R499 finds no low-degree GF(2) distinguisher at k = n^delta among stars and degree-bit parities, while the effective tests have GF(2) degree of order sqrt(n) or C(k,2). AC0 lower bounds for planted clique of any size are known (Rossman; Chen-Flum), and no AC0[parity] result was found, so C1373 remains the target.
+[Auditor, run 199 (audit pass 34), carry-over from run 110: STAR-BIAS (R499): no gap found; MINOR: the star bias scales like (k/n)^3 (centre and two leaves in K), not (k^2/n)^2. Monte Carlo of (ii) and the local-search values not rerun; 'no AC0[parity] result was found' is a literature statement that the audit did not open.]
 
 ## Round 1457 (item 88, round 3/10)
 Topic check: R500 shows that spectral (character) bounds cannot control GF(2) polynomials, so C1373 needs algebraic tools, and that embedding majority only works above sqrt(n). The base case C1374 (quadratic forms) is next, where the GF(2) rank of the quadratic part should control the bias.
+[Auditor, run 199 (audit pass 34), carry-over from run 110: GF2-OBSTRUCTION (R500): no gap found; n = 7 exhaustive values reproduced (TV 0.541, best character 0.045, triangle parity 0.354).]
 
 ## Round 1458 (item 88, round 4/10)
 Topic check: R501 gives a uniform bound n^(-(2-4delta)+o(1)) on all planted/null character biases at k = n^delta and hence settles C1374 for quadratic forms of rank below about (2-4delta) log2 n and for all functions of O(log n) linear forms. The remaining case is high-rank quadratics (C1375), where both distributions should make (-1)^P nearly balanced.
+[Auditor, run 199 (audit pass 34), carry-over from run 111: R501: no gap found (900 random S, n = 7 to 9). MINOR: the final bound is a maximum over two ranges, not a sum; the rank range is for the half-rank r, so the status line's 'rank below about (2 - 4 delta) log2 n' is conservative by a factor 2. The bound is in the product planted model; the slice transfer of Section 319 was not checked.]
 
 ## Round 1459 (item 88, round 5/10)
 Topic check: R502 proves the witness-pair bound (1-2p^2)^t for p-biased quadratic forms and gives exact evidence for the rank bound C1376, which is tight for the inner product and reduces to the classical 2^(-r) at p = 1/2. With C1376 the high-rank case of C1374 follows except for a middle range of ranks where the constants of R501 and the rank bound must be matched.
+[Auditor, run 199 (audit pass 34), carry-over from run 111: WITNESS (R502): no gap found. Quantified: the planted-side bound is (1 - 2p^2)^(t - C(k,2)), so 'n^(-C) on the planted side' needs t >= C(k,2) + 27 C ln n witness pairs. C1376 is a conjecture; it was checked for all quadratic forms on 3, 4, 5 variables at five values of p.]
 
 ## Round 1460 (item 88, round 6/10)
 Topic check: R503 reduces the p-biased rank-bias conjecture C1376 to a combinatorial rank inequality for random principal submatrices (C1377) via the coupling x = y AND z, and proves the local pivot facts. The induction works whenever a good pivot pair exists, which held in every tested form, so a pivot rule is the remaining step for the quadratic case.
+[Auditor, run 199 (audit pass 34), carry-over from run 111: COUPLING (R503): no gap found. MINOR (wording): the path example realises the rank deficit, but its one-step inequality still holds; at q = 2e^(-2) exactly 990 of 245760 (graph, pivot) pairs on 6 vertices fail. 'Held in every tested form' means: a good pivot exists for every tested graph.]
 
 ## Round 1461 (item 88, round 7/10)
 Topic check: R504 proves the p-biased rank-bias bound C1376 for all quadratic forms whose interaction graphs admit a no-fill pivot sequence (forests, complete graphs, inner products) and verifies it on every graph with at most 6 vertices. The remaining quadratic case is non-NF graphs (C1378), after which the middle-rank gap and degree >= 3 remain for C1373.
+[Auditor, run 199 (audit pass 34), carry-over from run 111: NO-FILL (R504): no gap found; NF counts reproduced; C1377 confirmed exhaustively on all 2097151 labelled graphs on 7 vertices at 41 values of q. No-fill means: u or v is a leaf of the edge, or u, v are adjacent twins.]
 
 ## Round 1462 (item 88, round 8/10)
 Topic check: R505 shows f is monotone under principal submatrices, reducing the rank inequality to nonsingular matrices and certifying it whenever a full-rank NF principal submatrix exists (all cycles, small graphs, Petersen). Only nonsingular matrices without such a certificate remain (C1379), and all computed ones lie well below the bound.
+[Auditor, run 199 (audit pass 34), carry-over from run 111: R505: no gap found; certified counts 63, 1023, 29275 reproduced.]
 
 ## Round 1463 (item 88, round 9/10)
 Topic check: R506 shows that, assuming the rank inequality C1377, the low-rank bound R501 and the rank-bias bound C1376 together cover all quadratic forms for constant advantage once n is (astronomically) large, so the quadratic case of C1373 reduces to C1377. C1377 itself is now verified for all orders up to 6 and proved for NF-certified matrices.
+[Auditor, run 199 (audit pass 34), carry-over from run 111: R506 (i): ERROR (P[t >= 3] <= (2r (k/n)^2)^3 is false, the events {e in E(K)} are positively correlated: triangle, 7.42e-4 against 6.4e-5); (ii): GAP for r of order (n/k)^2 or more. Both repaired by Lemma SUB (a nonsingular principal submatrix of every even order below 2r); the conclusion stands, conditional on C1377. Round 1482 records this.]
 
 ## Round 1464 (item 88 closed)
 Topic check: item 88 is closed: at k = Theta(log n) degree methods are impossible (F242), and at k = n^delta the quadratic case of C1373 is reduced to the random principal-submatrix rank inequality C1377, now proved for NF-certified matrices, for orders <= 6 and to second order in q (R507). Item 89 aims to prove C1377 in general and to take the first cubic step (C1380).
+[Auditor, run 199 (audit pass 34), carry-over from run 111: SMALL-Q (R507): no gap found. New in this pass (audits/scripts/audit_r1445_r1464_pass34_smallq.py, exact rational polynomials, all 1094 nonempty graphs on 2 to 5 vertices): f = 1 - (e/2) q^2 + ((e (N - 2) - T)/2) q^3 + ..., T the number of 3-sets containing an edge; the cubic coefficient is >= 0 (zero exactly for matchings), so the third-order term works against C1377 and the expansion alone gives the inequality only for q below about (e - r)/(2 c_3); r <= nu <= e with e = r exactly for matchings, where f equals the target identically; C1377 holds at q = i/200, i = 1..200, on all these graphs (maximal ratio 1). 'Proved ... to second order in q' is a statement for q <= q_0(A) with no uniform q_0, as Self-critique 1 says.]
 
 ## Round 1465 (item 89, round 1/10)
 Topic check: R508 finds that the normalized exponent g(q) decreases monotonically from e/r to exactly 1 at q = 1 on every tested graph, so C1377 would follow from the monotonicity statement C1381. Two simple pivot rules never failed on 6 vertices, giving a second candidate proof route.
@@ -4569,3 +4589,21 @@ papers were not fetched again.
 Verdict: second AI audit: no new gap beyond the findings of runs 106 to 109. second AI audit: OPEN GAP stands for R472 (iv)
 / C1352, R475 (iv) / C1355, R480 (ii) / C1359. R477: second AI audit: no gap found in the combination, conditional on
 (H3), (H4), (H5'), (H6). Not PROVEN: AI audit of the same family as the author.
+
+## Auditor revision (second AI audit, run 199, second part, 2026-12-13): rounds 1445 to 1464
+
+Scope: the twenty status entries of rounds 1445 to 1464 (items 87 and 88; R488 to R507, F237 to F243, C1364 to C1379) read
+line by line against the findings of audit runs 109 to 111 (Sections 306 to 325 of proofs/MILESTONE_B_FILTERS_CLAUDE.md).
+Original text kept; twenty bracketed notes '[Auditor, run 199 (audit pass 34), ...]' inserted, one per round.
+Carried over (the status lines did not show them): OPEN GAP of R488 (iv) and R489 (iv) (rounds 1445, 1446: ratio R used
+where the cut inequality needs the excess R - 1; superseded by F237); R491 (iv) is a sketch (round 1448); ERROR in the
+slice sentence of R493 (i) (round 1450: T_m(x_(-e)) is increasing with error 0), repaired with the minterm width; R495
+(iii) withdrawn (round 1452); OPEN GAP of R497 (ii) (round 1454); ERROR and GAP of R506, repaired (round 1463).
+New in this run (audits/scripts/audit_r1445_r1464_pass34_smallq.py, 6 s): Lemma SMALL-Q (R507) verified with exact
+polynomial arithmetic on all nonempty graphs with at most 5 vertices; closed form of the cubic coefficient,
+(e (N - 2) - T)/2 >= 0; no gap found.
+Not reread in this pass: the author's text of Sections 306 to 324 (the notes of runs 109 to 111 were read in their first
+1000 characters); Sections 312, 322, 323 carry no auditor note and were not reread; no Monte Carlo table rerun.
+Verdict: second AI audit: no new gap beyond the findings of runs 109 to 111. second AI audit: OPEN GAP stands for R488
+(iv), R489 (iv), R497 (ii). R507: second AI audit: no gap found. Not PROVEN: AI audit of the same family as the author.
+
