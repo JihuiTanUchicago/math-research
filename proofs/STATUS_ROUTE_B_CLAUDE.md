@@ -3701,63 +3701,83 @@ Topic check: item 88 is closed: at k = Theta(log n) degree methods are impossibl
 
 ## Round 1465 (item 89, round 1/10)
 Topic check: R508 finds that the normalized exponent g(q) decreases monotonically from e/r to exactly 1 at q = 1 on every tested graph, so C1377 would follow from the monotonicity statement C1381. Two simple pivot rules never failed on 6 vertices, giving a second candidate proof route.
+[Auditor, run 199 (audit pass 35), carry-over from run 111 (and new): INTERP (R508) (i): no gap found. (ii) had not been verified before; new in this pass (audits/scripts/audit_r1465_r1484_pass35_interp.py, independent program, analytic derivative of g at q = i/100 on all 32767 graphs on 6 vertices): no point with g' > 0. Two MINOR: 'min g = 1, attained only at q = 1' is false for the 75 matchings, where g = 1 identically (min over the other graphs on q <= 0.99 is 1.000093); the C5 value 2.04 belongs to q = 0.25, at q = 0.27 it is 2.01. Auditor remark with proof: g'(1) = -(2r - d)/(r ln 2) <= 0, d the number of vertices whose deletion lowers the rank; d = 2r, hence g'(1) = 0, for 14323 of the 32767 graphs, so C1381 is not strict at the endpoint. (iii) pivot rules not rerun. C1381 is a conjecture.]
 
 ## Round 1466 (item 89, round 2/10)
 Topic check: R509 proves C1377 whenever the matrix has a good perfect matching, via the pointwise coupling of rank(A_S)/2 with Bin(r, q^2), the matching case. The general statement is now the stochastic domination C1382, which holds on every tested graph including those without a good matching.
+[Auditor, run 199 (audit pass 35), carry-over from run 111: R509: no gap found; what is proved is the pointwise recursion with the principal submatrix on the remaining matching pairs (not with the Schur complement). C1382 was a conjecture at this round; it is proved later by the author (R544, round 1501; second AI audit of run 113 series: no gap found, row 26c-42zzzzzzzzzzzz).]
 
 ## Round 1467 (item 89, round 3/10)
 Topic check: R510 replaces the pointwise pivot inequality by a distributional recursion that transfers Bin(r-1,q^2)-domination from the Schur complement, so the whole quadratic chain C1376-C1382 now rests on C1383, the existence of one recursion-good pivot. Every tested matrix has such a pivot, and almost all pivots qualify.
+[Auditor, run 199 (audit pass 35), carry-over from run 111: R510 (i): no gap found; counts of (iii) reproduced (2430 failures of 245760, every 6-vertex graph has a (REC) pivot). ERROR in a side clause of (ii): the pairs of a good matching need not satisfy (REC) with the Schur complement (360 of 150630 such pairs fail on 6 vertices); not used later. C1383 is a conjecture.]
 
 ## Round 1468 (item 89, round 4/10)
 Topic check: R511 turns the pivot recursion into an exact-weight injection problem (C1384), solved on every 6-vertex graph by the min-degree rule, and starts the cubic case with a biased van der Corput identity that reduces cubic biases to quadratic biases under a mixed product measure.
+[Auditor, run 199 (audit pass 35), carry-over from run 112: R511: no gap found; the decomposition was rederived as exact rational identities. MINOR: the injection is a sufficient condition for (REC), not an equivalent one ('turns into' overstates): 11430 of 245760 pairs have no injection against 2430 failing (REC). The van der Corput identity carries no separate auditor note and was not reread here.]
 
 ## Round 1469 (item 89, round 5/10)
 Topic check: R512 gives the first unconditional bias bound for cubic GF(2) forms under the p-biased measure, in terms of the ranks of the derivative quadratic forms on the random support of h, and extends the good-matching quadratic bound to heterogeneous biases. The next step for C1373 is to compare these bounds under the null and planted measures for cubic forms on edge variables.
+[Auditor, run 199 (audit pass 35), carry-over from run 112: R512: no finding recorded (row 26c-42zzzzzz: no gap found); the section carries no auditor note and was not reread in this pass.]
 
 ## Round 1470 (item 89, round 6/10)
 Topic check: R513 shows that sparse polynomials, nearly constant under the null, have advantage bounded by their activation sum, which needs about (n/k)^2 monomials for constant advantage, while dense polynomials fall under the derivative-rank bound R512. The remaining question for C1373 is the dense, low-derivative-rank case (C1385).
+[Auditor, run 199 (audit pass 35), carry-over from run 112: R513: no finding recorded (row 26c-42zzzzzz: no gap found); not reread in this pass.]
 
 ## Round 1471 (item 89, round 7/10)
 Topic check: R514 writes the advantage exactly as the correlation of (-1)^P with its planted response G_P and shows (F244) that bounds through the change Delta_K P alone cannot beat the flip probability. The cubic and general cases of C1373 now hinge on the self-correlation bound C1386.
+[Auditor, run 199 (audit pass 35), carry-over from run 112: R514: identity, no finding recorded; F244 ('bounds through Delta_K P alone cannot beat the flip probability') is a heuristic from small-n data (76 to 93 percent), not a theorem (row 26c-42zzzzzz). C1386 is a conjecture.]
 
 ## Round 1472 (item 89, round 8/10)
 Topic check: R515 shows that the pivot injection of C1384 can be chosen by a local canonical rule on all 6-vertex graphs, but at 7 vertices only a global matching works, so the remaining quadratic step is a Hall-type condition (C1387).
+[Auditor, run 199 (audit pass 35), carry-over from run 112: CANON (R515) (i): no gap found; counts reproduced. C1387 is FALSE as stated (author's F245 in round 1479, reproduced independently on the two 9-vertex graphs).]
 
 ## Round 1473 (item 89, round 9/10)
 Topic check: R516 confirms by exact matching that the Hall condition C1387 holds for the min-degree pivot on thousands of 7- and 8-vertex graphs, while arbitrary pivots fail it in 11-20% of cases. Item 89 closes next round with the quadratic case reduced to C1387 and the general case to C1386.
+[Auditor, run 199 (audit pass 35), carry-over from run 112: R516: counts are evidence at 7 and 8 vertices only; C1387 fails at 9 vertices (round 1479), so 'the quadratic case reduced to C1387' is superseded.]
 
 ## Round 1474 (item 89 closed)
 Topic check: item 89 closes with the quadratic case of C1373 reduced by proved steps to the Hall condition C1387 (verified on all tested graphs) and the general case to the self-correlation bound C1386. Audit run 110 corrections are recorded (R517), and item 90 aims to prove C1387 and the cubic case of C1386.
+[Auditor, run 199 (audit pass 35), carry-over from run 112: R517 is a record. 'The quadratic case of C1373 reduced by proved steps to the Hall condition C1387' stands as a reduction, but C1387 is false (round 1479); the chain is closed later by another route (R544).]
 
 ## Round 1475 (item 90, round 1/10)
 Topic check: R518 proves an exact linear-algebra characterization of the bad sets in the pivot recursion, the vertex side of the Hall problem C1387. A naive double-counting proof fails at 7 vertices, so the remaining step is a structured matching built from this characterization.
+[Auditor, run 199 (audit pass 35), carry-over from run 112: R518: no gap found (row 26c-42zzzzzz); used in the auditor lemma of round 1478.]
 
 ## Round 1476 (item 90, round 2/10)
 Topic check: R519 gives an exact symplectic characterization of the surplus slots, so both sides of the Hall problem C1387 are now described by the position of the pivot columns relative to col(A_S) and their pairing omega. What remains is the level condition and a canonical injection built from this description.
+[Auditor, run 199 (audit pass 35), carry-over from run 112: SLOT-CHAR (R519): no gap found (row 26c-42zzzzzz); no separate note, not reread in this pass.]
 
 ## Round 1477 (item 90, round 3/10)
 Topic check: R520 characterizes the level condition by the kernel support of A_(S0+u+v), so each bad set has almost all its vertices outside that support as valid deletions. The Hall problem C1387 is thus a dense bipartite graph, and what remains is a bound on how many bad sets map to the same slot.
+[Auditor, run 199 (audit pass 35), carry-over from run 112: R520 (i): the statement is correct; GAP in the second half of the proof (a false general claim about kernel vectors of M_(V-w)), repaired with a complete proof through the one-vertex rule; confirmed on all tested cases.]
 
 ## Round 1478 (item 90, round 4/10)
 Topic check: R521 shows that the rare non-surplus deletions are bad-to-bad steps and that every slot receives at most two bad sets, so a Hall violation would need a closed configuration of single-option bad sets sharing capacity-1 slots, which never occurs on the tested graphs. C1388 states these three structural facts, which together imply C1387.
+[Auditor, run 199 (audit pass 35), carry-over from run 112: R521 (i): the partial proof was completed by an auditor lemma (a deletion from a bad set never puts both pivot columns into col(A_T)), which proves C1388 (b) for every pivot. 'Every slot receives at most two bad sets' is an observation on the tested graphs and is false in general (in-degrees 3 and 4 on 8 and 9 vertices, F245, round 1479): C1388 (a) is false.]
 
 ## Round 1479 (item 90, round 5/10)
 Topic check: R522 finds counterexamples: the min-degree pivot rule fails the Hall condition on 9-vertex graphs and slot in-degrees reach 4 (F245). The quadratic chain survives because other pivots still satisfy Hall and the recursion (REC), so the open statement reverts to C1384/C1383 with a structure-based pivot choice.
+[Auditor, run 199 (audit pass 35), carry-over from run 112: R522, F245: counterexamples reproduced independently.]
 
 ## Round 1480 (item 90, round 6/10)
 Topic check: R523 proves that every bad set must contain a fill pair of the pivot and finds that the minimum-fill pivot rule selects a Hall-good pivot on every tested graph, including the counterexamples to the min-degree rule. The quadratic target becomes C1389, whose proof should exploit that bad sets are confined near few fill pairs.
+[Auditor, run 199 (audit pass 35), carry-over from run 112: MIN-FILL (R523) (i): no gap found (41176 bad sets, all contain a fill pair). (ii): ERROR: the script counts created edges only, not the fill pairs A2_ij != A_ij of (i); with the definition of (i) the unique minimum-fill pivot (3,8) of an F245 graph violates Hall, so 'selects a Hall-good pivot on every tested graph, including the counterexamples' holds for the one-sided count only. C1389 as stated fails at 7 vertices (run 113).]
 
 ## Round 1481 (item 90, round 7/10)
 Topic check: R524 shows the minimum-fill rule also fails the exact-weight Hall condition (F246), while the recursion (REC) itself holds for almost all pivots, because for q < 1/2 deeper deletions carry extra weight. The quadratic target becomes C1390, (REC) at fixed q <= 1/2 via a fractional transport.
+[Auditor, run 199 (audit pass 35), carry-over from run 113: R524, F246: numbers reproduced; counts valid for the one-sided fill only. ERROR in the gloss of C1390 ('(REC) itself'): the inequality of C1390 is sufficient for (REC), not equivalent (counterexample on 7 vertices, pivot (0,6), q = 0.2707).]
 
 ## Round 1482 (item 90, round 8/10)
 Topic check: audit run 111 verified C1377 on all 7-vertex graphs and repaired R506, and the adversarial search R525 found no graph on 8-10 vertices where every pivot fails the recursion (REC). The quadratic case therefore rests on one well-tested statement, C1383.
+[Auditor, run 199 (audit pass 35), carry-over from run 113: R525: table reproduced. MINOR: the nonzero entries are exactly -q^8 (1-q), the slack at the top level; the search objective is nearly flat and gives little adversarial pressure on lower levels, so 'well-tested' is evidence of that kind only. C1383 is a conjecture.]
 
 ## Round 1483 (item 90, round 9/10)
 Topic check: R526 applies the biased van der Corput identity to the self-correlation, reducing the cubic advantage to correlations of the quadratic derivatives D_h P with the product G G_h (exact and nearly tight on K_6). The seeded search found no graph where every pivot fails (REC), so item 90 closes with C1383 and C1391 as the two open statements.
+[Auditor, run 199 (audit pass 35), carry-over from run 113: R526 (i): no gap found; the bound column of (ii) was not checked. C1391 is a conjecture.]
 
 ## Round 1484 (item 90 closed)
 Topic check: item 90 closes with the bipartite structure of the pivot recursion fully described, single-pivot injection rules refuted (F245, F246), and a cleaner symmetric target: the recursion averaged uniformly over all pivots holds on every tested graph and suffices for the induction (R527, C1392). Item 91 aims to prove C1392 by double counting and then assemble the quadratic case of C1373.
+[Auditor, run 199 (audit pass 35), carry-over from run 113: AVG-REC (R527) (i) ('averaging suffices for the induction'): no gap found; closed formula against a direct Schur computation and C1393 confirmed on all graphs with at most 7 vertices by an independent program. C1392 is evidence only at this round.]
 
 ## Round 1485 (item 91, round 1/10)
 Topic check: R528 rewrites the averaged recursion C1392 exactly as a weighted sum over vertex subsets, and finds that neither subset-by-subset nor size-by-size nonnegativity holds (F247), although the total never fails. A proof must therefore move mass between subset sizes.
@@ -4606,4 +4626,22 @@ Not reread in this pass: the author's text of Sections 306 to 324 (the notes of 
 1000 characters); Sections 312, 322, 323 carry no auditor note and were not reread; no Monte Carlo table rerun.
 Verdict: second AI audit: no new gap beyond the findings of runs 109 to 111. second AI audit: OPEN GAP stands for R488
 (iv), R489 (iv), R497 (ii). R507: second AI audit: no gap found. Not PROVEN: AI audit of the same family as the author.
+
+## Auditor revision (second AI audit, run 199, third part, 2026-12-13): rounds 1465 to 1484
+
+Scope: the twenty status entries of rounds 1465 to 1484 (items 89 and 90; R508 to R527, F244 to F246, C1380 to C1392) read
+line by line against the findings of audit runs 111 to 113 (Sections 326 to 345 of proofs/MILESTONE_B_FILTERS_CLAUDE.md).
+Original text kept; twenty bracketed notes '[Auditor, run 199 (audit pass 35), ...]' inserted, one per round.
+Carried over (the status lines did not show them): side-clause ERROR of R510 (ii) (round 1467); 'sufficient, not
+equivalent' for the injection of R511 and for C1390 (rounds 1468, 1481); C1387, C1388 (a), C1389 false (rounds 1472 to
+1474, 1478, 1480; the author's own F245, F246 for the first two); ERROR of R523 (ii) (one-sided fill count, round 1480);
+repaired proofs of R520 (i) and R521 (i).
+New in this run (audits/scripts/audit_r1465_r1484_pass35_interp.py, 16 s): R508 (ii), never verified before, confirmed with
+the analytic derivative on all 6-vertex graphs; two MINOR (matchings have g = 1 identically; C5 value 2.04 is at
+q = 0.25); auditor remark g'(1) = -(2r - d)/(r ln 2) <= 0 with proof, equality on 14323 of 32767 graphs.
+Not reread in this pass: the author's text of Sections 327 to 345 (the notes of runs 111 to 113 were read in their first
+850 characters); Sections 330 to 332, 334 to 337, 340, 344, 345 carry no auditor note in the section body and their verdict
+is taken from the checklist rows; no author script rerun.
+Verdict: second AI audit: no new gap beyond the findings of runs 111 to 113. R508: second AI audit: no gap found (two
+MINOR). Not PROVEN: AI audit of the same family as the author.
 

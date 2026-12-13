@@ -2255,3 +2255,58 @@ second AI audit: OPEN GAP stands for R488 (iv), R489 (iv), R497 (ii). R507: seco
 
 Next slice: from '## Round 1465 (item 89, round 1/10)'.
 
+## Audit pass 35 (run 199, third part, 2026-12-13): rounds 1465 to 1484 (queue items 89 and 90; carry-over check, R508 (ii) verified)
+
+Audited blobs: proofs/STATUS_ROUTE_B_CLAUDE.md b965b3e0ec, proofs/MILESTONE_B_FILTERS_CLAUDE.md 1834b86fc7 (HEAD 1adc1ce6, after the notes of
+pass 34). Content: R508 to R527, F244 to F246, C1380 to C1392.
+
+Scope: the twenty status entries read line by line against the verdicts of rows 26c-42zzzzz, 26c-42zzzzzz, 26c-42zzzzzzz
+(runs 111 to 113). In MILESTONE_B_FILTERS_CLAUDE.md: Section 326 reread completely; for Sections 327 to 345 the auditor
+notes were read in their first 850 characters; sections without a note in the body (330 to 332, 334 to 337, 340, 344, 345)
+were not reread and their verdict is taken from the checklist rows. No author script rerun.
+
+### Findings
+
+| round | result | verdict carried / note |
+|---|---|---|
+| 1465 | R508 | (i) no gap found; (ii) NEW check, confirmed; two MINOR; endpoint remark proved |
+| 1466 | R509 | no gap found (principal-submatrix recursion); C1382 proved later (R544) |
+| 1467 | R510 | (i) no gap found; (ii) side clause ERROR, unused |
+| 1468 | R511 | no gap found; injection sufficient only |
+| 1469 to 1471 | R512, R513, R514, F244 | no finding recorded; not reread; F244 heuristic |
+| 1472 to 1474 | R515, R516, R517 | R515 (i) no gap found; C1387 false at 9 vertices (F245) |
+| 1475, 1476 | R518, R519 | no gap found |
+| 1477 | R520 | (i) proof repaired |
+| 1478 | R521 | (i) completed by auditor lemma; C1388 (a) false |
+| 1479 | R522, F245 | reproduced |
+| 1480 | R523 | (i) no gap found; (ii) ERROR (one-sided fill count); C1389 false as stated |
+| 1481 | R524, F246 | reproduced; C1390 sufficient only |
+| 1482 | R525 | reproduced; flat objective (MINOR) |
+| 1483 | R526 | (i) no gap found; (ii) bound column unchecked |
+| 1484 | R527 | (i) no gap found; C1392 evidence only |
+
+NEW test (R508). Derivation of the endpoint remark: f(q) = sum_S q^|S| (1-q)^(N-|S|) 2^(-rank(A_S)/2); at q = 1 only
+|S| = N and |S| = N - 1 contribute to f'(1) = N 2^(-r) - sum_v 2^(-rank(A_(V-v))/2). rank(A_(V-v)) is 2r or 2r - 2, so
+f'(1)/f(1) = N - (N - d) - 2d = -d. With t = 1 - q^2/2: g' = ((f'/f) ln t + (ln f) q/t)/(r ln^2 t), at q = 1:
+(d ln 2 - 2 r ln 2)/(r ln^2 2) = -(2r - d)/(r ln 2). d <= 2r: rank drops at v iff e_v is in col(A).
+
+Command: python3 audits/scripts/audit_r1465_r1484_pass35_interp.py   (16 s)
+
+    graphs: 32767  matchings: 75
+    (a) non-matchings: points with D > 0 (relative 1e-9): 0  largest relative D: 0.000e+00 at graph 37, q = 1.00
+    (b) matchings: max |g - 1| = 2.22e-12 ; non-matchings: min g on q <= 0.99 = 1.000093
+    (c) C5: ['2.28', '2.04', '2.01', '1.76', '1.43', '1.00']
+    (d) max |g'(1) + (2r - d)/(r ln 2)| = 1.11e-16 ; graphs with d > 2r: 0 ; graphs with g'(1) = 0 (d = 2r): 14323
+
+Reading: (a) 'graph 37, q = 1.00' with relative D = 0 is the equality case d = 2r of (d), not a violation. (c) the row is
+q = 0.1, 0.25, 0.27, 0.5, 0.8, 1: the section prints 2.04 under q = 0.27.
+Limits: 100 grid points, order 6 only; doubles (relative threshold 1e-9); between grid points monotonicity is not proved.
+
+### Verdict of pass 35
+
+second AI audit: no new gap beyond the findings of runs 111 to 113; twenty carry-over notes added (status lines of rounds
+1473, 1474, 1478, 1480 state conclusions that later rounds or the audits refute: C1387, C1388 (a), the min-fill table).
+R508: second AI audit: no gap found (two MINOR). C1381, C1383, C1386, C1391, C1392 are conjectures.
+
+Next slice: from '## Round 1485 (item 91, round 1/10)'.
+
