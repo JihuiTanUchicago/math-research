@@ -19000,6 +19000,8 @@ Normal form: C1496 is equivalent to |Z| <= 3^d, Z = {(x,z) : x o z = A(x,z)}; fi
 3. The counting form suggests a polynomial-method proof, which was not attempted.
 
 
+[Auditor note, run 207 (2026-12-13): Sections 534.2, 535.3 (R710 (v), R711 (iii)), first audit of the coordinate rules. Second AI audit: ERROR in a conjecture, C1497 is FALSE at d = 4. Independent C code, integer form of the test (p_t >= (4/3) Pr iff 3 |Z_t| >= |Z|). d = 3, all 512 forms: BEST 0, AVG 3, SPARSE 15, max Pr / mean p_t = 81/100, as in the table. d = 4, ALL 16777216 forms (the table has 3000 random ones): BEST fails in 199 forms, with |Z| = 59 (48 forms), 61 (24), 65 (90), 69 (32), 81 (5); AVG fails in 6979 (441 of them equality cases); SPARSE in 106897; max Pr / mean p_t = 27/28. Example, masks over the pairs (01, 02, 03, 12, 13, 23): A_0 = 59, A_1 = 47, A_2 = 31, A_3 = 1 has |Z| = 65 and |Z_t| = 21, 21, 19, 21 (recounted by brute force over all (x, z)), so Pr = 65/256 > (3/4) max_t p_t = 63/256. An equality case with no good coordinate: A = (56, 38, 21, 11), |Z| = 81, |Z_t| = 21 for every t. The sampled rows of 534.2 and 535.3 are consistent with this (rate 1.2e-5). Basis-free replacement: for a hyperplane U and u outside U put Z_(U,u) = {(x, z) in U^2 : B(x, z) in {0, u}}; this is a normal form of size d - 1 in a basis of U, and 3 |Z_(U,u)| >= |Z| for some (U, u) would give C1496 by the induction of R710. It holds for every form at d = 4 (for each of the 199 forms the best (U, u) gives 27; the other forms have a good coordinate, which is a special case) and is untested at d >= 5. MINOR: R711 (iii) says AVG fails at d = 3 'exactly at the non-diagonal equality cases'; it fails at 3 of the 27. C1496 is not affected. Scripts audits/scripts/audit_r1665_r1684_pass45_diag.c (part B, 15 s) and audit_r1665_r1684_pass45_c1497.py.]
+
 ## 536. Round 1671: structure of the zero set (R712) and F358
 
 ### 536.1 R712
@@ -19060,6 +19062,8 @@ d = 2: every normal form has 49 = 7^2 points; d = 3: counts 127, 199, 271, 343 =
 3. How a stability hypothesis would feed the induction (C1497) was not worked out.
 
 
+[Auditor note, run 207 (2026-12-13): Sections 537.3, 538 (R713 (iv), R714), first audit. Second AI audit: no gap found. R714: the orbit was enumerated completely as unordered bases l_1 < ... < l_d of functionals, B(x, z) = sum_i l_i(x) l_i(z) v_i with (v_i) the dual basis: 28, 840, 83328 elements, all with |Z| = 3^d. All one-entry flips (252, 20160, 4166400): drops d = 3: 0 (36 flips), 4 (96), 6 (72), 8 (48); d = 4: 0 (576), 12 (3936), 16 (2592), 18 (2784), 20 (864), 22 (1440), 24 (6432), 26 (1536); d = 5: 0 (22400), 36 (280960), then 40, 48, 52, 54, 56, 60, 64, 66, 68, 70, 72, 74, 76, 78, 80, 84, 86, 88. So the minimal nonzero drop is 4 * 3^(d-3) on the WHOLE orbit also at d = 5 (538.3 item 1 concerned the sample of 300), and a flip has drop 0 exactly when the result is again in the orbit. The hill-climbing value 183 was not rerun; C1499 remains a conjecture from d = 5. R713 (iv), F4 with F2 coefficients: d = 2 all 4 forms 49; d = 3: 127 (8), 199 (336), 271 (112), 343 (56). Script audit_r1665_r1684_pass45_diag.c (part A, 25 s).]
+
 ## 539. Item 109 summary (rounds 1665-1674)
 
 | Result | Content | Audit status |
@@ -19095,6 +19099,8 @@ pequalnp: FETCH_HEAD 4db4bf9, unchanged; next recheck in round 1684.
 2. In odd characteristic the normal form is not the natural reduction (D is quadratic), so F359 shows only that the counting statement is not field-independent.
 3. The item ends without a general proof of C1496.
 
+
+[Auditor note, run 207 (2026-12-13): Section 540 (R715, F359), first audit. Second AI audit: no gap found; one MINOR. Independent code (|Z| = sum_x q^(d - rank M_x)): F3, d = 2: 17 (2), 21 (2), 25 (5); F3, d = 3: 4 forms with 153 > 125, 149 at 125, first violating form a_0 = (1,1,2), a_1 = (1,2,1), a_2 = (2,1,1); F4, d = 2: 31 (6), 49 (10); all as in the table and in the output of r1674_fq.py. MINOR: F5, d = 2 has 25 normal forms (49: 8, 65: 4, 81: 13), not 125. Beyond the table: F4, d = 3 exhaustive (262144 forms): spectrum 127 (960), 145 (30240), 163 (60480), 181 (60480), 199 (60480), 217 (38304), 271 (10080), 343 (1120), no violation; F8, d = 2 exhaustive: 127 (28), 225 (36); F8, d = 3, 300000 random forms: max 3375, no violation; F5, d = 3 exhaustive (1953125 forms): 32 violations, values 1225 (16) and 825 (16) above 729. Script audit_r1665_r1684_pass45_diag.c (part C, 8 s).]
 
 ## 541. Round 1675: rank dominance (R716) and F360
 
@@ -19274,6 +19280,8 @@ T of D_h P = T_P(h,.,.,.); bias(T_P) = E_h bias(T_P(h,.,.,.)); for a bias(T_P)/2
 2. The statement that the structural bias constant is far below 2^(-N) is a heuristic from the correlation bound, not computed.
 3. No positive result was obtained this round apart from the write-up.
 
+
+[Auditor note, run 207 (2026-12-13): Section 549 (F363), first audit, partial: r1683_sep.py rerun; the four rows N = 5, 6 are reproduced exactly (means 0.2416, 0.2186, 0.1184, 0.1170; all h good). The N = 7 rows were not reached in a 4 minute limit: not audited. Section 548, R723 (iii): the implication C1503 => H-TZ (degree 4) is immediate from R723 (ii) and R698 (ii); no gap found.]
 
 ## 550. Item 110 summary (rounds 1675-1684)
 

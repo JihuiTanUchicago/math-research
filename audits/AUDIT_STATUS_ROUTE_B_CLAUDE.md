@@ -3210,3 +3210,88 @@ open for an auditor: R697 (ii); the texts of the external theorems behind R687, 
 audit of the same family as the author.
 
 Next slice: from '- Round 1665 (topic check)'.
+
+## Audit pass 45 (run 207, 2026-12-13): rounds 1665 to 1684 (queue items 109 and 110; carry-over check, first audit of R711 (iii), R713 (iv), R714 at d = 4, 5, R715, R723 (iii), F363 at N = 5, 6)
+
+Audited blobs: proofs/STATUS_ROUTE_B_CLAUDE.md 5a425d78d0, proofs/MILESTONE_B_FILTERS_CLAUDE.md e0a6ae2449 (HEAD b90872f).
+Content: R706 to R724, F356 to F363, C1493d to C1503.
+
+Scope: the twenty status entries read line by line against the verdicts of runs 138 (Sections 532, 533), 139 (530, 531,
+534 to 542), 140 (543 to 546.1, 548) and 141 (551). In MILESTONE_B_FILTERS_CLAUDE.md, Sections 530 to 551 (lines 18863 to
+19300 before this run's notes) were read completely, author text and auditor notes. First audit in this run: the
+coordinate rules of 534.2 / 535.3 (R710 (v), R711 (iii)), the F4 counts of 537.3 (R713 (iv)), the stability table 538.1
+at d = 4, 5 (R714), Section 540 (R715), R723 (iii), the N = 5, 6 rows of table 549 (F363). Author scripts rerun:
+r1674_fq.py (complete, 20 s), r1683_sep.py (stopped by a 4 minute limit after N = 6). NOT audited, still: compression
+counts of F358 (r1671_compress.py), searches of 533.3 (r1668_aniso.py, r1668_arank.py), hill-climbing value 183 of R714,
+N = 7 rows of F363, R722 line by line (it is an outline), write-up Sections 22, 23, R697 (ii). NOT opened: any external
+paper (Tao-Ziegler, BFHHL, Lampert, Draisma-Karam, Milicevic, Moshkovitz-Zhu). No hand lemma of runs 138 to 141 was
+rederived again; their verdicts are carried.
+
+### Findings by round
+- 1665 (R706), 1666 (R707): OK, carried from run 139.
+- 1667 (R708), 1668 (R709): OK, carried from run 138. 532.4 is a route sketch, no statement to audit.
+- 1669 (R710, C1497): proved parts OK (run 139). ERROR in a conjecture, NEW: C1497 is false at d = 4 (T2 below).
+- 1670 (R711): (i), (ii) OK (run 139). (iii) first audit: d = 3 row exact; d = 4 exhaustive gives BEST 199, AVG 6979,
+  SPARSE 106897 failures. MINOR (wording 'exactly at the non-diagonal equality cases': 3 of 27).
+- 1671 (R712, F358): OK (run 139); F358 counts not rerun.
+- 1672 (R713): (i) to (iii) OK (run 139, independent exhaustive code). (iv) first audit: OK (T3).
+- 1673 (R714): first audit at d = 4, 5: OK on the whole orbit (T1).
+- 1674 (R715, F359): first audit: OK; MINOR (F5, d = 2 has 25 forms, not 125). New data (T3).
+- 1675 (R716), 1676 (R717): OK, carried from run 139.
+- 1677 (R718), 1679 (R720): OK, carried from run 140.
+- 1678 (R719, C1502): t = 1 OK; C1502 false at d = 5 (run 140), withdrawn by the author in round 1685.
+- 1680 (R721): (i) OK (run 140); (ii), (iii) rest on H-TZ = Tao-Ziegler Theorem 1.20 as read by an AI from an arXiv
+  extract in run 140; published text never opened.
+- 1681 (R722): outline, no verdict (as in run 140).
+- 1682 (R723): (i), (ii) OK (run 140); (iii) first audit: immediate from (ii) and R698 (ii) (R has degree <= 2, so
+  D_h P is a function of m + 1 polynomials of degree <= 2 on a bias/2 fraction of h). C1503 open.
+- 1683 (F363): N = 5, 6 rows reproduced exactly with the author's script; N = 7 not audited.
+- 1684 (R724): OK, carried (runs 140, 141).
+
+### Tests
+Compile and run (48 s in total): gcc -O2 -o diag audits/scripts/audit_r1665_r1684_pass45_diag.c ; ./diag
+T1 (part A, R714). Orbit = unordered bases of functionals; diagonal of every element checked to be the identity.
+  A d=3: orbit 28 (distinct 28), elements below 3^d: 0, flips 252, drop 0 in orbit 36, drop 0 outside orbit 0
+     drops: 0:36 4:96 6:72 8:48
+  A d=4: orbit 840 (distinct 840), elements below 3^d: 0, flips 20160, drop 0 in orbit 576, drop 0 outside orbit 0
+     drops: 0:576 12:3936 16:2592 18:2784 20:864 22:1440 24:6432 26:1536
+  A d=5: orbit 83328 (distinct 83328), elements below 3^d: 0, flips 4166400, drop 0 in orbit 22400, drop 0 outside orbit 0
+     drops: 0:22400 36:280960 40:11200 48:372480 52:169600 54:235520 56:33600 60:107520 64:104960 66:224000 68:94080
+     70:26880 72:1100160 74:80640 76:323840 78:538880 80:192960 84:40320 86:165120 88:41280
+T2 (part B, R711 (iii), C1497). p_t >= (4/3) Pr is the integer inequality 3 |Z_t| >= |Z|.
+  B d=3: forms 512 (all); failures BEST 0, AVG 3 (of which |Z| = 3^d: 3; forms with |Z| = 3^d: 28), SPARSE 15; max Pr/mean p_t = 81/100 = 0.8100
+     BEST failure: codes 59 47 31 1  |Z| = 65, |Z_t| = 21 21 19 21
+     BEST failure: codes 59 47 31 2  |Z| = 65, |Z_t| = 21 19 21 21
+     BEST failure: codes 56 46 29 3  |Z| = 65, |Z_t| = 21 21 21 19
+  B d=4: forms 16777216 (all); failures BEST 199, AVG 6979 (of which |Z| = 3^d: 441; forms with |Z| = 3^d: 840), SPARSE 106897; max Pr/mean p_t = 324/336 = 0.9643
+     |Z| of the BEST failures: 59:48 61:24 65:90 69:32 81:5
+  (the three 'BEST failure' lines belong to d = 4; they are printed while the d = 4 loop runs.)
+  Brute force recount from the definition (python, pairs (x, z), no rank computation), and the basis-free step:
+  ./diag B all > list ; python3 audits/scripts/audit_r1665_r1684_pass45_c1497.py < list
+  forms read 199; coordinate step holds after all (should be 0): 0; GL-invariant step fails: 0
+  (|Z|, max_t |Z_t|, max_(U,u) |Z_(U,u)|): count {(59, 19, 27): 48, (61, 19, 27): 24, (65, 21, 27): 90, (69, 21, 27): 32, (81, 21, 27): 1, (81, 23, 27): 4}
+  Reading: C1497 as stated in OPEN_PROBLEMS.md (round 1669: 'there is a coordinate t such that Pr[B = 0] <= (3/4)
+  Pr[B_t = 0], where B_t drops coordinate t from both the variables and the target') fails for 199 normal forms at d = 4.
+  The step with a hyperplane U and a vector u outside U (restrict x, z to U, read the target modulo u; D induces an
+  isomorphism U -> F2^d / u, so this is a normal form of size d - 1) holds at d = 4 for all forms and gives C1496 by the
+  same induction. It has not been tested at d = 5.
+T3 (part C, R713 (iv), R715). |Z| = sum_x q^(d - rank M_x), field tables checked for zero divisors.
+  C q=3 d=2 (all 9): spectrum 17:2 21:2 25:5
+  C q=3 d=3 (all 19683): max 153 (attained by 4), at bound 149, violations 4; first violating form a = 1 1 2 1 2 1 2 1 1
+  C q=4 d=2 (all 16): spectrum 31:6 49:10
+  C q=4 d=3 (all 262144): spectrum 127:960 145:30240 163:60480 181:60480 199:60480 217:38304 271:10080 343:1120, violations 0
+  C q=5 d=2 (all 25): spectrum 49:8 65:4 81:13
+  C q=5 d=3 (all 1953125): max 1225 (attained by 16), at bound 2885, violations 32; top values 1225:16 825:16 729:2885;
+     first violating form a = 3 4 0 3 0 4 0 1 1
+  C q=8 d=2 (all 64): spectrum 127:28 225:36
+  C q=8 d=3 (random 300000 of 134217728): max 3375 (attained by 123), violations 0
+  F4 with F2 coefficients (inline python, brute force): d = 2 {49: 4}; d = 3 {127: 8, 199: 336, 271: 112, 343: 56}.
+T4 (author scripts). r1674_fq.py: output identical to table 540 (its F5, d = 2 line sums to 25 forms).
+  r1683_sep.py: N = 5 structured 0.2104 / 0.2416 / 0.3200, random 0.2068 / 0.2186 / 0.2553; N = 6 structured
+  0.1122 / 0.1184 / 0.1350, random 0.1063 / 0.1170 / 0.1353; good h fraction 1.000 in all four; N = 7 not reached.
+
+### Verdict
+second AI audit: no gap found in the proved statements of rounds 1665 to 1684. ERROR in a conjecture: C1497 is false at
+d = 4 (new); C1502 is false at d = 5 (run 140, carried). Two MINOR (count 125 in R715; wording of R711 (iii)). The
+degree-4 barrier (R722) stays conditional on H-TZ and is an outline. Not an independent human review.
+

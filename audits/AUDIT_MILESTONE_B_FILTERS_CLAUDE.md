@@ -7465,3 +7465,16 @@ other signal sets: ERROR in (i) and (iii). One signal leaf gives sum |phi| / tot
 (4.14 at depth 30). Annotation after Lemma RO and a revision section at the end of the proof file. Full record:
 audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, pass 30; script audits/scripts/audit_r1365_r1384_pass30_tree.py.
 second AI audit: ERROR in R419 (i), no dependent result.
+
+## Pass of run 207 (2026-12-13): 534.2 / 535.3 (C1497, R711 (iii)), 537.3 (R713 (iv)), 538 (R714), 540 (R715), 548 (R723 (iii)), 549 (F363, N = 5, 6): first audit
+
+Audited blob e0a6ae2449 (HEAD b90872f). Four bracketed auditor notes inserted (after Sections 535, 538, 540, 549); no author
+text changed. Full record, commands and outputs: audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, audit pass 45 (tests T1 to T4).
+- ERROR in a conjecture: C1497 (good coordinate) is false at d = 4: 199 of 2^24 normal forms, e.g. A = (59, 47, 31, 1)
+  with |Z| = 65, |Z_t| = 21, 21, 19, 21. The basis-free step (hyperplane U, vector u outside U) holds for all forms at d = 4.
+- R714: no gap found; the table holds on the whole orbit at d = 5 (minimal nonzero drop 36).
+- R713 (iv), R715: no gap found; MINOR: F5, d = 2 has 25 forms. New: F4, d = 3 exhaustive without violation; F5, d = 3
+  has 32 violations (max 1225).
+- R723 (iii): no gap found. F363: N = 5, 6 rows reproduced; N = 7 not audited.
+Verdict: second AI audit: no gap found in proved statements; one conjecture refuted. Not an independent human review.
+
