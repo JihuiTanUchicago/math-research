@@ -3968,3 +3968,7 @@ that is not an auditor commit.
   ('random restrictions of high-rank polynomials'); one search found a published theorem of exactly that shape.
   Next (rows still "no", in table order): 26c-5 (STATUS_ROUTE_B_CLAUDE from '- Round 1565 (topic check)'; grep it); 26c-42;
   26c-43c; 26c-34; 29. Then re-audits in checklist order (item 5 next).
+  Addendum (same run): the author proved the inheritance statement later (C1458, R679, round 1638, audited run 134), so the
+  lead closes nothing open; it is a MISSING CITATION and an independent confirmation: R679 is in substance the analytic-rank
+  case of Theorem 1.4 / Corollary 1.5 of arXiv 2212.13728. A later pass with web access: read the PDF, compare with
+  proofs/C1458_PROOF_CLAUDE.md, append the citation (row 26c-5zze, last column).

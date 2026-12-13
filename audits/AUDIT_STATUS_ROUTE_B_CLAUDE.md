@@ -2671,3 +2671,15 @@ cubic case of C1373', planted half). One new MINOR (M1). One literature lead (L)
 needs a human check of the source. Not PROVEN: AI audit of the same family as the author.
 
 Next slice: from '- Round 1565 (topic check)'.
+
+### Addendum to pass 39 (same run): relation of lead L to the later rounds
+
+The author proved an inheritance statement of this shape later: C1458 (analytic rank of a q-random coordinate restriction of
+a trilinear form), R679, rounds 1638, 1639, proofs/C1458_PROOF_CLAUDE.md, audited in run 134 (no gap found). So lead L does not
+close anything that is still open at the head of the repository. Its weight is different: (1) R679 is, in substance, the
+analytic-rank case of Theorem 1.4 / Corollary 1.5 of Briet and Castro-Silva (published 2024), so it must be cited and cannot
+be presented as new in any manuscript; (2) the published theorem is an independent check of R679 (compare the constants:
+kappa = (ln 2/3)(sigma/4)^d there, c(q) in R679); (3) rounds 1546 to 1637 (the 'inheritance core' and its reformulations
+C1417 null half, C1436', C1437, C1458, C1460, C1471, C1478) searched for a statement that was in the literature. Neither
+proofs/C1458_PROOF_CLAUDE.md nor LITERATURE.md cites the paper (grep 'Castro' gives nothing in the repository).
+To do with web access: read the PDF, compare Theorem 1.4 with R679 statement by statement, and append a citation entry.
