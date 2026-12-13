@@ -22847,6 +22847,20 @@ d = 5, corank 1, left-kernel support {4, 5, 7}, right-kernel support {0, 4, 8, 1
 2. C1547 rests on hill-climbed samples at d = 5 only.
 3. The general-t step from witness forms to the diagonal lemma has not been revisited since R716.
 
+[Auditor note, run 210 (audit pass 51, 2026-12-13), on 670.3 item 2, 671 and 672. No statement above is changed.
+(1) ERROR in a remark (harmless): 'in s = 0 forms, supp(v) lies inside S' (670.3 item 2) is exact at d = 4 but false at
+d = 5, t = 3: 6321 of 15,193 random corank-1 forms with s = 0 violate it; witness B(e_i,e_j) = 15 13 24 17 0 0 7 4 4 12
+(pairs 01, 02, 03, 04, 12, 13, 14, 23, 24, 34): |R_3| = 14, P = {3, 4, 6, 8, 13, 20, 22}, S = {4, 8, 12, 13, 20, 25}.
+(2) F396 is not isolated: in 6 million random normal forms at d = 5 (densities 5 to 50 percent, no hill climbing) 115 of
+173,763 corank-1 forms have no single repair; all have s = 0 and |P| = 4 or 5 (F396: s = 24, |P| = 3). Example
+0 0 3 24 0 2 0 2 8 8: |R_3| = 19, P = {5, 14, 20, 30}, S = {1, 3, 8, 9, 10, 11, 16, 18}, 168 repairing pairs.
+(3) C1547 holds on everything searched: the 115 forms are repaired by two modifications (always mixed, which is forced:
+an in/in pair leaves rho in the right kernel because every delta at a support fibre has delta . rho = 0, an out/out pair
+leaves v in the left kernel); 14,928 corank-2 forms by 2 and 5753 corank-3 forms by 3 modifications. Not searched:
+corank >= 4 (364 forms), |R_3| > 24 (129 forms). Programs: audits/scripts/audit_r1785_r1804_pass51_d5.c and
+audit_r1785_r1804_pass51_check.py; details in audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md (audit pass 51).
+second AI audit; not PROVEN, no status changed.]
+
 ## 673. Round 1805: the off-support lemma (R845)
 
 ### 673.1 Lemma

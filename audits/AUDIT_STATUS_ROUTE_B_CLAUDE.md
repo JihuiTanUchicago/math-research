@@ -3611,3 +3611,97 @@ Output:
 second AI audit: no new gap in rounds 1765 to 1784. Carried: two gaps repaired earlier (K1 in R806, P1 in R820),
 one statement false as written and true for selected pendants (648.1), F392 repaired by the author. One new machine
 check (induction at depth 3 with beta free) without exception. Not an independent human review.
+
+
+## Audit pass 51 (2026-12-13, run 210): rounds 1785 to 1804 (R825 to R844)
+
+Audited blobs: proofs/STATUS_ROUTE_B_CLAUDE.md 75115646e4, proofs/MILESTONE_B_FILTERS_CLAUDE.md ba8b0172a4, HEAD 4783850.
+
+### Scope
+The twenty status lines of rounds 1785 to 1804 (items 121, 122) against Sections 653 to 672 of the milestone file.
+Read completely in this pass: Sections 666 to 672, registry rows R842, R843, R844, the auditor revision of run 155, and
+the two audit programs of run 155. NOT reread: Sections 653 to 665 (titles only; verdicts of runs 153, 154, 157 taken
+from the checklist rows 26c-42-r153, r153b, r154, r154b, r157). Author programs not read. This is a weaker scope
+than a line-by-line pass for rounds 1785 to 1797.
+
+### Findings
+- Rounds 1785 to 1797: carry-over only (see the notes in the status file). No new finding.
+- R838 (round 1798), rederived at k = 1. N' = N + e_x delta^T, corank N = 1 with kernels v, rho. If v(x) = 0 then
+  v^T N' = 0; if delta . rho = 0 then N' rho = 0. Conversely let v(x) = 1, delta . rho = 1 and N' z = 0: then
+  N z = (delta . z) e_x, apply v^T: delta . z = 0, so N z = 0, z in {0, rho}, and delta . rho = 1 gives z = 0. OK.
+- R841 (a), R842 (a), rederived: sum over S of l(M_x y) = l(M_x s); sum over S of l1(M_x y) l2(M_x y) = a^T Q b with
+  a = M_x^T l1, b = M_x^T l2, Q = sum of y y^T. OK.
+- Auditor lemma (mixed pairs). If a corank-1 N has no single repair among a family of modifications, then a pair from
+  the family at two fibres of supp(v) never repairs (each delta has delta . rho = 0 by R838, so N' rho = 0), and a
+  pair at two fibres outside supp(v) never repairs (v^T N' = 0). So 'each repair pairs a left-support fibre with a
+  fibre outside' (R844) is forced, not an observation. Agrees with the counts below (in/in 0, out/out 0).
+- ERROR in a remark (E51, harmless): 670.3 item 2 'In s = 0 forms, supp(v) lies inside S. This structural fact is
+  unexplained and may be the key to a proof.' Exact at d = 4 (run 155: 151872 of 151872). False at d = 5, t = 3:
+  6321 of 15,193 random corank-1 forms with s = 0. Witness (coefficients B(e_i,e_j) for the pairs 01, 02, 03, 04,
+  12, 13, 14, 23, 24, 34): 15 13 24 17 0 0 7 4 4 12; |R_3| = 14, corank 1, P = {3, 4, 6, 8, 13, 20, 22},
+  S = {4, 8, 12, 13, 20, 25}, s = 0. Confirmed by the independent Python program. Nothing depends on the remark.
+- MINOR (scope of a data statement, D51): round 1804 'the single exception' and R844 'only the F396 form needs
+  corank + 1' describe the author's hill-climbing seeds. In random sparse forms F396-type forms occur at a rate of
+  about 7 per 10,000 corank-1 forms and have a different shape (s = 0, |P| = 4 or 5, |S| = 8 or 12,
+  |R_3| = 14 to 19). Round 1805 already says 'F396-type forms' and 'rare', which is consistent.
+- C1547 (at most corank + 1 modifications): supported, see the table. In particular no corank-2 or corank-3 form
+  needing corank + 1 modifications was found, so the only known mechanism for an extra modification is corank 1
+  with all support pushforwards even.
+
+### Tests
+Commands (from audits/scripts):
+  gcc -O2 -o d5 audit_r1785_r1804_pass51_d5.c
+  for pc in 50 30 20 12 8 5; do ./d5 2101 1000000 $pc; done        (about 60 s in total)
+  python3 audit_r1785_r1804_pass51_check.py 0 0 3 24 0 2 0 2 8 8
+  python3 audit_r1785_r1804_pass51_check.py 6 8 1 4 4 0 0 1 1 2
+  python3 audit_r1785_r1804_pass51_check.py 15 13 24 17 0 0 7 4 4 12
+Output of the C program (summary lines; the lines listing single forms are omitted; the committed program also
+prints the first two s = 0 forms with supp v not inside S, which was added after this run and does not change counts):
+```
+seed 2101, 1000000 forms, density 50%: mean |R_3| 4.58; corank histogram 0:989718 1:10156 2:125 3:1 4:0 5:0 6:0 7+:0
+ corank 1: single repair exists 10155; none 1 (of these: pair repair exists 1, NO pair repair 0; repairing pairs in/in 0, mixed 256, out/out 0)
+ corank 1: R838 (k = 1) prediction mismatches 0; X1 violations 0 of 90555 fibres; s = 0 in 188 forms, supp v inside S in 80; 0 in supp v: 0
+ corank 2: pair repair 125; no pair 0 (triple repair 0, NO triple 0). corank 3: triple repair 1; needs more than 3 (4-tuples not searched) 0; skipped (|R_3| > 24) 0
+seed 2101, 1000000 forms, density 30%: mean |R_3| 7.10; corank histogram 0:960760 1:37652 2:1553 3:31 4:4 5:0 6:0 7+:0
+ corank 1: single repair exists 37638; none 14 (of these: pair repair exists 14, NO pair repair 0; repairing pairs in/in 0, mixed 3496, out/out 0)
+ corank 1: R838 (k = 1) prediction mismatches 0; X1 violations 0 of 420665 fibres; s = 0 in 1323 forms, supp v inside S in 492; 0 in supp v: 0
+ corank 2: pair repair 1551; no pair 0 (triple repair 0, NO triple 0). corank 3: triple repair 31; needs more than 3 (4-tuples not searched) 0; skipped (|R_3| > 24) 2
+seed 2101, 1000000 forms, density 20%: mean |R_3| 10.54; corank histogram 0:937052 1:58158 2:4316 3:433 4:41 5:0 6:0 7+:0
+ corank 1: single repair exists 58110; none 48 (of these: pair repair exists 48, NO pair repair 0; repairing pairs in/in 0, mixed 12524, out/out 0)
+ corank 1: R838 (k = 1) prediction mismatches 0; X1 violations 0 of 767491 fibres; s = 0 in 3723 forms, supp v inside S in 1479; 0 in supp v: 0
+ corank 2: pair repair 4280; no pair 0 (triple repair 0, NO triple 0). corank 3: triple repair 433; needs more than 3 (4-tuples not searched) 0; skipped (|R_3| > 24) 36
+seed 2101, 1000000 forms, density 12%: mean |R_3| 15.31; corank histogram 0:951848 1:41384 2:4979 3:1662 4:124 5:3 6:0 7+:0
+ corank 1: single repair exists 41347; none 37 (of these: pair repair exists 37, NO pair repair 0; repairing pairs in/in 0, mixed 9040, out/out 0)
+ corank 1: R838 (k = 1) prediction mismatches 0; X1 violations 0 of 638630 fibres; s = 0 in 5090 forms, supp v inside S in 3064; 0 in supp v: 0
+ corank 2: pair repair 4923; no pair 0 (triple repair 0, NO triple 0). corank 3: triple repair 1662; needs more than 3 (4-tuples not searched) 0; skipped (|R_3| > 24) 56
+seed 2101, 1000000 forms, density 8%: mean |R_3| 18.66; corank histogram 0:974677 1:20158 2:2996 3:2043 4:126 5:0 6:0 7+:0
+ corank 1: single repair exists 20144; none 14 (of these: pair repair exists 14, NO pair repair 0; repairing pairs in/in 0, mixed 3368, out/out 0)
+ corank 1: R838 (k = 1) prediction mismatches 0; X1 violations 0 of 338727 fibres; s = 0 in 3552 forms, supp v inside S in 2628; 0 in supp v: 0
+ corank 2: pair repair 2968; no pair 0 (triple repair 0, NO triple 0). corank 3: triple repair 2043; needs more than 3 (4-tuples not searched) 0; skipped (|R_3| > 24) 28
+seed 2101, 1000000 forms, density 5%: mean |R_3| 21.55; corank histogram 0:991008 1:6255 2:1088 3:1583 4:66 5:0 6:0 7+:0
+ corank 1: single repair exists 6254; none 1 (of these: pair repair exists 1, NO pair repair 0; repairing pairs in/in 0, mixed 256, out/out 0)
+ corank 1: R838 (k = 1) prediction mismatches 0; X1 violations 0 of 111721 fibres; s = 0 in 1317 forms, supp v inside S in 1129; 0 in supp v: 0
+ corank 2: pair repair 1081; no pair 0 (triple repair 0, NO triple 0). corank 3: triple repair 1583; needs more than 3 (4-tuples not searched) 0; skipped (|R_3| > 24) 7
+```
+Totals: corank-1 forms 173,763 (no single repair: 115, all pair-repaired, 28,940 repairing pairs, all mixed);
+R838 k = 1 mismatches 0; X1 violations 0 of 2,367,789 fibres; s = 0 in 15,193 forms, supp v inside S in 8872;
+corank 2: 14,928 searched, all pair-repaired; corank 3: 5753 searched, all triple-repaired; not searched: corank >= 4
+(364) and |R_3| > 24 (129). 0 in supp(v): never.
+Output of the Python program (independent code) on three forms:
+```
+0 0 3 24 0 2 0 2 8 8: |R_3| = 19, corank 1, P = [5, 14, 20, 30], S = [1, 3, 8, 9, 10, 11, 16, 18], s = 0,
+  pushforwards 5: (0,2) (1,4) (16,2); 14: (0,2) (3,2) (8,2) (11,2); 20: (10,2) (18,2) (24,4); 30: (0,2) (16,2) (27,4);
+  modifications 116, single repairs 0, repairing pairs 168
+6 8 1 4 4 0 0 1 1 2: |R_3| = 18, corank 1, P = [21, 23, 24, 30, 31], |S| = 12, s = 0, all pushforwards even,
+  modifications 111, single repairs 0, repairing pairs 480
+15 13 24 17 0 0 7 4 4 12: |R_3| = 14, corank 1, P = [3, 4, 6, 8, 13, 20, 22], S = [4, 8, 12, 13, 20, 25], s = 0,
+  P inside S: False
+```
+Pair counts 168 and 480 agree between the two programs.
+
+### Verdict
+second AI audit: no gap found in the proved statements of the slice beyond runs 153 to 157 (weaker scope for rounds
+1785 to 1797). One ERROR in a remark (E51, harmless) and one MINOR scope note (D51). C1547 strengthened by
+independent data. Not PROVEN. A later pass should look at: corank >= 4 at d = 5 (4-tuples and 5-tuples); whether
+F396-type forms always have |S| = 2|P| and what the common structure is (all 115 have s = 0); t = 4 at d = 5, 6;
+R827 (c); F395.
