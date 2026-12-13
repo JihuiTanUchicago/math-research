@@ -2569,3 +2569,105 @@ the line of round 1544 says the general cubic case 'is reduced to' C1429, which 
 (d = 2, 3) and SPLIT-PIVOT: second AI audit: no gap found. Two new MINOR remarks (394.3 size; C1418 range of k).
 
 Next slice: from '- Round 1545 (topic check)'.
+
+
+## Audit pass 39 (run 202, 2026-12-13): rounds 1545 to 1564 (queue items 97 and 98; carry-over check, literature lead for the inheritance core, tables 423.2 and 425.3)
+
+Audited blobs: proofs/STATUS_ROUTE_B_CLAUDE.md caaec91c3e, proofs/MILESTONE_B_FILTERS_CLAUDE.md 720b9822d5 (HEAD fe606f7).
+Content: R588 to R607, F289 to F304, C1430 to C1443.
+
+Scope: the twenty status entries read line by line against the verdicts of runs 121 to 124 and 162. In
+MILESTONE_B_FILTERS_CLAUDE.md, Sections 410 to 429 (lines 15121 to 15856, about 117 KB) were read completely, author text and
+auditor notes. F entries read only as they appear inside these sections. No author script rerun. No proof was rederived from
+scratch in this pass except the points marked NEW; the 'no gap found' verdicts below are those of runs 121 to 124.
+
+### Findings
+
+| round | result | verdict carried / note |
+|---|---|---|
+| 1545 | R588, F289, C1430 | no gap found (conditional on quoted U^3 inverse, Kaufman-Lovett); BIAS-COMPARE superseded by INVERSE-COMPARE |
+| 1546 | R589, F290 | no gap found; 'equivalent' is 'implied by'; NEW: literature lead L |
+| 1547 | R590, F291, C1431 | no gap found |
+| 1548 | R591, F292, C1432 | no gap found |
+| 1549 | R592, C1433 | theorem: no gap found, with the author's amendment 420.1; Corollary: ERROR repaired (run 122); C1433 false as stated |
+| 1550 | R593, C1434, C1435 | no gap found |
+| 1551 | R594, F293 | no gap found (conditional on Kaufman-Lovett); RAINBOW-BOX is sharper |
+| 1552 | R595, F294, C1436 | no gap found; C1436 false as stated (C1436') |
+| 1553 | R596, C1437 | no gap found; C1437 untested |
+| 1554 | R597 | summary; 'same inheritance core' not proved equivalent; null side only (OPEN GAP as stated for the cubic case, run 162) |
+| 1555 | R598, F295 | no gap found; proof of LOCAL-QUAD corrected (run 123) |
+| 1556 | R599, F296 | no gap found; NEW MINOR M1: status line overstated |
+| 1557 | R600, F297 | no gap found |
+| 1558 | R601, F298, C1438 | no gap found; one proof line corrected (run 123); NEW: exact values of 423.2 for m <= 5 (T2) |
+| 1559 | R602, F299, C1439 | no gap found; C1439 not well posed |
+| 1560 | R603, F300, C1440 | no gap found in R603; F300 gap repaired (run 123); 'C1440 implies the cubic case': OPEN GAP as stated; NEW: table 425.3 reproduced (T1) |
+| 1561 | R604, F301, C1441 | no gap found; 'C1441 implies the cubic case': OPEN GAP as stated |
+| 1562 | R605, F302, C1442 | no gap found; false remark of 427.3 annotated |
+| 1563 | R606, F303 | gap repaired (run 124) |
+| 1564 | R607, F304, C1443 | Claim correct, two constants corrected (run 124) |
+
+### L. Literature lead for the null half of C1417 (NEW; NOT verified against the PDF)
+
+Source read in this run through a web-fetch agent (abstract page and a truncated HTML copy of arXiv 2212.13728v2): J. Briet,
+D. Castro-Silva, 'Random restrictions of high-rank tensors and polynomial maps', Discrete Analysis 2024.
+As reported: Theorem 1.8: for every d and sigma, eps in (0,1] there are kappa(d, sigma) > 0 and R(d, sigma, eps) such that
+for every natural rank function rk on polynomial maps of degree <= d and every phi with rk(phi) >= R,
+P_(I ~ [n]_sigma)(rk(phi restricted to I) >= kappa rk(phi)) >= 1 - eps, where the restriction sets the coordinates outside I
+to ZERO (Definition 1.7), the same convention as P_S in COUPLING-D. No hypothesis on the field or the characteristic appears
+in the statement. The Schmidt rank prank (least r with P = Q_1 R_1 + ... + Q_r R_r + Q_(r+1), deg Q_i + deg R_i <= d,
+deg Q_(r+1) < d) is stated to be natural. Theorem 1.4 / Corollary 1.5 give the tensor version with explicit constants
+(kappa = (ln 2/3)(sigma/4)^d for sigma < 1/2, probability 1 - C e^(-kappa rk)) for slice, partition and analytic rank.
+
+Deduction (auditor; each step is short, the two quoted inputs were not read):
+(a) r3(P) <= 2 prank(P) + 1 for a cubic (each product is linear times degree <= 2). So r3(P) large forces prank(P) large.
+(b) Theorem 1.8 with d = 3, sigma = q, eps = eta: prank(P_S) >= kappa prank(P) with probability >= 1 - eta.
+(c) r3(P_S) <= c implies, by R3-CORR (412.1), a quadratic q1 with bias(P_S + q1) >= 2^(-c/2), and a biased cubic over F2 has
+bounded Schmidt rank (quoted: Haramaty-Shpilka 2010 for cubics, or Kaufman-Lovett / Bhowmick-Lovett; not read): prank(P_S) <= C(c).
+Hence r3(P) > R(c, eta) implies P_S(r3(P_S) <= c) < eta, which is the null half of C1417 as used in DIRECT-NULL (411.1).
+With DIRECT-NULL and LOW-R3 this would give the NULL side of the cubic case of C1373 (bias_p P small for high r3).
+
+Limits. (1) Qualitative only (R(d, sigma, eps) for polynomials is not explicit in what was read; the tensor version is
+quantitative, and Corollary 1.5 with one set I for the three legs is close to the U^3 form, but C1437 uses a split
+(S1, S1^c, S1^c), which is a different restriction). (2) It does NOT touch the planted half: the OPEN GAP recorded at rounds
+1544, 1554, 1560, 1561 stands. (3) The agent's copy was truncated after Section 3's first definitions; the naturality of
+prank and the exact wording of Theorem 1.8 must be checked against the PDF by a human before any registry entry is changed.
+No shared file was touched for this lead.
+
+### M1 (NEW, MINOR): the status line of round 1556
+
+R599 needs Delta <= n^(2 - 4 delta - eps)/C. This is a statement about delta: the exponent 2 - 4 delta is 1 at delta = 1/4 and
+tends to 0 at delta = 1/2. For delta >= 1/4 the class does not contain cubics of primal degree n (triangle parity,
+Delta = 2(n - 2), is covered by R599 only for delta < 1/4, as 421.3 itself says). 'Only very dense cubics, where a coordinate
+meets a constant fraction of all monomials, remain' is therefore wrong for every delta > 0 (the uncovered range starts
+polynomially below N = C(n,2)). Annotated at the status line; the theorem is unaffected.
+
+### Tests (audits/scripts/audit_r1545_r1564_pass39_arank_sts.py; python3, standard library, 0.4 s)
+
+Command: python3 audits/scripts/audit_r1545_r1564_pass39_arank_sts.py
+Output:
+  Part 1: table 425.3
+    e3 N=7 arank=2.850 nu_ind=1
+    e3 N=9 arank=2.961 nu_ind=1
+    e3 N=11 arank=2.990 nu_ind=1   (nu_ind not computed at N = 11; printed value is the argument of run 123)
+    K_(3,3,3) N=9 arank=1.541 nu_ind=1
+    K_(4,4,4) N=12 arank=1.541     (nu_ind not computed)
+    random 1/2 N=9 arank 6.19 to 6.41 nu_ind [1, 1, 1, 1, 1]
+    random 1/2 N=11 arank 8.20 to 8.28 (nu_ind not computed)
+  Part 2: projective STS, exact induced matching number
+    m=3 N=7 lines=7 disjoint pairs=0 disjoint triples=0 induced triples=0  nu_ind = 1
+    m=4 N=15 lines=35 disjoint pairs=280 disjoint triples=560 induced triples=0  nu_ind = 2
+    m=5 N=31 lines=155 disjoint pairs=8680 disjoint triples=225680 induced triples=0  nu_ind = 2
+T1: author values 2.85, 2.96, 2.99; 1.54, 1.54; 6.06 to 6.33; 8.16 to 8.27 (other samples): agreement. Closed form for e3
+(N odd): for abs(h) even and h != 0 the slice is h 1^T + 1 h^T off the diagonal, rank 2, so E 2^(-rank) -> 1/8 and arank -> 3.
+T2: the greedy values 1, 2, 2 of table 423.2 are exact. Proof: lines are 2-dimensional subspaces minus 0; two disjoint lines
+are in direct sum; if L3 is disjoint from both and meets L1 + L2 in z != 0 then z = a + b with a in L1, b in L2 nonzero, and
+{a, b, z} is a line inside the union that is not one of the three. For m <= 5, dim(L1 + L2) + dim L3 = 6 > m forces this.
+So an induced matching of the projective STS has every three lines in direct sum (necessary; the rows m >= 6 were not rerun).
+
+### Verdict of pass 39
+
+Second AI audit: no new gap beyond the findings of runs 121 to 124 and 162 (OPEN GAP as stated: 'C1440 / C1441 implies the
+cubic case of C1373', planted half). One new MINOR (M1). One literature lead (L) that may close the null half of C1417; it
+needs a human check of the source. Not PROVEN: AI audit of the same family as the author.
+
+Next slice: from '- Round 1565 (topic check)'.
