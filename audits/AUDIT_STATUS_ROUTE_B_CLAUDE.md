@@ -623,3 +623,136 @@ Next slice: from '## Round 1123' (line 2333).
 Addendum to pass 9 (same run): the registry carries the corrections of audit runs 55 to 61 named in these
 rounds: rows R237 (flattening-rank hypothesis), R241 (ceiling remark, CNF half), R244 (vertex count), R250, R251
 (third branch) are amended in place, and R243 by the registry note of run 58. Nothing to do.
+
+## Audit pass 10 (run 190, 2026-12-13): rounds 1123 to 1150 (lines 2333 to 2444)
+
+Audited text: blob 06bfe49bef (last commit touching the file: e120e00, the auditor note of run 189; these lines are
+unchanged since the research commits). Topic lines and self-critiques of rounds 1123 to 1150 read completely (end of
+queue item 50 and items 51 to 57 up to round 6: negation-limited circuits through OR-compositions, slice functions,
+the equal-weight KW game of CLIQUE slices, average-case negation bounds, state regions and moving-clique chains,
+the tensor-rank route, milestone-B filters and the Tseitin-Karp pairs).
+
+Covered by their own audit files (read again where a status line is checked below, not redone): R258 to R260, F145,
+F146, Lemma G (AUDIT_CLIQUE_NEGATION_LIMITED_CLAUDE.md, passes 1, 2); Section 2 of slice functions, Lemmas CS, BP1,
+BP2, LW1, LW2, F147, F148 (AUDIT_SLICE_FUNCTIONS_CLAUDE.md, passes 1, 2); Lemma SK, F149, Lemma EMB / R261
+(AUDIT_CLIQUE_SLICE_KW_CLAUDE.md: ERROR in the balancing step repaired in run 63); Lemmas AV to AV4, C1135
+(AUDIT_AVG_NEGATION_CLAUDE.md); Lemmas SR, CH, BB, PREC, MC1, MC2, F150 (AUDIT_STATE_REGIONS_CLAUDE.md);
+Lemma ST, F151 (AUDIT_TENSOR_RANK_ROUTE_CLAUDE.md); Lemmas BAT, CS2, OBS, SCALE, TS, HYB, SL, DC, C1147, F152,
+F153 (AUDIT_MILESTONE_B_FILTERS_CLAUDE.md: Lemma TS / C1147 refuted in run 65; Lemma DC is a heuristic budget).
+
+### Findings
+
+- Status lines against the proof files and the registry: consistent. The parameter arithmetic of the summaries was
+  rederived: n = N r, halving costs log2 N NOT gates, a monotone bound exp(r^(alpha - o(1))) beats poly(n) for
+  r = (log n)^(1/alpha + o(1)), hence log2 n - (1/alpha + o(1)) log2 log2 n (R258 with alpha = 1/2, R260 with
+  alpha = 1). The cap w(n - w) <= n^2/4 of round 1132 and 'agreement = 1/2 + 2 Cov for balanced f' of round 1136
+  (P[f = h] = 1 - E f - E h + 2 Cov + 2 E f E h) were rederived. OK.
+- Round 1133 (R261): the status line and the registry row state the original, false balancing; the correction of
+  run 63 is carried by the bracketed annotation in the proof file, the registry notes at lines 662, 663 and round
+  1137. The repaired construction (copy variables, k = s + 2N + 1) and the repaired range
+  C(k,2) + N(k - 4) <= e < t(m, k-1) were re-read as a referee of the auditor's own text: forcing c = z through the
+  two added clauses, m >= k + 2N, deg(v_i) >= m - 4 and the non-transitivity witness were rederived. OK.
+- Round 1147 ('the first candidate pair that survives every filter') is superseded by round 1149 (F152, from audit
+  run 65); the log keeps both lines in order, which is the right form for a log. OK.
+- Round 1150 (triangle statistic): the standard deviation m^2 sqrt(p^5 (1 - p) / 2) is the leading term of
+  Var = C(m,3)(p^3 - p^6) + 12 C(m,4)(p^5 - p^6) (pairs of triangles sharing an edge); at m = 100, p = 1/2 the exact
+  value is 867.7 against 883.9. OK. The lemma built on it stays a heuristic (run 65 notes).
+- No GAP, no ERROR, no MINOR in this slice.
+
+### New independent checks (the two items left 'for a later pass' by AUDIT_SLICE_FUNCTIONS_CLAUDE.md, and the table
+of round 1147 from the definition)
+
+    python3 audits/scripts/audit_routeB_r1129_r1130_lw1_bp1.py lw1      (2 s)
+      Lemma LW1 (i), (ii): the protocol was implemented from the statement (Alice sends |x_L|, Bob one bit) and run
+      on every pair x, y in {0,1}^n with |x| > |y|, and for |x| = |y|, x != y on every possible first answer i,
+      n = 2..8: always returns j with x_j = 1, y_j = 0; maximal number of bits 2, 4, 5, 7, 7, 8, 9
+      ((log2 n + 1)^2 = 4.0 .. 16.0). Random pairs: n = 64: 27 bits; n = 257: 44; n = 1000: 60
+      ((log2 n + 1)^2 = 49.0, 81.1, 120.2).
+    python3 audits/scripts/audit_routeB_r1129_r1130_lw1_bp1.py bp1      (0.1 s)
+      Lemma BP1, exact planted model by enumeration of all (K, extra edges); u, v, w, z = 0, 1, 2, 3:
+      m k e | P(uv, wz present, uw absent) | P(error of the replacement) | lower bound of the proof | q^2 (1 - q)
+      5 3 5 | 0.10952 | 0.19048 |  0.00476 | 0.05831
+      6 3 6 | 0.08182 | 0.12636 |  0.01636 | 0.04688
+      6 3 8 | 0.13258 | 0.24773 |  0.04242 | 0.10127
+      6 4 9 | 0.11429 | 0.23810 | -0.01429 | 0.07407
+      7 3 7 | 0.06340 | 0.09094 |  0.01961 | 0.03841
+      (lower bound of the proof = (1 - 3k(k-1)/(m(m-1))) e'(e'-1)(N'-e')/(N'(N'-1)(N'-2)); it holds in all five
+      cases, the exact error is 4 to 40 times larger at these sizes because pairs inside K also contribute.)
+    python3 audits/scripts/audit_routeB_r1147_tseitin_karp.py           (0.1 s)
+      Karp graphs of Tseitin systems built from the definition (charge 0 everywhere / charge 1 at one vertex):
+      K4:       m 16, edges 48 / 48,   degree 6 / 6,   triangles 32 / 32,     C4 60 / 60,       K4 8 / 0,         omega 4 / 3
+      K3,3:     m 24, edges 168 / 168, degree 14 / 14, triangles 416 / 416,   C4 3834 / 3834,   K4 336 / 336,     omega 6 / 5
+      Petersen: m 40, edges 600 / 600, degree 30 / 30, triangles 4320 / 4320, C4 93270 / 93270, K4 16000 / 16000, omega 10 / 9
+      identical to the table of proofs/MILESTONE_B_FILTERS_CLAUDE.md Section 6 (the script of experiments/s40 was
+      not read). The WL columns were not recomputed.
+
+NOT reproduced: the SAT minimisations of rounds 1127, 1140 (round 1127 was reproduced in run 62), the Tribes
+computations and Monte Carlo runs of rounds 1137, 1138, the simulations of rounds 1143, 1146, 1150, the WL
+computations of round 1147, the notes of the other surface (ChatGPT commits) and of pequalnp, all literature
+statements (CKR, Goos-Pitassi, Pitassi-Robere, Rossman, O'Donnell-Wimmer, Kardes, Andrades, GGKS).
+
+### Verdict of pass 10
+
+second AI audit: no gap found. No text changed in this pass; no entry in the shared files.
+
+Next slice: from '## Round 1151' (line 2445).
+
+## Audit pass 11 (run 190, 2026-12-13): rounds 1151 to 1164 (lines 2445 to 2500)
+
+Audited text: same blob as pass 10. Topic lines and self-critiques of rounds 1151 to 1164 read completely (end of
+queue item 57 and all of item 58: per-step slice barrier, band and strip simulation, the size-deficit barrier,
+symmetric-NOT circuits, the false converse of Lemma ASM, statistic cells, band hardness of CLIQUE, the CLIQUE
+analogue of the hyperplane witness).
+
+Covered by AUDIT_MILESTONE_B_FILTERS_CLAUDE.md (runs 66, 67 and later; not redone): Lemmas PN, SLS, F154; SAND,
+BB2, ASM, SLS-b; Theorem BAND / R262 (constant 2^(g+1) corrected in run 66); Lemma RL (repaired in run 67), SLB /
+R263, PAD, CNT (repaired in run 67), F155; DEG, F156; Theorem SNC / R264; Theorem CF / R265, F157; Theorem MSC,
+DSL, SL-DEG; Lemma BR / R266; Lemmas WB, IMP, FI, UNB, TR, F158, C1151, C1152, C1159, C1162.
+
+### Findings
+
+- Sections 11, 12, 17, 18 of proofs/MILESTONE_B_FILTERS_CLAUDE.md (the statements the status lines of rounds
+  1152, 1153, 1158, 1159 summarise) were read again line by line as a referee and rederived:
+  Lemma SAND; Lemma ASM (the partition formula is correct on every weight; a sorted chain of L thresholds is
+  inverted with ceil(log2(L + 1)) NOT gates); Corollary (a) (n/b <= m/(C (log m)^4.5) gives b >= C' m (log m)^4.5
+  with n = C(m,2)); Theorem BAND (slices w+1..t: for f(v) = 0 the indices j in v give G(v|_{j <- 1}) = G(v) = 0, at
+  most n - |v| < n - w arguments are 1, whatever the values outside the band; slice w: the n - w raised points lie
+  on slice w + 1 <= t; size sum_i n^i <= (n + 1)^(t - w)); Theorem SNC (a) (a symmetric function that is monotone
+  in x on a weight interval is nondecreasing in the weight: compare x subset y; recursion
+  |S_i| <= 2 |S_{i-1}| + 1); Theorem CF (3) (n + 1 > 2^t n1 weights force a band of n1 + 1 weights starting at
+  a <= n2). OK.
+- Round 1155: the exponent 1/6 of R263 is the Alon-Boppana / Tardos-type bound for a function in P, replaced by
+  1/3 in round 1157 (citation read by the author only through another paper, as the log itself says); the width
+  arithmetic (ASM needs b about 2r for log2(n/r) NOT gates) was rederived. OK.
+- Round 1160, Lemma DSL: on a labelled degree-sequence slice NOT x_{uv} = [the other pairs at u carry >= d_u ones].
+  OK.
+- No GAP, no ERROR, no MINOR in this slice.
+
+### New independent checks (statements only; experiments/s41 not read)
+
+    python3 audits/scripts/audit_routeB_r1152_r1158_band.py band      (1 s)
+      n = 6, 150 random monotone f. D_v taken as (1) the genuine Berkowitz circuit of the full minterm expansion of
+      f, (2) the pointwise minimal sandwich function, (3) the maximal one, (4) a random monotone sandwich function.
+      Lemma SAND: 1050 genuine Berkowitz circuits checked, all monotone sandwiches
+      Theorem BAND, D_v = berkowitz: 3150 bands, 0 failures
+      Theorem BAND, D_v = minimal  : 3150 bands, 0 failures
+      Theorem BAND, D_v = maximal  : 3150 bands, 0 failures
+      Theorem BAND, D_v = random   : 3150 bands, 0 failures
+      (failure = disagreement with f on some slice of the band, or non-monotone). The author's run used random
+      sandwich functions at n = 8; the genuine Berkowitz circuits and the two extreme families are new.
+    python3 audits/scripts/audit_routeB_r1152_r1158_band.py snc       (0.3 s)
+      random symmetric-NOT skeletons (q_i a threshold in the weight, nonincreasing threshold in every z_j),
+      300 trials each: max breakpoints for t = 1..6: n = 20: 1, 3, 5, 7, 8, 9; n = 200: 1, 3, 6, 8, 10, 13; never
+      above 2^t - 1 (the author reports 13 versus 63 at n = 200, t = 6: same value).
+
+NOT reproduced: the switch search of round 1151, the gluing experiments of rounds 1152, 1153 (BB2), the
+adversarial computation of Lemma RL, the small cases of Lemma CNT, the convexity tests of Theorem MSC, the checks
+of Lemma BR, the simulations of rounds 1162 to 1164, the ChatGPT notes these rounds build on (round 1162 takes the
+hyperplane witness 'as correct' by instruction of the owner), all literature (Fischer, Beals-Nishino-Tanaka,
+Kardes, de Rezende-Vinyals, CKR).
+
+### Verdict of pass 11
+
+second AI audit: no gap found. No text changed in this pass; no entry in the shared files.
+
+Next slice: from '## Round 1165 (item 59, round 1/10)' (line 2501).
