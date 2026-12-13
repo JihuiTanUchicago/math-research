@@ -3385,60 +3385,76 @@ Topic check: the coupling bound holds for every coupling, but under the matched 
 
 ## Round 1385 (item 81, round 1/10)
 Topic check: the Harris bound for the advantage of an OR of clique indicators needs no independence; overlap enters only through the probability that the OR is off, which Janson's inequality controls (R428). The approximator advantage is therefore bounded uniformly in the number of terms whenever the Janson overlap is polylogarithmic, and the open case is heavily overlapping families.
+[Auditor, run 198 (audit pass 31), carry-over from run 99: Lemma JH (R428): gap repaired. The displayed envelope is exponential in the Janson overlap Delta, so 'bounded uniformly whenever the overlap is polylogarithmic' follows only from the refined form adv <= g(l) sqrt(Delta/e) for Delta >= 1 (proved in the run 99 note of Section 246).]
 
 ## Round 1386 (item 81, round 2/10)
 Topic check: a second-moment bound makes the approximator advantage at most g(l) times one plus the local overlap degree, independently of the number of terms (R429). For heavily overlapping clique families the true advantage never exceeded the independent scale g(l)/e, while the Janson-based bound grew, so the missing piece is a sharp lower-tail estimate for clique counts.
+[Auditor, run 198 (audit pass 31), carry-over from run 100: Lemma SM (R429): no gap found; two entries of the Delta/mu column corrected (0.128, 0.282). 'Never exceeded g(l)/e' is a statement about the tabulated families.]
 
 ## Round 1387 (item 81, round 3/10)
 Topic check: a sunflower that plucking leaves in place is not robust, so its conditional petal mean is below ln(1/beta), and a union of such sunflowers has local overlap degree at most its multiplicity times ln(1/beta) plus cross overlap (R430). The approximator advantage is then g(l) times a polylogarithmic factor, uniformly in the number of terms, provided terms lie in boundedly many sunflowers.
+[Auditor, run 198 (audit pass 31), carry-over from run 100: Lemma MSF (R430): no gap found, with D_cross read as the maximum over terms of the weight of partners outside a common sunflower of the decomposition.]
 
 ## Round 1388 (item 81, round 4/10)
 Topic check: non-robustness of a kernel bounds its conditional mean by Janson's inequality, but recursing this over kernel sizes loses a factor exponential in the term size (R431, F218). The extremal non-robust families have polylogarithmic local overlap, so the approximator advantage after plucking now rests on one combinatorial conjecture, C1325.
+[Auditor, run 198 (audit pass 31), carry-over from run 100: Lemma LOD (R431): no gap found, for robustness in the kernel sense (the whole star of a kernel), a stronger hypothesis than disjoint-petal sunflowers. The conjecture C1325 on which the line rests is FALSE for k growing with n (nested-star construction completed for every fixed depth in run 100; the author reaches the same doubt in rounds 1391, 1392).]
 
 ## Round 1389 (item 81, round 5/10)
 Topic check: for triangle approximators every plucked family has local overlap below 3 ln(1/beta), because edge kernels are sunflowers whose non-robustness bounds their mass exactly (R432); combined with the second-moment bound this settles the approximator advantage for triangles. For larger cliques only kernels of intermediate size remain open, and greedy plucking at n = 60 was too small to probe them.
 
 ## Round 1390 (item 81, round 6/10)
 Topic check: for 4-clique approximators the degree caps coming from non-robust size-3 kernels make the Janson step close, so every plucked 4-clique family has local overlap below 24 ln(1/beta)^2 (R433). The search over petal graphs found kernel masses only about 3.3 ln(1/beta), which suggests a bound linear in ln(1/beta) for all clique sizes (C1325'), enough for C1324 on all plucked families.
+[Auditor, run 198 (audit pass 31), carry-over from run 100: Lemma L4 (R433): no gap found (kernel sense of robustness; with disjoint petals the bound weakens by p^(-3)). The search boundaries are off by a few percent; C1325' is refuted by the author in round 1391.]
 
 ## Round 1391 (item 81, round 7/10)
 Topic check: a petal graph made of many disjoint stars gives a non-robust edge kernel whose mass is ln(1/beta)^2 exactly, so the quadratic bound for 4-cliques is tight and no bound linear in ln(1/beta) exists (R434, F219). Nested stars may push the local overlap to ln(1/beta)^(sqrt k) (C1326), in which case the approximator advantage must be bounded directly rather than through the overlap.
+[Auditor, run 198 (audit pass 31), carry-over from run 100: Proposition STARS (R434): no gap found; non-robustness of the kernels not containing the edge completed (needs beta < 1 - p). 'May push' (C1326): the construction is exact for every fixed depth, so the overlap ln(1/beta)^(l-2) is attained for fixed l.]
 
 ## Round 1392 (item 81, round 8/10)
 Topic check: the family with maximal local overlap (disjoint stars through one edge) has an advantage of only about one percent of g(4), because conditioning on the common kernel charges just the kernel's own planted lift (R435). Local overlap is therefore the wrong quantity (F220), and the approximator advantage should be bounded along kernel chains (C1327).
+[Auditor, run 198 (audit pass 31), carry-over from run 100: Lemma GATE (R435): no gap found. NEW in run 198: the advantage of the STARS families was computed exactly (no leading-order step) for the five rows of the table of Section 253: 8.738e-9, 8.675e-17, 1.4136e-12, 1.6651e-12, 1.2501e-20, that is the first term times 1.0150, 1.0140, 1.0000, 1.0000, 1.0000; the author's values and the run 100 estimates are confirmed, and the caveat 'at most 3.4e-16' of the second row is no longer needed. 'About one percent of g(4)': 0.8 to 3.5 percent in the table. The extension to nested stars is supported at leading order only (run 100).]
 
 ## Round 1393 (item 81, round 9/10)
 Topic check: item 81 bounded the approximator advantage for families with small overlap, for unions of non-robust sunflowers, and for plucked triangle and 4-clique families, then found that local overlap is the wrong quantity and replaced it by kernel gating (R435). With a few distinct kernels the advantage stays within the additive gating sum (R436); families with very many kernels, and the AND-gate accounting of C1317, remain open.
+[Auditor, run 198 (audit pass 31), carry-over from run 100: Lemma MK (R436): the inequality is a theorem for any number of kernels (subadditivity plus GATE); the Monte Carlo table was not rerun.]
 
 ## Round 1394 (item 81 closing round)
 Topic check: the advantage of any monotone family under the planted clique is at most the weighted expected number of vertex sets whose completion switches the family on (R437), which contains the Harris and gating bounds and was within a factor 2 of the truth where tested. Item 81 closes with C1324 settled for structured and small-clique plucked families; item 82 uses pivotal counting for both the approximator term and the AND-gate charges of C1317.
+[Auditor, run 198 (audit pass 31), carry-over from run 100: Lemma PIV (R437): gap repaired. As worded (all pivotal sets) the bound is 2^(k-2) times weaker and does not contain the Harris bound; the statement that the proof gives and the table computes counts pivotal sets inside a term (PIV') or minimal ones (PIV''). 'C1324 settled for structured and small-clique plucked families' stands for the listed families; C1325 is false for growing k.]
 
 ## Round 1395 (item 82, round 1/10)
 Topic check: the expected number of pivotal pairs of any OR of cliques equals (1-p) times the derivative of its probability, and edges that are pivotal and present all lie in one term, so it is at most C(l,2)(1-p)/p (R438). The dominant pair part of the approximator advantage is therefore bounded for every family, however many kernels it has; pivotal sets of three or more vertices remain.
 
 ## Round 1396 (item 82, round 2/10)
 Topic check: pivotal pairs carry no overlap factor, and pivotal sets of three or more vertices carry the overlap factor but weights smaller by powers of (k/n)/p^2, so at threshold density any local overlap up to about n^(1 - O(1/k)) is harmless (R439). The approximator advantage of plucked families now needs only a sub-polynomial overlap bound (C1329), which the vertex consumption of nested-star families plausibly provides.
+[Auditor, run 198 (audit pass 31), carry-over from run 101: Lemma MIX (R439): no gap found. The auxiliary fact (ii) is false as an equality (an inequality holds; MIX does not use it); the table rows with l = k - 1 are truncation artefacts (MIX is vacuous there), so 'any overlap up to n^(1 - O(1/k)) is harmless' holds for l <= 3k/4.]
 
 ## Round 1397 (item 82, round 3/10)
 Topic check: nested stars two levels deep reach the full ln(1/beta)^3 overlap allowed by the kernel recursion, but they consume so many vertices that their overlap is only about the 0.2 to 0.46 power of the vertex count (R440). This supports the sub-polynomial overlap needed for the approximator advantage (C1329); bounding the two caps separately cannot prove it (F221).
+[Auditor, run 198 (audit pass 31), carry-over from run 101: Lemma NS2 (R440): table reproduced; the non-robustness condition is beta < 1 - p; 'two levels deep' has three branching levels. C1329 implies C1324 through MIX only if its polylog is at least about k l/(3(1 - p)).]
 
 ## Round 1398 (item 82, round 4/10)
 Topic check: gate errors, even non-monotone ones, are charged by the minimal vertex sets whose completion switches them on, with the same weights as the approximator term, and the pair part is bounded by Russo's formula for any OR of monomials (R441). On the tested gate an absorbing remainder halves the switching pairs, matching the drop of its differential charge; switching sets of three or more vertices for errors remain open (C1330).
 
 ## Round 1399 (item 82, round 5/10)
 Topic check: coupling the planted and null graphs turns the whole gate-by-gate telescoping into the switch count of one 0/1 sequence, which has at most two switches when all approximators err in the same direction (R442). The global budget becomes the probability that the planted clique meets a switching set of some gate error, so the lower-bound content is how widely a small circuit can spread those switching sets (C1331).
+[Auditor, run 198 (audit pass 31), carry-over from run 101: Lemma TV (R442): (i), (ii) no gap found; ERROR in (iii) as worded, repaired: on-switching sets alone do not bound the switches (counterexample m = e OR f); switching sets must be two-sided, or off-switching for upward substeps. 'The global budget becomes the probability that the planted clique meets a switching set' is correct in that two-sided form, for sets of every size (the pair part alone need not carry it).]
 
 ## Round 1400 (item 82, round 6/10)
 Topic check: under the planted coupling the approximation method becomes a covering argument, in which the gate errors must cover a constant fraction of the planted k-sets through their switching sets and each gate's capacity is measured by pivotal counting (R443). On the clique-detecting OR of chains the advantage equals exactly the covered fraction of 4-sets; superpolynomial bounds need gate errors whose switching sets are all large, which is where the classical obstruction sits.
+[Auditor, run 198 (audit pass 31), carry-over from run 101: Lemma COVER (R443): gap repaired (on-switching sets for discarding substeps, off-switching sets for plucking substeps; correct as written for circuits with discards only). The column 'sum over gates' of the table is not measured ('exactly half' is wrong).]
 
 ## Round 1401 (item 82, round 7/10)
 Topic check: an approximated AND gate whose inputs are on with constant probability has an error that the planted clique switches with probability at least about n^(-2), so covering gate by gate can only prove circuits of quadratic size (R444, F222). This is the classical obstruction in covering form; the only remaining door in this framework is that the switching sets of different gates must overlap heavily in small circuits (C1331).
+[Auditor, run 198 (audit pass 31), carry-over from run 101: Lemma CAP (R444), F222: OPEN GAP. The lower bound 'at least about n^(-2)' is a heuristic (inequality in the wrong direction, Harris in the wrong direction) and is false for f_1 = f_2 (error identically 0). Proved replacement: the two-sided pair capacity is at least w Var_X(D)/p, so the conclusion holds for gate errors of constant variance only. 'Covering gate by gate can only prove quadratic size' is therefore not established as stated (the author marks it heuristic in round 1404).]
 
 ## Round 1402 (item 82, round 8/10)
 Topic check: different gates do share switching sets, but only by a bounded factor, and polynomially many small clique detectors already have total distinct switching mass far above 1 (R445). So counting switching sets globally also fails unless each switch is weighted by whether it reaches the output (F223, new C1332). This is the original difficulty restated.
+[Auditor, run 198 (audit pass 31), carry-over from run 102: Lemma DIST (R445): (i) to (iii) no gap found; 'only by a bounded factor' (iv) is false beyond the table (mean multiplicity n^((s-2)(1-(s+1)/(k-1))) at threshold density, e.g. 15400 at k = 8, n = 10^9). The count concerns switching sets of gates; for gate errors it transfers to (l+1)-clique gates with l + 3 < k.]
 
 ## Round 1403 (item 82, round 9/10)
 Topic check: asking that a gate's switch actually reach the output removes only a constant fraction (about 60 to 75 percent) of the small switching sets, whatever their size (R446). So reaching the output is not what separates small circuits from large ones; that must come from the approximation step (F224, C1333).
+[Auditor, run 198 (audit pass 31), carry-over from run 102: Lemma PROP (R446): true for the triangle gates of the circuit of the Setting (the K4 gates feed nothing as written); F224 not affected.]
 
 ## Round 1404 (item 82 closed)
 Topic check: item 82 ends with the approximator side of the planted-clique bound reduced to one overlap condition (C1329) and three covering forms of the gate side ruled out, one of them only heuristically (F222). The remaining question is whether the approximation step of a small circuit must discard the small switching sets (C1333), which item 83 attacks.
@@ -4456,3 +4472,20 @@ no Monte Carlo table rerun; literature (Cavalar-Kumar-Rossman, ALWZ) not checked
 Verdict: second AI audit: ERROR in R419 (i) (numerical lemma, constant and depth claim; annotated); otherwise no new gap
 beyond the findings of runs 96 to 99; second AI audit: OPEN GAP stands for R407 (ii) and R410. Not PROVEN: AI audit of the
 same family as the author.
+
+## Auditor revision (second AI audit, run 198, second part, 2026-12-13): rounds 1385 to 1404
+Scope: rounds 1385 to 1404 (queue items 81 and 82). Original text unchanged except for sixteen bracketed notes (rounds 1385
+to 1388, 1390 to 1394, 1396, 1397, 1399 to 1403). Details: audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, pass 31. The statements
+named in these rounds (R428 to R446, F218 to F224, C1324 to C1333) have their audit passes on
+proofs/MILESTONE_B_FILTERS_CLAUDE.md (runs 99 to 102; checklist rows 26c-42zm to 26c-42zq); verdicts unchanged: R428, R437
+gap repaired; R429 to R436, R438, R439, R441 no gap found; R442 (iii), R443 gap repaired; R444 / F222 OPEN GAP; R445 (iv)
+false asymptotically; C1325 false for growing k.
+New in this run (audits/scripts/audit_r1385_r1404_pass31_stars_exact.py, 6 s): the advantage of the STARS families of
+R434 / R435 computed exactly under the dominated law (generating polynomial per star, 120-digit decimals, validated against
+brute force over all graphs and all planted sets on four small instances). It confirms the author's first-term values and
+the run 100 corrections (1.5 and 1.4 percent in the rows with beta = 1e-3, independent of n). A confirmation; no new gap.
+Lemma TRI (R432) was reread line by line: no gap found.
+Not reread in this pass: the author's text of Sections 246 to 264 outside Sections 250, 252, 253 and the annotated sentences;
+no Monte Carlo table rerun; depth-2 nested stars not computed exactly.
+Verdict: second AI audit: no new gap beyond the findings of runs 99 to 102; second AI audit: OPEN GAP stands for R444
+(Lemma CAP, F222). Not PROVEN: AI audit of the same family as the author.

@@ -2001,3 +2001,72 @@ dependent result). Otherwise no new gap beyond the findings of runs 96 to 99; se
 stands for R407 (ii) (absorption) and R410 (AND-gate closure).
 
 Next slice: from '## Round 1385 (item 81, round 1/10)'.
+
+## Audit pass 31 (run 198, second part, 2026-12-13): rounds 1385 to 1404 (queue items 81 and 82; carry-over check, one new exact computation)
+
+Audited blobs: proofs/STATUS_ROUTE_B_CLAUDE.md 6752f40051, proofs/MILESTONE_B_FILTERS_CLAUDE.md 3e7ce16eee (HEAD 1d65f1d, after the
+notes of pass 30). Content: R428 to R446, F218 to F224, C1324 to C1333.
+
+Scope: the twenty status entries read line by line against the verdicts of rows 26c-42zm to 26c-42zq (runs 99 to 102). In
+MILESTONE_B_FILTERS_CLAUDE.md the auditor notes of runs 99 to 102 inside Sections 246 to 264 were read (the long ones in
+their first 1300 characters, which contain the verdicts); the author's text was reread completely for Section 250 (2), Lemma
+TRI, and for Sections 252, 253 (STARS, GATE and its table); elsewhere only the annotated sentences.
+Not done: no Monte Carlo table rerun; depth-2 nested stars not computed exactly; literature not checked.
+
+### Findings
+
+- Round 1385 (R428 JH): gap repaired in run 99; the status line's 'uniformly whenever the overlap is polylogarithmic' needs
+  the refined envelope. Note added. Answer to the question left by row 26c-42zm: the later sections of
+  item 81 quote JH only in the form with the minimum over the two Janson bounds (Section 254 summary, tables of Sections 250,
+  255), from which the refined envelope follows; the quantitative steps (TRI, L4) go through the second-moment bound SM
+  (checked by a search for 'JH' in Sections 248 to 255, not by a full reading).
+- Rounds 1386, 1387 (R429 SM, R430 MSF): OK; MINOR points carried.
+- Round 1388 (R431 LOD, F218, C1325): OK as a lemma; the line rests the approximator side on C1325, which is false for
+  growing k (run 100). Note added.
+- Round 1389 (R432 TRI): reread line by line. (1 - p^2)^(d_B) > beta gives d_B (-ln(1 - p^2)) < ln(1/beta) and p^2 <=
+  -ln(1 - p^2); two triangles share a pair iff they share two vertices; D(T) is a sum over three pair kernels. OK.
+- Rounds 1390, 1391 (R433 L4, R434 STARS, F219, C1326): OK; notes carried.
+- Round 1392 (R435 GATE, F220): OK. New exact computation, see Test: the advantage of STARS is the first term times
+  1.0150, 1.0140, 1.0000, 1.0000, 1.0000; the author's table and the run 100 estimates (1.5 and 1.4 percent) are confirmed.
+  The correction is independent of n: it has the same order (k/n)^2 as the first term and is small through P0, about beta.
+- Rounds 1393, 1394 (R436 MK, R437 PIV): gap repaired in run 100 (PIV', PIV''); notes carried.
+- Round 1395 (R438 PAIR): OK, nothing to carry. Rounds 1396, 1397 (R439 MIX, R440 NS2): OK; three corrections carried.
+- Round 1398 (R441 PIVG): OK. Rounds 1399, 1400 (R442 TV, R443 COVER): ERROR in (iii) / gap, both repaired in run 101; the
+  status lines are correct in the two-sided form only. Notes added.
+- Round 1401 (R444 CAP, F222): OPEN GAP of run 101 had not been carried; the line states the capacity bound as a result.
+- Rounds 1402, 1403 (R445 DIST, R446 PROP): OK for (i) to (iii); 'bounded factor' false asymptotically. Notes added.
+- Round 1404 (close of item 82): OK (the author marks F222 as heuristic there).
+- No new GAP or ERROR in this pass.
+
+### Test
+
+Command: python3 audits/scripts/audit_r1385_r1404_pass31_stars_exact.py   (6 s)
+
+    A. validation against brute force (all graphs on the relevant pairs, all K), exact rationals
+       n=7 k=3 d=1 r=2 p=1/3: brute 1.092522836159477e-02  formula 1.092522836159477e-02  rel diff 0.0e+00
+       n=8 k=4 d=2 r=1 p=1/2: brute 8.247767857142857e-02  formula 8.247767857142857e-02  rel diff 0.0e+00
+       n=9 k=3 d=2 r=2 p=2/5: brute 1.872126395622546e-02  formula 1.872126395622546e-02  rel diff 0.0e+00
+       n=8 k=5 d=1 r=2 p=1/5: brute 1.492507560228571e-01  formula 1.492507560228571e-01  rel diff 0.0e+00
+    B. the five rows of the table of Section 253 (n = 10 V, k = round(1 + 2 ln n/ln(1/p)))
+       beta   p     d      r      n         k   exact adv    first term   exact/first-1   2nd order (run 100 formula)/first
+       1e-03  0.3   252    73     1.847e+05 21  8.737825e-09 8.608370e-09 +0.01504        0.01488
+       1e-03  0.05  55258  2762   1.526e+09 15  8.675482e-17 8.555680e-17 +0.01400        0.01386
+       1e-10  0.2   2866   564    1.617e+07 22  1.413570e-12 1.413570e-12 +0.00000        0.00000
+       1e-30  0.3   2523   732    1.848e+07 29  1.665146e-12 1.665146e-12 +0.00000        0.00000
+       1e-30  0.05  552585 27596  1.525e+11 18  1.250124e-20 1.250124e-20 +0.00000        0.00000
+    C. same families at other n (is the correction a second-order effect in k/n?)
+       beta=1e-03 p=0.3 n=2 V (k=18): exact/first - 1 = +0.01503
+       beta=1e-03 p=0.3 n=10 V (k=21): exact/first - 1 = +0.01504
+       beta=1e-03 p=0.3 n=100 V (k=25): exact/first - 1 = +0.01504
+       beta=1e-03 p=0.3 n=1000 V (k=29): exact/first - 1 = +0.01504
+       beta=1e-03 p=0.05 n=2 V (k=14): exact/first - 1 = +0.01400
+       beta=1e-03 p=0.05 n=10 V (k=15): exact/first - 1 = +0.01400
+       beta=1e-03 p=0.05 n=100 V (k=17): exact/first - 1 = +0.01400
+       beta=1e-03 p=0.05 n=1000 V (k=18): exact/first - 1 = +0.01400
+
+### Verdict of pass 31
+
+second AI audit: no new gap beyond the findings of runs 99 to 102; sixteen carry-over notes added (two of them correct
+status lines that state unsupported conclusions: rounds 1388, 1401). second AI audit: OPEN GAP stands for R444 (Lemma CAP).
+
+Next slice: from '## Round 1405 (item 83, round 1/10)'.
