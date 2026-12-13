@@ -1636,3 +1636,52 @@ unchanged). Four notes added (rounds 1303, 1304 of the status file; Section 164 
 of MILESTONE_B_FILTERS_CLAUDE.md).
 
 Next slice: from '## Round 1305 (item 73, round 1/10)'.
+
+## Audit pass 25 (run 195, 2026-12-13): rounds 1305 to 1309 (a short slice: five rounds)
+
+Audited blobs: proofs/STATUS_ROUTE_B_CLAUDE.md 30c3d3d32f, proofs/MILESTONE_B_FILTERS_CLAUDE.md 13fcb8ba20 (HEAD 51e7280, i.e. after the
+notes of pass 24). First half of queue item 73: F191, R358 CHF, C1295, R359 MESO, C1296, R360 DEC1, C1297, R361 PAR.
+
+Scope: the five status entries read line by line against the verdict of row 26c-42z (run 88). In
+MILESTONE_B_FILTERS_CLAUDE.md only Section 169 (Lemma PAR, with its auditor note) was reread completely; of Sections 165
+to 168 and of the run 88 revision only the statements and verdicts (NOT reread line by line in this pass). The angle is
+the item row 26c-42z left open: the n = 8 value of PAR, by a route independent of the author's one-vertex reduction.
+
+### Findings
+
+- Round 1305 (F191, R358, C1295), round 1306 (Monte Carlo): OK as status lines (R358: no gap found in run 88; not retested).
+- Round 1307 (R359): MINOR in the status file: the repair of the Fourier form of the window error (run 88) was not
+  carried; note added.
+- Round 1308 (R360): the ERROR found in run 88 (factor 2 theta) was not carried into this line, which still describes a
+  gap near pi; note added (the author acknowledges it in round 1313). DEC1' and DEC1'' were NOT rechecked by an
+  independent route in this pass: still to do.
+- Round 1309 (R361): OK. Proof reread: after conditioning on everything except the free star y of v, T + L is
+  constant + Q(y) + l(y) with Q(y) = sum_{u<w} y_u y_w X'_uw, polar form A(X'), alternating; the Gauss sum has modulus
+  0 or 2^(-rank/2); corank 2k has probability about 2^(-k(2k-1)), so the weighted sum converges. 'Two windows' in the
+  status line is superseded (note added).
+- No GAP, no ERROR beyond those of run 88.
+
+### Tests
+
+    gcc -O2 -o par audits/scripts/audit_r1309_par_gray.c -lm && ./par        (0.6 s)
+    n = 3: sum (-1)^T = 6, E(-1)^T = 0.75;  n = 4: 32, 0.5;  n = 5: 224, 0.21875;  n = 6: 2944, 0.08984375;
+    n = 7: 51968, 0.0247802734;  n = 8: 2162688, 0.00805664062      (all 2^28 graphs at n = 8; equal to the author's values)
+    python3 audits/scripts/audit_r1309_par_rank.py                           (0.8 s)
+    rank distribution of the adjacency matrix over GF(2), all graphs on m = 2..6 vertices, equals MacWilliams' formula
+    (m = 6: rank 0, 2, 4, 6: 1, 651, 18228, 13888);  E 2^(-rank/2) = 0.75, 0.5625, 0.398438, 0.288574, 0.202011
+    2^(m/2) E 2^(-rank/2) from the formula: 1.4142, 1.5, 1.5910, 1.5938, 1.6324, 1.6161, 1.6426, 1.6216, 1.6452, 1.6230
+    (m = 1..10), 1.646015 (odd m >= 19), 1.623447 (even m, m = 120); sup over m <= 120: 1.646015
+    Gauss sum on 5 vertices: 1024 graphs x 32 linear forms: values outside {0, 2^(5 - rank/2)}: 0
+    consistency: abs E(-1)^T <= E 2^(-rank/2) at m = n - 1: 0.75 <= 0.75, 0.5 <= 0.5625, 0.21875 <= 0.3984, 0.0898 <= 0.2886,
+    0.0248 <= 0.2020 (n = 3..7)
+
+Limits: PAR is tested without the conditioning on pairs touching K (L = 0) for the exact values; the Gauss-sum test
+covers every linear l at m = 5. The second inequality (constant C) is checked from the closed formula, itself checked by
+enumeration only for m <= 6.
+
+### Verdict of pass 25
+
+second AI audit: no gap found for R361 (independent route). R359, R360 as in run 88 (gap repaired; ERROR in the stated
+bound of R360 repaired by auditor Lemmas DEC1', DEC1''). Three carry-over notes added to the status file.
+
+Next slice: from '## Round 1310 (item 73, round 6/10)'.
