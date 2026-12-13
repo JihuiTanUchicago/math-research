@@ -8374,6 +8374,7 @@ Proof.
 (b) Size of t. From E_t <= 1/n and C(n, t) >= (n/t)^t: b^(t(t-1)/2) >= n (n/t)^t, so b^(t-1) >= n^2 / t^2 (1). From E_(t-1) > 1/n (minimality of t) and C(n, t-1) <= (e n / (t-1))^(t-1): b^((t-1)(t-2)/2) < n (e n / (t-1))^(t-1), so b^(t-2) < n^(2 + 2/(t-1)) e^2 / (t-1)^2 (2). By (1) t >= log_b n for large n, and then by (2) t <= 2 log_b n + c(p). So t is of order log n and 4^k <= 4^((1 + epsilon) t) <= c' n^A with A = 2 (1 + epsilon) ln 4 / ln b.
 Log-concavity. rho_v = E_v / E_(v+1) = (v + 1) b^v / (n - v) is increasing in v, so v -> E_v is log-concave and its minimum on an interval is attained at an end point.
 Lower end, 5 <= v <= v_1 = floor(log_b n). Here C(k, v) <= k^v, E_v >= (n/v)^v b^(-v(v-1)/2) and b^((v-1)/2) <= sqrt(n), so T_v^2 <= (k^2 v / sqrt(n))^v <= (k^3 / sqrt(n))^5 = k^15 n^(-5/2) for large n, which is below (ln n)^16 / N^2 (of order (ln n)^16 n^(-4)).
+    [Auditor, run 197: ERROR in the last sentence of this step of the auditor's own proof (run 93); statement (b) is not affected. k^15 n^(-5/2) is NOT below (ln n)^16 / N^2, which is of order n^(-4): the bound b^((v-1)/2) <= sqrt(n) is too crude at small v. Repaired step: from T_v^2 <= (k^2 v b^((v-1)/2) / n)^v, (i) for 5 <= v <= 9 use b^((v-1)/2) <= b^4, so T_v^2 <= (9 b^4 k^2 / n)^5 = O(k^10 n^(-5)) once 9 b^4 k^2 < n; (ii) for 10 <= v <= v_1 use b^((v-1)/2) <= sqrt(n), so T_v^2 <= (k^2 v / sqrt(n))^v <= (k^3 / sqrt(n))^10 = k^30 n^(-5) once k^3 < sqrt(n). Both are below (ln n)^16 / N^2 for large n. See the Auditor revision of run 197 at the end of this file (audits/scripts/audit_r1325_r1344_pass28_layers.py proofb).]
 Upper end, v_1 <= v <= t - 1 - J. For v <= u <= t - 2, rho_u >= b^u / n. With u >= t - 1 - J and (1), b^u >= n^2 / (t^2 b^J), so rho_u >= n / (t^2 b^J) and
     E_(t-1-J) = E_(t-1) prod_(u = t-1-J)^(t-2) rho_u > (1/n) (n / (t^2 b^J))^J.
 At v_1, E_(v_1) >= (sqrt(n) / v_1)^(v_1), which is larger than any fixed power of n. By log-concavity E_v >= n^(J-1) (t^2 b^J)^(-J) on the whole interval, and with C(k, v) <= 2^k,
@@ -22961,3 +22962,36 @@ Limits. One threshold pair (d, t) per n (the author's); p' = 1/2 and kappa = 6 o
 (probability below 10^(-5); they would add to the heavy tail). The decay is an observation on three sizes, not a fit.
 Verdict: second AI audit: ERROR in two data readings (annotated; corrected values above); no lemma affected. Not PROVEN: AI audit
 of the same family as the author.
+
+## Auditor revision (second AI audit, run 197, 2026-12-13): the lower-end step of auditor Lemma LAYERS' (run 93); Section 202 table re-derived
+
+Scope: Sections 185 to 205 were used as the source for the carry-over pass on rounds 1325 to 1344 of proofs/STATUS_ROUTE_B_CLAUDE.md
+(audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, pass 28). Sections 185, 190, 200, 201, 202 and Lemma LAYERS' were reread completely; of the
+other sections only the auditor notes of runs 90 to 93 and the sentences they annotate. Original text unchanged; one bracketed note
+inserted in the proof of Lemma LAYERS' (an auditor text of run 93).
+(1) ERROR in a proof step of Lemma LAYERS' (the auditor's own repair of R385), repaired; the statement stands. In the 'Lower end'
+step the proof bounds T_v^2 by (k^3 / sqrt(n))^5 = k^15 n^(-5/2) and asserts that this is below (ln n)^16 / N^2. It is not:
+N^2 is of order n^4 / 4. Repair (two sub-ranges, same starting inequality T_v^2 <= (k^2 v b^((v-1)/2) / n)^v, which follows from
+C(k, v) <= k^v and E_v >= (n/v)^v b^(-v(v-1)/2)):
+    5 <= v <= 9:      b^((v-1)/2) <= b^4, so T_v^2 <= (9 b^4 k^2 / n)^v <= (9 b^4 k^2 / n)^5 = O_p(k^10 n^(-5)) when 9 b^4 k^2 <= n;
+    10 <= v <= v_1:   b^((v-1)/2) <= sqrt(n), so T_v^2 <= (k^2 v / sqrt(n))^v <= (k^3 / sqrt(n))^10 = k^30 n^(-5) when k^3 <= sqrt(n) (v <= k).
+Both bounds are n^(-5 + o(1)), below (ln n)^16 / N^2 for n >= n_0(p, epsilon). The upper-end step and parts (a), (c) were rechecked
+line by line: no gap found. Numerical status of the repaired step (new program, logarithms of exact integers): the two bounds are
+valid upper bounds in every case tested (p = 0.5, 0.6; n = 1e6 to 1e300); the true maximum of T_v^2 on the range is far below the
+threshold already at n = 1e6 (ln: -32.0 against -11.9), but the crude bound (ii) is below the threshold only for very large n
+(not at n = 1e30, yes at n = 1e96), so n_0 of this proof is astronomically large although statement (b) holds numerically from
+moderate n on. Statement (b) tested directly for p in {0.3, 0.5, 0.6, 0.8}, epsilon in {0, 0.1, 0.5}, n = 1e4 to 1e96, three values
+of k each: 195 settings, one violation, at the smallest size (p = 0.8, epsilon = 0.5, n = 1e4, t = 58, k = 87), consistent with
+'n >= n_0(p, epsilon)' and showing that n_0 > 1e4 there.
+(2) Table of Section 202 re-derived by a program independent of the one of run 93 (T_v from its definition with falling
+factorials): all seven rows (t, v_c, window) agree. New rows: 240 settings with p in {0.3, 0.5, 0.6, 0.8}, n = 1e4 to 1e96,
+k in {t, t + 1, t + 2, t + 5, 1.05 t, 1.1 t, 1.5 t}: v_c <= t - 1 in all; the window has k - v_c layers with t - v_c at most
+30 (6 to 12 in the printed rows at p = 1/2); e.g. n = 1e96, p = 1/2, t = 625: 6 layers at k = t, 71 at k = 1.1 t (the value quoted in
+run 93), 325 at k = 1.5 t, against ln ln n = 5.4. This confirms the ERROR of run 93 in Lemma LAYERS (window k - t + O(1), not
+O(log log n)) by a second implementation.
+(3) Remark on the note of run 93 at Corollary CS ('the bound is the chi-square bound for the planted law'): exactly,
+sum_(v = 0)^(k) T_v^2 = E sum_v C(J, v) b^(C(v,2)) >= E b^(C(J,2)) = 1 + chi^2, J = the size of the intersection of two independent
+uniform k-sets (checked in rationals for n <= 14, all k, three values of p). So sum_v T_v^2 dominates the chi-square of the planted
+law against G(n, p) and is not equal to it; T_k^2 = 1 / E_k is exact.
+Verdict: second AI audit: gap repaired (in an auditor lemma); R385 as corrected by Lemma LAYERS' stands. Not PROVEN: both the lemma
+and its repair are AI arguments of the same family as the author.

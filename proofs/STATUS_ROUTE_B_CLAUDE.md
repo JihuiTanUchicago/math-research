@@ -3161,15 +3161,19 @@ Self-critique (research gaps): (1) Most serious: the inductive step of C1306 for
 
 ## Round 1325 (item 75, round 1/10)
 Topic check: spectral-type monotone tests tr(A^L) >= theta stay at polylog/N and decay in L (R368); C1306 is not refuted. Gap: the one-gate inductive step of C1306 is still the target.
+[Auditor, run 197 (audit pass 28), carry-over from run 90: ERROR in 'decay in L' (Observation 185.1): for every fixed L >= 3 the mean-shift proxy of tr(A^L) is Theta(k^3 / (Delta n)); it does not decrease geometrically in L, and nothing is established for L growing with n (the claimed n^(-Omega(log n)) at L = log n is unfounded). The conclusion for fixed L (below the edge-count scale, C1306 not refuted) stands.]
 
 ## Round 1326 (item 75, round 2/10)
 Topic check: the one-gate step of C1306 for AND/OR of two edge-count thresholds holds with explicit error min(s^(-J), s_C^(-1) s^(-(J-1))) (R369). Near-locked thresholds stop the decay but keep the ratio bounded. Gap: outputs of AND2 are min-of-counts, not count statistics, so the next level is the real inductive step.
+[Auditor, run 197 (audit pass 28), carry-over from run 90: Lemma AND2 (R369): no gap found. The reading 'near-locked thresholds keep the ratio bounded' was a GAP, repaired in run 90: the expansion is useful only for s >= C L^2; for small s the truncated Moebius bound gives polylog / max(s_A, s_C), with a polylogarithmic, not absolute, constant. 'Locked: decays' is an artefact of offset 0 in the script.]
 
 ## Round 1327 (item 75, round 3/10)
 Topic check: min-of-counts outputs of AND2 have nonzero low-order tails, so decay in sigma is lost at every non-count level; Lemma TAILF (R370) keeps the loss polylog. The route survives at constant depth; depth accumulation (C1307) is the new gap.
+[Auditor, run 197 (audit pass 28), carry-over from run 91: TAILF (R370): no gap found. MINOR: 'nonzero in 15 of 24 cases' in Section 187 is 19 of 24.]
 
 ## Round 1328 (item 75, round 4/10)
 Topic check: Lemma FLIP (R371) bounds the signed tail of any monotone circuit by (2|K|)^(v_0) times the flip probability, with no depth or structure hypothesis. At the milestone-B' scale the chain becomes milestone B' <= (H1) + C1308 + R295 + R337 + R364 + R371. C1308 (fine-precision unmatched planted advantage) is the single remaining difficulty.
+[Auditor, run 197 (audit pass 28), carry-over from run 91: FLIP (R371): no gap found; it needs v_0 constant (the factor is C(k, v_0) 2^(v_0)). The chain of this round is withdrawn by the author in round 1329 (F195).]
 
 ## Round 1329 (item 75, round 5/10)
 Topic check: the flip bound holds numerically, with planted edges at most about twice as effective as random edges up to n = 800. But FLIP is equivalent to (SPR) up to polylog, so the round-1328 chain was circular (F195). The non-circular route is again the signed cancellation C1306/C1307.
@@ -3182,18 +3186,22 @@ Topic check: K_s-count circuits have smooth clique-size profiles at constant den
 
 ## Round 1332 (item 75, round 8/10)
 Topic check: Lemma INC (R375) shows that monotonicity bounds the Newton error only by the planted advantage itself, which is circular (F196). The non-circular remainder is a scale condition on the clique-size profile (C1310), analogous to threshold-width bounds.
+[Auditor, run 197 (audit pass 28), carry-over from run 92: INC (R375): no gap found. ERROR in the analogy 'threshold-width bounds' as stated in Section 192: Friedgut-Kalai give an upper bound on the width; there is no lower bound of order 1 / log n for polynomial-size monotone properties (edge majority: width Theta(1/n)). Not used in a proof; C1310 is a conjecture on its own.]
 
 ## Round 1333 (item 75, round 9/10)
 Topic check: per-vertex and two-level circuits have profile scales of order sqrt(n), so C1310 survives (R376). Item 75 synthesis: the milestone-B' route now rests on one quantitative hypothesis, the clique-size profile scale C1310, with structural and monotonicity shortcuts proved or shown circular.
+[Auditor, run 197 (audit pass 28), carry-over from run 92: MINOR: the sufficient scale k N^(1/v_0) of C1310 is not reached by sqrt(n / ln n) before about n = 1e30; the decay in the table of Section 193 comes from the factor I in the allowance.]
 
 ## Round 1334 (item 75 closed)
 Topic check: NEWTON needed vertex-symmetric m. The corrected NEWTON' (R377) averages the profile over uniform i-sets and holds for the non-symmetric slices of R337 in the planted mixture model. Item 75 closes with the chain milestone B' <= (H1) + C1282 + R295 + R337 + R364, C1282 <=> C1309 <= C1310 + constant-clique bound. Item 76 attacks C1310.
 
 ## Round 1335 (item 76, round 1/10)
 Topic check: Lemma STAR (R378) writes the clique-size profile through the star-effectiveness ratio rho_m(l), with rho_m(2) = 1 exact; C1310 is smoothness of rho_m. Sharp-threshold theorems bound influence from below and do not help (F197). The remaining tool candidate is low-influence structure theory.
+[Auditor, run 197 (audit pass 28), carry-over from run 92: STAR (R378): no gap found. MINOR: 'rho_m(2) = 1 exact' holds for fixed p' and I(m) > 0; under the density mixture it fails if rho is normalised by the mean p and the mean I (example on 4 vertices: 0.724).]
 
 ## Round 1336 (item 76, round 2/10)
 Topic check: exact vertex-juntas have polynomial profiles (R379), and rare-event thresholds are harmless by absolute size. Junta approximation cannot reach precision 1/N (F198). The open low-influence case is constant-probability non-local functions, which the non-symmetric slices of R337 may realise.
+[Auditor, run 197 (audit pass 28), carry-over from run 92: VJUNTA (R379): gap repaired by auditor Lemma VJUNTA' (sharper, no factor 2^s). GAP in Observation 196.1: Friedgut-Kalai exclude symmetry only for I(m) = o(log n), not for I(m) <= polylog.]
 
 ## Round 1337 (item 76, round 3/10)
 Topic check: ORs of many rare steep events at constant probability keep the Newton ratio bounded (R380), because the hitting probability t/n and the tail steepness of order t^(-1/2) trade off. The remaining OR-type danger is clique events inside subsets, whose steepness grows with the clique size.
@@ -3206,18 +3214,22 @@ Topic check: global counts of local events cannot be steep in the clique size, b
 
 ## Round 1340 (item 76, round 6/10)
 Topic check: Lemma VSPEC (R383) writes the signed tail exactly through the vertex-span Fourier spectrum, and Cauchy-Schwarz makes it negligible for every Boolean function below the clique number, where the route is vacuous (F199). The entire content of C1282 is now C1312: polynomial-size monotone circuits have negligible signed Fourier mass on clique-sized vertex spans, at precision polylog/N.
+[Auditor, run 197 (audit pass 28), carry-over from run 93: VSPEC and Corollary CS (R383): no gap found. In C1312 the constant C must depend on C' (k / t); with one C for all C' the middle layers are not covered (repaired by auditor Lemma LAYERS').]
 
 ## Round 1341 (item 76, round 7/10)
 Topic check: the route needs planted cliques above the clique number (R295), where the whole tail condition is C1312. Count circuits satisfy C1312 numerically and CLIQUE_s violates it by about N/polylog (R384). The milestone-B' chain is now (H1) + C1312 + R295 + R337 + R364 + R383.
 
 ## Round 1342 (item 76, round 8/10)
 Topic check: VSPEC is the averaged U-expansion of round 1251, an honest rediscovery. The new Lemma LAYERS (R385) controls every layer 5..k - O(log log n) for every Boolean function at a fixed planted size near the clique threshold. The open problem shrinks to the top O(log log n) layers (C1313), exactly where CLIQUE_t lives.
+[Auditor, run 197 (audit pass 28), carry-over from run 93: ERROR in 'every layer 5..k - O(log log n)' (Lemma LAYERS, R385) for t <= k <= (1 + epsilon) t with fixed epsilon > 0: v_c <= t - 1 always, so the uncovered window has k - t + O(1) layers; it is O(1) for k = t + O(1) and of order epsilon log n for k = (1 + epsilon) t. Corrected statement: auditor Lemma LAYERS' (t - C_1 <= v_c <= t - 1). Run 197: the table of Section 202 re-derived by a second program, 240 further settings (n = 1e96, p = 1/2: 6 layers at k = t, 71 at k = 1.1 t, ln ln n = 5.4); one false arithmetic step in the auditor's own proof of LAYERS' (lower end) found and repaired, statement unchanged (Auditor revision of run 197 in proofs/MILESTONE_B_FILTERS_CLAUDE.md).]
 
 ## Round 1343 (item 76, round 9/10)
 Topic check: given LAYERS, C1313 is the high-layer conjecture C1252 of round 1252 at the B' scale, localized to the top O(log log n) layers. DNFs of clique indicators satisfy it (CID) and CLIQUE violates it. Item 76 closes the middle layers unconditionally but leaves the core unchanged.
+[Auditor, run 197 (audit pass 28), carry-over from run 93: 'top O(log log n) layers' is valid for k <= t + O(log log n) only (k = t suffices for the route by Section 201 (b)); for larger k the window starts at t - C_1. MINOR: the CLIQUE values 0.652, 0.633 of Section 203 are Poisson-model artefacts (true window mass 1).]
 
 ## Round 1344 (item 76 closed)
 Topic check: items 75-76 reduce the route to C1313, the high-layer conjecture of round 1252 at the B' scale localized to the top O(log log n) layers, with LAYERS (R385) as the main new proof. Two registered identities were rediscoveries of Section 111 and are recorded as such. Item 77 attacks C1313 by approximation-method counting.
+[Auditor, run 197 (audit pass 28), carry-over from run 93: same restriction: 'localized to the top O(log log n) layers' holds for t <= k <= t + O(log log n); in general the window has k - t + O(1) layers. 'LAYERS (R385) as the main new proof' should be read as R385 with the correction of Lemma LAYERS', which is an AI repair of an AI lemma.]
 
 ## Round 1345 (item 77, round 1/10)
 Topic check: the window mass of m - A is controlled by approximation errors at precision polylog/N under both laws (Lemma WERR, R387), so localizing to the top window does not relax the approximation requirement (F200). The open question becomes whether CID's window bound survives the quasi-polynomially many terms that sunflower-based approximators have at l of order log n.
@@ -4360,3 +4372,21 @@ the author's Monte Carlo scripts not re-run.
 Verdict: second AI audit: no gap found beyond the findings of runs 85, 86; the OPEN GAP of R347 (c) for general
 vertex-local gates stands. Not PROVEN: this is an AI audit of the same family as the author, and Lemma ACT' is itself
 an AI argument.
+
+## Auditor revision (second AI audit, run 197, 2026-12-13): rounds 1325 to 1344
+Scope: rounds 1325 to 1344 (queue items 75 and 76). Original text unchanged except for twelve bracketed notes (rounds 1325
+to 1328, 1332, 1333, 1335, 1336, 1340, 1342 to 1344). Details: audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, pass 28. The statements
+named in these rounds (R368 to R386, F195 to F199, C1306 to C1313) have their audit passes on
+proofs/MILESTONE_B_FILTERS_CLAUDE.md (runs 90 to 93; checklist rows 26c-42zc to 26c-42zf); their verdicts are unchanged
+and were not carried into this file before: ERROR in the scaling of R368 (round 1325), gap repaired in the reading of R369
+(1326), ERROR in the threshold-width sentence (1332), gap repaired in R379 (1336), ERROR in Lemma LAYERS (R385) for fixed
+epsilon > 0, repaired by auditor Lemma LAYERS' (1342 to 1344). R370, R371, R373, R375, R377, R378, R382, R383: no gap found.
+New in this run (audits/scripts/audit_r1325_r1344_pass28_layers.py, 16 s): (1) the table of Section 202 re-derived by a
+second program and extended to 240 settings: v_c <= t - 1 always, so the status phrase 'top O(log log n) layers' is right
+only for k = t + O(log log n); (2) the auditor's own proof of Lemma LAYERS' contained a false arithmetic step (k^15 n^(-5/2)
+is not below (ln n)^16 / N^2); repaired by splitting the range at v = 9; the statement of LAYERS' is unchanged and was tested
+directly in 195 settings (one violation at n = 1e4, a small-n effect allowed by 'n >= n_0').
+Not reread in this pass: Sections 186 to 189, 191 to 199, 203 to 205 beyond their auditor notes and the annotated sentences;
+no Monte Carlo or mpmath table recomputed; the literature statements were not checked.
+Verdict: second AI audit: no new gap in the author's text beyond the findings of runs 90 to 93; gap repaired in an auditor
+lemma. Not PROVEN: this is an AI audit of the same family as the author.

@@ -1753,3 +1753,99 @@ second AI audit: no gap found beyond the findings of run 90 (ERROR in the readin
 also in the status file). Five carry-over notes added.
 
 Next slice: from '## Round 1325 (item 75, round 1/10)'.
+
+## Audit pass 28 (run 197, 2026-12-13): rounds 1325 to 1344 (queue items 75 and 76)
+
+Audited blobs: proofs/STATUS_ROUTE_B_CLAUDE.md 4c5c59fec7, proofs/MILESTONE_B_FILTERS_CLAUDE.md 626aa4b6cf (HEAD f211e64).
+Content: R368 to R386 (closed walks, AND2, TAILF, FLIP, NEWTON, INC, NEWTON', STAR, VJUNTA, PROJ, VSPEC / CS, LAYERS and the
+observations between them), F195 to F199, C1306 to C1313.
+
+Scope: the twenty status entries read line by line against the verdicts of rows 26c-42zc to 26c-42zf (runs 90 to 93). In
+MILESTONE_B_FILTERS_CLAUDE.md, Sections 185, 190, 200, 201, 202 and the auditor Lemma LAYERS' (Auditor revision of run 93) were
+reread completely, LAYERS' as a hostile referee, step by step; of Sections 186 to 189, 191 to 199, 203 to 205 only the notes of
+runs 90 to 93 and the sentences they annotate. New test: the table of Section 202 and statement (b) of LAYERS' by a program
+written without reading the script of run 93. No Monte Carlo or mpmath table recomputed; literature not checked.
+
+### Findings
+
+- Round 1325 (R368): the ERROR of run 90 (scaling in L) had not been carried: the status line says 'decay in L'. Note added.
+- Round 1326 (R369): lemma OK; the repaired GAP of run 90 in the near-locked reading carried. Note added.
+- Round 1327 (R370), 1328 (R371): OK; MINOR points of run 91 carried. Notes added.
+- Rounds 1329 (F195), 1330 (R373), 1331 (R374): OK, nothing to carry beyond the MINOR notes already in Sections 189 to 191.
+  NEWTON reread: the proof is three lines (linearity, Moebius coefficient of a symmetric function is a forward difference,
+  Newton's formula); no gap.
+- Round 1332 (R375, C1310): the ERROR of run 92 in the threshold-width sentence carried (the status line calls C1310
+  'analogous to threshold-width bounds'). Note added.
+- Round 1333 (R376): MINOR of run 92 carried. Round 1334 (R377): OK; the MINOR of run 92 (density matching must be a function
+  of the rate, not of the realised size of K) is in Section 194 and does not touch the status line.
+- Round 1335 (R378): OK; MINOR carried (rho_m(2) = 1 needs fixed p'). Round 1336 (R379): gap repaired in run 92 (VJUNTA') and
+  GAP of Observation 196.1 carried. Notes added.
+- Rounds 1337 to 1339 (R380 to R382): observations and PROJ; no gap found in run 93; tables of Sections 197 to 199 still not
+  recomputed (model computations with mpmath).
+- Round 1340 (R383, C1312): OK; the dependence of the constant of C1312 on k / t carried. Note added. Round 1341 (R384): OK
+  ('iff' of Section 201 (a) is only 'if'; not in the status line).
+- Rounds 1342 to 1344 (R385, C1313): the ERROR of run 93 had not been carried: the status lines say 'every layer
+  5..k - O(log log n)' and 'top O(log log n) layers' without the restriction k <= t + O(log log n). Notes added.
+- NEW, ERROR in the auditor's own proof of Lemma LAYERS' (run 93), repaired: in the 'Lower end' step the bound
+  T_v^2 <= (k^3 / sqrt(n))^5 = k^15 n^(-5/2) is asserted to be below (ln n)^16 / N^2, which is of order n^(-4); false for every
+  large n. Repair: for 5 <= v <= 9 use b^((v-1)/2) <= b^4, giving (9 b^4 k^2 / n)^5; for 10 <= v <= floor(log_b n) keep
+  b^((v-1)/2) <= sqrt(n), giving (k^3 / sqrt(n))^10 = k^30 n^(-5). Statement (b) of the lemma is unchanged and holds numerically
+  (below). The n_0 of the repaired proof is very large (the bound k^30 n^(-5) is below the threshold at n = 1e96 but not at
+  n = 1e30), while the true values are below the threshold from n = 1e6 on in the rows tested. Parts (a), (c), the size of t,
+  log-concavity and the upper end were rechecked by hand: no gap found.
+- MINOR on a note of run 93 ('the bound is the chi-square bound'): sum_v T_v^2 = E sum_v C(J, v) b^(C(v,2)) >= 1 + chi^2, an
+  upper bound of the chi-square, not equal to it.
+
+### Test
+
+Command: python3 audits/scripts/audit_r1325_r1344_pass28_layers.py   (16 s; rows for n = 1e15 and p = 0.8 omitted below)
+
+    part table: p, n, t, k, v_c, window, layers, t - v_c, max |logT_def - log(C(k,v)/sqrt(E_v))|
+      0.5 1e+04 t=23 k=23 v_c=18 window 19..23 (5) t-v_c=5 dev=2.1e-14 = author row
+      0.5 1e+06 t=35 k=35 v_c=30 window 31..35 (5) t-v_c=5 dev=4.3e-14 = author row
+      0.5 1e+09 t=54 k=54 v_c=48 window 49..54 (6) t-v_c=6 dev=8.5e-14 = author row
+      0.5 1e+12 t=73 k=73 v_c=67 window 68..73 (6) t-v_c=6 dev=1.7e-13 = author row
+      0.5 1e+12 t=73 k=81 v_c=65 window 66..81 (16) t-v_c=8 dev=2.3e-13 = author row
+      0.6 1e+09 t=71 k=71 v_c=65 window 66..71 (6) t-v_c=6 dev=1.7e-13 = author row
+      0.6 1e+12 t=97 k=107 v_c=88 window 89..107 (19) t-v_c=9 dev=2.8e-13 = author row
+      rows differing from the table of Section 202: 0
+      new rows (not in the file): k = t + d and k = ceil((1 + eps) t)
+        p=0.5 n=1e96 t=625 k=625 v_c=619 layers=6 k-t+1=1 t-v_c=6 lnln n=5.4
+        p=0.5 n=1e96 t=625 k=626 v_c=619 layers=7 k-t+1=2 t-v_c=6 lnln n=5.4
+        p=0.5 n=1e96 t=625 k=627 v_c=619 layers=8 k-t+1=3 t-v_c=6 lnln n=5.4
+        p=0.5 n=1e96 t=625 k=630 v_c=618 layers=12 k-t+1=6 t-v_c=7 lnln n=5.4
+        p=0.5 n=1e96 t=625 k=657 v_c=618 layers=39 k-t+1=33 t-v_c=7 lnln n=5.4
+        p=0.5 n=1e96 t=625 k=688 v_c=617 layers=71 k-t+1=64 t-v_c=8 lnln n=5.4
+        p=0.5 n=1e96 t=625 k=938 v_c=613 layers=325 k-t+1=314 t-v_c=12 lnln n=5.4
+      240 settings: v_c > t - 1 in 0; max t - v_c = 30
+    part proofb: lower end 5 <= v <= floor(log_b n) of step (b) of Lemma LAYERS' (auditor, run 93)
+      the text bounds T_v^2 by (k^3/sqrt n)^5 = k^15 n^(-5/2) and calls it below (ln n)^16/N^2
+      p=0.5 n=1e6 k=35: ln threshold^2=-11.9 | text bound 18.8 (ABOVE threshold) | true max -32.0 | repaired -8.7, 37.6 (ABOVE threshold, valid: True True)
+      p=0.5 n=1e12 k=73: ln threshold^2=-56.0 | text bound -4.7 (ABOVE threshold) | true max -93.4 | repaired -70.4, -9.4 (ABOVE threshold, valid: True True)
+      p=0.5 n=1e30 k=190: ln threshold^2=-207.2 | text bound -94.0 (ABOVE threshold) | true max -290.9 | repaired -268.1, -188.0 (ABOVE threshold, valid: True True)
+      p=0.5 n=1e96 k=625: ln threshold^2=-796.4 | text bound -456.1 (ABOVE threshold) | true max -1038.8 | repaired -1016.0, -912.1 (below, valid: True True)
+      p=0.5 n=1e300 k=1977: ln threshold^2=-2657.1 | text bound -1613.1 (ABOVE threshold) | true max -3375.9 | repaired -3353.1, -3226.2 (below, valid: True True)
+      p=0.6 n=1e6 k=46: ln threshold^2=-11.9 | text bound 22.9 (ABOVE threshold) | true max -30.9 | repaired -9.6, 45.8 (ABOVE threshold, valid: True True)
+      p=0.6 n=1e12 k=97: ln threshold^2=-56.0 | text bound -0.5 (ABOVE threshold) | true max -92.3 | repaired -71.2, -0.9 (ABOVE threshold, valid: True True)
+      p=0.6 n=1e30 k=255: ln threshold^2=-207.2 | text bound -89.6 (ABOVE threshold) | true max -289.7 | repaired -268.8, -179.1 (ABOVE threshold, valid: True True)
+      p=0.6 n=1e96 k=845: ln threshold^2=-796.4 | text bound -451.5 (ABOVE threshold) | true max -1037.6 | repaired -1016.6, -903.1 (below, valid: True True)
+      p=0.6 n=1e300 k=2680: ln threshold^2=-2657.1 | text bound -1608.5 (ABOVE threshold) | true max -3374.6 | repaired -3353.7, -3217.1 (below, valid: True True)
+      upper end v1 <= v <= t - 1 - J and the whole of (b): T_v <= (ln n)^8/N for 5 <= v <= t - C_1, t <= k <= (1+eps) t
+        violation of (b): p=0.8 eps=0.5 n=1e4 t=58 k=87 C_1=26
+      195 settings, violations of statement (b): 1
+    part chi2: exact, sum_(v=0..k) T_v^2 = E[b^(C(J,2))], J = |K cap K'|, K, K' independent uniform k-sets
+      297 cases; failures of [sum_v T_v^2 = E sum_v C(J,v) b^(C(v,2)) >= E b^(C(J,2)) = 1 + chi^2]: 0
+
+Reading. All seven rows of the author's table agree. v_c <= t - 1 in all 240 settings. In part proofb, 'text bound' is the
+bound of run 93 (above the threshold in every row, as it must be: exponent -5/2 against -4); 'repaired' are the two bounds of
+this run, both valid, both below the threshold only for very large n. The single violation of statement (b) is at n = 1e4
+(p = 0.8, epsilon = 0.5), allowed by 'n >= n_0(p, epsilon)'.
+
+### Verdict of pass 28
+
+second AI audit: no new gap in the author's text beyond the findings of runs 90 to 93 (three of them, R368 scaling, the
+threshold-width sentence and the window of R385, had not reached the status file: twelve notes added); second AI audit: gap
+repaired in the auditor Lemma LAYERS' (false arithmetic step, statement unchanged). R385 remains an AI lemma with an AI
+correction; not PROVEN.
+
+Next slice: from '## Round 1345 (item 77, round 1/10)'.

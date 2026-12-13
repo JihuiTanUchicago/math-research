@@ -7448,3 +7448,11 @@ no test at n > 80; the decay with n is an observation on three sizes.
 Verdict: second AI audit: ERROR in two data readings of Sections 170, 171 (annotated, corrected values in the run 196 revision at the
 end of the proof file); no gap in any lemma. A later pass should look at: G3; n = 120, 160 at v_0 = 5 with 10^6 samples (is the ratio to
 the allowance still falling); whether rounds after 1312 quote '37 percent' or 'does not cancel at v_0 = 5' as evidence.
+
+## Note of run 197 (2026-12-13): auditor Lemma LAYERS' (run 93, Section 202 / R385), proof step repaired
+
+Blob 626aa4b6cf (HEAD f211e64). The 'Lower end' step of the proof of Lemma LAYERS' asserted k^15 n^(-5/2) <= (ln n)^16 / N^2,
+which is false. Repaired by splitting 5 <= v <= 9 (bound (9 b^4 k^2 / n)^5) and 10 <= v <= floor(log_b n) (bound k^30 n^(-5));
+statement unchanged; statement (b) tested in 195 settings and the table of Section 202 re-derived by a second program
+(audits/scripts/audit_r1325_r1344_pass28_layers.py). Full record: audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, pass 28, and the
+Auditor revision of run 197 at the end of proofs/MILESTONE_B_FILTERS_CLAUDE.md. Verdict: second AI audit: gap repaired.
