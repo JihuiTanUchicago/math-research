@@ -1897,3 +1897,107 @@ lines that state withdrawn or unsupported conclusions: rounds 1346, 1349, 1353 /
 for R390 (Lemma CROSS) and for the absorption claim of R407 (ii).
 
 Next slice: from '## Round 1365 (item 79, round 1/10)'.
+
+## Audit pass 30 (run 198, 2026-12-13): rounds 1365 to 1384 (queue items 79 and 80; carry-over check, one new test with a finding)
+
+Audited blobs: proofs/STATUS_ROUTE_B_CLAUDE.md 53b7a9f8b3, proofs/MILESTONE_B_FILTERS_CLAUDE.md f4abe7fffb (HEAD 77793d1, after the
+notes of pass 29). Content: R407 to R427, F208 to F217, C1319 to C1323'.
+
+Scope: the twenty status entries read line by line against the verdicts of rows 26c-42zi to 26c-42zm (runs 96 to 99). In
+MILESTONE_B_FILTERS_CLAUDE.md the auditor notes of runs 96 to 99 inside Sections 226 to 245 were read in full; the author's
+text was reread completely only for Section 238 (Lemma RO) and for the definitions it uses (235.2, first halves of 236, 237);
+elsewhere only the annotated sentences. The auditor lemma of run 98 (W_j <= 3) was reread line by line (lesson 129).
+Not done: no Monte Carlo table rerun (Sections 227, 228, 233 to 237, 242 to 244); literature not checked.
+
+### Findings
+
+- Round 1365 (R407 MDW): the ERROR in (ii) and the OPEN GAP (absorption by the allowance of R385) of run 96 had not been
+  carried; the line says the chain 'is not affected'. Note added.
+- Round 1366 (R408 DC1): ERROR of run 96 in the reading of the residual table carried (edge entries are noise; degree residual
+  decays like k^2 ln n/n^2 in the model). Answer to the question left by pass 29: item 79 uses the cap of F207 as motivation
+  for Thread B (rounds 1365 to 1367) only; no lemma of item 79 or 80 depends on it.
+- Round 1367 (R409 MOM): ERRORs of run 97 in two null values carried ('matched to 0.015 sd' fails for the dispersion).
+- Round 1368 (R410): OPEN GAP of run 97 (AND-gate closure) carried; obstruction valid for l >= 3. Round 1369 (R411): gap
+  repaired in run 97; over-claim 'hinges on one explicit constant' carried. Round 1370 (R412): boundary and window carried.
+- Round 1371 (R413 RANDF): OK; two MINOR exceptions carried. Round 1372 (R414 DIFF): OK, nothing to carry.
+- Round 1373 (synthesis of item 79, R415): over-claims carried ((ii) of TL is a coincidence of J q = 1; R407).
+- Round 1374 (R416 SHAP): OK. Round 1375 (R417): OK, hypothesis a_j >= 0 carried. Round 1376 (R418 OWEN): OK.
+  Auditor lemma of run 98 reread: |d_i (A~ - B~)| <= d_i A~ + d_i B~, sum_i q_i d_i A~(t q) = (d/dt) A~(t q) >= 0,
+  Int_0^1 t (d/dt) A~ dt <= A~(q) - A~(0) <= 1; correct, the sum over i != j is bounded by the sum over all i. No gap.
+- Round 1377 (R419 RO): NEW, ERROR. Run 98 had recomputed only the rows d = 2, 4 with all leaves signal and rerun the author's
+  script. This run recomputed the whole table with an independent program (forward and backward pass on the tree, Owen
+  integral by 96-point Gauss-Legendre, validated against the Shapley value by subsets at d = 2, 3: difference 4e-17). All
+  deterministic columns agree. But claim (i), 'sum |phi| <= 1.62 sum a sens in every case', and (iii), 'no depth loss',
+  describe the tested signal sets only: one signal leaf gives the exact ratios 2.203 (d = 4), 2.712 (6), 3.123 (8), 3.436
+  (10). To first order sum |phi| = a_j W_j for one signal leaf, so the weight bound of R418 is attained. Exhaustive over all
+  signal sets at d <= 4 (first order): the maximum is the single leaf. For larger depth W_j / sens_j = 3.66, 3.93, 4.06,
+  4.11, 4.14 at d = 12, 16, 20, 24, 30: bounded as far as computed, but 2.6 times the value at depth 2.
+  Classification: ERROR (false numerical statement; counterexample: d = 4, signal on leaf 0 only). Consequence: none later,
+  since C1322 was withdrawn by the author in round 1378 (F215) for another reason. Notes added in both proof files.
+- Round 1378 (R420 PIS, C1322'): scope of case (i) (flat OR only) and falsity of C1322' (run 98) carried.
+- Round 1379 (R421 RA): ERROR of run 99 carried ('constant 2 survived': ratio 2.91 inside the searched class).
+- Rounds 1380 to 1384 (R422 to R427): OK; MINOR points carried; R423 and R426 are numerical and remain not rerun.
+
+### Test
+
+Command: python3 audits/scripts/audit_r1365_r1384_pass30_tree.py   (2 s)
+
+    A. Owen formula against Shapley by subsets (random q, a)
+       max abs difference: 4.27e-17
+    B. table of Section 238 (a = 0.01 on a random set of the stated size; 3 seeds for fractions < 1)
+       d  frac  total      sum|phi|/total   sum a W/total   sum a sens/total   W
+        2 1.00  1.525e-02  1.000  1.62  1.002  0.618
+        2 0.50  7.601e-03/7.701e-03/7.601e-03  1.000/1.618/1.000  1.63/1.61/1.63  1.005/0.992/1.005  0.618
+        2 0.25  3.820e-03/3.820e-03/3.820e-03  1.618/1.618/1.618  1.62/1.62/1.62  1.000/1.000/1.000  0.618
+        3 1.00  1.908e-02  1.000  1.42  0.990  0.339
+        3 0.50  9.516e-03/9.516e-03/9.477e-03  1.000/1.000/1.000  1.43/1.43/1.43  0.992/0.992/0.996  0.339
+        3 0.25  4.736e-03/4.760e-03/4.736e-03  1.000/1.436/1.000  1.43/1.42/1.43  0.997/0.992/0.997  0.339
+        4 1.00  2.322e-02  1.000  2.21  1.005  0.321
+        4 0.50  1.161e-02/1.167e-02/1.162e-02  1.000/1.065/1.000  2.21/2.20/2.21  1.005/1.000/1.004  0.321
+        4 0.25  5.846e-03/5.832e-03/5.813e-03  1.416/1.129/1.259  2.20/2.20/2.21  0.998/1.001/1.004  0.321
+        5 1.00  2.924e-02  1.000  1.79  0.987  0.163
+        5 0.50  1.455e-02/1.448e-02/1.451e-02  1.000/1.000/1.000  1.79/1.80/1.80  0.992/0.996/0.994  0.163
+        5 0.25  7.231e-03/7.217e-03/7.227e-03  1.020/1.037/1.000  1.80/1.81/1.81  0.998/0.999/0.998  0.163
+        6 1.00  3.529e-02  1.000  2.74  1.011  0.151
+        6 0.50  1.773e-02/1.776e-02/1.774e-02  1.000/1.016/1.000  2.73/2.72/2.73  1.006/1.004/1.005  0.151
+        6 0.25  8.902e-03/8.917e-03/8.918e-03  1.120/1.175/1.179  2.72/2.71/2.71  1.002/1.000/1.000  0.151
+        7 1.00  4.486e-02  1.000  2.07  0.983  0.073
+        7 0.50  2.225e-02/2.225e-02/2.224e-02  1.000/1.000/1.000  2.09/2.09/2.09  0.990/0.991/0.991  0.073
+        7 0.25  1.109e-02/1.104e-02/1.106e-02  1.000/1.008/1.012  2.09/2.10/2.10  0.994/0.998/0.997  0.073
+        8 1.00  5.344e-02  1.000  3.18  1.020  0.066
+        8 0.50  2.699e-02/2.699e-02/2.703e-02  1.000/1.000/1.000  3.15/3.15/3.15  1.010/1.009/1.008  0.066
+        8 0.25  1.356e-02/1.358e-02/1.357e-02  1.029/1.027/1.025  3.14/3.13/3.14  1.005/1.003/1.004  0.066
+        9 1.00  6.891e-02  1.000  2.28  0.977  0.031
+        9 0.50  3.410e-02/3.416e-02/3.408e-02  1.000/1.000/1.000  2.30/2.30/2.30  0.988/0.986/0.988  0.031
+        9 0.25  1.696e-02/1.694e-02/1.695e-02  1.000/1.000/1.000  2.31/2.32/2.32  0.993/0.994/0.993  0.031
+       10 1.00  8.043e-02  1.000  3.56  1.035  0.028
+       10 0.50  4.099e-02/4.098e-02/4.100e-02  1.000/1.000/1.000  3.49/3.49/3.49  1.016/1.016/1.015  0.028
+       10 0.25  2.066e-02/2.065e-02/2.069e-02  1.001/1.001/1.003  3.46/3.46/3.46  1.007/1.008/1.006  0.028
+    C. auditor lemma of run 98 on these trees: interaction weight (<= 2) and W (<= 3), q = q*, 0.9, 0.99, 0.3
+       q = 0.618: interaction weight d = 2..14: 0.368 0.262 0.259 0.144 0.136 0.068 0.063 0.029 0.027 0.012 0.011 0.005 0.004
+       q = 0.900: interaction weight d = 2..14: 0.632 0.584 0.412 0.327 0.193 0.141 0.082 0.057 0.034 0.022 0.014 0.009 0.005
+       q = 0.990: interaction weight d = 2..14: 0.738 0.695 0.387 0.309 0.175 0.128 0.075 0.052 0.031 0.020 0.012 0.008 0.005
+       q = 0.300: interaction weight d = 2..14: 0.157 0.038 0.038 0.002 0.002 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+    D. adversarial signal sets, first order: max over 0/1 patterns of sum|M a| / (sens * |a|)
+       d = 2: exhaustive maximum 1.6180 at pattern 0001 (K by LCA height: +0.2500 -0.0590)
+       d = 3: exhaustive maximum 1.4363 at pattern 00000001 (K by LCA height: +0.0773 -0.0258 +0.0333)
+       d = 4: exhaustive maximum 2.2030 at pattern 0000000000000001 (K by LCA height: +0.0625 -0.0195 +0.0272 -0.0061)
+       d = 5: one leaf 1.809; one block of 4 1.464; half tree 1.000; one leaf per AND 1.000; one leaf per block of 4 1.000; greedy 1.464
+       d = 6: one leaf 2.712; one block of 4 2.281; half tree 1.709; one leaf per AND 1.000; one leaf per block of 4 1.000; greedy 2.712
+       d = 7: one leaf 2.106; one block of 4 1.847; half tree 1.000; one leaf per AND 1.000; one leaf per block of 4 1.000; greedy 1.485
+       d = 8: one leaf 3.123; one block of 4 2.794; half tree 1.739; one leaf per AND 1.000; one leaf per block of 4 1.000
+       d = 9: one leaf 2.331; one block of 4 2.144; half tree 1.000; one leaf per AND 1.000; one leaf per block of 4 1.000
+       d = 10: one leaf 3.436; one block of 4 3.197; half tree 1.761; one leaf per AND 1.000; one leaf per block of 4 1.000
+
+Additional one-off checks (not in the script): Shapley by subsets with one signal leaf, a = 0.01 and a = 1e-4, at d = 2, 3, 4:
+ratios 1.6180, 1.4363, 2.2030 with 2, 2, 10 negative charges; Owen formula with one signal leaf at d = 6, 8, 10: 2.7120,
+3.1232, 3.4359 with 42, 170, 682 negative charges; first-order W_j / sens_j with 200 nodes at d = 12, 14, 16, 18, 20, 24,
+30, 40: 3.663, 3.823, 3.933, 4.007, 4.057, 4.111, 4.141, 4.171.
+
+### Verdict of pass 30
+
+second AI audit: ERROR in R419 (i) and in the status line of round 1377 (constant 1.62 and 'no loss in depth'; annotated, no
+dependent result). Otherwise no new gap beyond the findings of runs 96 to 99; seventeen notes added. second AI audit: OPEN GAP
+stands for R407 (ii) (absorption) and R410 (AND-gate closure).
+
+Next slice: from '## Round 1385 (item 81, round 1/10)'.

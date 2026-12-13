@@ -7456,3 +7456,12 @@ which is false. Repaired by splitting 5 <= v <= 9 (bound (9 b^4 k^2 / n)^5) and 
 statement unchanged; statement (b) tested in 195 settings and the table of Section 202 re-derived by a second program
 (audits/scripts/audit_r1325_r1344_pass28_layers.py). Full record: audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, pass 28, and the
 Auditor revision of run 197 at the end of proofs/MILESTONE_B_FILTERS_CLAUDE.md. Verdict: second AI audit: gap repaired.
+
+## Note of run 198 (2026-12-13): Section 238, Lemma RO (R419), second look
+
+Run 98 recomputed two rows of the table and found no discrepancy. Run 198 recomputed the whole table independently and tested
+other signal sets: ERROR in (i) and (iii). One signal leaf gives sum |phi| / total = 2.20, 2.71, 3.12, 3.44 at depth 4, 6, 8,
+10 (exact), against the claimed 1.62 'in every case' and 'at most 1.01 at d >= 7'; to first order the ratio is W_j / sens_j
+(4.14 at depth 30). Annotation after Lemma RO and a revision section at the end of the proof file. Full record:
+audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, pass 30; script audits/scripts/audit_r1365_r1384_pass30_tree.py.
+second AI audit: ERROR in R419 (i), no dependent result.

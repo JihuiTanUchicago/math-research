@@ -3308,63 +3308,80 @@ Topic check: the negation-precision argument needs both advantage directions, an
 
 ## Round 1365 (item 79, round 1/10)
 Topic check: the min-degree statistic that caps the negation count (F207) is a low-layer effect; its top-window U-tail is below polylog/N from n = 400, so C1313 and the milestone-B' chain are not affected (R407). The floor constrains only the PREC application to negation counts, which is where degree-corrected planting (C1319) is needed.
+[Auditor, run 198 (audit pass 30), carry-over from run 96: Lemma MDW (R407): (i) no gap found for the independent-degree model. ERROR in (ii): the negative advantage is the density deficit a(0) - E m(G(n,p)) of the base graph, not a low-layer term (the layers 1 to 4 are positive). Its comparison with the allowance of R385 is not done, so 'C1313 and the milestone-B' chain are not affected' has an OPEN GAP. The floor of F207 that motivates C1319 is unsupported for large n (note at round 1364).]
 
 ## Round 1366 (item 79, round 2/10)
 Topic check: a degree-corrected planted clique keeps the CLIQUE_k separation and lowers the monotone precision floor by about a factor 10 (R408), so moment correction is a working lever against the negation-count cap of F207. The residual about 5e-3 at n = 200 comes from unmatched second-order structure (dispersion, triangles), still two orders above the 1/N target of C1319.
+[Auditor, run 198 (audit pass 30), carry-over from run 96: Lemma DC1 (R408): law and separation, no gap found. ERROR in the reading of the table: the edge-count entries are selection noise (exact advantage 4.5e-4 at n = 200); the degree residuals are real at n = 200 (about 6e-3 and 4e-3) and decay like 0.29 k^2 ln n/n^2 in the independent-degree model, so 'two orders above the 1/N target' is a statement about n = 200 only. 'Against the negation-count cap of F207': that cap is unsupported (note at round 1364); no lemma of item 79 depends on it.]
 
 ## Round 1367 (item 79, round 3/10)
 Topic check: after calibrating the estimator, the degree-corrected planted law's only real residuals are extremes of local profiles (about 6e-3 at n = 200); global counts are matched to 0.015 sd (R409). Correcting the triangle mean by tilting edge additions makes the extremes worse (F208), so the right target is matching per-vertex star laws (C1319'). Thread B pauses; Thread A (C1317) starts next.
+[Auditor, run 198 (audit pass 30), carry-over from run 97: Lemma MOM (R409): ERROR in two null reference values (sum codeg^2, triangle variance). Corrected shifts: codegree -0.0024 sd, triangles +0.0068 sd at n = 200; the edge-orthogonal degree dispersion is shifted by -0.037 sd, so 'global counts are matched to 0.015 sd' does not hold for the dispersion, and the degree extremes are a second-moment effect. F208 not rerun.]
 
 ## Round 1368 (item 79, round 4/10)
 Topic check: the robust-sunflower approximation method, written out with explicit errors at threshold density, fails in edge coordinates for every k because the spread factor (1/p)^(c C(l,2)), squared at AND gates, beats the gain from discarding larger cliques (R410, F209). C1317 therefore has to go through vertex-level clique-sunflowers (Cavalar-Kumar-Rossman) or avoid the AND-gate union bound.
+[Auditor, run 198 (audit pass 30), carry-over from run 97: Lemma QSF-ACC (R410): OPEN GAP in the AND-gate step (closure error [K_A][K_A'] against [K_(A u A')] under the dominated law), so the 'explicit errors' are not an upper bound. The obstruction (Corollary OBST, F209) does not use that step: no gap found for term size l >= 3; for l = 2 it leaves S = n^(o(1)), so 'for every k' needs l >= 3 or S >= 1/p.]
 
 ## Round 1369 (item 79, round 5/10)
 Topic check: pairwise disjoint families force every robust-sunflower plucking threshold above ln(1/beta)/p^C(l,2), so per-gate union-bound accounting at threshold density fails for terms of size up to about sqrt(k) whatever sunflower lemma is used (R411, F210). C1317 now hinges on one explicit constant, a vertex-spread clique-sunflower bound with exponent constant below 1/2 for l above sqrt(k) (C1320), plus Harris charging at AND gates.
+[Auditor, run 198 (audit pass 30), carry-over from run 97: Proposition OBST-V (R411): gap repaired (constant 0.29 instead of 1, l >= 3; l = 2 false for small S). 'C1317 now hinges on one explicit constant' is not supported: besides C1320 the closure charge of R410 and the approximator side adv(A~) are missing; HARRIS-AND inherits the OPEN GAP of R410.]
 
 ## Round 1370 (item 79, round 6/10)
 Topic check: the family of all l-subsets of a set just below the clique threshold contains no robust clique-sunflower, so plucking thresholds are at least p^(-C(l,2)) and C1320 fails for k below about (ln n)^3 (R412, F211). Union-bound approximation accounting at threshold density is therefore closed in that range for every term size; C1317 needs Harris-type gate charging or the near-complete regime k >= (ln n)^3 (C1320').
+[Auditor, run 198 (audit pass 30), carry-over from run 97: Proposition CLQF (R412): no gap found. Two corrections to the summary: the boundary is (ln n)^3/(ln l)^2, that is (ln n)^2.15 to (ln n)^2.3 for n = 2^64 to 2^1024, not (ln n)^3; and 'for every term size' left a window of l covered by neither OBST-V nor CLQF (closed for S = n^(ln n) in run 97, and by RANDF of round 1371 in run 98).]
 
 ## Round 1371 (item 79, round 7/10)
 Topic check: random spread families have no robust clique-sunflower, so every plucking threshold at threshold density is at least p^(-C(l,2)) in all regimes (R413), refuting C1320' too (F212). One-sided per-gate approximation accounting, with union bounds or Harris charging, is therefore closed at threshold density; the only remaining route charges each gate's error by its advantage (C1321), which meets the matched-law obstacle of items 75-77.
+[Auditor, run 198 (audit pass 30), carry-over from run 98: Proposition RANDF (R413): no gap found (kernels b >= 1 completed numerically for every b). 'In all regimes' has two exceptions, MINOR: l = 3 when p^3 > 0.79, and families that do not fit (there CLQF with u = n applies). The Harris charge is E_K[P(A | K) P(D | K)], not P_Y(A) P_Y(D) (MINOR, conclusion unaffected).]
 
 ## Round 1372 (item 79, round 8/10)
 Topic check: charging each gate's approximation error by its advantage instead of its probability turns F212's constant error into a charge of the size of the gate's input advantages, which shrinks further when the rest of the circuit absorbs the gate (R414). Summed gate by gate this is still too large for superpolynomial circuits, so the remaining target is a global, influence-weighted budget (C1321').
 
 ## Round 1373 (item 79, round 9/10)
 Topic check: item 79 closed the classical one-sided approximation method at threshold density for growing k by three extremal families, left the milestone-B' chain untouched (R407), and showed that degree-corrected planting lowers the floor only about tenfold. The surviving route is differential accounting, where along an OR remainder the per-gate charges include the remainder's advantage with opposite sign and sum tightly to the total (R415), pointing to a global budget (C1321').
+[Auditor, run 198 (audit pass 30), carry-over from run 98: Lemma TL (R415): identity no gap found; 'sum tightly to the total' (part (ii), early gates carry no charge) is a coincidence of J q = 1 on the instance (with q = 0.4 the absolute sum is 2.07 times the total). 'Left the milestone-B' chain untouched (R407)': OPEN GAP, see round 1365. 'Only about tenfold': see round 1366. 'Closed for growing k by three extremal families': with the exceptions listed at rounds 1368 to 1371.]
 
 ## Round 1374 (item 79 closing round)
 Topic check: averaging the differential charges over all replacement orders (Shapley charges) gives an order-independent decomposition that sums exactly to the total, and on the tested OR-of-ANDs instance every charge is nonnegative, so nothing is lost to cancellation (R416). Item 79 is closed with the one-sided approximation method excluded at threshold density; item 80 pursues the Shapley-form global budget C1321'.
 
 ## Round 1375 (item 80, round 1/10)
 Topic check: on OR and AND remainders the Shapley charge of a gate is the planted-minus-null expectation of its share of the active gates (R417), so low-advantage gates that are often on receive negative charges and the absolute sum can far exceed the total (F213). The global budget C1321' must therefore bound context-weighted input advantages, which control the absolute Shapley sum to first order.
+[Auditor, run 198 (audit pass 30), carry-over from run 98: Lemma SHF (R417): no gap found (checked against all 24 orders); the bound sum |phi| <= 2 sum a_i I_i - total needs a_j >= 0 for every gate (not stated).]
 
 ## Round 1376 (item 80, round 2/10)
 Topic check: for any monotone remainder, the Shapley charge of a gate is an Owen path integral of its influence, and to first order the absolute charges are bounded by input advantages times a weight that adds an interaction term to the path influence (R418). Without the interaction term the bound fails for AND-like remainders (F214); with it the bound holds on the depth-3 instance, with weights below 0.81.
+[Auditor, run 198 (audit pass 30), carry-over from run 98: Lemma OWEN (R418): no gap found. Auditor lemma of run 98 (interaction weight <= 2, hence W_j <= 3 for every monotone remainder) was reread line by line in run 198 and retested on read-once trees of depth 2 to 14 at four leaf means (largest value 0.74): no gap found.]
 
 ## Round 1377 (item 80, round 3/10)
 Topic check: on balanced read-once AND/OR trees up to depth 10 the absolute Shapley charges stay within a factor 1.62 of the influence-weighted input advantages, with no loss in depth (R419). So the global budget C1321' reduces, for read-once remainders, to input advantages times total influence (C1322); the open difficulty is fan-out, where gates are shared among many paths.
+[Auditor, run 198 (audit pass 30), NEW: ERROR in Lemma RO (R419) (i) and in this line. The table of Section 238 is reproduced by an independent program, but 'within a factor 1.62' holds only for the signal sets of the table. With ONE signal leaf (a = 0.01, the other leaves null, same trees, same critical point) the exact ratio sum |phi| / total is 1.62, 2.20, 2.71, 3.12, 3.44 at depth 2, 4, 6, 8, 10 (10, 42, 170, 682 negative charges at depth 4 to 10); it equals W_j / sens_j to first order, so the R418 weight bound is attained and is not an overestimate. The ratio grows with the depth in the tested range and levels off near 4.1 (depth 30, first order). So 'no loss in depth' must read 'a loss of a factor about 2.6 between depth 2 and depth 30, bounded on these trees as far as computed'. Exhaustive over all signal sets at depth 2, 3, 4 (first order): the single leaf is the maximum. C1322 was withdrawn by the author in round 1378 (F215), so no later result depends on the constant. Script: audits/scripts/audit_r1365_r1384_pass30_tree.py.]
 
 ## Round 1378 (item 80, round 4/10)
 Topic check: path-integrated influences sum to R~(q) - R~(0), so in substitute-type remainders the absolute Shapley charges are bounded by twice the largest relative advantage a/q of an approximated gate, independently of circuit size, while complement-type remainders produce no cancellation at all (R420). Influence at the null point is the wrong weight (F215), and fan-out through shared gates did not inflate the charges.
+[Auditor, run 198 (audit pass 30), carry-over from run 98: Lemma PIS (R420): no gap found (chain rule). 'Substitute-type remainders' in the Corollary are flat ORs of a subset of the inputs only (any minterm with two elements gives a positive mixed derivative near 0), so 'independently of circuit size' is a statement about depth 1. The refined target C1322' of this round is FALSE (tribes counterexample of run 98: ratio linear in the number of leaves).]
 
 ## Round 1379 (item 80, round 5/10)
 Topic check: a clique gate of size up to 3k/4 has relative advantage only about C(x,2)(k/n)^2/p at threshold density (1e-34 at n = 2^64), so substitute-type remainders keep the absolute Shapley charges at that level, and the C1322' constant 2 survived a search over mixed remainders (R421). The first-order budget now hinges on a polynomial bound for the q-weighted influence of complement-type remainders (C1323).
+[Auditor, run 198 (audit pass 30), carry-over from run 99: Lemma RA (R421): no gap found, table reproduced; the relative advantage over l <= 3k/4 ranges from 1.2e-34 (l = 3) to 2.0e-32. ERROR in 'the C1322' constant 2 survived a search': C1322' is false, and C = 2 fails inside the searched class (two ANDs of three inputs at q = 0.99, signal on one of them: ratio 2.91). C1323 inherits the wrong target.]
 
 ## Round 1380 (item 80, round 6/10)
 Topic check: duplicating a gate inflates any influence measured over gate inputs as if they were independent (like the square root of the number of copies), although the circuit still computes the single gate (F216). Grouping identical gates into one player of a quotient game fixes this (R422), and the budget is restated over distinct gate functions under their true joint law (C1323'); the remaining difficulty is the correlation between distinct gates.
+[Auditor, run 198 (audit pass 30), carry-over from run 99: Lemma GROUP (R422): no gap found; 'does not depend' in the dummy property is formal dependence of the quotient function (MINOR).]
 
 ## Round 1381 (item 80, round 7/10)
 Topic check: on a graph circuit whose distinct gates share edges, every order-independent charge was nonnegative and their sum equalled the total, although the independent-gate predictions were off by up to a factor 52 (R423). A coupling argument valid for every joint law bounds the absolute charges by twice the probability that planting the clique changes some error indicator (R424), which is the quantity C1323' must now control.
+[Auditor, run 198 (audit pass 30), carry-over from run 99: Lemma COUP (R424): no gap found. Lemma CORR (R423) is numerical and was not rerun; MINOR: the ratio true/independent ranges from 0.41 to 52 (0.12 is an inverse ratio).]
 
 ## Round 1382 (item 80, round 8/10)
 Topic check: under the planted coupling the absolute order-independent charges equal the total plus twice the share lost by already-active gates when others switch on, which vanishes for complement-type remainders (R425). A single approximated gate is flipped by the planted clique with probability equal to its advantage, polynomially small at threshold density; the remaining obstruction is substitution among very many distinct gates.
 
 ## Round 1383 (item 80, round 9/10)
 Topic check: item 80 turned the approximation errors into an exact, order-independent and correlation-free decomposition and pinned the remaining gap to a substitution loss among many distinct gates. On graph circuits the charges never cancelled, and the loss term overestimates by up to 11 times as the OR saturates (R426), so the gap is a bookkeeping one that reduces back to bounding the total, the original problem.
+[Auditor, run 198 (audit pass 30), carry-over from run 99: Lemma SUBS (R426) is numerical (Monte Carlo) and was not rerun by the auditor; Lemma WCOUP (R425): no gap found. The synthesis in Section 244 still lists C1322' as open; it is false.]
 
 ## Round 1384 (item 80 closing round)
 Topic check: the coupling bound holds for every coupling, but under the matched law a clique gate's advantage cancels to second order while its flip probability does not, so coupling tools lose up to 16 orders of magnitude and cannot reach C1313/C1314 (R427, F217). Item 80 closes with C1317 reduced to bounding totals of structured approximator families, which item 81 attacks through bounded-overlap extensions of the Harris bounds.
+[Auditor, run 198 (audit pass 30), carry-over from run 99: Lemma GCOUP (R427): no gap found (tables reproduced exactly).]
 
 ## Round 1385 (item 81, round 1/10)
 Topic check: the Harris bound for the advantage of an OR of clique indicators needs no independence; overlap enters only through the probability that the OR is off, which Janson's inequality controls (R428). The approximator advantage is therefore bounded uniformly in the number of terms whenever the Janson overlap is polylogarithmic, and the open case is heavily overlapping families.
@@ -4421,3 +4438,21 @@ Not reread in this pass: Sections 206 to 226 beyond Lemma CIDW and the auditor n
 they annotate; no table recomputed; literature (Rossman, Amano-Maruoka, Fischer) not checked.
 Verdict: second AI audit: no new gap beyond the findings of runs 94 to 96; second AI audit: OPEN GAP stands for R390
 (Lemma CROSS) and for the absorption claim of R407. Not PROVEN: AI audit of the same family as the author.
+
+## Auditor revision (second AI audit, run 198, 2026-12-13): rounds 1365 to 1384
+Scope: rounds 1365 to 1384 (queue items 79 and 80). Original text unchanged except for seventeen bracketed notes (rounds 1365
+to 1371, 1373, 1375 to 1381, 1383, 1384). Details: audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, pass 30. The statements named in
+these rounds (R407 to R427, F208 to F217, C1319 to C1323') have their audit passes on proofs/MILESTONE_B_FILTERS_CLAUDE.md
+(runs 96 to 99; checklist rows 26c-42zi to 26c-42zm); verdicts unchanged: R407 (ii) ERROR and OPEN GAP (absorption); R408
+ERROR in the reading of the table; R409 ERROR in two null values; R410 OPEN GAP (AND-gate closure); R411 gap repaired; R412,
+R413, R414, R416, R417, R418, R420, R421, R422, R424, R425, R427 no gap found; R415 (ii) overstated; C1322' false; R423, R426
+numerical, not rerun.
+New in this run: ERROR in Lemma RO (R419) (i): the constant 1.62 and 'no loss in depth' hold for the signal sets of the
+author's table only; one signal leaf gives the exact ratio 2.20 at depth 4 and 3.44 at depth 10 (levels off near 4.1 by
+depth 30, first order). Table reproduced otherwise. No later result depends on it (C1322 withdrawn by the author, F215).
+Script audits/scripts/audit_r1365_r1384_pass30_tree.py (2 s). The auditor lemma W_j <= 3 of run 98 was reread and retested.
+Not reread in this pass: the author's text of Sections 226 to 245 outside Sections 235 to 238 and the annotated sentences;
+no Monte Carlo table rerun; literature (Cavalar-Kumar-Rossman, ALWZ) not checked.
+Verdict: second AI audit: ERROR in R419 (i) (numerical lemma, constant and depth claim; annotated); otherwise no new gap
+beyond the findings of runs 96 to 99; second AI audit: OPEN GAP stands for R407 (ii) and R410. Not PROVEN: AI audit of the
+same family as the author.
