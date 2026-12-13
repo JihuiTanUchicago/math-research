@@ -2683,3 +2683,92 @@ kappa = (ln 2/3)(sigma/4)^d there, c(q) in R679); (3) rounds 1546 to 1637 (the '
 C1417 null half, C1436', C1437, C1458, C1460, C1471, C1478) searched for a statement that was in the literature. Neither
 proofs/C1458_PROOF_CLAUDE.md nor LITERATURE.md cites the paper (grep 'Castro' gives nothing in the repository).
 To do with web access: read the PDF, compare Theorem 1.4 with R679 statement by statement, and append a citation entry.
+
+
+## Audit pass 40 (run 203, 2026-12-13): rounds 1565 to 1584 (queue items 99 and 100; carry-over check, end-to-end exact test of EXP-MOMENT with the dual count, recheck of the repair of 449.2)
+
+Audited blobs: proofs/STATUS_ROUTE_B_CLAUDE.md b3a5bcea6a, proofs/MILESTONE_B_FILTERS_CLAUDE.md 720b9822d5 (HEAD 738043f).
+Content: R608 to R626, F305 to F324, C1444 to C1459.
+
+Scope: the twenty status entries read line by line against the verdicts of runs 124 to 127. In
+MILESTONE_B_FILTERS_CLAUDE.md, Sections 430 to 449 (lines 15857 to 16616, about 115 KB) were read completely, author text and
+auditor notes. F entries read only as they appear inside these sections. No author script rerun; the Monte Carlo tables
+433.4, 435.3, 436.5, 438.1, 439.1, 447.2 not rerun. No proof was rederived from scratch in this pass except the points marked
+NEW and the hand part (a) of the repair of 449.2 (recomputed); the 'no gap found' verdicts below are those of runs 124 to 127.
+
+### Findings
+
+| round | result | verdict carried / note |
+|---|---|---|
+| 1565 | R608, F305, C1444 | LIVE-PIVOT (i), (ii): no gap found; C1444 false as stated (C1444', C1444''); not used after round 1569 |
+| 1566 | R609, F306, C1445 | no gap found; 'enough for delta < 1/2' is a null statement only |
+| 1567 | R610, F307, C1446 | no gap found, null and planted; C1445 proved under a rate restriction (constant /4 for the planted term) |
+| 1568 | R611, F308, C1447 | no gap found after two corrections (run 125); sequential form false for c >= 2pq; C1447 not used later |
+| 1569 | R612, F309, C1448 | no gap found; NEW: end-to-end exact test E1 |
+| 1570 | R613, F310, C1449 | no gap found; annealed quantifiers |
+| 1571 | R614, F311, C1450 | no gap found; not used in the final chain |
+| 1572 | R615, F312 | no gap found; cubic half of the status line: OPEN GAP as stated (bound void unless s > C(k,2)) |
+| 1573 | R616, F313, C1451 | computation, not rerun |
+| 1574 | R617, F314 | computation, not rerun; 'cubic case on C1440/C1441': OPEN GAP as stated |
+| 1575 | R618, F315, C1452 | no gap found (t <= r + 1) |
+| 1576 | R619, F316, C1453 | gap repaired (run 126, echelon step of 441.4); superseded by round 1577 |
+| 1577 | R620, F317, C1454 | no gap found; NEW MINOR M1: 'every fixed edge density' is p in (0, 1/2] |
+| 1578 | R621, F318, C1455 | Monte Carlo reproduced (run 126); FIVE-FLAT no gap found |
+| 1579 | R622, F319, C1456 | no gap found |
+| 1580 | F320, C1457 | table correct (two slips); 'intrinsic' only for class-level designs; overtaken by round 1587 |
+| 1581 | R623, F321 | no gap found |
+| 1582 | R624, F322, C1458 | DIAGONAL-EXACT no gap found; 'cubic case reduced to C1458': OPEN GAP as stated (run 127) |
+| 1583 | R625, F323, C1459 | N = 7 row is a search artifact; C1459 exhaustive at N = 6 (run 127) |
+| 1584 | R626, F324 | BLOCK-ARANK no gap found; 449.2 gap repaired (run 127), NEW: rechecked (E2); M1; two overtaken or open clauses |
+
+### M1 (NEW, MINOR): 'every fixed edge density' (status lines of rounds 1577 and 1584)
+
+The chain proves |bias_p(4-clique parity)| <= exp(-c(p) n^2) for fixed p in (0, 1/2]: degree-4 SPARSE-VDC is used with
+q = 2p <= 1, K = y o S_BD has Bernoulli(q/2) = Bernoulli(p) entries, and BILINEAR-LIGHT needs beta = p <= 1/2. The registry
+rows R620, R627 and the theorem of proofs/S4_CHAIN_CLAUDE.md state the range correctly; only the two status lines say 'every
+fixed edge density' / 'every fixed p'. For p > 1/2 nothing is proved in the repository: writing x = 1 + x' with x'
+(1 - p)-random turns the 4-clique parity into a different polynomial (sum over 4-sets of all subgraph products), so the case
+does not follow by complementation. Annotated at both lines; no statement of a theorem is affected.
+
+### Tests (audits/scripts/audit_r1565_r1584_pass40_endtoend.py; python3, standard library, 16 s)
+
+Command: python3 audits/scripts/audit_r1565_r1584_pass40_endtoend.py
+Output:
+  E1 end-to-end: E_(U_AD,V_BC) 2^(-rank F) <= E_(x,y) 2^(-rank forms) = E_(x,y) E_Lambda 1[dual conditions]
+    m=2 p=0.500 q=1.000:  60 instances, violations 0, mismatches of the two right sides 0, equality 26, right side < 1 in 53, max lhs/rhs 1.0000, max |S_AD| 4
+    m=2 p=0.300 q=0.600:  60 instances, violations 0, mismatches of the two right sides 0, equality 58, right side < 1 in 6, max lhs/rhs 1.0000, max |S_AD| 4
+    m=2 p=0.135 q=0.271:  60 instances, violations 0, mismatches of the two right sides 0, equality 60, right side < 1 in 0, max lhs/rhs 1.0000, max |S_AD| 3
+    m=2 p=0.700 q=0.800:  60 instances, violations 0, mismatches of the two right sides 0, equality 32, right side < 1 in 56, max lhs/rhs 1.0000, max |S_AD| 4
+    m=3 p=0.500 q=1.000:   3 instances, violations 0, mismatches of the two right sides 0, equality 1, right side < 1 in 3, max lhs/rhs 1.0000, max |S_AD| 9
+    m=3 p=0.300 q=0.600:  25 instances, violations 0, mismatches of the two right sides 0, equality 19, right side < 1 in 13, max lhs/rhs 1.0000, max |S_AD| 7
+    m=3 p=0.700 q=0.800:   6 instances, violations 0, mismatches of the two right sides 0, equality 0, right side < 1 in 6, max lhs/rhs 0.5792, max |S_AD| 9
+  E2 449.2: a1 = 1.540568, A(2)/a1 = 1.607483, 3/a1 = 1.947333
+    part (a): rho = 2 needs u <= 2 - A(2)/a1 = 0.3925; rho >= 3 needs u <= 0.4058; 0.62^2 = 0.3844
+    part (b): min over 12500 cells of g(rho, q1) - kappa(q2) A(rho), rho = 2..13, and g(14, q1) - 3 kappa(q2): 0.00781
+    grid q = 0.0001..0.7000, rho = 2..60: min ratio g/(kappa A) = 1.01323 at q = 0.7000, rho = 2
+    first failure of the matching bound at rho = 2: q = 0.7177
+
+E1. What is tested: for fixed (G_L, G_R, S, V_AD, U_BC), with U_AD and V_BC uniform on their S-bits, the left side is the
+exact average of 2^(-rank F) over all (U_AD, V_BC) (F built from the entry formula of R605: [ac in S][bd in S] G_L[a,b]
+G_R[c,d] (U[a,d] V[b,c] + V[a,d] U[b,c])); the right side is the exact average over (x, y) of 2^(-dim span of the forms
+l_ad(V) = sum_(bc in S) alpha^ad_c V[b,c] beta^ad_b), also computed as the count of Lambda in F2^(S_AD) with
+p_bc^T Lambda q_bc = 0 for all bc in S (when |S_AD| <= 6; for the instances with |S_AD| of 7 to 9 only the rank form was
+computed). This is the composition of 434.2 (averaging U_AD, which run 125 tested alone, T4) with 434.3 (averaging V_BC,
+tested alone for fixed (x, y), T5); it is the check asked for in the last column of row 26c-42-r126, here at q = 2p for
+p = 0.3, 1/2, e^-2 and at (0.7, 0.8). Limits: at m = 2 and small q most instances are trivial (both sides 1: the row
+'right side < 1' counts the informative ones: 53, 6, 0, 56 at m = 2 and 3, 13, 6 at m = 3); equality is frequent because the
+sign factor (-1)^(x^T F_0 y) is trivial when V_AD o S or U_BC o S vanishes on the relevant blocks. The test says nothing
+about the size of the right side (that is the content of rounds 1570 to 1577).
+E2. Part (a) of the proof of run 127 recomputed by hand in this pass: with t = c q^3, Bernoulli gives
+(1 - t)^alpha >= 1 - alpha t, so s >= alpha u suffices (u = q^2, s = 1 - (1 - u)^rho); rho = 2: 2 - u >= A(2)/a1 = 1.6075;
+rho >= 3: 3 - 3u + u^2 >= 3/a1 = 1.9473 for u <= 0.4058; both hold on u <= 0.3844. Part (b) with 12500 cells instead of
+8000 and the tail from rho = 14: same minimum margin 0.0078 (double precision, far above rounding). Agreement with run 127.
+
+### Verdict of pass 40
+
+Second AI audit: no new gap beyond the findings of runs 124 to 127 (OPEN GAP as stated: 'C1440 / C1441 implies the cubic
+case of C1373' and 'the cubic case is reduced to C1458'; C1444 false as stated; gaps of 441.4 and 449.2 repaired earlier).
+One new MINOR (M1). Not PROVEN: AI audit of the same family as the author.
+
+Next slice: from '- Round 1585 (topic check)'.
+
