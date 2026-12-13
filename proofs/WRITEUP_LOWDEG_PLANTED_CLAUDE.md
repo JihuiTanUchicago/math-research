@@ -804,7 +804,7 @@ Moreover, Z(k) = L(k) = T(k), and the tree nodes are linearly independent, so th
 (iv) corank N = nu = tau = the number of directed cycles, and the pendant-tree vectors form a basis of the left kernel.
 
 34.2 Proof outline.
-1. In-neighbour lemma (R826 (a)). On an independent cycle of length at least 4, a second nonzero in-neighbour u of a node v must be u = q + v (R809), where q is the predecessor of v. Then u lies in span(C), and R806 says R_2 meets span(C) only in C. So u is a cycle node, which is impossible.
+1. In-neighbour lemma (R826 (a)). On an independent cycle of length at least 4, a second nonzero in-neighbour u of a node v must be u = q + v (R809), where q is the predecessor of v. Then u lies in span(C), and R806 says R_2 meets span(C) only in C. So u is a cycle node, which is impossible. [Auditor, run 210: R806 (iii) gives R_2 meet span(C) = C together with 0 (the point 0 has rank 0 and is an in-neighbour of every node); since u is nonzero the step is unaffected. R806 (iii) is used in the form repaired in run 150 (K1).]
 2. Disjointness (R826 (b)). Two distinct cycles sharing a node have a shared node whose two predecessors differ. That contradicts step 1, or R809 (e) for two 3-cycles.
 3. Private cycle nodes (R825). A node of one cycle never lies in the tree of another cycle. At the lowest level where it would, R809 forces its sum with its parent into R_2, so it would not be selected. Hence the tree vectors are independent. Combined with corank <= tau (R808), this gives corank = nu = tau.
 4. Chord lemma (R829). A dependent cycle whose shorter cycles are all independent has no chord.
@@ -853,14 +853,14 @@ Moreover, Z(k) = L(k) = T(k), and the tree nodes are linearly independent, so th
 - Cycles overlap.
 - The predecessor rule fails in 379392 forms at d = 4.
 
-Even so, the witness form holds with the minimal number of modifications (R837): every singular N_3 at d <= 4, and every one in the d = 5 sample, is repaired by exactly corank N_3 modified witnesses.
+Even so, the witness form holds with the minimal number of modifications (R837): every singular N_3 at d <= 4, and every one in the d = 5 sample, is repaired by exactly corank N_3 modified witnesses. [Auditor, run 210: this is the sample of R837 only. It is false for d = 5 in general: F396 (35.4) and 115 further corank-1 forms found in 6 million random d = 5 forms need corank + 1 modifications; see the auditor revision of run 210 at the end of this file.]
 
 35.4 Reduction of the t = 3 repair problem.
 - The k-row lemma (R838): modifying k rows repairs a corank-k matrix iff the left kernel restricted to those rows is invertible and the row changes pair invertibly with the right kernel.
 - In corank 1, a support fibre x works iff the pushforward of the right-kernel support S under y -> M_x y has an odd value (R839).
 - Such a value is certified by a linear test when M_x s != 0, where s = sum of S (R840, R841).
-- It is certified by a quadratic test when M_x Q M_x^T != 0, where Q = sum over S of y y^T (R842).
-- At d = 4, and in all d = 5 samples except one form, some support fibre passes one of these tests (C1546). The exceptional d = 5 form needs two modifications although its corank is 1 (F396), so C1544 and C1545 are false as stated. The witness form C1543 still holds there.
+- It is certified by a quadratic test when M_x Q M_x^T != 0, where Q = sum over S of y y^T (R842). [Auditor, run 210, carried from run 155 (X1): at t <= 3 the quadratic test is exact, a support fibre works iff M_x Q M_x^T != 0, so C1545 and C1546 are the same statement.]
+- At d = 4, and in all d = 5 samples except one form, some support fibre passes one of these tests (C1546). The exceptional d = 5 form needs two modifications although its corank is 1 (F396), so C1544 and C1545 are false as stated. The witness form C1543 still holds there. [Auditor, run 210: 'except one form' describes the author's hill-climbing samples; in random sparse d = 5 forms about 7 in 10,000 corank-1 forms are of this type, all repaired by two modifications.]
 - The normal-form axiom is essential: without B(v, v) = v the statement fails (F395).
 
 35.5 Data.
@@ -912,3 +912,16 @@ Findings.
 6. 10.1, 10.2, 11.1, 11.2, 11.3, 11.5, 12.1, 12.2, 12.6: second AI audit: no gap found as restatements of audited sources.
 
 Tests: audits/scripts/audit_writeup_lowdeg_s10_s12.py (E1 constants 0.00889, 0.97854, 31.95, 0.7902; E2 comparison of direction functionals, exact, 120 cases; E3 WEIGHT-AVERAGE on all 67 subspaces of F2^4; E4 EXP-MOMENT identity for the CYCLE-FLAT matrix, m = 2, exact; E5 hub example; E6 dead blocks; E7 the identity behind r3(P_K) >= r3(P) - 2 C(k,2); E8 arithmetic of CODEGREE-INDUCED, TRACE-CUBIC, CODE-CUBIC; under 1 s). Not checked again: the proofs of R588 to R616 (audited in runs 121 to 125 in the source); the quoted theorems (U^3 inverse, Kaufman-Lovett, Bogolyubov, Gilbert-Varshamov).
+
+## Auditor revision (2026-12-13, second AI audit, run 210: Sections 34 and 35)
+
+Scope: Sections 34 and 35 (lines 798 to 887 at blob 2719f7484e) read completely and compared with the registry rows R806, R842 to R844, Sections 666 to 672 of proofs/MILESTONE_B_FILTERS_CLAUDE.md and the auditor revisions of runs 153, 154, 155 as recorded in audits/STATUS.md (rows 26c-42-r153, r153b, r154, r154b, r155). Sections 653 to 665 of the milestone file were NOT reread in this run. Four bracketed auditor notes were inserted; no original text was changed or deleted. Sections 13 to 33 are not covered.
+
+Findings.
+1. 34.1, 34.2 steps 1 to 6, 35.1, 35.2: second AI audit: no gap found as restatements of sources audited in runs 150 to 154. MINOR: 34.2 step 1 should read 'R_2 meets span(C) only in C and 0'. The window lemma (step 5) is stated here with 'checked exhaustively for m <= 8' and 'proved for m >= 5', which agrees with what run 153 reproduced; two points of that run are not carried and do not change the conclusion: the rotation step needs a globally minimal window (U2), and for m >= 5 the third case is empty, not 'the same pattern' (U3). The hand proofs for m = 2, 3, 4 (34.4 item 4) and R809 (e) remain computer-assisted.
+2. The corrections of run 154 to R833 (gap in (b) repaired, false identification of the local matrix in (a)) are not needed here: Section 34 quotes R833 only as data (34.4 item 2), and 35.1 uses the vectors z_C, not the kernel of the restricted form. This answers the question left in checklist row 26c-42-r154.
+3. 35.3 last sentence and 35.5 row 'corank-many repairs at t = 3': correct for the sample of R837, but as general statements at d = 5 they are contradicted by F396 (35.4) and by new data of this run (annotated). 35.4: X1 of run 155 carried (annotated). 35.6 item 1: the bound corank + 1 (C1547) is supported by the new data (corank 1, 2, 3; 194,444 singular forms searched, none needs more than corank + 1, and only corank-1 forms need corank + 1).
+4. The audit status tables of 34.4 and 35.6 say 'pending'. Since then: R824 to R832, R835 to R842: second AI audit: no gap found (runs 153 to 155, with the notes T1 to T7, U2, U3, W1, X1, X3, X4); R833: second AI audit: gap repaired (run 154); F396 confirmed (run 155). None of this is the independent human review required for PROVEN.
+
+Tests (new in this run, independent of the author programs): audits/scripts/audit_writeup34_35_pass1_t2.c. Random normal forms at d = 4, 5, 6 with several coefficient densities (8.4 million forms, 17,238 directed cycles of length 3, 4, 5) and a planted family with a directed cycle of length L = 3 to 6 (2.28 million forms). In every form: each nontrivial strongly connected component of the arc graph is a simple cycle (34.1 (ii)), its points are independent ((i)), corank N = number of cycles ((iv), first part), pred(x) lies in im M_x and the predecessor rule gives an invertible matrix for every tested choice of nodes (35.1; 9.36 million rule choices), z_C = 1_C + eps 1_0 lies in the right kernel for L >= 4 (380,051 cycles), and |R_2| <= 1 + d + C(d,2) (35.2; the bound is attained at d = 4, 5, 6). No violation. Not tested: the pendant-tree basis of the left kernel ((iii) and the second part of (iv); tested for 3-cycles in run 209), cycles of length >= 7, d >= 7.
+Details: audits/AUDIT_WRITEUP_LOWDEG_PLANTED_CLAUDE.md (Pass 4). No status changed. Not PROVEN: AI audit of the same family as the author.

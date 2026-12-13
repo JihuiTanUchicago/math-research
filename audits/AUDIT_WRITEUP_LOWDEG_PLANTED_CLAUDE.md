@@ -146,3 +146,79 @@ E8 CODEGREE-INDUCED: rho m - rho^2 X2 - rho^3 X3 >= (5/18) sqrt(m/D2) - 1/3 at t
 - For a later pass: Sections 13 to 35 of the write-up (not audited as a file; their sources are audited in
   rows 26c-42-*); whether later sections repeat 'inheritance core gives the cubic case'; prove or refute the
   unamended PIVOT-BIAS inequality with pivot-pivot quadratic terms; registry rows R597, R607.
+
+
+## Pass 4 (Sections 34 and 35), 2026-12-13 (second AI audit, run 210, second unit; checklist row 26c-43c-r210)
+
+- Audited blob: proofs/WRITEUP_LOWDEG_PLANTED_CLAUDE.md 2719f7484e (HEAD f6a522a), lines 798 to 887.
+- Scope: Sections 34 (theorem 34.1 = R831, outline, data, open problems) and 35 (35.1 = R835, 35.2 = R836, 35.3 to
+  35.6) read completely; compared with registry rows R806, R842, R843, R844, milestone Sections 666 to 672 and the
+  verdicts of runs 153, 154, 155 in audits/STATUS.md. Milestone Sections 653 to 665 NOT reread. Sections 13 to 33 of
+  the write-up NOT covered (row 26c-43c stays open for them).
+- Findings by item:
+  - 34.1 (i) to (iv), 34.2: OK as restatement. MINOR: step 1 'R_2 meets span(C) only in C' must include 0 (annotated).
+    Step 2 covers a 3-cycle meeting a longer cycle through step 1 applied at the shared node of the longer cycle; OK.
+    Step 5: U2, U3 of run 153 not carried (recorded in the revision; conclusion unchanged).
+  - 34.3: data rows not rerun, except that the new test below covers rows 1 to 3 on other distributions.
+  - 34.4: R833 quoted as data only, so the run 154 corrections are not needed here.
+  - 35.1: OK. Checked by hand that the modification is legal: pred(x) = p has B(p, x) = p, so M_x p = p lies in im M_x
+    and c = x + p is a nonzero element of im M_x. The three steps are those audited in run 154 (no gap found).
+  - 35.2: OK given R773, R755 (not re-audited here or in run 154). The bound is attained in the data below.
+  - 35.3 last sentence, 35.5 row 2: MINOR (scope): true for the R837 sample, false at d = 5 in general (F396; 115
+    forms of audit pass 51). Annotated.
+  - 35.4: X1 of run 155 carried by a note; 'except one form' is sample-specific (annotated).
+  - Audit status tables: 'pending' is outdated; see the revision.
+- Tests. Program audits/scripts/audit_writeup34_35_pass1_t2.c (gcc -O2; usage: prog d seed forms density [L]).
+  Sanity: at d = 4 with density 50 percent (uniform forms) the rate of singular forms is 6647 of 2,000,000 = 0.332
+  percent and of forms with two cycles 428, against the exhaustive values 55440 and 3360 of 2^24 (0.330 percent; 401
+  expected). Output (first two blocks: runs made before the z_C check was added to the program, so their second line
+  ends at the rule counts; third block: with the z_C check; the last run of the first block is the one that
+  completed before a 2 minute limit):
+```
+d=4 seed 2, 2000000 forms, density 50%, planted L=0: mean |R_2| 2.46, max |R_2| 11 (bound 11, violations 0); forms with a cycle or singular N 6647 (two or more cycles: 428); cycles 7075, by length: 3:6478 4:597
+ violations: component not a simple cycle 0; dependent cycle 0; corank != number of cycles 0; pred(x) not in im M_x 0; predecessor rule not invertible 0 of 21394 rule choices
+d=5 seed 2, 2000000 forms, density 25%, planted L=0: mean |R_2| 1.97, max |R_2| 16 (bound 16, violations 0); forms with a cycle or singular N 673 (two or more cycles: 14); cycles 687, by length: 3:656 4:29 5:2
+ violations: component not a simple cycle 0; dependent cycle 0; corank != number of cycles 0; pred(x) not in im M_x 0; predecessor rule not invertible 0 of 2080 rule choices
+d=5 seed 2, 2000000 forms, density 10%, planted L=0: mean |R_2| 6.35, max |R_2| 16 (bound 16, violations 0); forms with a cycle or singular N 6355 (two or more cycles: 253); cycles 6608, by length: 3:6368 4:225 5:15
+ violations: component not a simple cycle 0; dependent cycle 0; corank != number of cycles 0; pred(x) not in im M_x 0; predecessor rule not invertible 0 of 19826 rule choices
+d=6 seed 2, 1000000 forms, density 12%, planted L=0: mean |R_2| 3.03, max |R_2| 22 (bound 22, violations 0); forms with a cycle or singular N 316 (two or more cycles: 5); cycles 321, by length: 3:311 4:10
+ violations: component not a simple cycle 0; dependent cycle 0; corank != number of cycles 0; pred(x) not in im M_x 0; predecessor rule not invertible 0 of 968 rule choices
+d=6 seed 2, 1000000 forms, density 5%, planted L=0: mean |R_2| 8.89, max |R_2| 22 (bound 22, violations 0); forms with a cycle or singular N 1177 (two or more cycles: 30); cycles 1207, by length: 3:1182 4:25
+ violations: component not a simple cycle 0; dependent cycle 0; corank != number of cycles 0; pred(x) not in im M_x 0; predecessor rule not invertible 0 of 3616 rule choices
+d=5 seed 2, 300000 forms, density 20%, planted L=3: mean |R_2| 6.08, max |R_2| 12 (bound 16, violations 0); forms with a cycle or singular N 300000 (two or more cycles: 1870); cycles 301870, by length: 3:301870
+ violations: component not a simple cycle 0; dependent cycle 0; corank != number of cycles 0; pred(x) not in im M_x 0; predecessor rule not invertible 0 of 903740 rule choices
+d=5 seed 2, 300000 forms, density 20%, planted L=4: mean |R_2| 6.06, max |R_2| 7 (bound 16, violations 0); forms with a cycle or singular N 300000 (two or more cycles: 0); cycles 300000, by length: 4:300000
+ violations: component not a simple cycle 0; dependent cycle 0; corank != number of cycles 0; pred(x) not in im M_x 0; predecessor rule not invertible 0 of 1200000 rule choices
+d=5 seed 2, 300000 forms, density 20%, planted L=5: mean |R_2| 6.00, max |R_2| 6 (bound 16, violations 0); forms with a cycle or singular N 300000 (two or more cycles: 0); cycles 300000, by length: 5:300000
+ violations: component not a simple cycle 0; dependent cycle 0; corank != number of cycles 0; pred(x) not in im M_x 0; predecessor rule not invertible 0 of 1500000 rule choices
+d=6 seed 2, 300000 forms, density 15%, planted L=3: mean |R_2| 4.97, max |R_2| 16 (bound 22, violations 0); forms with a cycle or singular N 300000 (two or more cycles: 58); cycles 300058, by length: 3:300058
+ violations: component not a simple cycle 0; dependent cycle 0; corank != number of cycles 0; pred(x) not in im M_x 0; predecessor rule not invertible 0 of 900116 rule choices
+d=6 seed 2, 300000 forms, density 15%, planted L=4: mean |R_2| 5.59, max |R_2| 10 (bound 22, violations 0); forms with a cycle or singular N 300000 (two or more cycles: 0); cycles 300000, by length: 4:300000
+ violations: component not a simple cycle 0; dependent cycle 0; corank != number of cycles 0; pred(x) not in im M_x 0; predecessor rule not invertible 0 of 1200000 rule choices
+
+d=6 seed 2, 100000 forms, density 15%, planted L=5: mean |R_2| 6.65, max |R_2| 8 (bound 22, violations 0); forms with a cycle or singular N 100000 (two or more cycles: 0); cycles 100000, by length: 5:100000
+ violations: component not a simple cycle 0; dependent cycle 0; corank != number of cycles 0; pred(x) not in im M_x 0; predecessor rule not invertible 0 of 500000 rule choices
+d=6 seed 2, 100000 forms, density 15%, planted L=6: mean |R_2| 7.00, max |R_2| 7 (bound 22, violations 0); forms with a cycle or singular N 100000 (two or more cycles: 0); cycles 100000, by length: 6:100000
+ violations: component not a simple cycle 0; dependent cycle 0; corank != number of cycles 0; pred(x) not in im M_x 0; predecessor rule not invertible 0 of 600000 rule choices
+d=6 seed 2, 100000 forms, density 40%, planted L=3: mean |R_2| 4.55, max |R_2| 13 (bound 22, violations 0); forms with a cycle or singular N 100000 (two or more cycles: 1); cycles 100001, by length: 3:100001
+ violations: component not a simple cycle 0; dependent cycle 0; corank != number of cycles 0; pred(x) not in im M_x 0; predecessor rule not invertible 0 of 300002 rule choices
+d=6 seed 2, 100000 forms, density 40%, planted L=4: mean |R_2| 5.43, max |R_2| 10 (bound 22, violations 0); forms with a cycle or singular N 100000 (two or more cycles: 0); cycles 100000, by length: 4:100000
+ violations: component not a simple cycle 0; dependent cycle 0; corank != number of cycles 0; pred(x) not in im M_x 0; predecessor rule not invertible 0 of 400000 rule choices
+d=5 seed 3, 400000 forms, density 10%, planted L=0: mean |R_2| 6.34, max |R_2| 16 (bound 16, violations 0); forms with a cycle or singular N 1285 (two or more cycles: 55); cycles 1340, by length: 3:1289 4:49 5:2
+ violations: component not a simple cycle 0; dependent cycle 0; corank != number of cycles 0; pred(x) not in im M_x 0; predecessor rule not invertible 0 of 4018 rule choices; z_C = 1_C + eps 1_0 not in the right kernel 0 of 51 cycles of length >= 4
+d=5 seed 3, 100000 forms, density 20%, planted L=4: mean |R_2| 6.06, max |R_2| 7 (bound 16, violations 0); forms with a cycle or singular N 100000 (two or more cycles: 0); cycles 100000, by length: 4:100000
+ violations: component not a simple cycle 0; dependent cycle 0; corank != number of cycles 0; pred(x) not in im M_x 0; predecessor rule not invertible 0 of 400000 rule choices; z_C = 1_C + eps 1_0 not in the right kernel 0 of 100000 cycles of length >= 4
+d=5 seed 3, 100000 forms, density 20%, planted L=5: mean |R_2| 6.00, max |R_2| 6 (bound 16, violations 0); forms with a cycle or singular N 100000 (two or more cycles: 0); cycles 100000, by length: 5:100000
+ violations: component not a simple cycle 0; dependent cycle 0; corank != number of cycles 0; pred(x) not in im M_x 0; predecessor rule not invertible 0 of 500000 rule choices; z_C = 1_C + eps 1_0 not in the right kernel 0 of 100000 cycles of length >= 4
+d=6 seed 3, 60000 forms, density 15%, planted L=4: mean |R_2| 5.60, max |R_2| 10 (bound 22, violations 0); forms with a cycle or singular N 60000 (two or more cycles: 0); cycles 60000, by length: 4:60000
+ violations: component not a simple cycle 0; dependent cycle 0; corank != number of cycles 0; pred(x) not in im M_x 0; predecessor rule not invertible 0 of 240000 rule choices; z_C = 1_C + eps 1_0 not in the right kernel 0 of 60000 cycles of length >= 4
+d=6 seed 3, 60000 forms, density 15%, planted L=5: mean |R_2| 6.66, max |R_2| 8 (bound 22, violations 0); forms with a cycle or singular N 60000 (two or more cycles: 0); cycles 60000, by length: 5:60000
+ violations: component not a simple cycle 0; dependent cycle 0; corank != number of cycles 0; pred(x) not in im M_x 0; predecessor rule not invertible 0 of 300000 rule choices; z_C = 1_C + eps 1_0 not in the right kernel 0 of 60000 cycles of length >= 4
+d=6 seed 3, 60000 forms, density 15%, planted L=6: mean |R_2| 7.00, max |R_2| 7 (bound 22, violations 0); forms with a cycle or singular N 60000 (two or more cycles: 0); cycles 60000, by length: 6:60000
+ violations: component not a simple cycle 0; dependent cycle 0; corank != number of cycles 0; pred(x) not in im M_x 0; predecessor rule not invertible 0 of 360000 rule choices; z_C = 1_C + eps 1_0 not in the right kernel 0 of 60000 cycles of length >= 4
+```
+- Verdict: Sections 34, 35: second AI audit: no gap found (restatements of audited sources; four annotations, two
+  MINOR). No status changed. Not PROVEN.
+- For a later pass: Sections 13 to 33; the pendant-tree basis on the planted L >= 4 family (needs the literal tree
+  rule of 619.1 from the pass 49, 50 programs); a planted family with two cycles joined by pendants; d = 7 (128-bit
+  rows).
