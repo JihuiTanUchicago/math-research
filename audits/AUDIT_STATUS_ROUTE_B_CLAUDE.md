@@ -1178,3 +1178,87 @@ NOT reproduced: r1215, r1216, r1219, r1222 (grouping simulations; run 75 has its
 second AI audit: no gap found (beyond the findings of runs 75 and 76). One bracketed confirmation note in Section 83.
 
 Next slice: from '## Round 1225 (item 65, round 1/10)' (line 2743).
+
+## Audit pass 17 (run 192, 2026-12-13): rounds 1225 to 1234 (lines 2743 to 2785)
+
+Audited blob of proofs/STATUS_ROUTE_B_CLAUDE.md: 43276de3a1 (HEAD 00b43dc); proofs/MILESTONE_B_FILTERS_CLAUDE.md blob
+b3eb81f291, Sections 84 to 94. Queue item 65 (planted-clique slices: R295 SLC, R296 HYB, R297 DPC, F172, C1228, R298 MM,
+Proposition DM, C1229, R299 NOC, R300 RDOM, (SPR)).
+
+Covered by earlier passes on the proof file (not redone): run 76 (Sections 80 to 85: SLC no gap found but target at the
+wrong scale, Lemma EW; HYB conclusion ERROR), row 26c-42j (Sections 86 to 94: DPC, MM, NOC (a) to (c), RDOM no gap
+found; DM exact for v = 3 only; R_3 not of lower order; joint (SPR) GAP closed by the marginal form). Check of the
+status text: rounds 1225, 1226 are followed by the correction to round 1225 and by the addendum to round 1228 (EW,
+F172); round 1230 does not mention the R_3 note (it is in Section 90); rounds 1233, 1234 state the marginal form.
+
+New in this pass: Proposition DM beyond v = 3 (lead of row 26c-42j).
+
+### Findings
+
+- Round 1229 / Section 89, Proposition DM: OK, and upgraded from sketch to exact evaluation for v <= 5. Exact identity
+  (injective maps): E S_F(Y) - E S_F(X) = (n)_v ( sum_U C(n - v, k - |U|)/C(n, k) p'^(f - e(F[U])) - p^f ). The U with
+  |U| <= 2 cancel to lower order by the choice of p'; the leading term comes from |U| = 3 with e(F[U]) = 2 or 3:
+  c_F = (1 - p)^2 sum_T ( p^(f-2) [e(T) = 2] + (1 + 2p) p^(f-3) [e(T) = 3] ). Exact rational arithmetic for the 29
+  connected graphs on 3, 4, 5 vertices at p = 1/2, eight (n, k) points: ratio to k^3 n^(v-3) between 0.02 and 0.47,
+  and D / ((k)_3 n^(v-3)) equals c_F to 4 decimals at n = 10^6, k = 32. The derivation of c_F is by expansion and is
+  verified numerically, not written out as a proof.
+- Uniformity in v(F) up to O(log n / log log n): still unchecked (the author says so). Heuristic: the terms with
+  |U| = r carry k^r n^(v-r) p^(-C(r,2)), so the |U| = 3 term dominates while p^(-r) k / n < 1, i.e. r < log_(1/p) (n/k).
+- No GAP, no ERROR, no MINOR.
+
+### Tests
+
+    python3 audits/scripts/audit_r1229_dm_exact.py   (0.3 s)
+    v 3 f 2 (cherry):   c_F 0.2500, D / ((k)_3 n^(v-3)) at n = 10^6, k = 32: 0.2500
+    v 3 f 3 (triangle): 0.5000 / 0.5000        v 4 f 3 (star): 0.3750 / 0.3750      v 4 f 3 (path): 0.2500 / 0.2500
+    v 4 f 6 (K_4): 0.2500 / 0.2500             v 5 f 5 (C_5): 0.1562 / 0.1562       v 5 f 10 (K_5): 0.0391 / 0.0391
+    largest |D / (k^3 n^(v-3))| over all 29 graphs, n = 10^3..10^6, k = 2 log2 n and n^(1/4): 0.4631
+
+NOT reproduced: r1226, r1227, r1231, r1232, r1234 (simulations and degree-tail computations); hypothesis (S).
+
+### Verdict of pass 17
+
+second AI audit: no gap found (beyond the findings of run 76 and row 26c-42j). One bracketed note (DM).
+
+## Audit pass 18 (run 192, 2026-12-13): rounds 1235 to 1244 (lines 2786 to 2825)
+
+Same blobs; Sections 95 to 104. Queue item 66 ((SPR): R301 SDNF, R302 SMON, R303 VB, R304 SXC, R305 RCH, R306 STAR,
+R307 D2S, F173 to F175, C1243, C1243').
+
+Covered by earlier passes (not redone): rows 26c-42k (R301), 26c-42l (R302 to R306; comparison clause of R306 (c)
+ERROR as stated, restricted statement given), 26c-42m (R307 conditional; C1243' / C1243''). The closing summary of
+Section 104 and round 1244 list these verdicts ('comparison clause restricted after audit 78').
+
+New in this pass: the exhaustive search of round 1244 (row 26c-42m: 'r1244 M = 6 not rerun').
+
+### Findings
+
+- Round 1244 / Section 104: OK for the corrected form. Independent enumeration (pairs f0 <= f1): 7,828,354 monotone
+  functions on 6 bits, 553 level-count vectors; maxima of R 0.4088, 0.5319, 0.5866, 0.6142, 0.6292 (M = 2..6), on
+  the author's 197-point grid and on 4001 points; maximisers AND (or its dual OR) for M = 2, 3, 4, 6 and
+  (0, 5, 10, 10, 5, 1) for M = 5.
+- MINOR (a): the 'maxima' 0.9158, 1.568, 1.979, 2.121 quoted for the original form C1243 are not maxima: the ratio is
+  unbounded where phi' tends to e from below; on other grids the same code gives 0.82 to 33. Harmless (the text uses
+  them to say the form is ill-posed).
+- MINOR (b): 'numerically C >= 0.6292 is needed': the displayed AND formula gives 0.6521 at M = 17 (q = 0.345),
+  0.6484 at M = 10, 0.6504 at M = 30, limit 0.6382. C1243' is refuted anyway in round 1245 (F176).
+- No GAP, no ERROR.
+
+### Tests
+
+    gcc -O2 -o lv audits/scripts/audit_r1244_levels.c ; ./lv > levels.txt   (0.9 s)
+    M = 1..6: 3, 6, 20, 168, 7581, 7828354 monotone functions; 3, 5, 10, 26, 96, 553 distinct level-count vectors
+    python3 audits/scripts/audit_r1244_ratios.py levels.txt 197 ; ... 4001
+    corrected form: 0.4088 (M = 2), 0.5319 (3), 0.5866 (4), 0.6142 (5), 0.6292 (6) on both grids
+    original form where phi' < e: 0.4088, 0.8216, 4.9654, 12.1086, 32.9936 (197 points); 0.4088, 3.5737, 8.9547,
+        11.2358, 10.2568 (4001 points)
+    AND of M bits, sup over q (inline): M = 6: 0.6292; 10: 0.6484; 17: 0.6521 (maximum over M <= 200); 30: 0.6504;
+        100: 0.6446; 10^6: 0.6382 = sup_q (1 - q)/sqrt(log(1/q))
+
+NOT reproduced: r1236, r1238 (n = 6 enumeration of the VB identity; row 26c-42l checked 5 vertices), r1241, r1243.
+
+### Verdict of pass 18
+
+second AI audit: no gap found (beyond the findings of rows 26c-42k to 26c-42m); two MINOR on round 1244, annotated.
+
+Next slice: from '## Round 1245 (item 67, round 1/10)' (line 2826 before the notes of this run).

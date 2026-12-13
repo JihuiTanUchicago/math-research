@@ -2760,7 +2760,7 @@ Self-critique (research gaps): (1) Most serious: bound M for balanced constant-w
 Round 1228 addendum (audit run 76): scale error in Sections 84-85 (vertices vs variables) is mine; auditor Lemma EW refutes C1225 at milestone-B scale (F172). C1228 restates the planted-clique target at scale B' (deficit Theta(log log N), not milestone B). Most serious gap now: for milestone B itself, a witness pair with E e(Y) - E e(X) = (log N)^(o(1)) that avoids F165-F172, TT and BT; candidate: laws with equal mean edge counts that are not ordered (Y not >= X), e.g. a planted clique in G(n, p) against G(n, p') with p' matched and a hidden near-clique structure; first check what EW-type linear statistics (degree sequences, subgraph counts) force for such laws.
 
 ## Round 1229 (item 65, round 5/10)
-Topic check: threshold sums of every monotone count give moment conditions for milestone-B witnesses (R298); ordered witnesses can add only (log N)^(o(1)) pairs, but a planted K_k against a density-matched null satisfies every fixed-subgraph condition (shift O(k^3 n^(v-3)) against tau Delta n^(v-2)), so planted cliques are reopened in non-ordered form (C1229). Direct bearing: C1229 + SLC + (S) would give milestone B.
+Topic check: threshold sums of every monotone count give moment conditions for milestone-B witnesses (R298); ordered witnesses can add only (log N)^(o(1)) pairs, but a planted K_k against a density-matched null satisfies every fixed-subgraph condition (shift O(k^3 n^(v-3)) against tau Delta n^(v-2)) [auditor note, run 192: confirmed by an exact formula for all connected F on at most 5 vertices; the shift is positive of exact order c_F k^3 n^(v-3), c_F from the cherries and triangles of F; note in Section 89 of MILESTONE_B_FILTERS_CLAUDE.md], so planted cliques are reopened in non-ordered form (C1229). Direct bearing: C1229 + SLC + (S) would give milestone B.
 Self-critique (research gaps): (1) Most serious: a comparison tool for non-ordered laws: couple Y = X - A + E(K) (A about C(k,2)(1 - p) random removed pairs) and write the advantage as additions minus removals of pivotal probabilities; the removals are spread over random pairs (average influence), the additions are inside K; bound the difference by second-order terms (pairs of planted edges sharing a vertex). (2) Proposition DM is a sketch: make the first-order cancellation exact and uniform in v(F) up to O(log n / log log n), and turn the degree-maxima heuristic into a computation (exact for max degree via the binomial tail). (3) Hypothesis (S) on slice sizes is still unverified (Amano-Maruoka statement).
 
 ## Round 1230 (item 65, round 6/10)
@@ -2820,7 +2820,7 @@ Topic check: triangle closing among planted vertices adds no new order of signal
 Self-critique (research gaps): (1) Most serious: C1243 is only order-checked on symmetric examples; try to prove it (or find a counterexample) via the representation phi'' = sum_{i != j} E[D_i D_j g] and a level-2 hypercontractive bound for the 0/1 functions D_i g, or via the Bobkov-Gotze / Talagrand isoperimetry for the edge boundary of monotone sets. (2) Multi-vertex: R306/R307 cover functions of ONE star; polynomial-size circuits read many stars; the measure change MC' couples them. (3) Item 66 closes next round: summary (R301-R307, F173-F174, C1243, computations r1236-r1241), pequalnp recheck, and the next item (candidate: C1243 itself, as a self-contained analytic problem with direct bearing).
 
 ## Round 1244 (item 66 closed, item 67 opened)
-Topic check: exhaustive search over all monotone functions with M <= 6 shows C1243 is ill-posed as stated (F175) and supports the corrected C1243' (maximum ratio 0.6292, AND bounded uniformly), which now carries the single-star case of (SPR) (R307); item 66 is closed and item 67 opens on C1243' and the multi-vertex extension. Direct bearing: one analytic inequality plus a multi-vertex step stand between the current reductions and (SPR).
+Topic check: exhaustive search over all monotone functions with M <= 6 shows C1243 is ill-posed as stated (F175) and supports the corrected C1243' (maximum ratio 0.6292, AND bounded uniformly) [auditor note, run 192: enumeration and the five maxima reproduced; the AND family alone reaches 0.6521 at M = 17, so the constant needed is larger than 0.6292; note in Section 104 of MILESTONE_B_FILTERS_CLAUDE.md], which now carries the single-star case of (SPR) (R307); item 66 is closed and item 67 opens on C1243' and the multi-vertex extension. Direct bearing: one analytic inequality plus a multi-vertex step stand between the current reductions and (SPR).
 Self-critique (research gaps): (1) Most serious: test C1243' beyond M = 6 on structured families where phi'' can be large relative to phi' while phi is not tiny: compositions AND of ORs (tribes and dual tribes), recursive majority, thresholds of weighted sums with very unequal weights, 'x_1 AND threshold' and 'x_1 OR threshold' mixtures; then attempt a proof. (2) The multi-vertex step: two-star analogue of Lemma STAR (planted law on two stars is a mixture over whether each endpoint is planted, with the shared pair coupled). (3) Hypothesis (S) is still unverified.
 
 ## Round 1245 (item 67, round 1/10)
@@ -4188,3 +4188,19 @@ doubled (C_18: 5, C_13: 7 by simulation; SPW not re-simulated). All remain Theta
 '1.02-1.03 per step' and 'p = 97, the largest d = 6 host').
 (4) Rounds 1223, 1224: random Cayley computations replicated with independent code and other seeds; same picture.
 Notes with the numbers are in the corresponding sections (64, 71, 73, 83) of proofs/MILESTONE_B_FILTERS_CLAUDE.md.
+
+## Auditor revision (second AI audit, run 192, second part, 2026-12-13): rounds 1225 to 1244
+Scope: rounds 1225 to 1244 (queue items 65, 66; lines 2743 to 2825 of the file as of blob 43276de3a1). Original text
+unchanged except for two bracketed notes (rounds 1229, 1244). Details: audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, passes
+17 and 18. The proved statements named in these rounds (R295 to R307, F172 to F175) have their audit passes on
+proofs/MILESTONE_B_FILTERS_CLAUDE.md (runs 76 to 78 and the passes of rows 26c-42j to 26c-42m); verdicts unchanged:
+per-slice target of R295 at the wrong scale (auditor Lemma EW; accepted in the addendum to round 1228), conclusion of
+R296 false, R_3 of R299 not of lower order, comparison clause of R306 (c) false as stated, R307 conditional. The
+status text carries these corrections (addendum to round 1228, rounds 1238, 1244). No new GAP or ERROR.
+New in this run:
+(1) Round 1229, Proposition DM: exact formula for the mean shift of every subgraph count and exact evaluation for all
+connected F on at most 5 vertices: the shift is c_F (k)_3 n^(v-3) (1 + o(1)) with an explicit c_F > 0 (earlier audits
+had v = 3 only). Confirms the proposition for fixed F; uniformity in v(F) still unchecked.
+(2) Round 1244: the exhaustive search over monotone functions on at most 6 bits is reproduced (7,828,354 functions,
+553 level vectors, maxima 0.4088 to 0.6292). MINOR: the finite 'maxima' quoted for the original C1243 are grid
+artefacts of an unbounded ratio; the constant needed in C1243' is at least 0.6521 (AND of 17 bits), not 0.6292.

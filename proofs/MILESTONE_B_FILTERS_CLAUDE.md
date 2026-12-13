@@ -3620,6 +3620,17 @@ sum over their edges of p^(f - 1) = delta mu_F'(p) (1 + O(1/n)). The planted K a
 average-pair term up to a relative error O(v k / n), so the first-order terms cancel up to O(C(k,2) k n^(v-3)) =
 O(k^3 n^(v-3)). Copies using two or more planted pairs need >= 3 vertices in K: O(k^3 n^(v-3)) of them. The delta^2
 terms are O(k^4 n^(v-4)). [] (Sketch: constants depend on F; uniformity in v(F) up to O(log n / log log n) not checked.)
+[Auditor, run 192: the sketch is confirmed by an exact formula. For an injective map of V(F) into [n] and a fixed
+U in V(F), Pr[exactly the vertices of U land in K] = C(n - v, k - |U|) / C(n, k), and the copy is then present with
+probability p'^(f - e(F[U])). Hence, counting injective maps (aut(F) times the number of copies),
+    E[S_F(Y) | p] - E[S_F(X) | p] = (n)_v ( sum_{U in V(F)} C(n - v, k - |U|) / C(n, k) p'^(f - e(F[U])) - p^f ).
+Evaluated in exact rational arithmetic for all 29 connected F on 3, 4, 5 vertices, p = 1/2, n = 10^3 .. 10^6,
+k = 2 log2 n and k = n^(1/4): the shift is positive and equals c_F (k)_3 n^(v-3) (1 + o(1)) with
+    c_F = (1 - p)^2 sum over vertex triples T of F of ( p^(f-2) [e(F[T]) = 2] + (1 + 2p) p^(f-3) [e(F[T]) = 3] )
+(cherries and triangles of F with their three vertices in K; agreement to 4 decimals at n = 10^6, k = 32). So the
+order k^3 n^(v-3) is exact, not only an upper bound, and the terms with |U| <= 2 cancel as claimed. Relative to the
+allowance the ratio is c_F k^3 / (f p^(f-1) tau Delta n) up to constants. Uniformity in v(F) remains unchecked.
+Script: audits/scripts/audit_r1229_dm_exact.py.]
 Degree-type statistics (max degree, max codegree): first-order terms cancel by symmetry (the argmax is uniform, and the
 average planted degree increase k(k-1)(1-p')/n equals the average density decrease (n-1) delta); the second-order term is of
 order (k/n) k^2 g with g the density of near-ties at the maximum (about sqrt(log n / n)), i.e. O(k^3 sqrt(log n) / n^(3/2)).
@@ -4203,6 +4214,16 @@ R = O(1) by the order checks of Section 103.
 Conjecture C1243' (corrected). There is an absolute constant C (numerically C >= 0.6292 is needed) such that for every monotone
 g on M bits and q in (0, 1): |phi''(q)| q (1 - q) <= C phi'(q) sqrt(M (1 + log^+(1/phi'(q)))).
 R307 is restated with C1243' (the factor sqrt(log(e/phi')) becomes sqrt(1 + log^+(1/phi'))); its conclusion is unchanged.
+[Auditor, run 192: enumeration repeated independently (audits/scripts/audit_r1244_levels.c, audit_r1244_ratios.py):
+3, 6, 20, 168, 7581, 7,828,354 monotone functions for M = 1..6 and 3, 5, 10, 26, 96, 553 level-count vectors; maxima
+of the corrected ratio 0.4088, 0.5319, 0.5866, 0.6142, 0.6292 on the 197-point grid and on a 4001-point grid, same
+maximisers up to duality. Two MINOR points. (a) The finite values 0.9158, 1.568, 1.979, 2.121 quoted in (1) for the
+original form are grid values of an unbounded quantity (the ratio tends to infinity where phi' approaches e, e.g. AND
+of 3 bits at q = 0.952); they depend on the grid and on the cut-off and were not reproduced (other grids give 0.82 to
+33). Only M = 2 (0.4088, phi' < e everywhere) is a maximum. F175 is unaffected. (b) 'C >= 0.6292 is needed': the AND
+formula displayed above gives more, 0.6484 (M = 10), 0.6521 (M = 17, q = 0.345, the maximum over M), 0.6504 (M = 30),
+tending to sup_q (1 - q)/sqrt(log(1/q)) = 0.6382 as M grows; so C >= 0.6521 from ANDs alone. (C1243' itself is
+refuted for thresholds in Section 105, F176; this only corrects the constant of the record.)]
 Closing summary of item 66 (rounds 1235-1244). Results: R301 (SDNF: Harris domination of single-pair completions; audit 77 no
 gap), R302 (SMON, all monotone functions; audit 78 no gap), R303 (VB, exact vertex-exposure identity, corrected; audit 78 no
 gap), R304 (SXC, star excess = cherry second differences; no gap), R305 (RCH, budgeted relative condition; no gap),
