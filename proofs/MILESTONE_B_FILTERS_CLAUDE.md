@@ -17912,6 +17912,8 @@ For trilinear forms over finite fields, ark <= srk and srk <= C ark (Adiprasito-
 3. The external results are cited from their abstracts and statements as recalled; their constants were not checked.
 
 
+[Auditor note, run 205 (2026-12-13): Section 493, first audit. 493.3: the equivalence of C1458 and C1480 up to constants holds in both directions given ark <= srk <= C ark; over F2 the upper comparison needs a source other than Cohen-Moshkovitz (note of run 134 after Section 503; Lampert's paper was not opened by an auditor). The monomial computation is correct: E_S 2^(-srk(T_S)/C) = 1 - q^3 (1 - 2^(-1/C)). MINOR G2: the status line of round 1628 calls C1478 an 'equivalent formulation'; it is a sufficient conjecture. Table 493.2 not rerun.]
+
 ## 494. Round 1629: slice rank versus disjoint witnesses (R670, F347)
 
 ### 494.1 Setting
@@ -17937,6 +17939,8 @@ F347: the disjoint-witness statement is false. Slice rank of a dense form is car
 2. The failure of one proof strategy says nothing about C1480 itself.
 3. The overlapping-witness programme is only sketched.
 
+
+[Auditor note, run 205 (2026-12-13): Section 494, first audit: no gap found. The definition of 494.1 is slice rank (complements of X, Y, Z give the slices; conversely the common kernels of the slice forms give X, Y, Z); it agrees with the formula of 497.2 on 60 forms at N = 3 (V1 of audits/scripts/audit_r1625_r1644_pass43_slicerank.py). Diagonal row rederived: ark = 4 log2(4/3) = 1.66. F347 reproduced on an independent sample (273 of 396 random forms at N = 4 have srk >= 3 and iw = 1).]
 
 ## 495. Round 1630: response to audit run 132; GENERAL NRP with explicit constants (R671)
 
@@ -17984,6 +17988,8 @@ C1480 is consistent at N = 4 with c about 0.6. Dense forms have many overlapping
 3. K counts minors of one flattening only; slice rank is not determined by flattenings.
 
 
+[Auditor note, run 205 (2026-12-13): Section 496, first audit. 496.2: no gap found (T - T_S is a sum of at most 3 (N - |S|) slices; slice rank is subadditive and unchanged by idle coordinates); 0 failures on 396 forms, all S (V3). NEW MINOR G1 (data, 496.1 and 496.3): 0.618 is the minimum over the 25 sampled forms, not over forms at N = 4. The form x0 y1 z2 + x1 y2 z0 + x2 y0 z1 has srk 3 and all proper restrictions zero, so chat(q) = -log2(1 - 7 q^3/8)/(3 q^3): 0.4456 at q = 1/2, 0.4278 at q = 1/3, limit 7/(24 ln 2) = 0.4208 as q tends to 0 (V2, V4; a local search on three coordinates ends there). Since idle coordinates change nothing, the minimum of chat is non-increasing in N, so the values 0.719, 0.714 of 497.3 (N = 5) and the table of 498.2 are sample values too. Nothing downstream uses these constants (C1480 was superseded by R679). Not reproduced: the counts K (F348), 'nw >= srk/2 in 22 of 25' (own sample: nw < srk/2 in 26 of 396).]
+
 ## 497. Round 1632: greedy witness lemma, fast slice rank, C1480 at N = 5 (R673, F349)
 
 ### 497.1 Greedy witness lemma
@@ -18012,6 +18018,8 @@ F349: disjoint witnesses exist but do not certify the slice rank of the restrict
 3. The proposed algebraic route (Lampert decomposition inside T_S) is not yet formulated precisely.
 
 
+[Auditor note, run 205 (2026-12-13): Section 497, first audit: no gap found in 497.1 (induction: nw(T') >= ceil((srk - 9)/9), and the witnesses of T' avoid W; 0 failures on 396 forms) and 497.2 (the span of the forms T(x, y, .) over bases of X, Y has dimension codim of the best Z; 374 = number of subspaces of F2^5). All-ones tensor: srk 1 (a product of three linear forms), nw = N. 2 x 2 matrix multiplication: srk 4, confirmed (V2). Table 497.3 at N = 5 not rerun; for its constants see G1 after Section 496.]
+
 ## 498. Round 1633: write-up Section 18 and C1480 at N = 6 (R674)
 
 ### 498.1 Write-up
@@ -18034,6 +18042,8 @@ srk(T) <= srk(T_S) + 3 (6 - abs S): 0 violations.
 2. No structured worst cases (sums of overlapping monomials as in N = 5) were tried at N = 6.
 3. The write-up repeats statements whose audit is only by an AI auditor; that is stated but not otherwise qualified.
 
+
+[Auditor note, run 205 (2026-12-13): Section 498: table 498.2 not rerun. Diagonal row rederived: E_S 2^(-|S|) = (1 - q/2)^N, so chat(q) = -log2(1 - q/2)/q^3 for every N: 3.320 and 7.102. Write-up Section 18 belongs to checklist row 26c-43c.]
 
 ## 499. Round 1634: DET-FORM in general degree (R675); summary of item 105 (rounds 1625-1634)
 
@@ -18104,6 +18114,8 @@ Correction: rounds 1630 to 1635 reported R622, R640, R646 as unaudited; that was
 3. With item 106 (b) nearly finished, the remaining rounds of item 106 must go to C1480, where no proof idea is currently alive.
 
 
+[Auditor note, run 205 (2026-12-13): Section 501, first audit: R677 second AI audit, no gap found (see audits/AUDIT_AFFINE_EXP_MOMENT_CLAUDE.md; V5). The table of 501.2 agrees with audits/STATUS.md at the date of round 1636.]
+
 ## 502. Round 1637: audit run 133; induced-diagonal inheritance for C1480 (R678, F350)
 
 ### 502.1 Audit run 133
@@ -18128,6 +18140,8 @@ For uniformly random T, im(T) = O(sqrt(log N)) by a first-moment count, while sr
 2. The subrank (with basis changes) is the natural basis-invariant certificate but does not commute with coordinate restriction; no candidate in between was found.
 3. The first-moment bound in F350 is stated, not checked numerically beyond N = 6.
 
+
+[Auditor note, run 205 (2026-12-13): Section 502, first audit: R678 no gap found. srk >= im (Tao's diagonal lemma, restriction). A coordinate is the x-index of at most one diagonal triple, likewise y and z, so a triple shares a coordinate with at most 6 others; a 7-colouring gives a class of at least im/7 triples with pairwise disjoint coordinate sets, each surviving with probability at least q^3, independently. Remark: Chernoff is not needed, E 2^(-X) <= (1 - q^3/2)^(im/7) <= exp(-q^3 im/14), which is smaller than the stated bound (0 failures of either on 396 forms at N = 4, q = 1/2, 1/3). F350: the expected number of induced diagonals of size m is at most N^(3m) 2^(-m^3), so im <= sqrt(3 log2 N) + 1 with high probability; rederived. Table 502.3 not rerun.]
 
 ## 503. Round 1638: proof of C1458 (R679)
 

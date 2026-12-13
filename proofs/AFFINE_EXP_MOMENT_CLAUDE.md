@@ -50,3 +50,11 @@ in runs 126 and 130. The only dependency of C1420 that has not passed an AI audi
 1. The correction above shows that status tables were copied forward without checking audits/STATUS.md.
 2. Section 3 asserts linearity without constant term from SGEN Section 2; that linearization was audited in run 131.
 3. Every audit referred to is an AI audit.
+
+## Auditor revision (2026-12-13, second AI audit, run 205)
+
+No statement or proof was changed. Sections 1 to 4: second AI audit, no gap found (Section 2 (i), (ii) rederived; identity,
+inequality and the equality case checked exactly on 300 families by an independent script, V5 of
+audits/scripts/audit_r1625_r1644_pass43_slicerank.py). Section 3 rests on the linearization of SGEN Section 2 (run 131).
+Section 5 is the state at round 1636; since then DET_FORM_CLAUDE.md (R675, R676) and SGEN Section 18 (R671) were audited
+in run 133: no gap found. Details: audits/AUDIT_AFFINE_EXP_MOMENT_CLAUDE.md. Not PROVEN: AI audit of the same family as the author.

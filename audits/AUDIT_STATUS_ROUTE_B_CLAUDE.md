@@ -2977,3 +2977,98 @@ C1478 itself is an open conjecture). One new MINOR in data (F1, Section 472, fir
 of the same family as the author.
 
 Next slice: from '- Round 1625 (topic check)'.
+
+## Audit pass 43 (run 205, 2026-12-13): rounds 1625 to 1644 (queue items 105 and 106; carry-over check, first audit of Sections 493, 494, 496 to 498, 501, 502 and of AFFINE_EXP_MOMENT_CLAUDE.md)
+
+Audited blobs: proofs/STATUS_ROUTE_B_CLAUDE.md 020a3d7311, proofs/MILESTONE_B_FILTERS_CLAUDE.md 03ef863886,
+proofs/AFFINE_EXP_MOMENT_CLAUDE.md 28bb865ae2 (HEAD 3a816c9). Content: R666 to R685, F346 to F350, C1479 to C1484.
+
+Scope: the twenty status entries read line by line against the verdicts of runs 132 (490 to 492), 133 (495, 499, 500),
+134 (503 to 506), 135 (507 to 509). In MILESTONE_B_FILTERS_CLAUDE.md, Sections 490 to 509 (lines 17819 to 18316) were read
+completely. Sections 493, 494, 496, 497, 498, 501, 502 had been left out by every earlier run (row 26c-42) and were audited
+here for the first time, with proofs/AFFINE_EXP_MOMENT_CLAUDE.md (52 lines, whole file). NOT reread: SGEN_MULTIPARTITE,
+SPARSE_VDC, DET_FORM, C1458_PROOF (verdicts carried). No author script rerun. Not reproduced: tables 490.2, 491.3, 492.3,
+493.2, the K counts of 496.1, 497.3 (N = 5), 498.2 except the diagonal row, 500, 502.3, 503.3, 504.3, 505.3, 506.3, 508.2.
+External theorems: one web fetch of arXiv 2404.19704 (Lampert) and 2303.03485 (Draisma-Karam) was refused; not verified.
+
+### Findings
+
+| round | result | verdict carried / note |
+|---|---|---|
+| 1625 | R666 | run 132: no gap found (R5 to R8 repaired) |
+| 1626 | R667, F346 | run 132: no gap found |
+| 1627 | R668 | run 132: no gap found |
+| 1628 | R669 | FIRST AUDIT: equivalence C1458 / C1480 correct up to constants, conditional on srk <= C ark over F2 (source not opened); NEW MINOR G2 |
+| 1629 | R670, F347 | FIRST AUDIT: no gap found; F347 reproduced (V3) |
+| 1630 | R671 | run 133: no gap found; 'quasi-polynomially small' corrected to exp(-Theta(s^2 log s)) (R11); audit status corrected in round 1636 |
+| 1631 | R672, F348, C1481 | FIRST AUDIT: lemma 496.2 no gap found; NEW MINOR G1; K counts not reproduced |
+| 1632 | R673, F349 | FIRST AUDIT: greedy witness lemma and formula 497.2 no gap found; G1 applies |
+| 1633 | R674 | table not rerun; diagonal row rederived; write-up is row 26c-43c |
+| 1634 | R675 | run 133: no gap found |
+| 1635 | R676 | run 133: no gap found |
+| 1636 | R677 | FIRST AUDIT: no gap found (V5); stale table annotated |
+| 1637 | R678, F350 | FIRST AUDIT: no gap found; sharper bound without Chernoff; F350 rederived |
+| 1638 | R679 | run 134: no gap found |
+| 1639 | R680, C1482 | run 134: no gap found |
+| 1640 | R681, C1483 | run 134: no gap found, conditional on Samorodnitsky, Kaufman-Lovett (texts not checked) |
+| 1641 | R682, C1484 | run 134: no gap found (2 rho^2) |
+| 1642 | R683 | run 135: no gap found, conditional on four external theorems; Draisma-Karam, Lampert never opened by an auditor |
+| 1643 | R684 | reports run 134 correctly; 'closed by Lampert' is the author's reading |
+| 1644 | R685 | run 135: no gap found; wording 'fully through AI audit', 'proved' qualified |
+
+### G1 (NEW, MINOR, data): the constants of C1480 in 496.1, 496.3, 497.3, 497.4 and in the status lines of rounds 1631 to 1633
+
+chat(q) = -log2 E_S 2^(-srk(T_S)) / (q^3 srk(T)). The author reports min 0.618 (q = 1/2) and 0.637 (q = 1/3) over 25 forms
+at N = 4 and 0.719, 0.714 over 22 forms at N = 5, and concludes 'c about 0.6' and '0.6 to 0.7'. The form
+T = x0 y1 z2 + x1 y2 z0 + x2 y0 z1 has slice rank 3 (exhaustive, two methods) and every proper coordinate restriction is 0, so
+E_S 2^(-srk(T_S)) = 1 - 7 q^3/8 and chat(q) = -log2(1 - 7 q^3/8)/(3 q^3): 0.4456 at q = 1/2, 0.4278 at q = 1/3, and
+7/(24 ln 2) = 0.4208 in the limit q to 0. The symmetric form of one monomial (the 3 x 3 determinant) gives the same values.
+A local search over all forms on three coordinates (60 restarts) ends at 0.4456. Idle coordinates change neither srk(T) nor
+the law of srk(T_S), so the minimum over forms on N coordinates is non-increasing in N; the larger N = 5 value is a sample
+effect (same pattern as F1 of pass 42). Whether 0.4456 is the minimum at N = 4 is not established (random sample of 396 forms
+on four coordinates: minimum 0.668; the search was exhaustive in no sense). Nothing downstream depends on it: C1480 follows
+from R679 with constant alpha^3/C, and the cubic program of Sections 493 to 498 was abandoned in round 1638.
+
+### G2 (NEW, MINOR, wording): status line of round 1628
+
+'The cubic case of C1373 now has two equivalent formulations, the inequality C1478 ... and the slice-rank inheritance C1480'.
+C1480 is equivalent to C1458 up to constants (given srk <= C ark over F2). C1478 is a conjecture that implies the cubic bound
+(R653); no converse is stated or proved in Sections 476 to 493. Section 493.3 itself is worded correctly.
+
+### Remark on R678 (502.2)
+
+With X the number of surviving triples in the largest of 7 colour classes (pairwise disjoint coordinate sets, so independent
+survival, each with probability at least q^3): E 2^(-srk(T_S)) <= E 2^(-X) <= (1 - q^3/2)^(im/7) <= exp(-q^3 im/14). This is
+below both terms of the author's bound 2 exp(-q^3 im/56) + 2^(-q^3 im/14); the Chernoff step is unnecessary. Not an error.
+
+### Tests
+
+Command: python3 audits/scripts/audit_r1625_r1644_pass43_slicerank.py 400 60     (python3, standard library, 5 s)
+Output:
+  V1 srk by the definition of 494.1 = srk by the formula of 497.2, N = 3: 60 forms, mismatches 0
+  V2 monomial x0 y1 z2            srk 1  nw 1  im 1  ark 0.415  chat(1/2) 0.745  chat(1/3) 0.728
+  V2 diagonal, N = 4              srk 4  nw 4  im 4  ark 1.660  chat(1/2) 3.320  chat(1/3) 7.102
+  V2 symmetric monomial (det_3)   srk 3  nw 1  im 2  ark 1.541  chat(1/2) 0.446  chat(1/3) 0.428
+  V2 all-ones, N = 4              srk 1  nw 4  im 1  ark 0.415  chat(1/2) 7.300  chat(1/3) 19.978
+  V2 2 x 2 matrix multiplication  srk 4  nw 2  im 2  ark 2.142  chat(1/2) 1.978  chat(1/3) 3.848
+  V3 N = 4, 396 random forms: ark <= srk failures 0; srk(T) <= srk(T_S) + 3(N - |S|) failures 0; nw >= srk/9 failures 0 (nw < srk/2 in 26); im <= srk failures 0; R678 bound failures 0; sharper bound exp(-q^3 im/14) failures 0
+  V3 forms with srk >= 3 and iw = 1 (F347): 273; iw of the diagonal: 4
+  V3 min chat(1/2) over the sample: 0.668 at [(1, 0, 3), (1, 3, 0), (2, 0, 3)]
+  V3 min chat(1/3) over the sample: 0.673 at [(1, 0, 3), (1, 3, 0), (2, 0, 3)]
+  V4 local search on 3 coordinates: min chat(1/2) 0.4456, srk 3, chat(1/3) 0.4278, form [(0, 1, 2), (1, 2, 0), (2, 0, 1)]
+  V4 closed form for a form on 3 coordinates of srk 3 whose proper restrictions vanish: q = 1/2: 0.4456, q = 1/3: 0.4278, q -> 0: 0.4208
+  V5 AFFINE-EXP-MOMENT: 300 families (a, b, K <= 4), identity, inequality, equality at F0 = 0: failures 0
+
+Slice rank is exact (all 67 subspaces of F2^4 in two modes, rank of the forms T(x, y, .) for the third); E_S is an exact
+rational; only logarithms and the R678 comparison are floating point. The sample is random forms of densities 0.05 to 0.5;
+the tests at N = 4 make the lemma checks weak for the greedy lemma (srk <= 4 < 9, so it only says nw >= 1): that lemma
+rests on the rederived induction, not on the test.
+
+### Verdict of pass 43
+
+Second AI audit: no new gap beyond the findings of runs 132 to 135. First audit of Sections 493, 494, 496 to 498, 501, 502
+and of AFFINE_EXP_MOMENT_CLAUDE.md: no gap found; two MINOR (G1 data, G2 wording). Still open for an auditor: the texts of
+the four external theorems behind R681 and R683. Not PROVEN: AI audit of the same family as the author.
+
+Next slice: from '- Round 1645 (topic check)'.
+
