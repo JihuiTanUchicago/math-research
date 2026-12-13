@@ -581,3 +581,42 @@ second AI audit: no gap found. No text changed in this pass; no entry in the sha
 
 Next slice: from '## Round 1074 (item 40 opened)' (line 2134).
 
+## Audit pass 9 (run 189, 2026-12-13): rounds 1074 to 1122 (lines 2134 to 2332)
+
+Audited text: same blob as pass 8. Topic lines and self-critiques of rounds 1074 to 1122 read completely (queue
+items 40 to 50: tensor rank beyond 3n, Res(+), R(<3,3,3>) over F_2, subrank over Q, Clique against depth-two and
+depth-three threshold circuits, threshold degree, SAT circuit constants, formula size, negation-limited circuits).
+
+Covered by their own audit files (not redone): R236, F132 to F134 (AUDIT_TENSOR_RANK_LOWER_BOUNDS_CLAUDE.md);
+AUDIT_RES_PARITY_CLAUDE.md; F135, F136 (AUDIT_MATMUL_333_F2_CLAUDE.md); R237 to R240, F137, C1090
+(AUDIT_SUBRANK_Q_THRESHOLD2_CLAUDE.md); R241 to R251, F138, F139 (AUDIT_CLIQUE_THRESHOLD_DEPTH2_CLAUDE.md);
+R252, F140 (AUDIT_CLIQUE_THRESHOLD_DEGREE_CLAUDE.md); F141 (AUDIT_SAT_CIRCUIT_LINEAR_CLAUDE.md); R253, R254, F142
+(AUDIT_CLIQUE_FORMULA_CLAUDE.md); R255 to R257, F143, F144 (AUDIT_CLIQUE_NEGATION_LIMITED_CLAUDE.md). The log
+itself records the corrections of audit runs 55 to 61 (R237 (ii), R241 ceiling remark, R243, R244, R250, R251) as
+carried into the registry; not re-verified against the registry rows in this pass.
+
+Independent spot check of this pass (rounds 1090, 1091, R239 over F_2), written from the definition of a
+restriction, no reading of the author's code: the criterion 'x_i y_i independent modulo span(x_i y_j, i != j)' was
+rederived (the functionals phi_k exist iff this independence holds) and searched exhaustively with x_1 = 1:
+Q_F2(Mult F_4) = 1, Q_F2(Mult F_8) = 2, Q_F2(Mult F_16) = 2, all equal to ceil(n/2), with no witness one size larger;
+for F_32 a witness of size 3 = ceil(5/2) exists over F_2 (the hypothesis abs(F) >= ceil(n/2) of R239 (ii) is not
+needed there, as round 1091 says). The upper-bound argument of R239 (i) was rederived: every x_i is a unit, the
+r - 1 vectors y_j (j != i) lie in x_i^(-1) W with dim W = n - r, so r - 1 <= n - r. OK.
+
+NOT reproduced: N_2(n, d) values and integer programs (rounds 1076, 1079), parity-decision-tree depths (1082),
+LP values of threshold degree (1109), exact circuit minima (1112), Monte Carlo runs (1099, 1106, 1107), all
+literature statements.
+
+Tests:
+    python3 audits/scripts/audit_routeB_r1090_fieldmult.py
+    n = 2: Q_F2(Mult F_4) = 1 (ceil(n/2) = 1); witness ((1,), (1,)); no witness of size 2 (exhaustive, x_1 = 1)
+    n = 3: Q_F2(Mult F_8) = 2 (ceil(n/2) = 2); witness ((1, 2), (1, 2)); no witness of size 3 (exhaustive, x_1 = 1)
+    n = 4: Q_F2(Mult F_16) = 2 (ceil(n/2) = 2); witness ((1, 2), (1, 2)); no witness of size 3 (exhaustive, x_1 = 1)
+    n = 5: witness of size 3 over F_2: ((1, 7, 15), (9, 26, 24)) after 24133 random tries (upper bound 3 not checked here)
+
+### Verdict of pass 9
+
+second AI audit: no gap found. No text changed in this pass; no entry in the shared files.
+
+Next slice: from '## Round 1123' (line 2333).
+
