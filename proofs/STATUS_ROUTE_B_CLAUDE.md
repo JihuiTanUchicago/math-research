@@ -2988,11 +2988,11 @@ Topic check: the Moebius support of degree-type functions is not size-bounded (C
 Self-critique (research gaps): (1) Most serious: two or more critical vertices in K (C1284): need the Moebius transform of an OR of two threshold events with overlapping Abar sets, and a bound on its signed contribution. (2) The weight-variation estimate uses the binomial ratio at fixed W-degree; the event 'x is the only critical vertex' couples the degrees; make it rigorous (local limit theorem for the degree of x given the rest). (3) Test the predicted factor at larger n (exact computation of E A by weights w_r from the binomial law instead of Monte Carlo).
 
 ## Round 1286 (item 71, round 2/10)
-Topic check: the exact cancellation factor for max degree is far stronger than predicted (3.7e-7 at n = 1e6, v_0 = 5), because geometric threshold weights turn the single-critical tail into sum_j C(m,j)(lambda-1)^(j-1) = O(|lambda-1|^(v_0-2)) (R343); with k critical vertices the order is |lambda-1|^(v_0-2k), and the unweighted sum over thresholds is exactly 0 for v_0 > 2k. Direct bearing: C1282 for degree thresholds reduces to the non-geometric correction of the degree law and to many critical vertices in K (C1284).
+Topic check: the exact cancellation factor for max degree is far stronger than predicted (3.7e-7 at n = 1e6, v_0 = 5), because geometric threshold weights turn the single-critical tail into sum_j C(m,j)(lambda-1)^(j-1) = O(|lambda-1|^(v_0-2)) (R343); with k critical vertices the order is |lambda-1|^(v_0-2k), and the unweighted sum over thresholds is exactly 0 for v_0 > 2k. Direct bearing: C1282 for degree thresholds reduces to the non-geometric correction of the degree law and to many critical vertices in K (C1284). [Auditor, run 194 (carry-over of audit run 85, row 26c-42w): there is no separate 'non-geometric correction' term: for arbitrary weights sum_r w_r A(m, r, s) = sum_{j >= s} C(m, j) (Delta^(j-1) w)(1), so only differences of order >= v_0 - 2 of the degree law enter (adopted by the author as Lemma DIFF, R349, in round 1294). The value 3.7e-7 (n = 1e6, v_0 = 5) is confirmed; the v_0 = 7 entries of the table of Section 146 at n = 1e5, 1e6 are numerical noise.]
 Self-critique (research gaps): (1) Most serious: degree thresholds are a toy; general circuits need a notion of 'count statistic' at each vertex; test whether the triangle-count threshold or the clique indicator has a similar threshold-in-a-count structure in the U-expansion. (2) C1284 (i): bound the non-geometric correction rigorously (ratio of binomial probabilities varies at relative order 1/n per step; with m = O(kappa) steps the correction is O(kappa^2/n)). (3) The weights w_r also depend on K through the conditioning 'x is the only critical vertex'; quantify this dependence.
 
 ## Round 1287 (item 71, round 3/10)
-Topic check: thresholds of polynomial count statistics with monomials of size <= t have weighted U-expansion tails O(|lambda-1|^(ceil(v_0/t)-1)) (R344; the exponent is attained numerically), and the triangle-count threshold shows the same signed-tail cancellation as max degree. So the mechanism covers every sharp threshold of a smooth count, exactly the functions behind F187 and F188. Direct bearing: C1282 reduces to a structural statement (C1285) for general circuits.
+Topic check: thresholds of polynomial count statistics with monomials of size <= t have weighted U-expansion tails O(|lambda-1|^(ceil(v_0/t)-1)) (R344; the exponent is attained numerically), and the triangle-count threshold shows the same signed-tail cancellation as max degree. So the mechanism covers every sharp threshold of a smooth count, exactly the functions behind F187 and F188. Direct bearing: C1282 reduces to a structural statement (C1285) for general circuits. [Auditor, run 194 (carry-over of audit run 85): 'the mechanism covers every sharp threshold of a smooth count' is NOT proved. R344 is an identity for exactly geometric weights; for a real threshold law the cancellation of order ceil(v_0/t) - 1 needs small differences of that order, and consecutive ratios 1 + o(1) (all that the cited local limit theorems give) yield first order only: for w_r = 1 + eps (-1)^r, m = 10, s = 6 the signed tail is 2752 eps against an absolute tail 2756 (recomputed in run 194).]
 Self-critique (research gaps): (1) Most serious: C1285 is the real gap; a general monotone circuit is not a threshold of a smooth count (e.g. the clique indicator at the critical density, or AND/OR compositions of thresholds); test an AND of two degree thresholds and an OR of a degree and a triangle threshold numerically to see whether compositions keep the cancellation. (2) The triangle computation is at n = 40 with large standard errors; an exact weight computation (as r1286 for degrees) using the triangle-count law would be sharper. (3) The non-geometric correction (C1284 (i)) is still unproved for degrees and not even estimated for triangles.
 
 ## Round 1288 (item 71, round 4/10)
@@ -3012,7 +3012,7 @@ Topic check: the explicit approximate lattice [2E + X >= theta] cancels (signed 
 Self-critique (research gaps): (1) Most serious: C1286: define the first-crossing decomposition for a monotone circuit (for each (W, K), the gates that flip as U grows inside K, ordered by the first flip) and test on a two-level threshold circuit whether the signed tail is controlled by the first-flipping gate's threshold law only. (2) The edge-count part of the approximate lattice has a 10% relative standard error; a larger n or exact computation is needed before the cancellation claim for it means much. (3) F189 is a judgement, not a theorem: check the literature for planted-clique reductions from many small planted cliques (search once).
 
 ## Round 1292 (item 71, round 8/10)
-Topic check: in the composition bound only gates that are active (non-constant on subsets of K) cost an order (R347), so for vertex-local gates the many-gate loss disappears in expectation when k rho kappa / n = O(1); threshold-of-k degree gates with k up to 40 cancel numerically while their absolute tails grow with k. The remaining case is many simultaneously active global gates, where the loss should be per independent statistic (C1286 restricted). Direct bearing: the general-circuit gap is narrowed to correlated active global gates.
+Topic check: in the composition bound only gates that are active (non-constant on subsets of K) cost an order (R347), so for vertex-local gates the many-gate loss disappears in expectation when k rho kappa / n = O(1); threshold-of-k degree gates with k up to 40 cancel numerically while their absolute tails grow with k. The remaining case is many simultaneously active global gates, where the loss should be per independent statistic (C1286 restricted). Direct bearing: the general-circuit gap is narrowed to correlated active global gates. [Auditor, run 194 (carry-over of audit run 86, row 26c-42x): the product bound behind 'disappears in expectation when k rho kappa / n = O(1)' (Lemma ACT (c): Pr[|A| >= j] <= C(k, j) (rho kappa / n)^j) is FALSE. What is proved: auditor Lemma ACT' for degree thresholds at pairwise distinct vertices (the conclusion then holds for k <= c n / kappa^2 such gates); for general vertex-local gates this is an OPEN GAP (a joint anti-concentration statement is missing). ACT' reread and retested in run 194 (j = 1, 2, 3 on 6 vertices, exact): no gap found.]
 Self-critique (research gaps): (1) Most serious: formalize 'per independent statistic': prove that thresholds of one statistic at several levels lose no order (exact: an OR of [Phi >= r_j] is [Phi >= min r_j]), then the two-statistic case with linearly dependent statistics. (2) Pr[|A| >= j] for global gates: no bound yet; a global gate (e.g. edge-count threshold) is active with probability about kappa^2/sigma, so k such gates can be simultaneously active. (3) Item 71 closes in round 1294; write the closing summary and decide item 72.
 
 ## Round 1293 (item 71, round 9/10)
@@ -4315,3 +4315,32 @@ cube edge, K = 63 = 2^(t+1) - 1 reached.
 Not reread in this pass: Sections 135 to 138 beyond their statements and auditor notes; the author's scripts not re-run.
 Verdict: second AI audit: no gap found beyond the gaps repaired in runs 83, 84. Not PROVEN: this is an AI audit of
 the same family as the author.
+
+## Auditor revision (second AI audit, run 194, second part, 2026-12-13): rounds 1285 to 1294
+Scope: rounds 1285 to 1294 (queue item 71). Original text unchanged except for three bracketed notes (rounds 1286,
+1287, 1292). Details: audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, pass 23. The statements named in these rounds (R342 CSV,
+R343 GEO, R344 GEO-Phi, R345 COMP, R346 LAT, R347 ACT, R348 ONE, R349 DIFF; F189; C1284 to C1290) have their audit
+passes on proofs/MILESTONE_B_FILTERS_CLAUDE.md (runs 85, 86; checklist rows 26c-42w, 26c-42x); verdicts unchanged:
+R342 to R346, R347 (a), (b), R348, R349 no gap found; R347 (c): product bound false, repaired for degree gates at
+distinct vertices by auditor Lemma ACT', OPEN GAP for general vertex-local gates. The heuristic applications (which
+functions the cancellation mechanism 'covers') are not proofs. No new GAP or ERROR in this run.
+New in this run (audits/scripts/audit_r1285_r1294_pass23.py and audit_r1285_r1294_pass23_act6.c, 3 s):
+(1) Auditor Lemma ACT' (run 86) reread as a hostile referee: activity of [deg(x) >= d] is exactly x in K and
+deg_W(x) < d <= deg_W(x) + #absent K-neighbours; the window has at most |K| - 1 values; deg'(x), x in J, use disjoint
+sets of pairs, hence are independent Bin(n - j, p') and independent of K and of the pairs inside J; moment bound
+E[(j + X)^j] <= (2 (kappa + j))^j through Stirling numbers. No gap found. Exact test on 6 vertices with activity
+computed from its DEFINITION (all subsets U of K): 504 tests, j = 1, 2, 3 gates at distinct vertices, levels 2 to 4,
+p' in {1/2, 3/10}, kappa in {1/2, 1, 2, 3}: exact <= middle bound <= right bound always (exact / middle at most 0.77,
+0.50, 0.22). The joint activity probability of two gates exceeds the product of the single ones in every setting
+(factor 1.9 to 28 at distinct vertices, 2.5 to 35 at one vertex), so no product bound with the single-gate
+probabilities can hold.
+(2) Lemma CSV (a), (b), (c), Lemma GEO (a), (b), (c) and Lemma DIFF re-implemented independently (brute-force Moebius
+inversion, |K| <= 8; exact integer polynomials in eps for k = 1, 2, 3 critical vertices with overlapping sets that may
+contain other critical vertices, |K| <= 7: 629 cases; 500 random rational instances of DIFF; valuations s - 1 - D for
+r^D lambda^(r-1)): 0 mismatches. This repeats the method of run 85 with a new program; it is a confirmation, not a
+new angle.
+Not reread in this pass: Sections 147 to 151 and 153 beyond their statements (R344, R345, R346, R348 not retested);
+the author's Monte Carlo scripts not re-run.
+Verdict: second AI audit: no gap found beyond the findings of runs 85, 86; the OPEN GAP of R347 (c) for general
+vertex-local gates stands. Not PROVEN: this is an AI audit of the same family as the author, and Lemma ACT' is itself
+an AI argument.

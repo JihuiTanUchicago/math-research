@@ -6383,6 +6383,11 @@ unchanged except for four bracketed annotations (Sections 152, 153, 154, 155). S
    k <= c n / kappa^2 distinct-vertex degree gates. So the conclusion of Section 152 for O(n / kappa^2) degree gates at distinct
    vertices stands (with ACT' in place of the display); for general 'vertex-local' gates (several own vertices, shared vertices,
    other statistics) the product bound needs a joint anti-concentration statement that is not in the file: OPEN.
+   [Auditor, run 194: Lemma ACT' reread as a hostile referee (characterization of activity, independence of the deg'(x), moment
+   bound): no gap found. Exact test on 6 vertices with activity computed from its definition (all subsets U of K), 504 tests,
+   j = 1, 2, 3 gates at distinct vertices: exact <= middle <= right always (exact / middle at most 0.77, 0.50, 0.22); joint
+   activity of two gates exceeds the product of the single probabilities in every setting tested (factor 1.9 to 35). Script
+   audits/scripts/audit_r1285_r1294_pass23.py act. Still an AI argument; the OPEN part is unchanged.]
 2. No gap found: R347 (a), (b) (the event {A(W, K) = A} is exactly r_i in [1, Phi_i(K)] for i in A, which is the range of R345 with
    R_i = max Phi_i; 240 exact polynomial cases with frozen inactive gates). R348 (180 cases, k in {1, 2, 4, 6}; misprint in the
    generating function, annotation in Section 153). R349 (same identity as item 2 of the run 85 revision, rederived by the

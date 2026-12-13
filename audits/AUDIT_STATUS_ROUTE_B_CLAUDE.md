@@ -1495,3 +1495,69 @@ The statement of this stretch that most needs a human reader is unchanged: audit
 on which the DNF part of (H2') rests.
 
 Next slice: from '## Round 1285 (item 71, round 1/10)'.
+
+## Audit pass 23 (run 194, 2026-12-13): rounds 1285 to 1294
+
+Audited blobs: as in pass 22 (plus the notes of pass 22). Queue item 71: R342 CSV, R343 GEO, R344 GEO-Phi, R345 COMP,
+R346 LAT, F189, R347 ACT, R348 ONE, R349 DIFF, C1284 to C1290.
+
+Scope: the ten status entries read line by line against the verdicts of rows 26c-42w, 26c-42x (runs 85, 86). In
+MILESTONE_B_FILTERS_CLAUDE.md: Sections 145, 146, 152 and the auditor revisions of runs 85, 86 reread completely; of
+Sections 153, 154 the lemma statements, proofs and auditor notes; Sections 147 to 151 NOT reread (statements only, as
+quoted in the run 85 revision). The auditor's own Lemma ACT' (run 86) was reread as a hostile referee because the
+note at round 1292 rests on it.
+
+### Findings
+
+- Round 1285 (R342): OK. (a) product structure mu_f = delta_x x mu_phi and mu_phi(V) = (-1)^(|V| - r) C(|V| - 1, r - 1);
+  (b) needs s >= 2; (c) Abel summation with B_m = 0.
+- Round 1286 (R343): MINOR in the status file: 'reduces to the non-geometric correction of the degree law' was
+  corrected in run 85 (no such term; differences of order >= v_0 - 2) and by the author in round 1294 (R349); note
+  added. GEO (b) rederived: |T| <= |S| + sum |V_x| gives sum (|V_x| - 1) >= |T| - 2|S|; (c) at lambda = 1 only
+  |V_x| = 1 survives, so |T| <= 2k < v_0.
+- Round 1287 (R344): MINOR in the status file: 'the mechanism covers every sharp threshold of a smooth count' is a
+  heuristic reading, not carried from run 85 (higher differences needed); note added.
+- Rounds 1288 to 1291 (R345, R346, computations, F189): OK as status lines; the lemmas were not retested in this pass.
+- Round 1292 (R347): the ERROR of (c) found in run 86 was not carried; note added. OPEN GAP unchanged: for general
+  vertex-local gates no bound on Pr[|A| >= j] is proved. Lemma ACT' (auditor, run 86), hostile reading: OK. Checked:
+  gate [deg(x) >= d] is active iff x in K and deg_W(x) < d <= deg_W(x) + #absent K-neighbours of x (U = K gives the
+  maximum, U empty the minimum; for x outside K nothing changes); necessary condition deg_W(x) in a window of
+  |K| - 1 values fixed by K and d; deg_W(x) = e_J(x) + deg'(x) with the deg'(x), x in J, on disjoint pair sets;
+  conditional independence given K and the pairs inside J; E[X^j] = sum_i S(j, i) E[(X)_i] <= sum_i S(j, i) kappa^i,
+  S(j, i) <= C(j, i) i^(j - i); (j - 1 + X)^j <= 2^(j-1) (j^j + X^j).
+- Round 1293 (R348): OK as a status line (run 86 misprint note stands).
+- Round 1294 (R349): OK. Lemma DIFF rederived directly: the inner sum over r of the definition of A is
+  (Delta^(j-1) w)(1); the upper limit m - 1 is right because A(m, r, s) involves j <= m.
+- No GAP, no ERROR beyond those of runs 85, 86.
+
+### Tests
+
+    python3 audits/scripts/audit_r1285_r1294_pass23.py        (3 s; compiles audit_r1285_r1294_pass23_act6.c with gcc)
+    geo: CSV (a): 546 cases, mismatches 0; CSV (b): m < 40, 2 <= s < 16: nonzero sums 0
+    geo: CSV (c) Abel form: 300 random rational weight sequences, mismatches 0
+    geo: GEO: 629 (instance, v_0) pairs, k in {1, 2, 3}, overlapping Abar sets: (a) mismatches 0; (c) nonzero constant
+         terms with v_0 > 2k: 0; (b) valuation below v_0 - 2k: 0
+    geo: valuation exactly v_0 - 2k / all nonzero, by (k, v_0): (1,2) 36/36, (1,3) 24/24, (1,4) 17/17, (1,5) 10/10,
+         (2,4) 57/62, (2,5) 36/40, (2,6) 12/16, (2,7) 2/3, (3,6) 10/14, (3,7) 3/5
+    diff: Lemma DIFF: 500 random rational instances (m <= 13, 2 <= s <= m + 2): mismatches 0
+    diff: valuations for r^D lambda^(r-1): (m=10,s=4) D = 0..4: 3, 2, 1, 0, 0; (m=12,s=6) D = 0..6: 5, 4, 3, 2, 1, 0, 0;
+          (m=9,s=3) D = 0..3: 2, 1, 0, 0
+    diff: oscillating weights 1 + eps (-1)^r, m = 10, s = 6: signed tail = 2752 eps (constant part 0); absolute 2756
+    act: ACT' on 6 vertices, exact: 504 tests: exact > middle bound: 0; middle > right bound: 0;
+         max exact / middle by j: j=1: 0.7710, j=2: 0.4992, j=3: 0.2223
+    act: max of Pr[both active] / (Pr[one] Pr[other]) over level pairs: distinct vertices 20.19, 7.35, 3.00, 1.85
+         (p' = 1/2, kappa = 1/2, 1, 2, 3) and 28.09, 11.86, 4.64, 2.46 (p' = 3/10); same vertex 19.29, 9.77, 5.10, 3.61
+         and 34.66, 13.73, 4.77, 2.49
+
+Limits of the tests: geo and diff repeat the method of run 85 with a new program (confirmation, not a new angle);
+act is at n = 6, where the bounds of ACT' are far from the regime m* = O(n^(-1/2)) that matters, so it tests the
+structure of the proof (characterization, conditioning, moment step), not the asymptotic use.
+
+NOT reproduced / not reread: Sections 147 to 151; R344, R345, R346, R348; the author's Monte Carlo scripts.
+
+### Verdict of pass 23
+
+second AI audit: no gap found beyond the findings of runs 85, 86. second AI audit: OPEN GAP stands for R347 (c)
+(general vertex-local gates). Three carry-over notes added.
+
+Next slice: from '## Round 1295 (item 72, round 1/10)'.
