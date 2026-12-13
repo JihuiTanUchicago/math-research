@@ -756,3 +756,51 @@ Kardes, de Rezende-Vinyals, CKR).
 second AI audit: no gap found. No text changed in this pass; no entry in the shared files.
 
 Next slice: from '## Round 1165 (item 59, round 1/10)' (line 2501).
+
+## Audit pass 12 (run 190, 2026-12-13): rounds 1165 to 1174 (lines 2501 to 2540)
+
+Audited text: same blob as pass 10. Topic lines and self-critiques of rounds 1165 to 1174 read completely (queue
+item 59: the giant-part CLIQUE witness against single probes, codegree and local statistics, the sprinkling
+composition, host domination, clique-count and pattern-count tests).
+
+Covered by AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, passes of runs 68 and 69 (not redone): Lemma SP, Claim GR, Lemma
+GR-dense, Theorem SPR-CW / R267, Lemmas ID, NP, MED, CD, F159, ALPHA, COMP, KC, Theorem CC / R268 (GAP repaired in
+run 69 by auditor Lemma UE and Theorem CC'), Lemma PC, Conjecture PC (ERROR found in run 69: chromatic number).
+The status lines of rounds 1173 and 1174 state R268 and the pattern corollary in their original form (O(log L / n);
+'only K_k-involving tests'); the corrections are in the proof file and in later rounds of the log. Not a new finding.
+
+### Findings
+
+- Witness definitions (Sections 22, 23), Lemma CD (28), Lemma COMP (30), Lemma PC (33) of
+  proofs/MILESTONE_B_FILTERS_CLAUDE.md read again line by line. Codegree levels of Lemma CD rederived for both
+  witnesses, including the giant-small host edges that the text does not mention (codegree
+  (1 - alpha)(1 - 1/(k-2)) m p^2, below that of e, so e sits strictly inside the host range when
+  2(1 - alpha)/(k - 2) <= alpha). OK.
+- Lemma PC: MINOR. The table is Monte Carlo (6 hosts x 400 pairs) and was not re-run in run 69. The ratios C_P
+  were computed exactly at first order from the definition (uniform average over host pairs): all 15 values agree
+  with the table within 0.022; the triangle ratio at m = 100, k = 6, alpha = 0.5 is 1.048, so 'at most 1.04' in
+  the status line of round 1174 is a sampling value, not a bound. One bracketed annotation written into Section 33
+  of the proof file. Nothing depends on it (Lemma KC gives < 3 for cliques).
+- No GAP, no ERROR.
+
+### Test
+
+    python3 audits/scripts/audit_routeB_r1174_pattern_ratios.py      (0.3 s)
+      m = 100, k = 6, alpha = 0.5, p = 0.6: P3 0.686 (reported 0.68), triangle 1.048 (1.04), C4 0.467 (0.47),
+                                           diamond 0.794 (0.78), K13 0.441 (0.44)
+      m = 100, k = 8, alpha = 0.5, p = 0.6: 0.658 (0.66), 0.928 (0.95), 0.464 (0.47), 0.672 (0.69), 0.402 (0.41)
+      m = 150, k = 6, alpha = 0.6, p = 0.6: 0.577 (0.58), 1.000 (1.02), 0.352 (0.36), 0.646 (0.65), 0.293 (0.30)
+      (part sizes rounded to integers: 50 + 13, 13, 12, 12; 50 + 9, 9, 8, 8, 8, 8; 90 + 15 x 4. Hand check of the
+      triangle value: giant-internal 50 p^2, giant-small 37.5 p^2 (2500 pairs), small-small 75 p^2 (937.5 pairs),
+      ratio 1.048 with ideal part sizes.)
+
+NOT reproduced: the Beta-integral bound and the dense-probe numerics of rounds 1165, 1166, the McDiarmid numerics
+of round 1167, the batteries of rounds 1169 to 1172 (round 1169 was reproduced in run 69), the sprinkle ratios of
+round 1173, the ChatGPT theorems these rounds transfer (taken as correct by instruction of the owner), literature.
+
+### Verdict of pass 12
+
+second AI audit: no gap found; one MINOR (exact values next to the Monte Carlo table of Lemma PC, annotated in
+proofs/MILESTONE_B_FILTERS_CLAUDE.md). No entry in the shared files.
+
+Next slice: from '## Round 1175 (item 60, round 1/10)' (line 2541).

@@ -1261,7 +1261,7 @@ containing K_k have C = infinity.
 Lemma PC (computation of C_P; experiments/s41/r1174_pattern_ratios.py, output r1174_out.txt; 6 hosts x 400 pairs per
 type): m = 100, k = 6, alpha = 0.5, p = 0.6: P3 (2-edge path) 0.68, triangle 1.04, C4 0.47, diamond (K4 minus an edge)
 0.78, star K_(1,3) 0.44; m = 100, k = 8: 0.66, 0.95, 0.47, 0.69, 0.41; m = 150, k = 6, alpha = 0.6: 0.58, 1.02, 0.36,
-0.65, 0.30. All at most about 1: degree-driven patterns are created LESS often by giant-internal pairs (giant vertices
+0.65, 0.30. [Auditor, run 190 (2026-12-13), MINOR: these are Monte Carlo values; the exact first-order ratios (sums of edge probabilities over all placements, audits/scripts/audit_routeB_r1174_pattern_ratios.py) are 0.686, 1.048, 0.467, 0.794, 0.441; 0.658, 0.928, 0.464, 0.672, 0.402; 0.577, 1.000, 0.352, 0.646, 0.293: all within 0.022 of the values above, and the triangle ratio at m = 100, k = 6 is 1.048, not 'at most 1.04' as the status line of round 1174 says. Nothing depends on the difference.] All at most about 1: degree-driven patterns are created LESS often by giant-internal pairs (giant vertices
 have lower degree), and clique-like patterns follow Lemma KC (< 3 below size k).
 Conjecture PC (recorded in OPEN_PROBLEMS as part of item 60): for every pattern P of bounded size with clique number
 <= k - 1, C_P <= C absolute (Lemma KC is the clique case). [Auditor, run 69: ERROR: false as stated. The host is

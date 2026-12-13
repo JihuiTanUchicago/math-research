@@ -7387,3 +7387,10 @@ Verdict: second AI audit: no gap found in R755 (i), in the proof part of R773 an
 computation are R809 (e) and the windows m <= 4 of R830, R831. Not independently reviewed; no status changed.
 For a later pass: the same certificate test with forms found by a search that maximizes the number of cycles at
 d = 6, 7 (the seeded families have at most two cycles outside direct sums).
+
+## Note of run 190 (2026-12-13): Lemma PC (Section 33, round 1174), exact ratios
+
+The table of Lemma PC (not re-run in run 69) was recomputed exactly at first order
+(audits/scripts/audit_routeB_r1174_pattern_ratios.py): all 15 ratios within 0.022 of the Monte Carlo values;
+triangle at m = 100, k = 6, alpha = 0.5 is 1.048. One bracketed annotation in Section 33. MINOR; second AI audit: no
+gap found. Details: audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, audit pass 12.
