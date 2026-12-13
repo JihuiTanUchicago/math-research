@@ -620,3 +620,6 @@ second AI audit: no gap found. No text changed in this pass; no entry in the sha
 
 Next slice: from '## Round 1123' (line 2333).
 
+Addendum to pass 9 (same run): the registry carries the corrections of audit runs 55 to 61 named in these
+rounds: rows R237 (flattening-rank hypothesis), R241 (ceiling remark, CNF half), R244 (vertex count), R250, R251
+(third branch) are amended in place, and R243 by the registry note of run 58. Nothing to do.
