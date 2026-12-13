@@ -687,3 +687,64 @@ d=6 seed 3, 60000 forms, density 15%, planted L=6: mean |R_2| 7.00, max |R_2| 7 
     (6) triangle, F2-degree <= 3 : max real degree 3 ; max |W_1| 3/2 ; max |W_2| 3/2 ; max |W_2| with A_1 = 0: 3/2 ; max |W_2|/A_1: 2
 - Verdict: second AI audit: no gap found in the proved statements quoted by Sections 28, 29; four data or summary
   sentences false as written (known since runs 146 to 148, now annotated in the write-up). No status changed.
+
+## Pass 9 (Section 27), 2026-12-13 (second AI audit, run 212, second unit; checklist row 26c-43c-r212b)
+
+- Audited blob: proofs/WRITEUP_LOWDEG_PLANTED_CLAUDE.md 8f1554eb66 (HEAD 126950d5), lines 613 to 632.
+- Scope: Section 27 read completely; registry rows R754 to R763 read completely; notes A1, A5 read, A2 to A4 and
+  the verdicts of runs 143 to 145, 157, 208 taken from audits/STATUS.md. Milestone Sections 582 to 591 NOT reread.
+  NOT rederived or re-run: the lemmas of R758, R759 (vertex blocks), R760 (i), the Rado search of R756, the
+  hill-climbing rows of R757, R761, lemma J.
+- Findings by item:
+  - 27.1: OK as restatement. MINOR: R756 at d = 4, t = 3 is a 1/7 sample; closed by R778 (exhaustive, recomputed in
+    Pass 8: 3233712 singular forms, all repaired). Degree lemma rederived (Pass 8).
+  - 27.2: OK as restatement, not rederived. L1(hat F) = 2^r for a quadratic of symplectic rank 2r checked by hand
+    (flat spectrum of modulus 2^(-r) on 2^(2r) points). Lemma J (A5) not carried: annotated.
+  - 27.3: ERROR, known and withdrawn by the author (F385); F376 omitted from the correction paragraph: annotated.
+    New: signed W_2 = 5/2 at D = 2 (f = e_2 on 5 variables), so the withdrawn level-2 bound fails for D = 2 as well;
+    abs(W_1) <= D has no counterexample in the exhaustive range below.
+- Tests.
+  (a) audits/scripts/audit_writeup27_pass1_levels.c (gcc -O2; './lev m D'; the largest case m = 5, D = 3 takes
+  about 20 s):
+    m=3 D=1: 16 functions; max |W_1| = 8/8 = 1.0000 (withdrawn bound D = 1); max |W_2| = 8/8 = 1.0000 (withdrawn bound 2 floor(D/2)^2 = 0)
+      maximizer of |W_1| (monomials as masks): 0 1
+      maximizer of |W_2|: 1 2
+    m=4 D=1: 32 functions; max |W_1| = 16/16 = 1.0000 (withdrawn bound D = 1); max |W_2| = 16/16 = 1.0000 (withdrawn bound 2 floor(D/2)^2 = 0)
+      maximizer of |W_1| (monomials as masks): 0 1
+      maximizer of |W_2|: 1 2
+    m=6 D=1: 128 functions; max |W_1| = 64/64 = 1.0000 (withdrawn bound D = 1); max |W_2| = 64/64 = 1.0000 (withdrawn bound 2 floor(D/2)^2 = 0)
+      maximizer of |W_1| (monomials as masks): 0 1
+      maximizer of |W_2|: 1 2
+    m=3 D=2: 128 functions; max |W_1| = 12/8 = 1.5000 (withdrawn bound D = 2); max |W_2| = 12/8 = 1.5000 (withdrawn bound 2 floor(D/2)^2 = 2)
+      maximizer of |W_1| (monomials as masks): 0 3 5 6
+      maximizer of |W_2|: 1 2 3 4 5 6
+    m=4 D=2: 2048 functions; max |W_1| = 24/16 = 1.5000 (withdrawn bound D = 2); max |W_2| = 24/16 = 1.5000 (withdrawn bound 2 floor(D/2)^2 = 2)
+      maximizer of |W_1| (monomials as masks): 0 3 5 6
+      maximizer of |W_2|: 1 2 3 4 5 6
+    m=5 D=2: 65536 functions; max |W_1| = 48/32 = 1.5000 (withdrawn bound D = 2); max |W_2| = 80/32 = 2.5000 (withdrawn bound 2 floor(D/2)^2 = 2)
+      maximizer of |W_1| (monomials as masks): 0 3 5 6
+      maximizer of |W_2|: 3 5 6 9 10 12 17 18 20 24
+    m=6 D=2: 4194304 functions; max |W_1| = 96/64 = 1.5000 (withdrawn bound D = 2); max |W_2| = 160/64 = 2.5000 (withdrawn bound 2 floor(D/2)^2 = 2)
+      maximizer of |W_1| (monomials as masks): 0 3 5 6
+      maximizer of |W_2|: 3 5 6 9 10 12 17 18 20 24
+    m=4 D=3: 32768 functions; max |W_1| = 24/16 = 1.5000 (withdrawn bound D = 3); max |W_2| = 24/16 = 1.5000 (withdrawn bound 2 floor(D/2)^2 = 2)
+      maximizer of |W_1| (monomials as masks): 0 3 5 6
+      maximizer of |W_2|: 1 2 3 4 5 6
+    m=5 D=3: 67108864 functions; max |W_1| = 56/32 = 1.7500 (withdrawn bound D = 3); max |W_2| = 80/32 = 2.5000 (withdrawn bound 2 floor(D/2)^2 = 2)
+      maximizer of |W_1| (monomials as masks): 0 11 13 14 19 21 22 24
+      maximizer of |W_2|: 3 5 6 9 10 12 17 18 20 24
+    m=4 D=4: 65536 functions; max |W_1| = 24/16 = 1.5000 (withdrawn bound D = 4); max |W_2| = 24/16 = 1.5000 (withdrawn bound 2 floor(D/2)^2 = 8)
+      maximizer of |W_1| (monomials as masks): 0 3 5 6
+      maximizer of |W_2|: 1 2 3 4 5 6
+  (b) audits/scripts/audit_writeup27_pass1_dom.py (python3, 10 s; t1 = forms with N_1 > d + 1, Ieven = forms with an
+  even number of invertible M_x, dom = forms violating rank dominance at some t, diag = forms with abs(Z) > 3^d,
+  eq1 = forms with N_1 = d + 1):
+    d = 3 exhaustive: {'forms': 512, 't1': 0, 'Ieven': 0, 'Zeven': 0, 'dom': 0, 'eq1': 28, 'diag': 0} |Z| mod 4: [(1, 224), (3, 288)]
+    d = 4 density 0.5 : {'forms': 4000, 't1': 0, 'Ieven': 0, 'Zeven': 0, 'dom': 0, 'eq1': 0, 'diag': 0}
+    d = 4 density 0.15 : {'forms': 4000, 't1': 0, 'Ieven': 0, 'Zeven': 0, 'dom': 0, 'eq1': 365, 'diag': 0}
+    d = 5 density 0.5 : {'forms': 1500, 't1': 0, 'Ieven': 0, 'Zeven': 0, 'dom': 0, 'eq1': 0, 'diag': 0}
+    d = 5 density 0.1 : {'forms': 3000, 't1': 0, 'Ieven': 0, 'Zeven': 0, 'dom': 0, 'eq1': 82, 'diag': 0}
+    d = 6 density 0.5 : {'forms': 400, 't1': 0, 'Ieven': 0, 'Zeven': 0, 'dom': 0, 'eq1': 0, 'diag': 0}
+    d = 6 density 0.08 : {'forms': 1200, 't1': 0, 'Ieven': 0, 'Zeven': 0, 'dom': 0, 'eq1': 2, 'diag': 0}
+- Verdict: second AI audit: no gap found in the statements that still stand; one known withdrawn statement (27.3)
+  now annotated in place. No status changed.

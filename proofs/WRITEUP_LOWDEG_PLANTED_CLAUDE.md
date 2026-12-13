@@ -614,9 +614,15 @@ Audit status from audits/STATUS.md: R685 to R690 second AI audit, no gap found (
 
 27.1 Rank dominance (R752 to R757; recalled from item 113: t = 1 by biorthogonality, t = d - 1 by the swap involution, no congruence beyond parity R754). Any function z -> h(M_x z) has degree <= rank M_x, so an independent choice of one such function per low-rank fibre gives C1500 at t (R755). Uniform choices fail at t >= 2 (F375), but the Rado condition for an independent transversal holds on all relevant forms at d = 3, 4 (R756) and on adversarial forms at d = 5, 6 (R757); the span form C1516b is the target.
 
+[Auditor, run 212 (second AI audit): (a) 'on all relevant forms at d = 3, 4': per R756 the case d = 4, t = 3 was run on every 7th form only. The missing forms are covered by the later witness result R778 (an invertible modified evaluation matrix is an independent transversal), recomputed exhaustively in this run: all 2^24 forms at d = 4, t = 3. (b) Degree lemma rederived; recalled statements re-tested on 512 + 14100 forms (N_1 <= d + 1, the number of x with M_x invertible is odd, rank dominance at every t; residues of abs(Z) mod 4 at d = 3: 224 and 288 as in R754): no violation. (c) The d = 5, 6 rows of R757 are hill-climbing data, not re-run.]
+
 27.2 Vertex blocks beyond single counts (R758 to R760). Multi-count functions on disjoint matchings and a star plus a disjoint matching have closed-form vertex blocks (mixed finite differences) and negligible tails; sparse quadratics satisfy tail <= P_3 2^r (spectral norm), with a conjectured M^2 P_3 (C1517).
 
+[Auditor, run 212: restatement agrees with R758 to R760 (audited in run 145, no gap found; not rederived in run 212). Not carried from run 145: C1517 is no longer only conjectured in the range M <= n/(8k), where auditor lemma J (note A5 after Section 590 of the milestone file) gives tail <= 256 M^2 (k/n)^3 for every function of the same edges; lemma J is an AI auditor's lemma and has not been read by a human. C1517 for larger M is open.]
+
 27.3 Second order (R761 to R763). The second-order planted term involves level-2 coefficients; the absolute level-2 growth is the CHLT conjecture (open beyond degree 2, tied to PRGs for F2-polynomials), but the planted terms need only signed sums, which are coin-problem derivatives bounded by D (level 1) and 2 floor(D/2)^2 (level 2) by V. Markov. Summing the n star contributions loses a factor k (F376); the remaining question is cancellation across vertices (C1518).
+
+[Auditor, run 212: the sentence 'bounded by D (level 1) and 2 floor(D/2)^2 (level 2) by V. Markov' is FALSE and is withdrawn by the author's correction paragraph of round 1741, which stands after the table of Section 28 (F385). Two additions. (a) The sentence 'summing the n star contributions loses a factor k (F376)' rests on the same bound and is withdrawn as well (R782 (i)); the correction paragraph does not say so. (b) New exhaustive data (audits/scripts/audit_writeup27_pass1_levels.c, all functions of F2-degree <= D on m variables): the level-2 bound fails at D = 2 already (signed W_2 = 5/2 > 2 for f = e_2 on 5 variables; the author's check in R781 had m <= 4 and showed the failure at D = 1 only); the level-1 statement abs(W_1) <= D has no counterexample for m <= 6 at D <= 2 and m <= 5 at D = 3 (maxima 1, 3/2, 7/4), but it is not proved; the proved bound is the absolute one, L_(1,1) <= 4 D (CHLT 2019, a theorem; run 143).]
 
 | Item | Content | Audit status |
 |---|---|---|
@@ -983,3 +989,15 @@ Findings.
 4. The audit status tables say 'pending'. Since then R764 to R783: second AI audit: no gap found in the proofs (runs 146 to 148, 158, 208), with the corrections B3, D3, D4, E3 above and R762 (i), part of R764 withdrawn by the author (F385). None of this is the independent human review required for PROVEN.
 
 Tests (new, independent of author programs): audits/scripts/audit_writeup28_29_pass1_wit.c (exhaustive over all normal forms at d = 3, 4 for t = 2 and t = 3), audits/scripts/audit_writeup28_29_pass1_span.py (lemmas on 1490 random forms, the forms C_L and their direct sums, triangle check of 29.2). Details and outputs: audits/AUDIT_WRITEUP_LOWDEG_PLANTED_CLAUDE.md (Pass 8). No status changed. Not PROVEN: AI audit of the same family as the author.
+
+## Auditor revision (2026-12-13, second AI audit, run 212, second unit: Section 27)
+
+Scope: Section 27 (lines 613 to 632 at the blob recorded in audits/AUDIT_WRITEUP_LOWDEG_PLANTED_CLAUDE.md, Pass 9) read completely and compared with the registry rows R754 to R763 (read completely), the auditor notes A1 to A5 of run 145 and the verdicts of runs 143 to 145, 157, 208 in audits/STATUS.md. Milestone Sections 582 to 591 were NOT reread. Three bracketed auditor notes were inserted; no original text was changed or deleted. Sections 13 to 26 are still not audited as write-up text.
+
+Findings.
+1. 27.3: ERROR (known; withdrawn by the author in round 1741): the V. Markov bounds. The correction paragraph is not adjacent to 27.3 and omits F376; annotated. New data: the level-2 bound is false at D = 2 (5/2 > 2), the level-1 bound abs(W_1) <= D survives an exhaustive search on up to 6 variables.
+2. 27.1: second AI audit: no gap found as restatement; MINOR ('all relevant forms' at d = 4, t = 3 was a 1/7 sample; completed by R778).
+3. 27.2: no gap found as restatement (not rederived in this run); the partial proof of C1517 by auditor lemma J is not carried.
+4. The audit status table says 'pending'. Since then R754 to R761: second AI audit: no gap found (runs 144, 145; one number of R760 (ii) and two entries of R761 corrected); R762 (i), (ii) and F376 withdrawn (F385); R763 stands as a statement about real polynomials. None of this is the independent human review required for PROVEN.
+
+Tests: audits/scripts/audit_writeup27_pass1_levels.c, audits/scripts/audit_writeup27_pass1_dom.py. Details: audits/AUDIT_WRITEUP_LOWDEG_PLANTED_CLAUDE.md (Pass 9). No status changed. Not PROVEN: AI audit of the same family as the author.
