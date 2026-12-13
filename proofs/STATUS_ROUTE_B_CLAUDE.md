@@ -2651,7 +2651,7 @@ Topic check: blow-ups of vertex-transitive K_k-saturated hosts make all vertices
 Self-critique (research gaps): (1) Most serious: a family H_k with k growing: try Cayley graphs on Z_n with S a union of cyclotomic classes, or Kneser-type / Paley-type graphs, and test K_k-saturation plus non-elevation of rooted K_r counts for r up to 4 or 5; record growth of margins. (2) Ties (margin 0) mean second-order effects decide the local layer: simulate the R275-type optimised test on the blow-up of the n = 18 example. (3) Round 1204 closes item 62 with pequalnp recheck and a report; item 63 should probably be VTW (C1202) rather than SPW.
 
 ## Round 1203 (item 62, round 9/10)
-Topic check: on VTW blow-ups with first-order codegree ties, the threshold-optimised local codegree test has n * discrepancy between 0.52 and 0.72, decreasing in m, i.e. only fluctuation-level advantage (giant-part control 209/488). [auditor note, run 191: these values count only planted pairs whose own codegree reaches the threshold; the pairs vu' that raise the codegree of a present edge vu from theta2 - 1 to theta2 add about 2.4 (C_18) and 3.5 (C_13) to n * discrepancy, constant in m; total Theta(1/n), conclusion unchanged; see the Auditor revision of run 191 at the end of this file] Direct bearing: VTW passes the test that broke the giant-part witness, without the label-revealing obstruction of SPW.
+Topic check: on VTW blow-ups with first-order codegree ties, the threshold-optimised local codegree test has n * discrepancy between 0.52 and 0.72, decreasing in m, i.e. only fluctuation-level advantage (giant-part control 209/488). [auditor note, run 191: these values count only planted pairs whose own codegree reaches the threshold; the pairs vu' that raise the codegree of a present edge vu from theta2 - 1 to theta2 add about 2.4 (C_18) and 3.5 (C_13) to n * discrepancy, constant in m; total Theta(1/n), conclusion unchanged; see the Auditor revision of run 191 at the end of this file] [auditor note, run 192: the run 191 figure is itself incomplete: planted pairs ub inside N(v), not containing v, raise codeg(v, u) as well and contribute the same amount again; total about 5 (C_18) and 7 (C_13), still constant in m; see the Auditor revision of run 192] Direct bearing: VTW passes the test that broke the giant-part witness, without the label-revealing obstruction of SPW.
 Self-critique (research gaps): (1) Most serious: C1202, a growing family of vertex-transitive K_k-saturated hosts with non-elevated rooted K_r counts (r <= 4); without it VTW gives no lower bound for growing k. (2) The rooted triangle count separates the C_13 example (margin -2): simulate the optimised triangle-in-common-neighbourhood test on both hosts. (3) Round 1204 closes item 62: summary, pequalnp recheck, item 63 (VTW / C1202), report.
 
 ## Round 1204 (item 62 closed; item 63 opens)
@@ -2687,7 +2687,7 @@ Topic check: the creation-count bound transfers to VTW with the host's orbital c
 Self-critique (research gaps): (1) Most serious: the posterior-odds form (C1201) on VTW: pair types are inferable from X (absence of edges between blobs); check whether a monotone circuit can exploit inferred types, e.g. via a test that certifies 'uv lies between two blobs that both have high codegree with a common third blob' (a monotone certificate correlated with planted type); quantify with the orbital rooted ratios (round 1211 says <= 1 for 3-4 vertex rooted patterns). (2) Orbital constants for 5-vertex patterns (need 3 free vertices: p^3 contractions; feasible for p <= 109). (3) Three rounds remain; round 1214 closes item 63.
 
 ## Round 1212 (item 63, round 8/10)
-Topic check: on a VTW blow-up of H_61, local tests that try to exploit inferable pair types (twin certificates, twin codegrees, rooted triangles) reach only n * disc between 0 and 0.61 with adversarial thresholds, decreasing in m; every type certificate points towards host pairs. Direct bearing: VTW passes the local layer including type inference; the remaining statement is C1179 on VTW (general circuits) and the large-lambda DNFs.
+Topic check: on a VTW blow-up of H_61, local tests that try to exploit inferable pair types (twin certificates, twin codegrees, rooted triangles) reach only n * disc between 0 and 0.61 with adversarial thresholds, decreasing in m; every type certificate points towards host pairs. [auditor note, run 192: refuted by auditor Proposition TT (run 75; F170 in round 1222); in addition the script omits the planted pairs that raise the statistic of a present edge, as in rounds 1193 and 1203, so the values are lower bounds: simulated for the codegree test, n * disc is about 6 at both sizes, constant in m; see the Auditor revision of run 192 at the end of this file] Direct bearing: VTW passes the local layer including type inference; the remaining statement is C1179 on VTW (general circuits) and the large-lambda DNFs.
 Self-critique (research gaps): (1) Most serious: a conditional theorem for item 63's close: state precisely what VTW gives toward milestone B (count layer R287 with constant about 1, local layer by computation, no label revealing) and what remains (C1179 on VTW; infinitely many selected primes for C1202). (2) Orbital constants for 5-vertex patterns. (3) Round 1214 closes item 63 with pequalnp recheck and a report; item 64 should attack C1179 on VTW jointly with the matroid-side round-25 lemma, now that both witnesses are algebraic and homogeneous.
 
 ## Round 1213 (item 63, round 9/10)
@@ -2695,7 +2695,7 @@ Topic check: on the selected VTW hosts all connected patterns on at most 5 verti
 Self-critique (research gaps): (1) Most serious: (H2) is unchanged by item 63; item 64 should attack it directly on VTW, where the count layer has constant about 1 and there is no label revealing, jointly with the matroid-side round-25 lemma. (2) Orbital constants grow slowly with the clique size of the pattern (1.0124, 1.0206, 1.0249): estimate the growth for K_r, r up to 6-8, to see whether they stay bounded up to r = O(log n). (3) Round 1214 closes item 63 with pequalnp recheck and a report.
 
 ## Round 1214 (item 63 closed; item 64 opens)
-Topic check: clique-pattern orbital constants stay below 1 up to K_7 on the hosts p = 89, 97 (slow growth at p = 61) and must diverge only near the clique size, consistent with (H1) of Theorem CT63; item 63 closes with VTW and CT63. Direct bearing: milestone B is now conditional on (H1), a number-theoretic host statement, and (H2), the circuit-to-count reduction shared with the ChatGPT line.
+Topic check: clique-pattern orbital constants stay below 1 up to K_7 on the hosts p = 89, 97 (slow growth at p = 61) and must diverge only near the clique size, consistent with (H1) of Theorem CT63 [auditor note, run 192: reproduced exactly; full profiles: C_(K_r) passes 1.2 at r = 9 of k = 15 (p = 61), 1 at r = 11 (p = 89, 97), and reaches 16.6, 1.65, 8.6 at r = k - 1; p = 109 (k = 21, not computed in r1214) is above 1 for K_3..K_7, below 1 for K_8..K_16, 31.3 at K_20; see the Auditor revision of run 192 at the end of this file]; item 63 closes with VTW and CT63. Direct bearing: milestone B is now conditional on (H1), a number-theoretic host statement, and (H2), the circuit-to-count reduction shared with the ChatGPT line.
 Self-critique (research gaps): (1) Most serious: (H2) on VTW: start with depth-2 circuits (DNFs) using R287 and a grouping that keeps the orbital constant near 1, then depth 3; the large-lambda problem (C1196) is the first obstacle. (2) (H1) for sparse patterns of size up to O(log n): estimate orbital constants of random sparse patterns (trees, cycles) of size 8-12 on p = 97 by Monte Carlo homomorphism sampling. (3) The second moment of K_k in the VTW blow-up.
 
 ## Round 1215 (item 64, round 1/10)
@@ -4166,3 +4166,25 @@ k = 9, which the round does not mention; no host with n <= 22 has a strictly pos
 quoted in round 1204 are confirmed. R282 to R284, F166, F167, C1201: covered by the passes of runs 72 and 73 on the
 proof file; R285 (OPEN GAP) and R286 (ERROR) are stated in rounds 1198, 1199 and in the closing line of round 1204 in
 their original form and are withdrawn in round 1207 and in the registry note of run 73. Statuses unchanged.
+
+## Auditor revision (second AI audit, run 192, 2026-12-13): rounds 1205 to 1224
+Scope: rounds 1205 to 1224 (lines 2661 to 2742 before this note; queue items 63, 64). Original text unchanged except
+for two bracketed notes (rounds 1212, 1214). Details: audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, passes 15 and 16.
+The proved statements named in these rounds (R287 to R294, CT63, F168 to F171) have their audit passes on
+proofs/MILESTONE_B_FILTERS_CLAUDE.md (runs 74, 75, 76); their verdicts are unchanged: R291 (b) false (auditor SFV'),
+R290 (b) repaired, R292 (c) OPEN GAP, consequence of R293 with R288 OPEN GAP, CT63 vacuous for polylog-size hosts
+(Proposition TT), bearing of R294 overstated. The rounds written before those audits (1212, 1213, 1214, 1219, 1220)
+state the earlier readings; rounds 1221 to 1224 take the corrections into account. No new GAP or ERROR.
+New in this run (computations that earlier runs had not re-run):
+(1) Round 1205: the totals '224 saturated, 64 good' of Section 64 are truncated by the script's 480 s limit; the
+complete census of the stated range is 271 and 73 (MINOR; conclusions unchanged).
+(2) Round 1212: besides Proposition TT, the reported values omit the raised-statistic flips (MINOR). Simulated for
+the codegree test on the same blow-up of H_61: counted type 0.31 and 0.18 (B = 10, 20); pairs vu' raising the
+codegree of a present edge 2.9 and 2.8; planted pairs ub inside N(v) not containing v another 2.9 and 2.8; total
+about 6, constant in m. The last type was also missing from the auditor's own notes of run 191 on rounds 1193 and
+1203: the totals given there for the raised-codegree part ('about 3 to 4' on VTW, 'about 4' on SPW) should be about
+doubled (C_18: 5, C_13: 7 by simulation; SPW not re-simulated). All remain Theta(1/n); conclusions unchanged.
+(3) Round 1214: all clique-pattern constants reproduced; full profiles up to r = k and the host p = 109 added (MINOR:
+'1.02-1.03 per step' and 'p = 97, the largest d = 6 host').
+(4) Rounds 1223, 1224: random Cayley computations replicated with independent code and other seeds; same picture.
+Notes with the numbers are in the corresponding sections (64, 71, 73, 83) of proofs/MILESTONE_B_FILTERS_CLAUDE.md.

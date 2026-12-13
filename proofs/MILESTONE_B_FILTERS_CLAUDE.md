@@ -2583,6 +2583,13 @@ and the conclusion 'R275 mechanism absent at margin 0' stand. The exhaustive sea
 independent implementation (285, 34, 12; the 12 hosts are 4 at n = 17 and 3 at n = 18 with k = 7, and 5 at n = 22
 with k = 9; no host with n <= 22 has a strictly positive codegree margin), as are the six quoted circulants.
 Script: audits/scripts/audit_routeB_r1202_r1203_vtw.py.]
+[Auditor, run 192, correction of the run 191 note above: that note also omits a flip type. A planted pair ub that
+does not contain v, with u and b both present neighbours of v, raises codeg(v, u) and codeg(v, b) by one and flips g
+when one of them is at theta2 - 1. Its contribution equals the raised-codegree term of run 191 in expectation
+(simulated: 2.2 and 2.4 for C_18, 3.4 and 3.6 for C_13). So n * discrepancy of the optimised test is about 5 (C_18)
+and 7 (C_13), not 'about 3 to 4'; still constant in m, Theta(1/n); conclusions unchanged. The same term applies to
+the raised-codegree part ('about 4') of the run 191 note in Section 52 (not re-simulated there; the degree-gate
+part is not affected, since such a pair does not change deg v). Script: audits/scripts/audit_r1212_codeg_flips.py.]
 
 ## 63. Round 1204: first growing-family search for VTW (computation); closing summary of item 62
 Computation (experiments/s41/r1204_family_search.py, output r1204_out.txt; random connection sets of circulants C_n(S),
@@ -2610,6 +2617,13 @@ S a union of r < d cosets of the subgroup of d-th powers (d in {3, 4, 5, 6, 8}, 
 number w, k = w + 1, K_k-saturation, codegree margin and rooted-triangle margin (largest value on an edge at 0 minus the
 largest value on a non-edge at 0; the d-th powers act as automorphisms fixing 0, so one non-edge per coset suffices).
 Result: 224 K_k-saturated hosts; 64 with both margins >= 0; k values among those: 7, 8, 9, 10, 11, 12, 14, 15, 20.
+[Auditor, run 192: MINOR. The totals 224 / 64 are not the census of the stated range: the script stops after 480 s,
+inside p = 97, so the host (97, d = 6, omit class 0) and all of p = 97, d = 8 are missing. Complete census for primes
+13..97 with the same conventions (connection sets counted, not isomorphism classes; w >= 3, w < p // 2): 271 saturated,
+73 with both margins >= 0; restricted to the part the script reached: 224 and 64, as reported. The missing good hosts
+are (97, 6, omit class 0), isomorphic to the five listed, and eight sets at p = 97, d = 8 omitting two classes at
+distance 2 (k = 14, margins 4 and 147). The k values and the largest hosts are unchanged.
+Script: audits/scripts/audit_r1205_census.py.]
 Largest: p = 97, d = 6, S = union of 5 of the 6 sextic classes (|S| = 80): k = 20, codegree margin 2, triangle margin
 106; p = 61, d = 6, five of six classes (|S| = 50): k = 15, margins 1 and 30 (all six choices of the omitted class
 qualify); p = 71, d = 5, four of five classes (|S| = 56): k = 15, margins 3 and 97.
@@ -2863,6 +2877,20 @@ monotone direction of every type certificate favours host pairs. So inferable pa
 on VTW at these sizes.
 Bearing: direct (VTW passes type-exploiting local tests; the inferability of orbitals is harmless for monotone tests of
 this form).
+[Auditor, run 192: two notes. (i) The bearing is false by auditor Proposition TT (run 75, after Section 79; accepted in
+round 1222 as F170): a twin-transfer test has Delta n_H disc of order B. (ii) MINOR: r1212 counts a planted pair vu' only when its own statistic reaches theta and no present edge at v does
+('Mx < th'); it does not count the planted pairs that raise the statistic of a present edge vu from theta - 1 to theta
+(codeg, tri, twinco all increase when vu' is added and u' is adjacent to u or to a twin). This is the omission found
+in Sections 52 and 62 (run 191), where the omitted term was the larger one and constant in m. So '0.2 to 0.6,
+decreasing with m' is a lower bound on n * disc of these tests, not their value. The value 0.000 for the twin
+statistic is correct only for a twin threshold strictly inside the gap between non-twin and twin codegrees; with the
+script's choice (largest non-twin codegree + 1) the planted pair can certify a new 'twin'.
+Simulated for the codegree test (audits/scripts/audit_r1212_codeg_flips.py, 200 samples, same blow-up of H_61): the
+counted type gives 0.31 (B = 10) and 0.18 (B = 20), as reported up to sampling; the pairs vu' with u' adjacent to a
+present neighbour u of v at codegree theta - 1 give 2.9 and 2.8; the planted pairs ub NOT containing v, with u, b
+both neighbours of v and codeg(v, u) = theta - 1, give another 2.9 and 2.8 (the two terms have equal expectation:
+deg - codeg - 1 blobs on either side). Total n * disc about 6 at both sizes: Theta(1/n), constant in m. The tri and
+twinco tests were not re-simulated; the twin-transfer function of Proposition TT is the decisive one.]
 
 ## 72. Round 1213: 5-vertex orbital constants on VTW hosts; the conditional theorem for VTW (Theorem CT63)
 Computation (experiments/s41/r1213_vtw_5vertex.py, output r1213_out.txt; exact rooted homomorphism counts with three free
@@ -2908,6 +2936,21 @@ They must diverge as r -> k (only planted pairs complete K_k), so the bound requ
 well below the clique size; cliques of size close to k cost p^(-Omega(k^2)) and are out of reach of polynomial size, so the
 relevant range is r = O(sqrt(log n)) for cliques and size O(log n) for sparse patterns. Among the selected hosts, p = 97
 (the largest d = 6 host) has the most favourable profile.
+[Auditor, run 192: all fifteen constants and the best-class ratios reproduced exactly by an independent program
+(audits/scripts/audit_r1214_kr_profile.c), which also gives the full profile up to r = k (and confirms saturation:
+10, 99, 1, 12 copies of K_(k-2) in the planted common neighbourhood at p = 61, 89, 97, 109, none on edges).
+Three MINOR points.
+(a) The step factors at p = 61 are 1.0075, 1.0123, 1.0197, 1.0305 for K_4..K_7 (not '1.02-1.03') and keep growing:
+    C_(K_r) = 1.127, 1.205, 1.332, 1.552, 1.994, 3.210, 16.6 for r = 8..14 (k = 15); above 1.2 from r = 9 = 0.6 k.
+(b) p = 89 (k = 14): minimum 0.936 at K_6, above 1 from K_11 (1.047), then 1.167, 1.648 at K_12, K_13.
+    p = 97 (k = 20): minimum 0.956 at K_7, above 1 from K_11 (1.026), 1.150 at K_13, 1.414 at K_15, 1.971 at K_17,
+    2.493, 8.60 at K_18, K_19.
+(c) p = 97 is not the largest selected d = 6 host: p = 109 (k = 21, Section 69) was not computed in r1214. Its
+    profile is 1.0135, 1.0206, 1.0210, 1.0148, 1.0023 for K_3..K_7, below 1 from K_8 to K_16 (minimum 0.881 at K_13),
+    then 1.098, 1.399, 2.343, 31.3 for K_17..K_20. So p = 109 exceeds 1 for small cliques, as p = 61 does.
+Reading: on these four hosts C_(K_r) <= 1.21 for r <= 0.6 k and C_(K_r) > 2 only for r >= k - 2; this is data on four
+hosts, not a statement about a family. (H1) of Theorem CT63 as written ('every pattern of size <= t_j') fails for
+t_j >= k_j - 1; the restriction to r well below k stated above is needed in (H1). p = 233 (d = 4) not computed.]
 Closing summary of item 63 (rounds 1205-1214).
 - Hosts: cyclotomic Cayley graphs; CS6 family; saturation irregular in prime order (61, 97, 109 yes; 73 no); square
   order fails (F168: codegree-elevated); bitset scan: 5 selected hosts with saturation and non-elevated counts (p = 61,
@@ -3302,7 +3345,11 @@ Computation (experiments/s41/r1224_kr_elevation.py, r1224_out.txt; 20 random Cay
 1/2; counts of K_r, r = 2, 3, 4, inside N(0) cap N(s); ratio to the mean over edge differences). Geometric mean over the
 16 hosts with a nonempty saturated class of the mean saturated ratio: K2 1.082, K3 1.128, K4 1.194; uniform non-edge
 ratios: K2 1.026, K3 1.023, K4 1.008. Largest single-host saturated ratio: K4 2.030 (N = 251). So the elevation of the
-saturated class grows with r (about 4-6% per level here), while uniform planting is flat. For constant r this costs only a
+saturated class grows with r (about 4-6% per level here), while uniform planting is flat. [Auditor, run 192:
+replicated with independent code and other seeds (12 hosts, N = 211, 251, 307; audits/scripts/
+audit_r1223_r1224_random_cayley.py): saturated fractions 0 to 0.32, empty saturated class for 3 of 12 hosts,
+geometric means of the saturated ratios K2 1.124, K3 1.188, K4 1.265, uniform non-edge 1.028, 1.024, 1.000, largest
+single K4 ratio 2.497. Same picture as Sections 82 and 83; one host has saturated ratios below 1 (0.91, 0.85, 0.80).] For constant r this costs only a
 constant, so it does not by itself refute the saturated variant; the decisive obstruction is Lemma BT below.
 Lemma BT (blob trade-off). Let X be the p-blow-up of a K_k-free host H with blob size B, e a planted pair between
 non-adjacent blobs h, h', and N_k(H, e) the number of k-cliques of H + hh' containing hh'. Then

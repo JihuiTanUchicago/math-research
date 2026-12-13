@@ -1058,3 +1058,123 @@ omit the raised-codegree flips; total Theta(1/n), not decreasing), annotated in 
 shared files for this pass.
 
 Next slice: from '## Round 1205 (item 63, round 1/10)' (line 2661).
+
+## Audit pass 15 (run 192, 2026-12-13): rounds 1205 to 1214 (lines 2661 to 2700)
+
+Audited blob of proofs/STATUS_ROUTE_B_CLAUDE.md: 577314f92b (HEAD 12883ac); proofs/MILESTONE_B_FILTERS_CLAUDE.md blob
+85ef0261a2, Sections 64 to 73. Queue item 63 (cyclotomic VTW hosts, R287 VLAM, Theorem CT63).
+
+Covered by earlier passes on the proof file (not redone): Sections 64 to 69 recomputed and Section 70 (R287) rederived
+in run 74 (no gap found, five MINOR, auditor Lemma CM); Sections 71 to 73 read and CT63 examined in run 75 (CT63 rests
+on an unverified transfer of R268 / R269 and is vacuous for polylog-size hosts by auditor Proposition TT; bearing of
+Section 71 false). Rounds 1212 to 1214 state the readings held before run 75; round 1222 accepts TT (F170).
+
+New in this pass: the computations that runs 74 and 75 listed as not re-run (totals of Section 64, Sections 71, 73).
+
+### Findings
+
+- Round 1205 / Section 64, totals '224 K_k-saturated hosts; 64 with both margins >= 0' for 'p prime 13..97,
+  d in {3, 4, 5, 6, 8}': MINOR. The author's script has a 480 s limit and stopped inside p = 97 (visible in its
+  output: five of the six isomorphic hosts (97, 6) are listed). Complete census with the same conventions: 271 and 73;
+  on the part reached by the script 224 and 64, exactly as reported. Missing good hosts: (97, 6, omit class 0) and
+  eight connection sets at p = 97, d = 8 omitting two classes at distance 2 (k = 14, margins 4, 147). The k values
+  {7, 8, 9, 10, 11, 12, 14, 15, 20} and the largest hosts are unchanged. Counts are of connection sets.
+- Round 1212 / Section 71: (i) bearing already refuted (TT). (ii) MINOR: the script counts only planted pairs vu'
+  whose own statistic reaches theta (condition 'Mx < th'), the omission of rounds 1193 and 1203. Simulated for the
+  codegree test: type (A) 0.31 / 0.18 (reported 0.406 / 0.203, 60 samples); type (C) (vu' raises codeg of a present
+  edge vu at theta - 1) 2.9 / 2.8; type (C') (planted pair ub inside N(v), not containing v) 2.9 / 2.8. Total about
+  6, constant in m. (C') was missing from the auditor's own run 191 notes: C_18 total about 5, C_13 about 7 (not
+  '3 to 4'); corrected by bracketed notes. (C) and (C') have equal expectation: in a regular host, deg - codeg - 1
+  blobs are non-adjacent to v and adjacent to u, and as many adjacent to v and non-adjacent to u; each candidate is
+  present with probability p. tri and twinco tests not re-simulated. Twin statistic: the 0.000 is exact only for a
+  twin threshold strictly inside the codegree gap.
+- Round 1213 / Section 72 (5-vertex constants): not re-run in this pass (run 75 examined CT63 only; the K_5 value
+  1.0249 at p = 61 is confirmed here through the clique profile; the other 20 patterns are NOT confirmed).
+- Round 1214 / Section 73: OK, all 15 constants and the best-class ratios reproduced exactly. MINOR (a) step factors
+  at p = 61 are 1.0075 to 1.0305, not '1.02-1.03'; (b) 'p = 97 (the largest d = 6 host)': p = 109 is a selected d = 6
+  host (Section 69) and was not computed; (c) (H1) of CT63 as written fails for t_j >= k_j - 1 (the text of Section
+  73 says so in words). Full profiles in the tests below.
+- No GAP, no ERROR.
+
+### Tests
+
+    gcc -O2 -o kr audits/scripts/audit_r1214_kr_profile.c ; ./kr 61 6 ; ./kr 89 4 ; ./kr 97 6 ; ./kr 109 6   (0.04, 0.02, 5, 16 s)
+    C_(K_r), r = 3, 4, ...:
+    p = 61 (k = 15):  1.0049 1.0124 1.0249 1.0451 1.0770 1.1267 1.2048 1.3315 1.5522 1.9943 3.2096 16.6154 inf
+       best-class ratio 0.9762 0.9580 0.9479 0.9483 0.9625 0.9954 1.0560 1.1413 1.2856 1.5837 2.4086 11.6308
+    p = 89 (k = 14):  0.9796 0.9596 0.9443 0.9362 0.9375 0.9486 0.9689 0.9984 1.0472 1.1672 1.6484 inf
+       best-class ratio 0.9412 0.8907 0.8515 0.8244 0.8096 0.8056 0.8102 0.8227 0.8509 0.9373 1.3148
+    p = 97 (k = 20):  0.9848 0.9725 0.9631 0.9573 0.9558 0.9599 0.9713 0.9921 1.0256 1.0759 1.1497 1.2572 1.4142
+                      1.6434 1.9709 2.4929 8.5965 inf
+       best-class ratio 0.9701 0.9428 0.9185 0.8979 0.8823 0.8730 0.8717 0.8804 0.9020 0.9404 1.0019 1.0970 1.2434
+                      1.4616 1.7594 2.2333 6.3913
+    p = 109 (k = 21): 1.0135 1.0206 1.0210 1.0148 1.0023 0.9840 0.9614 0.9365 0.9123 0.8924 0.8809 0.8830 0.9069
+                      0.9673 1.0980 1.3988 2.3430 31.3125 inf
+       best-class ratio 0.9740 0.9416 0.9039 0.8621 0.8176 0.7720 0.7269 0.6845 0.6468 0.6160 0.5942 0.5843 0.5903
+                      0.6211 0.6972 0.8798 1.4633 20.5151
+    copies of K_(k-2) in the common neighbourhood of the planted pair: 10, 99, 1, 12; of an edge: 0 (saturation and
+    clique numbers 14, 13, 19, 20 confirmed). Codegrees by class as in run 74 (p = 61: planted 41, edges 42 41 41 39 41).
+
+    gcc -O2 -o mc audits/scripts/audit_r1205_r1210_clique.c ; python3 audits/scripts/audit_r1205_census.py ./mc   (5 s)
+    complete census, primes 13..97: saturated 271 ; both margins >= 0: 73
+    without p = 97, d = 8 and without (97, 6, omit class 0): 224 64
+    k values among good hosts: [7, 8, 9, 10, 11, 12, 14, 15, 20]
+
+    python3 audits/scripts/audit_r1212_codeg_flips.py 200   (numpy; 11 s)
+    H_61, B = 10 (m = 610):   (A) max over theta 0.305; (C) central average 2.941; (C') 2.937; (C) + (C') 5.878
+    H_61, B = 20 (m = 1220):  (A) 0.183; (C) 2.838; (C') 2.809; (C) + (C') 5.647
+    C_18, B = 40 (m = 720):   (A) 0.764; (C) 2.204; (C') 2.243; (C) + (C') 4.448
+    C_18, B = 80 (m = 1440):  (A) 0.652; (C) 2.418; (C') 2.428; (C) + (C') 4.847
+    C_13, B = 60 (m = 780):   (A) 0.536; (C) 3.329; (C') 3.449; (C) + (C') 6.778
+    C_13, B = 120 (m = 1560): (A) 0.698; (C) 3.464; (C') 3.625; (C) + (C') 7.089
+
+NOT reproduced: Section 72 beyond K_5 at p = 61; tri / twinco tests of Section 71; p = 233 (d = 4); literature.
+
+### Verdict of pass 15
+
+second AI audit: no gap found (beyond the findings of runs 74 and 75); three MINOR (truncated totals of round 1205;
+omitted flip types in round 1212, with a correction of the auditor's run 191 figures; wording of round 1214),
+annotated in both proof files. No entry in the shared files.
+
+## Audit pass 16 (run 192, 2026-12-13): rounds 1215 to 1224 (lines 2701 to 2742)
+
+Same blobs. Queue item 64 (DNFs on VTW: R288 VGRP, R289 JHV, R290 LW, R291 SFV, R292 DEC, R293 SPG; F169 to F171;
+R294 BT). MILESTONE_B_FILTERS_CLAUDE.md Sections 74 to 83.
+
+Covered by earlier passes on the proof file (not redone): run 75 (Sections 74 to 79: R291 (b) ERROR, repaired by
+auditor Lemma SFV'; R290 (b) gap repaired; R292 (c) OPEN GAP; R288, R289 no gap found; Proposition TT), run 76
+(Sections 80 to 85: R293 (a) to (c) no gap found, its consequence with R288 OPEN GAP; R294 no gap found, bearing
+overstated). Check of the status text against those verdicts: round 1219 states R291 with the worst-case constant
+1.2564 (false as stated; round 1221 item (3) records the audit); round 1220 states R292 without the open gap of (c);
+rounds 1221 to 1224 carry F169, F170 (TT), the correction of round 1223 and the closing of item 64. The closing
+summary of Section 83 lists the audit verdicts correctly. No new note needed in the status file.
+
+New in this pass: replication of the random Cayley computations (Sections 82, 83), which run 76 only read.
+
+### Findings
+
+- Rounds 1223, 1224 / Sections 82, 83: OK. Independent code, other seeds, 12 hosts (N = 211, 251, 307): saturated
+  fraction of non-edge differences 0 to 0.32 (author: 0 to 0.29), empty saturated class 3 of 12 (author 4 of 24);
+  geometric means of saturated ratios K2 1.124, K3 1.188, K4 1.265 (author 1.082, 1.128, 1.194 on 16 hosts up to
+  N = 401); uniform non-edge 1.028, 1.024, 1.000 (author 1.026, 1.023, 1.008); largest single K4 ratio 2.497 (2.030).
+  Elevation of the saturated class grows with r, uniform planting flat: confirmed. One host (N = 211, seed 0) has a
+  single saturated difference with ratios below 1, consistent with 'not every host'.
+- No GAP, no ERROR, no MINOR.
+
+### Tests
+
+    python3 audits/scripts/audit_r1223_r1224_random_cayley.py ./mc   (10 s)
+    N 211: omega 13, 12, 11, 12; saturated 1/46, 1/53, 2/48, 1/46
+    N 251: omega 11, 10, 11, 10; saturated 19/60, 8/61, 0/58, 0/68
+    N 307: omega 8, 9, 10, 14;   saturated 7/89, 2/90, 9/76, 0/62
+    hosts 12, nonempty saturated class 9
+    geometric means, saturated: K2 1.124 K3 1.188 K4 1.265 ; uniform non-edge: K2 1.028 K3 1.024 K4 1.000
+    (the densities of the sampled connection sets range from 0.41 to 0.59, which explains the spread of omega)
+
+NOT reproduced: r1215, r1216, r1219, r1222 (grouping simulations; run 75 has its own script for 1215 to 1219).
+
+### Verdict of pass 16
+
+second AI audit: no gap found (beyond the findings of runs 75 and 76). One bracketed confirmation note in Section 83.
+
+Next slice: from '## Round 1225 (item 65, round 1/10)' (line 2743).
