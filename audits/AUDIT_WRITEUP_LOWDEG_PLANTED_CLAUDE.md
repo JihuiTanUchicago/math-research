@@ -425,3 +425,143 @@ d=6 seed 3, 60000 forms, density 15%, planted L=6: mean |R_2| 7.00, max |R_2| 7 
   (L = 6, 7, 8 with depth >= 2; needs 512 or 1024 points, bitsets of 16 words); 33.4 (4) to (6) by a planted family
   of dependent configurations.
 
+## Pass 6 (Section 31), 2026-12-13 (second AI audit, run 211, second unit; checklist row 26c-43c-r211b)
+
+- Audited blob: proofs/WRITEUP_LOWDEG_PLANTED_CLAUDE.md b12f98ec76 (HEAD 0f71e5e), lines 692 to 719.
+- Scope: Section 31 read completely; registry rows R798, R799, R801 read completely; verdicts of runs 149, 150, 156
+  taken from audits/STATUS.md (rows 26c-42-r149b, r150, r156). Milestone Sections 622 to 631 NOT reread. Author
+  programs not read. Data of R794, R800, R801 (iii) to (v), 31.6 ratios NOT rerun.
+- Findings by item:
+  - 31.1: OK. Table rederived from B(x, y) = x, B(y, z) = y, B(z, x) = z and symmetry; independence: z = x + y
+    would give B(z, x) = x + x = 0, not z; images: im M_x contains x and z = B(x, z), rank <= 2.
+  - 31.2: OK. With B(w, x) = a_x x + b_x z, B(w, y) = a_y y + b_y x, B(w, z) = a_z z + b_z y the determinant is
+    a_x a_y a_z + b_x b_y b_z; three arcs give 1. Note: two arcs are not excluded by this (annotated; harmless).
+    Arc back: w = B(w, c) lies in im M_c inside span(C).
+  - 31.3: OK as tested (check X below). Case table of R797 (b) was rederived in run 149, not again.
+  - 31.4: OK as tested (checks F, Z, W of Pass 5 and check Y below). The sentence '... N = 0 in all data' is
+    sample-specific (annotated): deeper trees exist.
+  - 31.5: OK; R801 d = 4 numbers were reproduced in run 150 (not again); R803 tested (below).
+  - 31.6: formula rederived and tested (below); ratios not rerun.
+  - 31.7 table: 'pending' outdated; see the revision section.
+- Tests.
+  (a) audits/scripts/audit_writeup33_pass1_tree.c with the added checks X (31.3) and Y (31.4, 33.4 (5)). Output
+  (all ten checks; same usage as in Pass 5):
+    == ./t33 4 0 0 100 2000000 1
+    A indep C            checks 7169 failures 0
+    B 1_C N = 1_P        checks 7169 failures 0
+    P pendant products   checks 4942 failures 0
+    Q cosets             checks 4942 failures 0
+    F identity           checks 2471 failures 0
+    Z = L = T            checks 2471 failures 0
+    I indep tree         checks 7169 failures 0
+    W rows of nodes      checks 2471 failures 0
+    X 31.3 pendants      checks 4942 failures 0
+    Y 31.4 level >= 2    checks 0 failures 0
+    forms 2000000 (cycle cap reached in 0)
+    L=3 cycles 6564; by depth (0 = no selected pendant): 0:4093 1:2471
+    L=4 cycles 605; by depth (0 = no selected pendant): 0:605
+    == ./t33 5 0 0 50 2000000 2
+    A indep C            checks 2347 failures 0
+    B 1_C N = 1_P        checks 2347 failures 0
+    P pendant products   checks 744 failures 0
+    Q cosets             checks 744 failures 0
+    F identity           checks 376 failures 0
+    Z = L = T            checks 376 failures 0
+    I indep tree         checks 2347 failures 0
+    W rows of nodes      checks 415 failures 0
+    X 31.3 pendants      checks 744 failures 0
+    Y 31.4 level >= 2    checks 0 failures 0
+    forms 2000000 (cycle cap reached in 0)
+    L=3 cycles 2304; by depth (0 = no selected pendant): 0:1931 1:373
+    L=4 cycles 43; by depth (0 = no selected pendant): 0:40 1:3
+    == ./t33 6 1 3 30 300000 21
+    A indep C            checks 310763 failures 0
+    B 1_C N = 1_P        checks 310763 failures 0
+    P pendant products   checks 179248 failures 0
+    Q cosets             checks 179248 failures 0
+    F identity           checks 91902 failures 0
+    Z = L = T            checks 91902 failures 0
+    I indep tree         checks 310763 failures 0
+    W rows of nodes      checks 118979 failures 0
+    X 31.3 pendants      checks 179248 failures 0
+    Y 31.4 level >= 2    checks 10237 failures 0
+    forms 300000 (cycle cap reached in 0)
+    L=3 cycles 310763; by depth (0 = no selected pendant): 0:226270 1:77084 2:7409
+    == ./t33 7 1 3 25 300000 31
+    A indep C            checks 306746 failures 0
+    B 1_C N = 1_P        checks 306746 failures 0
+    P pendant products   checks 138571 failures 0
+    Q cosets             checks 138571 failures 0
+    F identity           checks 81830 failures 0
+    Z = L = T            checks 81830 failures 0
+    I indep tree         checks 306746 failures 0
+    W rows of nodes      checks 101509 failures 0
+    X 31.3 pendants      checks 138571 failures 0
+    Y 31.4 level >= 2    checks 15749 failures 0
+    forms 300000 (cycle cap reached in 0)
+    L=3 cycles 306618; by depth (0 = no selected pendant): 0:236617 1:59394 2:9385 3:1222
+    L=4 cycles 128; by depth (0 = no selected pendant): 0:128
+    == ./t33 8 1 3 22 200000 32
+    A indep C            checks 203080 failures 0
+    B 1_C N = 1_P        checks 203080 failures 0
+    P pendant products   checks 75401 failures 0
+    Q cosets             checks 75401 failures 0
+    F identity           checks 49314 failures 0
+    Z = L = T            checks 49314 failures 0
+    I indep tree         checks 203080 failures 0
+    W rows of nodes      checks 58657 failures 0
+    X 31.3 pendants      checks 75401 failures 0
+    Y 31.4 level >= 2    checks 11222 failures 0
+    forms 200000 (cycle cap reached in 0)
+    L=3 cycles 202967; by depth (0 = no selected pendant): 0:162555 1:32968 2:6127 3:1198 4:119
+    L=4 cycles 111; by depth (0 = no selected pendant): 0:89 1:22
+    L=5 cycles 2; by depth (0 = no selected pendant): 0:2
+    == ./t33 8 1 4 25 150000 13
+    A indep C            checks 150612 failures 0
+    B 1_C N = 1_P        checks 150612 failures 0
+    P pendant products   checks 69619 failures 0
+    Q cosets             checks 69619 failures 0
+    F identity           checks 40948 failures 0
+    Z = L = T            checks 40948 failures 0
+    I indep tree         checks 150612 failures 0
+    W rows of nodes      checks 49485 failures 0
+    X 31.3 pendants      checks 69619 failures 0
+    Y 31.4 level >= 2    checks 6557 failures 0
+    forms 150000 (cycle cap reached in 0)
+    L=3 cycles 576; by depth (0 = no selected pendant): 0:476 1:100
+    L=4 cycles 150036; by depth (0 = no selected pendant): 0:114468 1:30758 2:4340 3:470
+    == ./t33 8 1 5 25 150000 14
+    A indep C            checks 150214 failures 0
+    B 1_C N = 1_P        checks 150214 failures 0
+    P pendant products   checks 83748 failures 0
+    Q cosets             checks 83748 failures 0
+    F identity           checks 42396 failures 0
+    Z = L = T            checks 42396 failures 0
+    I indep tree         checks 150214 failures 0
+    W rows of nodes      checks 52042 failures 0
+    X 31.3 pendants      checks 83748 failures 0
+    Y 31.4 level >= 2    checks 3236 failures 0
+    forms 150000 (cycle cap reached in 0)
+    L=3 cycles 214; by depth (0 = no selected pendant): 0:214
+    L=5 cycles 150000; by depth (0 = no selected pendant): 0:110143 1:37318 2:2539
+    == ./t33 7 1 4 25 400000 11
+    A indep C            checks 400989 failures 0
+    B 1_C N = 1_P        checks 400989 failures 0
+    P pendant products   checks 235634 failures 0
+    Q cosets             checks 235634 failures 0
+    F identity           checks 117248 failures 0
+    Z = L = T            checks 117248 failures 0
+    I indep tree         checks 400989 failures 0
+    W rows of nodes      checks 147817 failures 0
+    X 31.3 pendants      checks 235634 failures 0
+    Y 31.4 level >= 2    checks 10870 failures 0
+    forms 400000 (cycle cap reached in 0)
+    L=3 cycles 989; by depth (0 = no selected pendant): 0:989
+    L=4 cycles 400000; by depth (0 = no selected pendant): 0:290693 1:101366 2:7941
+  Totals of this block: 1531920 cycles, 787907 pendants (check X), 57871 nodes of level >= 2 (check Y), 0 failures.
+  (b) audits/scripts/audit_writeup31_pass1.py:
+    (a) R803: forms 2712 failures 0 ; (d, corank) histogram [((3, 0), 456), ((3, 1), 56), ((4, 0), 1485), ((4, 1), 380), ((4, 2), 35), ((5, 1), 291), ((5, 2), 9)]
+    (b) R802 formula: comparisons 1040 mismatches 0
+- Verdict: Section 31: second AI audit: no gap found (four annotations; one sample-specific sentence).
+- A later pass should look at: Sections 13 to 30 (next: 30, 29, backwards).
+

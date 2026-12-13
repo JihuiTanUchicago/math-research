@@ -15,6 +15,9 @@
      selected, and two pendants u, u' satisfy u' = u + c_u for one of them;  F identity of 33.3 for every k;
      Z Z(k) = L(k) = T(k) for k >= 2;  I independence of the tree nodes;
      W the row statements of 33.4 (3) (level 1) and 33.4 (7) (levels >= 2).
+     X (added in the second unit of run 211) Section 31.3: im M_u = span(u, c), u + c + pred(c)
+     outside R_2, u + c in R_2 implies u + c is a pendant at pred(c);
+     Y Section 31.4 / 33.4 (5): nodes w of level >= 2 have B(w, C) = 0 and im M_w = span(w, parent).
    Compile with -DNEG for the negative control (wrong selection rule).  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -68,6 +71,12 @@ static void testcycle(void){
     for(int i=0;i<L;i++){ int p=Bf(u,cyc[i]);
       if(i==a) ok&=(p==c); else if(i==(a+1)%L) ok&=(p==0||p==c); else ok&=(p==0); }
     if(!ok){ fail[2]++; report("P pendant products",0); }
+    /* Section 31.3 (R796, R797), all L: im M_u = span(u, c); u + c + pred(c) outside R_2;
+       if u + c is in R_2 it is a pendant attached to pred(c) */
+    { int pc=cyc[(a+L-1)%L]; int ok2=1; for(int j=0;j<d;j++){ int m=Mx[u][j]; ok2&=(m==0||m==u||m==c||m==(u^c)); }
+      ok2&=!inR[u^c^pc];
+      if(inR[u^c]){ int fr=0,to=0,aa=-1; for(int i=0;i<L;i++){ if(tst(&N[cyc[i]],u^c)){fr++;aa=i;} if(tst(&N[u^c],cyc[i])) to++; } ok2&=(fr==1&&to==0&&aa==(a+L-1)%L); }
+      cnt[8]++; if(!ok2){ fail[8]++; report("X pendant statements of 31.3",0); } }
 #ifdef NEG  /* negative control: wrong selection rule */
     if(inR[u^c]) set(&S,u); }
 #else
@@ -97,6 +106,10 @@ static void testcycle(void){
     cnt[5]++; if(!(beq(&Z,&Lc)&&beq(&Lc,&T))){ fail[5]++; report("Z = L = T",k+1); }
     np=0; for(int y=1;y<NP;y++) if(tst(&T,y)){ prevlev[np++]=y; }
     for(int i=0;i<np;i++) rowcheck(prevlev[i],nodes,nn,&P,k+1);
+    /* Section 31.4 (R799) and 33.4 (5): a node w of level >= 2 has B(w, C) = 0 and im M_w = span(w, parent) */
+    for(int i=0;i<np;i++){ int w=prevlev[i], pa=parent[w], ok3=1; for(int j=0;j<L;j++) ok3&=(Bf(w,cyc[j])==0);
+      for(int j=0;j<d;j++){ int m=Mx[w][j]; ok3&=(m==0||m==w||m==pa||m==(w^pa)); }
+      cnt[9]++; if(!ok3){ fail[9]++; report("Y level >= 2 statements of 31.4",k+1); } }
     for(int i=0;i<np;i++){ lev[prevlev[i]]=k+1; nodes[nn++]=prevlev[i]; bxor(&sum,&N[prevlev[i]]); }
     if(np) k++;
     if(k>40) break;
@@ -138,8 +151,8 @@ int main(int argc,char**argv){
     build();
     cap=3000; for(int s=1;s<NP;s++) if(inR[s]){ cyc[0]=s; dfs(1); } if(cap<=0) capped++;
   }
-  const char *nm[8]={"A indep C","B 1_C N = 1_P","P pendant products","Q cosets","F identity","Z = L = T","I indep tree","W rows of nodes"};
-  for(int i=0;i<8;i++) printf("%-20s checks %ld failures %ld\n",nm[i],cnt[i],fail[i]);
+  const char *nm[10]={"A indep C","B 1_C N = 1_P","P pendant products","Q cosets","F identity","Z = L = T","I indep tree","W rows of nodes","X 31.3 pendants","Y 31.4 level >= 2"};
+  for(int i=0;i<10;i++) printf("%-20s checks %ld failures %ld\n",nm[i],cnt[i],fail[i]);
   printf("forms %ld (cycle cap reached in %ld)\n",nf,capped);
   for(int l=3;l<=8;l++){ if(!ncyc[l]) continue; printf("L=%d cycles %ld; by depth (0 = no selected pendant):",l,ncyc[l]); for(int k=0;k<12;k++) if(depthhist[l][k]) printf(" %d:%ld",k,depthhist[l][k]); printf("\n"); }
   return 0;
