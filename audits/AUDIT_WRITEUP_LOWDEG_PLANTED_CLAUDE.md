@@ -222,3 +222,206 @@ d=6 seed 3, 60000 forms, density 15%, planted L=6: mean |R_2| 7.00, max |R_2| 7 
 - For a later pass: Sections 13 to 33; the pendant-tree basis on the planted L >= 4 family (needs the literal tree
   rule of 619.1 from the pass 49, 50 programs); a planted family with two cycles joined by pendants; d = 7 (128-bit
   rows).
+
+## Pass 5 (Sections 32 and 33), 2026-12-13 (second AI audit, run 211; checklist row 26c-43c-r211)
+
+- Audited blob: proofs/WRITEUP_LOWDEG_PLANTED_CLAUDE.md 4511ffb90a (HEAD 38645db), lines 720 to 797.
+- Scope: Sections 32 (32.1 to 32.6) and 33 (33.1 to 33.7) read completely; compared with the registry rows R810,
+  R811 (read completely) and with the verdicts of runs 150 to 153, 156, 209 as recorded in audits/STATUS.md.
+  Milestone Sections 632 to 652 NOT reread (run 209 read them). Author programs not read. Sections 13 to 31 of the
+  write-up NOT covered (row 26c-43c stays open for them).
+- Angle: implement Theorem 33.3 from the text of 33.1, 33.2 alone, as a referee who has only the write-up would,
+  and run it on families that earlier runs did not have (depth >= 2 on cycles of length >= 4; depth 4).
+- Findings by item:
+  - 32.1: OK as restatement. The restriction L >= 4 of 'R_2 meets span(C) only in C' is necessary: for L = 3 the
+    span contains further points of R_2 in 845 of 859 3-cycles of the sample (not an error of the text; annotated,
+    with the remark that 'only in C' includes 0, as in run 210). 'At most one arc from C into a node', 'no arc
+    back', 'no arc from C into span(C) off C' (33.4 (1)): 0 exceptions on 1364 cycles (L = 3, 4, 5).
+  - 32.2: OK. Rederived: on U = R_2 minus a feedback vertex set the diagonal of N is 1 and the arcs are acyclic, so
+    N_U is unitriangular in a topological order and rank N >= abs(U). corank N = number of cycles in all 4712 forms
+    of the sample.
+  - 32.3: OK. Rederived the in-neighbour statement: an in-neighbour u != v of v has u = B(u, v) = M_v u in im M_v,
+    which has at most 4 elements, among them 0 and v = M_v v; so the nonzero in-neighbours other than v are u and
+    u + v. Closure of the span of two cycles: B(c, c') lies in im M_c. The inconsistency computations were
+    reproduced in run 151 (not redone).
+  - 32.4: OK; tested (below). The author's R810 counts 0 in R_2 with N[0, .] = 1; column 0 is then the unit vector
+    of 0, so rank N = 1 + rank of the nonzero part and the corank is the same in both conventions.
+  - 32.5: MINOR: hypotheses of R811 dropped (D >= 1, n >= 6, 3 <= k <= n; N = C(n,2)); annotated. Rederived by hand:
+    step (2) (E[omega^(r abs(x)) chi_S(x)] = ((1 - omega^r)/2)^2 ((1 + omega^r)/2)^(N-2), abs((1 + omega^r)/2) =
+    abs(cos(pi r/P)), cos t <= exp(-t^2/2)); step (3) arithmetic (n^3/2 + (n^4/8)(2k/n) = n^3 (k+2)/4; the
+    inequality (k-3)/(n-3) <= 2k/n is 6k <= kn + 3n); step (4). R802 (i) not re-audited (run 156).
+  - 33.1, 33.2: MINOR: 'point' = nonzero point of R_2 (annotated).
+  - 33.3: OK as tested (below). MINOR: 'Z(k) = L(k) = T(k)' holds for k >= 2 only; at k = 1, Z(1) = P(C) and T1 = S
+    differ whenever a coset has two pendants (annotated).
+  - 33.4 (2): OK; the first version of the test assumed that the two pendants of a coset differ by the attachment of
+    EITHER; false (half of the pendants failed), the step starts at the unselected pendant (annotated with an
+    example). Recorded because the sentence of the write-up can be read both ways.
+  - 33.4 (3), (7): OK as tested (row statements, check W).
+  - 33.4 (4) to (6): not rederived (run 152: gap repaired in R820 (c), P1; R820 (a) true for S only: the write-up
+    states the S version). Independence of all tree nodes: check I, 0 failures.
+  - 33.5, 33.6: data rows not rerun. 33.7 item 4 is outdated (R806, R809 were re-read in runs 150, 151, 209).
+  - Audit status tables: 'pending' is outdated; see the revision section of the write-up.
+- Tests.
+  (a) audits/scripts/audit_writeup33_pass1_tree.c (gcc -O2; usage: prog d mode L q_percent nforms seed; mode 0
+  random, mode 1 planted L-cycle; -DNEG reverses the selection rule). Checks per directed cycle of length 3 to 8:
+  A independence; B 1_C N = 1_P; P pendant products; Q cosets; F identity of 33.3 at every level; Z = L = T at
+  levels >= 2; I independence of the tree; W row statements. Depth histogram: 0 = no selected pendant, k = last
+  nonempty level. Output:
+    == ./t33 4 0 0 100 2000000 1
+    A indep C            checks 7169 failures 0
+    B 1_C N = 1_P        checks 7169 failures 0
+    P pendant products   checks 4942 failures 0
+    Q cosets             checks 4942 failures 0
+    F identity           checks 2471 failures 0
+    Z = L = T            checks 2471 failures 0
+    I indep tree         checks 7169 failures 0
+    W rows of nodes      checks 2471 failures 0
+    forms 2000000 (cycle cap reached in 0)
+    L=3 cycles 6564; by depth (0 = no selected pendant): 0:4093 1:2471
+    L=4 cycles 605; by depth (0 = no selected pendant): 0:605
+    == ./t33 5 0 0 50 2000000 2
+    A indep C            checks 2347 failures 0
+    B 1_C N = 1_P        checks 2347 failures 0
+    P pendant products   checks 744 failures 0
+    Q cosets             checks 744 failures 0
+    F identity           checks 376 failures 0
+    Z = L = T            checks 376 failures 0
+    I indep tree         checks 2347 failures 0
+    W rows of nodes      checks 415 failures 0
+    forms 2000000 (cycle cap reached in 0)
+    L=3 cycles 2304; by depth (0 = no selected pendant): 0:1931 1:373
+    L=4 cycles 43; by depth (0 = no selected pendant): 0:40 1:3
+    == ./t33 6 0 0 12 3000000 17
+    A indep C            checks 1577 failures 0
+    B 1_C N = 1_P        checks 1577 failures 0
+    P pendant products   checks 82 failures 0
+    Q cosets             checks 82 failures 0
+    F identity           checks 40 failures 0
+    Z = L = T            checks 40 failures 0
+    I indep tree         checks 1577 failures 0
+    W rows of nodes      checks 41 failures 0
+    forms 3000000 (cycle cap reached in 0)
+    L=3 cycles 1574; by depth (0 = no selected pendant): 0:1534 1:40
+    L=4 cycles 3; by depth (0 = no selected pendant): 0:3
+    == ./t33 6 1 3 30 300000 21
+    A indep C            checks 310763 failures 0
+    B 1_C N = 1_P        checks 310763 failures 0
+    P pendant products   checks 179248 failures 0
+    Q cosets             checks 179248 failures 0
+    F identity           checks 91902 failures 0
+    Z = L = T            checks 91902 failures 0
+    I indep tree         checks 310763 failures 0
+    W rows of nodes      checks 118979 failures 0
+    forms 300000 (cycle cap reached in 0)
+    L=3 cycles 310763; by depth (0 = no selected pendant): 0:226270 1:77084 2:7409
+    == ./t33 7 1 4 25 400000 11
+    A indep C            checks 400989 failures 0
+    B 1_C N = 1_P        checks 400989 failures 0
+    P pendant products   checks 235634 failures 0
+    Q cosets             checks 235634 failures 0
+    F identity           checks 117248 failures 0
+    Z = L = T            checks 117248 failures 0
+    I indep tree         checks 400989 failures 0
+    W rows of nodes      checks 147817 failures 0
+    forms 400000 (cycle cap reached in 0)
+    L=3 cycles 989; by depth (0 = no selected pendant): 0:989
+    L=4 cycles 400000; by depth (0 = no selected pendant): 0:290693 1:101366 2:7941
+    == ./t33 7 1 5 30 400000 12
+    A indep C            checks 400000 failures 0
+    B 1_C N = 1_P        checks 400000 failures 0
+    P pendant products   checks 227196 failures 0
+    Q cosets             checks 227196 failures 0
+    F identity           checks 107250 failures 0
+    Z = L = T            checks 107250 failures 0
+    I indep tree         checks 400000 failures 0
+    W rows of nodes      checks 125811 failures 0
+    forms 400000 (cycle cap reached in 0)
+    L=5 cycles 400000; by depth (0 = no selected pendant): 0:292750 1:107250
+    == ./t33 8 1 3 22 100000 16
+    A indep C            checks 101455 failures 0
+    B 1_C N = 1_P        checks 101455 failures 0
+    P pendant products   checks 37433 failures 0
+    Q cosets             checks 37433 failures 0
+    F identity           checks 24505 failures 0
+    Z = L = T            checks 24505 failures 0
+    I indep tree         checks 101455 failures 0
+    W rows of nodes      checks 29012 failures 0
+    forms 100000 (cycle cap reached in 0)
+    L=3 cycles 101393; by depth (0 = no selected pendant): 0:81225 1:16486 2:3075 3:572 4:35
+    L=4 cycles 61; by depth (0 = no selected pendant): 0:48 1:13
+    L=5 cycles 1; by depth (0 = no selected pendant): 0:1
+    == ./t33 8 1 4 25 150000 13
+    A indep C            checks 150612 failures 0
+    B 1_C N = 1_P        checks 150612 failures 0
+    P pendant products   checks 69619 failures 0
+    Q cosets             checks 69619 failures 0
+    F identity           checks 40948 failures 0
+    Z = L = T            checks 40948 failures 0
+    I indep tree         checks 150612 failures 0
+    W rows of nodes      checks 49485 failures 0
+    forms 150000 (cycle cap reached in 0)
+    L=3 cycles 576; by depth (0 = no selected pendant): 0:476 1:100
+    L=4 cycles 150036; by depth (0 = no selected pendant): 0:114468 1:30758 2:4340 3:470
+    == ./t33 8 1 5 25 150000 14
+    A indep C            checks 150214 failures 0
+    B 1_C N = 1_P        checks 150214 failures 0
+    P pendant products   checks 83748 failures 0
+    Q cosets             checks 83748 failures 0
+    F identity           checks 42396 failures 0
+    Z = L = T            checks 42396 failures 0
+    I indep tree         checks 150214 failures 0
+    W rows of nodes      checks 52042 failures 0
+    forms 150000 (cycle cap reached in 0)
+    L=3 cycles 214; by depth (0 = no selected pendant): 0:214
+    L=5 cycles 150000; by depth (0 = no selected pendant): 0:110143 1:37318 2:2539
+    == ./t33 8 1 6 30 100000 15
+    A indep C            checks 100000 failures 0
+    B 1_C N = 1_P        checks 100000 failures 0
+    P pendant products   checks 49546 failures 0
+    Q cosets             checks 49546 failures 0
+    F identity           checks 23855 failures 0
+    Z = L = T            checks 23855 failures 0
+    I indep tree         checks 100000 failures 0
+    W rows of nodes      checks 27426 failures 0
+    forms 100000 (cycle cap reached in 0)
+    L=6 cycles 100000; by depth (0 = no selected pendant): 0:76145 1:23855
+    == ./t33 8 1 7 30 100000 18
+    A indep C            checks 100000 failures 0
+    B 1_C N = 1_P        checks 100000 failures 0
+    P pendant products   checks 31204 failures 0
+    Q cosets             checks 31204 failures 0
+    F identity           checks 15602 failures 0
+    Z = L = T            checks 15602 failures 0
+    I indep tree         checks 100000 failures 0
+    W rows of nodes      checks 15602 failures 0
+    forms 100000 (cycle cap reached in 0)
+    L=7 cycles 100000; by depth (0 = no selected pendant): 0:84398 1:15602
+    == negative control: ./t33neg 8 1 4 25 20000 13 (FAIL lines omitted)
+    A indep C            checks 20073 failures 0
+    B 1_C N = 1_P        checks 20073 failures 0
+    P pendant products   checks 9184 failures 0
+    Q cosets             checks 9184 failures 2188
+    F identity           checks 2929 failures 2929
+    Z = L = T            checks 2929 failures 0
+    I indep tree         checks 20073 failures 0
+    W rows of nodes      checks 3498 failures 3498
+    forms 20000 (cycle cap reached in 0)
+    L=3 cycles 69; by depth (0 = no selected pendant): 0:55 1:14
+    L=4 cycles 20004; by depth (0 = no selected pendant): 0:17089 1:2915
+  Totals: 1,725,126 cycles, 0 failures; trees of depth 2: 10,484 (L = 3), 12,281 (L = 4), 2539 (L = 5); depth 3:
+  572 (L = 3), 470 (L = 4); depth 4: 35 (L = 3). L = 6, 7: depth 1 only. L = 8: no pendant possible at d = 8, not
+  tested. About 45 seconds in total.
+  (b) audits/scripts/audit_writeup32_pass1_dsum.py (python3, seed 211, about 25 s). Pool: all 512 forms of
+  dimension 3, planted and random forms of dimension 4, 5; 14,900 direct sums. Output:
+    d = 3: 512 forms, 56 with corank > 0; corank histogram [(0, 456), (1, 56)]
+    pool 4712 singular 1284
+    {'forms': 4712, 'cycles': 1364, 'struct_fail': 845, 'corank_ne_cycles': 0, 'pairs': 14900, 'dsum_corank_fail': 0, 'dsum_cycle_fail': 0, 'sum_points': 160949}
+    pairs by (d1, d2, corank1, corank2): [((3, 3, 0, 0), 9), ((3, 3, 1, 0), 10), ((3, 3, 1, 1), 422), ((3, 4, 0, 0), 39), ((3, 4, 1, 0), 73), ((3, 4, 1, 1), 329), ((3, 4, 1, 2), 34), ((3, 5, 1, 1), 117), ((4, 3, 0, 0), 66), ((4, 3, 1, 0), 188), ((4, 3, 1, 1), 342), ((4, 3, 2, 0), 15), ((4, 3, 2, 1), 25), ((4, 4, 0, 0), 386), ((4, 4, 1, 0), 1146), ((4, 4, 1, 1), 5284), ((4, 4, 1, 2), 484), ((4, 4, 2, 0), 104), ((4, 4, 2, 1), 475), ((4, 4, 2, 2), 43), ((4, 5, 1, 1), 1797), ((4, 5, 1, 2), 24), ((4, 5, 2, 1), 161), ((4, 5, 2, 2), 2), ((5, 3, 1, 0), 52), ((5, 3, 1, 1), 132), ((5, 3, 2, 0), 3), ((5, 3, 2, 1), 4), ((5, 4, 1, 0), 405), ((5, 4, 1, 1), 1811), ((5, 4, 1, 2), 163), ((5, 4, 2, 0), 4), ((5, 4, 2, 1), 26), ((5, 4, 2, 2), 2), ((5, 5, 1, 1), 704), ((5, 5, 1, 2), 13), ((5, 5, 2, 1), 5), ((5, 5, 2, 2), 1)]
+    cycles of the pool by length: [(3, 859), (4, 412), (5, 93)]
+    structural exceptions by (L, reason) [for L = 3 the first reason is NOT a claim of 32.1, which assumes L >= 4]: {(3, ('R_2 meets span(C) off C',)): 845}
+- Verdict: Sections 32, 33: second AI audit: no gap found (three MINOR wording points, six annotations). The
+  pendant-tree theorem now has a machine check at depth 2, 3 on 4-cycles and depth 2 on 5-cycles.
+- A later pass should look at: Sections 13 to 31 (next: 31, 30, backwards); a d = 9 or 10 version of the tree test
+  (L = 6, 7, 8 with depth >= 2; needs 512 or 1024 points, bitsets of 16 words); 33.4 (4) to (6) by a planted family
+  of dependent configurations.
+
