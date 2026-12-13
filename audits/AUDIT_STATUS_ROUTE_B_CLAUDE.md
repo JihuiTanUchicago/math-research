@@ -3464,3 +3464,97 @@ T1. python3 audits/scripts/audit_r1725_r1744_pass48_growD.py   (10 s)
 ### Verdict
 second AI audit: no new gap in rounds 1725 to 1744. Carried ERRORs in conclusions (R765; cycle lengths; number of
 modified witnesses; ZZ). One independent confirmation (R766 matching rows), one MINOR. Not an independent human review.
+
+## Audit pass 49 (run 209, 2026-12-13): rounds 1745 to 1764 (queue items 117 and 118; carry-over check, hand rederivation of R795 and R798 (ii), first audit of 'trees sharing nodes', two auditor lemmas, new planted test)
+
+Audited blobs before this pass: db3526d843 (proofs/STATUS_ROUTE_B_CLAUDE.md), ad79bb6884 (proofs/MILESTONE_B_FILTERS_CLAUDE.md), HEAD b9e2156.
+Scope: the twenty status lines of rounds 1745 to 1764 against Sections 613 to 632 of the milestone file. Read
+completely: the author text of Sections 613 to 632 and the auditor revisions of runs 148, 149, 149 second part,
+150, 156 inside them. Read for the lemmas: 637.1 (R809 (a), (e)), 649.1 to 649.4 (F392), 653 (R825). NOT read:
+the author programs r1745 to r1764; the registry rows (the statements were taken from the milestone file).
+Rederived by hand: R795 (a), (c); R798 (ii) with beta = 0 and beta = 1; R809 (a). Not rederived in this pass
+(verdicts carried from runs 148 to 150, 156): R786, R796, R797, R799, R800 (i), R802 (i), R803.
+
+### Findings by round
+- 1745 (R785, F386): d = 4 OK; mod-3 rule false at d = 6 (E3, carried). 1746 (R786): lemma OK; the clause on cycle
+  indicators is refuted by F387. 1747 (R787, F387): OK. 1748 (R788), 1749 (R789): data, d = 4 OK; 1749 superseded.
+- 1750 (R790, F388), 1751 (R791): data, confirmed again on a new distribution (T2). 1752 (R792), 1753 (R793): data;
+  Y2 of run 156 limits the reading. 1754 (R794): first audit of 'disjoint for different cycles': Lemma A, Lemma B, T2.
+- 1755 (R795): OK. Rederivation: (a) if x -> w, y -> w, z -> w then x, y, z lie in im M_w, rank >= 3 (the
+  determinant of the text is not needed). (c) On C: column x gets row_x = 1 (B(x, x) = x), row_z = 1 (z -> x) and
+  row_y = 0 (B(y, x) = x != y), sum 0. At 0: B(v, 0) = 0 != v. Off C: the entry is the number of arcs from C mod 2;
+  3 is excluded by (a), and 2 arcs y -> w, z -> w give im M_w = span(y, z) containing w, so w is in span(C), where
+  no point off C receives an arc from C (F1 (a) of run 149). So the sum is the indicator of the nodes with exactly
+  one arc from C. MINOR (wording, new): 623.1 (c) is true with P(C) = 'nodes with exactly one arc from C'; that two
+  arcs never occur is needed to identify this with 'an odd number', and is not said in 623.1.
+- 1756 (R796), 1757 (R797): OK (run 149). 1758 (R798): OK; (ii) rederived for both beta. With x = c, y = succ(c),
+  z = pred(c), B(s, t) = (t_x + beta t_y) x for t in span(C), so row_s(s + t) = 1 iff t_x = beta t_y and s + t in R_2.
+  beta = 0: t in {0, y, z, y + z}; s + y has the single arc y -> s + y, so it is in R_2 iff it is a pendant; s + z
+  receives arcs from y and z (excluded); s + y + z has B(x, .) = z, B(z, .) = y + z and itself in its image, rank 3.
+  beta = 1: t in {0, z, x + y, x + y + z}; s + z would be a pendant at z with B(y, s + z) = x + y != 0, against
+  R796 (ii); s + x + y receives arcs from x and y; s + x + y + z has x + z, y and itself in its image. So the row is
+  the indicator of the pendant coset in both cases, and no step uses beta = 0 (question of 649.6 item 3 for R798).
+- 1759 (R799), 1760 (R800), 1761 (R801, F389), 1763 (R803), 1764 (R804): carried, no gap found in the proofs.
+  1762 (R802): (i) OK; reading limited by Y2.
+
+### Auditor lemmas (written in the milestone file after Section 622)
+Lemma A: for node-disjoint directed cycles the selected parts of the two pendant trees are disjoint. Proof by a
+minimal common selected node: its two parents are in-neighbours, so equal (otherwise the node plus one parent is the
+other parent, in R_2, and the node is unselected); equal parents contradict disjointness (both levels 1), R825 (one
+level 1) or minimality. Lemma B: for two 3-cycles, no node of one is a level-1 pendant of the other (walk three times
+around the second cycle with R796 (iii): the three nodes of the first would sum to 0), and the level-1 pendant sets
+are disjoint. What is NOT proved: disjointness of unselected nodes at level >= 2.
+Dependence: Lemma A rests on R825, which this pass read and found correct as written but which was audited in run 153.
+
+### Tests
+T1 (control). gcc -O2 -o share audits/scripts/audit_r1745_r1764_pass49_share.c; ./share E   (12 s)
+T2. ./share P 2000000 seed pm 0 for (seed, pm) = (1, 60), (2, 150), (6, 30)   (about 20 s each)
+  d = 6; B(e0, e1) = e0, B(e1, e2) = e1, B(e2, e0) = e2 planted; every other coefficient has each bit 1 with
+  probability pm/1000, except that B(e_i, e_j), i < 3 <= j, is with probability 3/4 drawn from span(e_i, pred e_i)
+  (0 with probability 1/2). The program finds all directed 3-cycles of each form, not only the planted one.
+T3. ./share P 2000000 3 60 1 (second planted 3-cycle on e3, e4, e5): these forms have no pendants at all, so the run
+  tests only the node-disjointness of 3-cycles (8835 pairs); it is uninformative for trees and is recorded as such.
+Output:
+  == ./share E
+  forms 16777216 singular 55440 | 3-cycles 53760 | pendants 40320 selected 20160 | 2 arcs from C 0, 3 arcs 0
+  violations: R795(c) 0  R796 0  R797 0  R798 0  tree vector not in left kernel 0
+  selected pendants with beta = 1: 0 | pairs with a tree node (selected or not) on the other cycle: 0
+  cosets size 1 / 2: 0 / 20160 | tree depth 0..7: 33600 20160 0 0 0 0 0 0
+  pairs of 3-cycles in one form 3360 | sharing a cycle node 0 | pendant-tree node sets meet 0 | selected sets meet 0 | selected node on the other cycle 0
+  == ./share P 2000000 1 60 0
+  forms 2000000 singular 1205119 | 3-cycles 1217830 | pendants 854438 selected 601558 | 2 arcs from C 0, 3 arcs 0
+  violations: R795(c) 0  R796 0  R797 0  R798 0  tree vector not in left kernel 0
+  selected pendants with beta = 1: 115733 | pairs with a tree node (selected or not) on the other cycle: 0
+  cosets size 1 / 2: 348678 / 252880 | tree depth 0..7: 733616 481059 3155 0 0 0 0 0
+  pairs of 3-cycles in one form 12711 | sharing a cycle node 0 | pendant-tree node sets meet 0 | selected sets meet 0 | selected node on the other cycle 0
+  == ./share P 2000000 2 150 0
+  forms 2000000 singular 637032 | 3-cycles 638632 | pendants 222911 selected 169605 | 2 arcs from C 0, 3 arcs 0
+  violations: R795(c) 0  R796 0  R797 0  R798 0  tree vector not in left kernel 0
+  selected pendants with beta = 1: 46244 | pairs with a tree node (selected or not) on the other cycle: 0
+  cosets size 1 / 2: 116299 / 53306 | tree depth 0..7: 494705 142221 1706 0 0 0 0 0
+  pairs of 3-cycles in one form 1600 | sharing a cycle node 0 | pendant-tree node sets meet 0 | selected sets meet 0 | selected node on the other cycle 0
+  == ./share P 2000000 6 30 0
+  forms 2000000 singular 1541527 | 3-cycles 1569503 | pendants 1339776 selected 910440 | 2 arcs from C 0, 3 arcs 0
+  violations: R795(c) 0  R796 0  R797 0  R798 0  tree vector not in left kernel 0
+  selected pendants with beta = 1: 143418 | pairs with a tree node (selected or not) on the other cycle: 0
+  cosets size 1 / 2: 481104 / 429336 | tree depth 0..7: 846744 720315 2444 0 0 0 0 0
+  pairs of 3-cycles in one form 27976 | sharing a cycle node 0 | pendant-tree node sets meet 0 | selected sets meet 0 | selected node on the other cycle 0
+  == ./share P 2000000 3 60 1
+  forms 2000000 singular 1207837 | 3-cycles 1216672 | pendants 0 selected 0 | 2 arcs from C 0, 3 arcs 0
+  violations: R795(c) 0  R796 0  R797 0  R798 0  tree vector not in left kernel 0
+  selected pendants with beta = 1: 0 | pairs with a tree node (selected or not) on the other cycle: 0
+  cosets size 1 / 2: 0 / 0 | tree depth 0..7: 1216672 0 0 0 0 0 0 0
+  pairs of 3-cycles in one form 8835 | sharing a cycle node 0 | pendant-tree node sets meet 0 | selected sets meet 0 | selected node on the other cycle 0
+  Reading: the control reproduces 55440 (singular forms at d = 4), 53760 (3-cycles), 40320 (pendants), 20160
+  (selected; cosets of size 2), 33600 / 20160 (trees of depth 0 / 1), 3360 (forms with two 3-cycles). In T2 no
+  violation of R795 (c), R796 ((i), (ii), no arc back), R797 (coset size <= 2, one selected), R798 (exact formula with
+  Z_odd), or of the tree rule (tree vector in the left kernel); no node with two or three arcs from a 3-cycle; no
+  tree of depth 3; in 42,287 pairs of 3-cycles no shared cycle node, no common tree node (selected or not), no
+  tree node on the other cycle.
+  Limits: one planted shape; 3-cycles only (4- and 5-cycles are neither enumerated nor used for trees); spanning
+  of the left kernel not tested; the number of pairs in which a depth-2 tree is involved was not counted.
+
+### Verdict
+second AI audit: no new gap in rounds 1745 to 1764. Carried limits on conclusions (mod-3 rule at d = 6; cycle
+indicators; Y2). Two auditor lemmas (disjointness of selected trees; level-1 pendants of 3-cycles), one MINOR
+wording remark on 623.1 (c), one new planted test without exception. Not an independent human review.
