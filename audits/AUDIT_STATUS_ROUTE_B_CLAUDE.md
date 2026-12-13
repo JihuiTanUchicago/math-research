@@ -3072,3 +3072,141 @@ the four external theorems behind R681 and R683. Not PROVEN: AI audit of the sam
 
 Next slice: from '- Round 1645 (topic check)'.
 
+
+
+## Audit pass 44 (run 206, 2026-12-13): rounds 1645 to 1664 (queue items 107 and 108; carry-over check, first audit of 523.3, Section 524 and the F355 data of 529.1)
+
+Audited blobs: proofs/STATUS_ROUTE_B_CLAUDE.md e48924b3cc, proofs/MILESTONE_B_FILTERS_CLAUDE.md 6614729e78 (HEAD 44ba48e).
+Content: R686 to R705, F351 to F355, C1485 to C1493c.
+
+Scope: the twenty status entries read line by line against the verdicts of runs 135 (Sections 510 to 514), 136 (515 to
+521), 137 (522, 523.2, 525, 526) and 138 (527 to 529 R705). In MILESTONE_B_FILTERS_CLAUDE.md, Sections 510 to 529 (lines
+18331 to 18856 before this run's notes) were read completely, author text and auditor notes. First audit in this run:
+523.3 (R699 (iii)), Section 524 (R700), the F355 data of 529.1. Author scripts rerun: r1664_slice.py, r1664_slicefit.py
+(complete), r1659_pairs.py (see T4). NOT audited, still: R697 (ii) (slice rank classes 140, 2220, 14008 and the BFS column
+of 521.1). NOT opened: any external paper (Draisma-Karam, Milicevic, Moshkovitz-Zhu, Lampert, Tao-Ziegler, BFHHL, Naslund,
+Lovett-Meshulam-Samorodnitsky, Green-Tao). No hand lemma of runs 135 to 138 was rederived again; their verdicts are carried.
+
+### Findings by round
+
+| round | result | verdict carried or new |
+|---|---|---|
+| 1645 | R686, F351 | run 135: no gap found; F351 citations not opened |
+| 1646 | R687 | run 135: no gap found, conditional on external theorems. NEW MINOR W1: 'bounded U^D norm' must read 'U^D norm bounded below' |
+| 1647 | R688 | run 135: no gap found; two MINOR (factor 2 convention, k^2 <= n/2) |
+| 1648 | R689 | run 135: no gap found |
+| 1649 | R690 | run 135: no gap found; '0.77 times the matching number' refuted by the author's F352 |
+| 1650 | R691, F352 | run 136: no gap found |
+| 1651 | R692 | run 136: no gap found; MINOR quantifiers |
+| 1652 | R693 | run 136: (i), (ii) no gap found; (iii) is a plan |
+| 1653 | R694 | run 136: script rerun; scope of 'handled' noted (mixed phases: large-rank side only) |
+| 1654 | summary | as above |
+| 1655 | R696 | run 136: no gap found; Tao-Ziegler not opened |
+| 1656 | R697 | run 136: (i) reproduced; (ii) never audited; 'mod 8' corrected by the author (R698) |
+| 1657 | R698 | run 137: no gap found; (iii) conditional on Lampert |
+| 1658 | R699 | (ii) run 137: no gap found. NEW: (iii) = 523.3 first audit, no gap found with the reading fixed; MINOR A1 |
+| 1659 | R700 | NEW: first audit, no gap found, all numbers reproduced; MINOR A2 |
+| 1660 | R701, F353 | run 137: no gap found |
+| 1661 | R702 | run 137: gap repaired |
+| 1662 | R703 | run 138: no gap found |
+| 1663 | R704, F354 | run 138: R704 no gap found; GAP in the conclusion of F354 (accepted by the author, round 1670) |
+| 1664 | R705, F355 | run 138: R705 no gap found. NEW: F355 data reproduced; MINOR W2 |
+
+### 523.3 (R699 (iii)): reduction of C1490 (b) in degree 4 to C1492
+
+Claim: a biased quartic phase H has T_H of bounded partition rank; the slice pieces vanish on a subspace V of bounded
+codimension; on each coset of V only pair pieces remain; so C1492 (integration of sums of pair pieces) suffices.
+(a) abs(E H)^16 <= ||H||_(U4)^16 = E (-1)^(T_H) = bias(T_H): Gowers-Cauchy-Schwarz, and the fourth difference is
+(-1)^(T_H) independent of x (R699 (ii), audited in run 137). OK.
+(b) bounded analytic rank gives bounded partition rank over F2 for 4-linear forms: external (Milicevic; Moshkovitz-Zhu),
+not opened.
+(c) a partition rank decomposition of a 4-linear form consists of pieces l(x_i) C(x_j, x_k, x_m) and
+B(x_i, x_j) B2(x_k, x_m); with V the common kernel of the l, codim V <= r and the slice pieces vanish on V^4. OK.
+(d) coset step, marked 'stated, not checked' by the author: for h_1..h_4 in V and v0 arbitrary,
+Delta_(h_1) .. Delta_(h_4) of v -> H(v0 + v) equals (-1)^(T_H(h_1, .., h_4)). So H on every coset is a phase of degree
+<= 4 on V with form T_H restricted to V^4. Realizability of the restricted form is therefore automatic, and the form does
+not depend on the coset. Globalization: the indicator of a coset is a function of codim V linear forms; a polynomial of
+degree <= 3 on V composed with a linear projection onto V has degree <= 3. Hence H is a function of at most
+codim V + 2^(codim V) (m + 1) polynomials of degree <= 3 if each coset restriction is e(R_c) times a function of m such
+polynomials. OK.
+MINOR A1 (ambiguity). The pieces that remain on V are unsymmetrized pair pieces with B, B2 arbitrary bilinear forms.
+The registry row says 'a sum of r pair pieces B(x1,x2) B2(x3,x4) (symmetrized)'. If this is read as a sum of r forms
+REAL(S(B, B2)) (the pieces integrated by R702) the reduction is false: H = e(x_0/16) has T_H = e_0^(x4), which is the
+pair piece with B = B2 = e_0 e_0^T, has partition rank 1 and L_0 = 1, and is not in the span {L = 0} of the forms
+REAL(S(B, B2)) (R703). Checked from the value table (T3 below). With the hypothesis 'T realizable of partition rank <= r
+with pair-type pieces only' the reduction stands, and C1492 holds trivially on this example. The author reached the same
+point in rounds 1662 and 1663 and left the characteristic-2 symmetrization open (527.3). No registered result depends
+on 523.3; the route was replaced from round 1680 on.
+
+### Section 524 (R700)
+
+Independent program: values of 16 * phase in Z/16; Moebius inversion gives integer coefficients m_S; the function is a
+non-classical polynomial of degree <= 4 iff 2^(|S|-1) divides m_S for all S, and then L_a = m_a, Q_ab = m_ab/2,
+C_abc = m_abc/4, D = m_abcd/8 mod 2 (rule of R699 (ii)). Cross-check: fourth differences at all 16 base points along all
+256 index quadruples, with the fill-in rule asserted, on 60 random members per family and 40 rejected members.
+All numbers of 524.1 are reproduced (T1). Families enumerated exhaustively; (C) also with 3000 random lifts mod 8.
+MINOR A2: family (B) as scripted is e((q mod 2) W/4) = e(qt W/4) (-1)^(C(qt, 2) W): degree <= 4 only because N = 4
+(q = x0 x1 + x2 x3, W = x4 gives the monomial x0 x1 x2 x3 x4/2); 16 of its 31 forms have D != 0, whereas the pair form of
+e(qt W/4) in R702 has D = 0. The 120 excluded members are all of the kind e((l mod 2) W3/4); self-criticism 2 names (B)
+too, but no member of (B) is excluded. All 26 forms of (S) are forms of (B). The statements of R700 are about the
+scripted families at N = 4 and are correct as such; the reading 524.2 (nothing is tested about C1492) is right.
+
+### F355 data (529.1)
+
+T2: author scripts rerun, table reproduced exactly (fixed seeds 1668, 1669). Hand example in the note after Section 529.
+MINOR W2: 'at every index type' excludes [aaaa] (no mismatch reported there).
+
+### Tests
+
+Command: python3 audits/scripts/audit_r1645_r1664_pass44_blocks.py     (python3, standard library, 8 s)
+Output (T1, T3):
+  family A members 2080 rejected (degree > 4) 0 distinct nonzero forms 1 span dim 1
+  family B members 16384 rejected (degree > 4) 0 distinct nonzero forms 31 span dim 5
+  family C members 68536 rejected (degree > 4) 0 distinct nonzero forms 35 span dim 6
+  family S members 480 rejected (degree > 4) 120 distinct nonzero forms 26 span dim 5
+  family W members 15360 rejected (degree > 4) 0 distinct nonzero forms 65 span dim 15
+  rejected in A, B, S: 0 0 120 ; rejected members of S of the kind e(l c/2): 0
+  method 1 versus fourth differences at all 16 base points: 340 members, 0 disagreements
+  block forms 114 ; reached 32768 of 32768 ; histogram {0: 1, 1: 114, 2: 3511, 3: 24282, 4: 4860}
+  pair families span 11 ; S and W span 15
+  pairwise overlaps: {'AB': 1, 'AC': 0, 'AS': 1, 'AW': 1, 'BC': 0, 'BS': 26, 'BW': 7, 'CS': 0, 'CW': 10, 'SW': 6}
+  family B: forms with D != 0: 16 , with Q != 0: 0 , with L != 0: 0
+  family C: forms with D, C or L part: 0 (35 = number of planes of F2^4: the decomposable 2-forms in the Q coordinates)
+  family S: forms with Q != 0: 0 , with L != 0: 0
+  F355 example: form of e(x0 x2/8) = E_{02} only: True
+  SL at (0,0,2,2), (0,0,0,2), (0,2,2,2): 0 0 1  T = 1, 1, 1 there
+  form of e(x0/16) is L_0 only: True ; L-coordinate set, so outside the span {L = 0} of REAL(S(B, B2))
+
+Command: cd experiments/s41 && python3 r1664_slice.py && python3 r1664_slicefit.py     (author scripts, about 1 minute)
+Output (T2):
+  N = 4 P3 type full mismatches of T versus SL by number of distinct indices: {3: 360, 2: 202, 4: 72}
+  N = 4 P3 type classical mismatches of T versus SL by number of distinct indices: {}
+  N = 4 P3 type quad mismatches of T versus SL by number of distinct indices: {3: 360, 2: 112, 4: 96}
+  N = 4 P3 type lin mismatches of T versus SL by number of distinct indices: {2: 296, 3: 324, 4: 48}
+  N = 5 P3 type full mismatches of T versus SL by number of distinct indices: {2: 236, 3: 600, 4: 312}
+  N = 5 P3 type classical mismatches of T versus SL by number of distinct indices: {}
+  N = 5 P3 type quad mismatches of T versus SL by number of distinct indices: {3: 492, 2: 140, 4: 96}
+  N = 5 P3 type lin mismatches of T versus SL by number of distinct indices: {2: 146, 3: 180, 4: 24}
+  N = 4 trials 12 exact fits per (scale, add l^4): {(2, 0): 0, (2, 1): 0, (4, 0): 0, (4, 1): 0, (8, 0): 0, (8, 1): 0}
+  N = 5 trials 6 exact fits per (scale, add l^4): {(2, 0): 0, (2, 1): 0, (4, 0): 0, (4, 1): 0, (8, 0): 0, (8, 1): 0}
+
+Command: cd experiments/s41 && python3 r1659_pairs.py     (author script, about 9 minutes here)
+Output (T4):
+  family A size 1 span dim 1
+  family B size 31 span dim 5
+  family C size 35 span dim 6
+  family S size 26 span dim 5
+  family W size 65 span dim 15
+  non-constant fourth differences 120 ; reached 32768 of 32768 ; distance histogram {0: 1, 1: 114, 2: 3511, 3: 24282, 4: 4860}
+  pair families (A),(B),(C) span dim 11 ; slice and weight families span dim 15
+
+The author's output and the independent program agree in every number (sizes, spans, 120, histogram).
+
+### Verdict of pass 44
+
+Second AI audit: no new gap beyond the findings of runs 135 to 138. First audit of 523.3, Section 524 and the F355 data:
+no gap found; four MINOR (A1 reading of 'pair pieces' in C1492, A2 definition of family (B), W1 and W2 wording). Still
+open for an auditor: R697 (ii); the texts of the external theorems behind R687, R698 (iii), R699 (iii). Not PROVEN: AI
+audit of the same family as the author.
+
+Next slice: from '- Round 1665 (topic check)'.
