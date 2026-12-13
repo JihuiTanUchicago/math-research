@@ -7485,3 +7485,13 @@ advantages at D = 2, 3 are not maxima (MAJ3: exactly 1.5 rho at n = 6, 7; three 
 39/128 = 1.5234 rho at n = 6, D = 3, which also exceeds the D = 3 row of 568.2). Record and outputs:
 audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, audit pass 46. Verdict: second AI audit: no gap found (data only).
 
+
+## Pass of run 208 (2026-12-13): Section 573.1 (symmetric column), 576.2 (deterministic rows), 580 (two auditor lemmas)
+
+Audited blob: proofs/MILESTONE_B_FILTERS_CLAUDE.md d48064a763 (HEAD 312f0c09). Scope: first audit of the column 'symmetric on N
+variables' of 573.1 and of the rows 'MAJ3 matching', 'square wave D = 4, 6 edges' and 'law' of 576.2; hand
+rederivation of R752 and R753. Result: both table parts reproduced exactly; MINOR in data: law entry of 576.2 at
+u = 2 is 0.0010, not 0.0005. Auditor lemmas N1EQ (N_1 = d + 1 iff diagonal orbit; proves 580.3 item 2) and N1GAP
+(N_1 = d never occurs), with proofs, in a note inserted after Section 580; a note inserted after Section 576. Record,
+commands and outputs: audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, audit pass 47. Not audited: random and hill-climbed rows
+of 576.2. Verdict: second AI audit: no gap found.

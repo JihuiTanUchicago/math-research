@@ -19894,6 +19894,8 @@ Psi(U) = sum over S with V(S) = U of hat F(S) (-1)^abs(S) = Moebius inverse of p
 3. Structured F with many spanned vertices (C1514) were not searched.
 
 
+[Auditor note, run 208 (2026-12-13, audit pass 47): first audit of table 576.2, deterministic rows only. With exact rationals (audits/scripts/audit_r1705_r1724_pass47_blocks.py, Fourier transform on the 3 or 6 relevant edges, all vertex sets of K_7): the rows 'MAJ3 matching' and 'square wave D = 4, 6 edges' are reproduced exactly (mean / max: 0.0714 / 0.5 at u = 2 and u = 6, zero elsewhere; 0.0357 / 0.125, 0.0179 / 0.125, 0.0357 / 0.125, 0, 0.0357 / 0.125, 0.375). MINOR in data: the law row at u = 2 is 2^(-(21 - 1)/2) = 0.0010, not 0.0005; the other five entries are correct. The two random rows and the hill-climbed row were not re-run.]
+
 ## 577. Round 1709: matching-count functions and C1514 (R749)
 
 ### 577.1 Lemma
@@ -19995,6 +19997,11 @@ M_x x = x, so rank M_x = 1 forces M_x = x v_x^T with v_x . x = 1. Symmetry B(x,y
 2. The equality characterization (diagonal orbit) is data at d = 3, 4, not proved.
 3. The d = 7 hill climb did not reach the bound, so it is weak evidence there.
 
+
+[Auditor note, run 208 (2026-12-13, second AI audit, audit pass 47): two lemmas completing R752; no statement above is changed. Setting: B symmetric bilinear V x V -> V over F2, V = F2^d, with B(x,x) = x; this class is exactly the normal forms x o z + A(x,z) (the diagonal of B_k is e_k, the rest is alternating) and it is stable under B -> g^(-1) B(g x, g z), g in GL_d. X_1 = {x != 0 : rank M_x = 1}; by R752 the elements x_1, ..., x_m of X_1 are independent and M_(x_i) = x_i v_i^T with v_i . x_j = delta_ij.
+Lemma N1EQ (equality case, answers 580.3 item 2). N_1 = d + 1 if and only if B is in the GL_d orbit of the diagonal form x o z. Proof. If m = d then X_1 is a basis and B(x_i, x_j) = x_i (v_i . x_j) = delta_ij x_i, which is the diagonal form written in the basis X_1. Conversely for the diagonal form M_x = diag(x) has rank wt(x), so X_1 = {e_1, ..., e_d}, and rank M_x is invariant under the GL_d action. QED. The number of such forms is abs(GL_d(F2))/d! (the stabilizer of the diagonal form permutes its rank-one set, the basis vectors): 168/6 = 28 and 20160/24 = 840, the counts of 580.2.
+Lemma N1GAP. N_1 = d never occurs (abs(X_1) = d - 1 is impossible), for every d >= 1. Proof. Let m = d - 1 and W = the common kernel of v_1, ..., v_(d-1). dim W >= 1, and W meets span(X_1) in 0 (if w = sum c_j x_j then v_i . w = c_i = 0), so W = {0, w} with w outside span(X_1). By symmetry B(w, x_i) = B(x_i, w) = x_i (v_i . w) = 0, so M_w vanishes on the hyperplane span(X_1), and M_w w = w: rank M_w = 1 and w is a rank-one element not among x_1, ..., x_(d-1). Contradiction. QED. (The same computation gives, for any m: M_w vanishes on span(X_1) for every w in W, so rank M_w <= d - m on a subspace W of dimension d - m.)
+Tests (audits/scripts/audit_r1705_r1724_pass47_n1.c, independent of r1712_n1.c and r1713_inv.c, which were not read): d = 3 all 512 forms: N_1 histogram 1: 344, 2: 140, 4: 28; d = 4 all 2^24 forms: 1: 16310056, 2: 444480, 3: 21840, 5: 840 (both equal to R752; the values d = 3 and d = 4 do not occur); I histograms equal to R753. d = 5, 6, forms with d - 1 planted rank-one directions (400000 and 100000 forms): N_1 = d + 1 always; with d - 2 planted directions: N_1 in {d - 1, d + 1} only (347488 / 52512 and 92957 / 7043); random forms: N_1 in {1, 2}. Status: second AI audit lemmas, not independently reviewed.]
 
 ## 581. Round 1713: invertible fibres have odd count (R753)
 

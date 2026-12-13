@@ -3341,3 +3341,75 @@ T1. python3 audits/scripts/audit_r1685_r1704_pass46_adv.py   (35 s)
 second AI audit: no new gap beyond runs 141 to 143; MINOR in data (R733 and the D = 3 row of 568.2). The fixed-degree
 theorem (R735) stays conditional on cited theorems that no auditor has opened. Not an independent human review.
 
+
+## Audit pass 47 (run 208, 2026-12-13): rounds 1705 to 1724 (queue items 113 and 114; carry-over check, hand rederivation of R752, R753, first audit of two table parts, two auditor lemmas)
+
+Audited blobs: proofs/STATUS_ROUTE_B_CLAUDE.md d3a39e6d0a, proofs/MILESTONE_B_FILTERS_CLAUDE.md d48064a763 (HEAD 312f0c09).
+Content: R745 to R764, F372 to F376, C1513 to C1518.
+
+Scope: the twenty status entries read line by line against Sections 573 to 592 of the milestone file. Read completely:
+the author text of 573 to 592 and the auditor revisions of runs 143, 144, 145, 157 placed inside these sections. Taken
+from the checklist without rereading the audit record: the run 146 verdict on 591, 592. Rederived by hand: R752, R753.
+First audits: column 'symmetric on N variables' of 573.1; rows 1, 2 and the law row of 576.2. NOT audited, still: the
+random and hill-climbed rows of 576.2, table 587.2, R761 (i), table 590.2, r1717_adv.c. NOT opened: any external paper
+(CHLT 2019, the V. Markov coefficient theorem). No author script was run; r1708_vertexmoebius.py was read for the
+definition of the two cases of 576.2 only.
+
+### Findings by round
+- 1705 (R745): OK (run 143). First audit of the symmetric column: reproduced (T1 part B).
+- 1706 (R746): OK (run 144); 4 D rho rests on an unopened citation.
+- 1707 (R747): OK (run 144), MINOR N1, N2 carried; conditional on CHLT Conjecture 7.
+- 1708 (R748): OK (run 144). First audit of 576.2: two rows reproduced exactly; MINOR in data, law entry at u = 2
+  is 0.0010, not 0.0005. Wording: 'exponentially small' is a fit at n = 7.
+- 1709, 1710 (R749, R750): OK (run 144).
+- 1711 (R751): data OK (run 157), searches not exhaustive at d >= 5.
+- 1712 (R752): OK. Hand check: M_x x = x because x o x = x and A_k alternating; rank one forces image = span(x), so
+  M_x = x v_x^T, v_x . x = 1; symmetry (alternating implies symmetric in characteristic 2) gives
+  x (v_x . y) = y (v_y . x), and distinct nonzero vectors over F2 are independent, so both scalars vanish; a
+  biorthogonal system is independent. Every step holds.
+  NEW auditor lemmas N1EQ and N1GAP (full text in the note after Section 580 of the milestone file):
+  N_1 = d + 1 iff B is in the GL_d orbit of the diagonal form; N_1 = d never occurs. Tests T2.
+- 1713 (R753): OK. Hand check: abs(Z) = sum_x abs(ker M_x) = sum_x 2^(d - rank M_x), odd terms exactly for invertible
+  M_x; the swap is an involution of Z by symmetry, fixed points (x, x) with B(x, x) = x = 0. Every step holds.
+- 1714 (R754), 1715 (R755): OK (run 144), MINOR N3 carried.
+- 1716, 1717 (R756, R757): no gap (run 145); not exhaustive.
+- 1718 (R758): OK (run 145), A4.
+- 1719 (R759): closed forms OK (run 145). Wording: the M^2 (k/n)^3 bound is conjecture C1517; proved for
+  M <= n/(8k) only (auditor lemma J).
+- 1720 (R760): (i) OK; wrong number in (ii) corrected in run 145.
+- 1721 (R761): (ii) partly not converged (run 145, A3); (i) never audited.
+- 1722 (R762): ERROR carried (run 145, A1; withdrawn by the author, F385). Witness recomputed here (T1 part B, last
+  line): symmetric quadratic on 7 variables, all 21 level-2 coefficients equal, abs(W_2) = 21/8 > 2 = c_2(2).
+- 1723 (R763): polynomial statement OK (run 146), conditional on a cited classical theorem; the status sentence is
+  false as an F2-degree statement.
+- 1724 (R764): identity OK (run 146); the bound clause is withdrawn.
+
+### Tests
+T1. python3 audits/scripts/audit_r1705_r1724_pass47_blocks.py   (under 5 s, exact rationals)
+  Part A: table 576.2, n = 7 (mean / max abs Psi by u)
+   MAJ3 matching: u=2 0.0714 / 0.5000, u=3..5 0, u=6 0.0714 / 0.5000, u=7 0
+   square wave D = 4 (period 8, shift 2) on the 6 edges 01, 23, 45, 02, 14, 36:
+     u=2 0.0357 / 0.1250, u=3 0.0179 / 0.1250, u=4 0.0357 / 0.1250, u=5 0, u=6 0.0357 / 0.1250, u=7 0.3750 / 0.3750
+   law 2^(-(21 - C(u,2))/2): 0.0010, 0.0020, 0.0055, 0.0221, 0.1250, 1.0000
+  Part B: symmetric F2-polynomials of degree <= D on N variables
+   N=4 D=2: level 1 max 1, level 2 max 3/2;  N=4 D=3: 1, 3/2;  N=5 D=2: 5/4, 5/2;  N=6 D=2: 3/4, 15/8;  N=5 D=3: 5/4, 5/2
+   D = 3, N = 1..64: max level-1 sum 3/2 at N = 3
+   D = 2, N = 2..64: max level-2 sum 21/8 at N = 7
+T2. gcc -O2 -o n1 audits/scripts/audit_r1705_r1724_pass47_n1.c && ./n1   (62 s)
+  d=3 exhaustive, 512 forms: N_1 histogram 1:344 2:140 4:28; I histogram 1:196 3:224 5:84 7:8
+  d=4 exhaustive, 16777216 forms: N_1 histogram 1:16310056 2:444480 3:21840 5:840;
+     I histogram 1:1202880 3:4848480 5:5661600 7:3705360 9:1193920 11:154560 13:10080 15:336
+  d=5, 400000 forms with 0 planted rank-one directions: N_1 1:399811 2:189 | I even: 0
+  d=5, 400000 forms with 3 planted: N_1 4:347488 6:52512 | I even: 0
+  d=5, 400000 forms with 4 planted: N_1 6:400000 | I even: 0
+  d=6, 100000 forms with 0 planted: N_1 1:99999 2:1 | I even: 0
+  d=6, 100000 forms with 4 planted: N_1 5:92957 7:7043 | I even: 0
+  d=6, 100000 forms with 5 planted: N_1 7:100000 | I even: 0
+  Reading: histograms equal to R752, R753; N_1 = d never occurs; d - 1 planted rank-one directions always force the
+  d-th one (Lemma N1GAP). Limit of the test: at d = 5, 6 random forms almost never have rank-one fibres, so only the
+  planted families test the lemma there, and planted directions are coordinate vectors (general by the GL_d action).
+
+### Verdict
+second AI audit: no new gap in rounds 1705 to 1724. Carried ERROR in the status sentences of rounds 1722 to 1724
+(withdrawn lemma R762 (i)). Two auditor lemmas added (equality case and gap of N_1), one MINOR in data. The lemmas are
+by an AI of the author's family: not an independent human review.
