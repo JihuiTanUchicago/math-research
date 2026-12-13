@@ -495,3 +495,53 @@ confirmed exactly for n <= 4, only the lower bound for n = 5. No text of the log
 files. Statuses unchanged.
 
 Next slice: from '## Round 893' (line 1399): rounds on the full referee report of the subrank paper, items 16 to 18.
+
+## Audit pass 7 (run 189, 2026-12-13): rounds 893 to 956 (lines 1399 to 1660)
+
+Audited text: blob 64a7a8e569 (last commit a05fef9, an auditor commit; no research commit since pass 6). Lines read
+completely. These rounds are reports; by Lesson (121) every proof named in them was looked up in audits/ first.
+
+Covered by their own audit files (not redone): R216 (B-toggle), G898 cycle lemma, R217 (B-many), Appendix B
+restructure (AUDIT_subrank_complexity_appendixB.md, AUDIT_LEMMA_F_COMPLETE_CLAUDE.md); R218
+(AUDIT_ACYCLIC_REDUCTION_CLAUDE.md); F118, F119 (AUDIT_LEMMA_K_ACYCLIC_CLAUDE.md); F120, F121
+(AUDIT_LEMMA_K_GADGET_CLAUDE.md); R219, F123, F124 (AUDIT_BORDER_SUBRANK_ORDER3_CLAUDE.md,
+AUDIT_ORDER4_SUBRANK_NP_HARD_CLAUDE.md); F125 (AUDIT_Q444_NUMERICAL_CLAUDE.md); R220 to R222, F127
+(AUDIT_BRANCHING_HF_CLAUDE.md); R223 (AUDIT_SUBRANK_GAIN_CLAUDE.md); R224 to R226 (AUDIT_TERM_RANK_F2_CLAUDE.md,
+AUDIT_CHARP_TERM_RANK_CLAUDE.md); F126 (AUDIT_ALGEBRAIC_CERTIFICATES_CLAUDE.md).
+
+Checked here (no earlier audit): proofs/LEMMA_K_IDEAS_CLAUDE.md, the source of rounds 911, 914, 916, 917 (F116,
+F117, K-I2): see audits/AUDIT_LEMMA_K_IDEAS_CLAUDE.md, pass 1.
+
+Findings by round.
+- 911 (K-O1, F116): OK; border subrank >= 3 of <2,2,2> rederived by an explicit combinatorial degeneration,
+  GR = 3 by point counts.
+- 914 (F117): OK. 'minors are monomials or cycle binomials': ERROR in the cyclic half (the two monomials of a cycle
+  can coincide: 2 pqr on a tight 6-cycle, 0 on a tight 8-cycle); harmless, bracketed note added in the round.
+- 910: 'Q(<n,n,n>) <= n^2 - n is weaker than the known border bound for n >= 4': with the border subrank
+  ceil(3 n^2 / 4) the two bounds are equal at n = 4 (12 = 12) and n^2 - n is strictly weaker from n = 5. MINOR
+  (wording of a log line; recorded here only).
+- 931 ('constant-factor bound trivial, C = 10', no proof in the repository): rederived. On a support with every
+  value in at most two cells, pick a cell z, discard the cells sharing a value with z (at most 3) and the cells
+  sharing a value with those (at most 6); a cell w of Z in the box of two picked cells z_1, z_2 would put z_2 at
+  distance 2 from z_1, so the picked cells form an induced matching, nu_ind >= |Z| / 10, and Q <= |Z|. OK
+  (script part 4: the ratio |Z| / nu_ind is at most 4 on 300 random supports).
+- 933 (F123): the triangle tensor is W; GR(W) = 2 by point counts (2q^2 - q); W does not degenerate to <2>
+  (the orbit of <2> is the open one in F^2 x F^2 x F^2). OK.
+- 949, 950: 2^{h(1/3)} = 1.889 < 2. OK.
+- 953: F[Z/2] = F[x]/(x - 1)^2 in characteristic 2 (structure tensor W), F x F otherwise. OK.
+- 896 to 908 (the three written gaps of Appendix B found and closed by the research session; counts 229/6200,
+  215/6200, 832k patterns): data NOT reproduced; the final text was audited in AUDIT_subrank_complexity_appendixB.md.
+- 906, 907 (d = 5 census orbits 13 and 7), 916, 917, 919 to 924, 928 to 930, 935 to 938, 952, 954, 955 (data
+  sentences): NOT reproduced (census data, SAT, numerical optimisation).
+- Literature and packaging rounds (893, 894, 909 to 913, 915, 939 to 945): no proof content; citations not checked.
+
+Tests: python3 audits/scripts/audit_lemma_k_ideas.py (output in audits/AUDIT_LEMMA_K_IDEAS_CLAUDE.md).
+
+### Verdict of pass 7
+
+second AI audit: no gap found in the proof content of rounds 893 to 956, except the side sentence of round 914
+(repaired by annotation, see AUDIT_LEMMA_K_IDEAS_CLAUDE.md). One bracketed note added to the log (round 914); no
+original text deleted. Statuses unchanged.
+
+Next slice: from '## Round 957' (line 1661).
+

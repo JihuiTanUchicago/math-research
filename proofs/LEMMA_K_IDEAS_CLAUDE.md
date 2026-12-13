@@ -54,7 +54,7 @@ B S(Phi) C^T = diag(t_1(Phi), ..., t_r(Phi)) with independent linear forms t_i o
 For a degree-two support the bipartite graph of S (rows = second-coordinate values, columns = third-coordinate values,
 edges = cells) has maximum degree two, so it is a disjoint union of paths and even cycles; every minor of S factors over
 the components, and every component minor is a monomial (a matching of the path or cycle) except the full minor of a cycle,
-which is a binomial (+-, two perfect matchings). Tightness of Z should constrain which cycles occur (alternating sums of
+which is a binomial (+-, two perfect matchings). [Auditor note, run 189, 2026-12-13: not always a binomial; the two matching monomials are monomials in the group variables Phi_p and can coincide, see 'Auditor revision' at the end of this file.] Tightness of Z should constrain which cycles occur (alternating sums of
 weights). Lemma K holds as soon as U can be taken to be a coordinate subspace (spanned by r group vectors): then A has
 d - r zero columns. Question to attack: does the factorisation of the right-hand side into r independent linear forms on
 U force U to contain r coordinate directions after a change of (B, C)? This uses exact (non-closed) equations, as F116
@@ -82,3 +82,30 @@ experiments/s22/r917_hardacyc.py (generator of r761_pivot2.py: random tight valu
 optimal restriction with no zero A-column and independent group matrices; seed 9170, 240 s), output r917_hardacyc.txt:
 2648 hard cases, 2594 with an acyclic (b, c) graph (4 of them with two cells per group), 54 cyclic. So the acyclic case
 contains almost all hard codimension-one cases; it becomes queue item 18.
+
+## Auditor revision (2026-12-13, audit run 189, second AI audit)
+
+Scope: the whole file. No original text deleted; one bracketed note added in K-I2 (round 914).
+
+Correction to K-I2. The sentence 'every component minor is a monomial ... except the full minor of a cycle, which is
+a binomial (+-, two perfect matchings)' is false as stated for the class in question (linear, tight, every value in
+two cells, two cells per group). The full minor of a cycle component with 2m edges is M_1 + (-1)^(m-1) M_2, where
+M_1, M_2 are the products of Phi_p over the two perfect matchings; the edges of the two matchings are disjoint, but
+their groups p need not be, and when every group of the cycle has one cell in each matching, M_1 = M_2 as monomials
+in Phi. Then the full minor is 2 M_1 for m odd (a single monomial, and zero in characteristic 2) and identically
+zero for m even, over every field. Counterexamples (cells (p, v, u); both supports are linear, tight, with every
+value in exactly two cells and two cells per group; checked by audits/scripts/audit_lemma_k_ideas.py):
+
+  m = 3: (p,0,0) (r,1,0) (q,1,1) (p,2,1) (r,2,2) (q,0,2); S(Phi) = [[p,0,q],[r,q,0],[0,p,r]], det = 2 pqr.
+  m = 4: (p,0,0) (q,1,0) (r,1,1) (s,2,1) (q,2,2) (p,3,2) (s,3,3) (r,0,3); det S(Phi) = 0 identically
+         (pencil of four groups whose 4 x 4 slice pencil is singular for every Phi; nu_ind = 2).
+
+Correct statement: every minor of S(Phi) is, up to sign, a product over components of (0, or one monomial, or for a
+whole cycle M_1 + (-1)^(m-1) M_2 with M_1, M_2 possibly equal). 'Monomial' includes zero (non-square blocks, or no
+perfect matching). In the acyclic case, which is the only one used later (rounds 916 onward, LEMMA_K_ACYCLIC_CLAUDE.md,
+R218), every minor is 0 or +- one monomial: confirmed on 311 random acyclic supports. Nothing downstream uses the
+binomial sentence; a later use of K-I2 on cyclic supports must not assume that a cycle contributes two distinct
+monomials (in characteristic 2 an odd cycle of this kind contributes nothing).
+
+Other content: K-O1 / F116 and the equivalence of round 914 (F117): no gap found (details in
+audits/AUDIT_LEMMA_K_IDEAS_CLAUDE.md). The counts of rounds 916, 917 were not reproduced (census data not rerun).
