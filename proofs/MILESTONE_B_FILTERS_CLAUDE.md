@@ -22055,6 +22055,8 @@ the sum always the attachment point of one of them; the extra configuration v = 
 184 and 558 times, q never selected. Depth >= 3 does not occur in these samples: the steps k >= 3 are checked by
 hand only.
 
+[Auditor note, run 209, second unit (2026-12-13, audit pass 50): the machine check of the steps k = 2, 3 that the run 152 revision above could not make ("depth >= 3 does not occur in these samples"). Independent planted family at d = 7 (cycle e0 -> e1 -> e2 -> e0, chain e0 -> e3 -> e4 -> e5, B(e3, e1) = beta e0 with a random bit, one free basis vector, other coefficients perturbed at random; audits/scripts/audit_r1765_r1784_pass50_depth3.c, literal definitions of 646.1, all directed 3-cycles of each form): 4 million forms, 2,523,696 three-cycles, trees of depth 0 / 1 / 2 / 3: 217,921 / 228,505 / 1,321,149 / 756,121, level-3 nodes 808,527, selected pendants with beta = 1: 953,175 (300,515 trees of depth 3 contain one). Failures of F(k), Z(k) = L(k) = T(k), (I_k), (N_k), P1, tree vector in the left kernel: 0. Negative control (every pendant selected): F and (I) fail in 12,676 of 16,271 cycles. No depth 4 at d = 7 (the bound of 648.3 allows 4), so the steps k >= 4 are still checked by hand only.]
+
 ## 650. Round 1782: C1536 for 4 <= L <= 8 (R822)
 
 ### 650.1 F392 audit

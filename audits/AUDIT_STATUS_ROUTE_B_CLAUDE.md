@@ -3558,3 +3558,56 @@ Output:
 second AI audit: no new gap in rounds 1745 to 1764. Carried limits on conclusions (mod-3 rule at d = 6; cycle
 indicators; Y2). Two auditor lemmas (disjointness of selected trees; level-1 pendants of 3-cycles), one MINOR
 wording remark on 623.1 (c), one new planted test without exception. Not an independent human review.
+
+## Audit pass 50 (run 209, second unit, 2026-12-13): rounds 1765 to 1784 (queue items 119 and 120; carry-over check, machine check of the tree induction at depth 3 with beta free)
+
+Audited blobs before this pass: 2921c6982a (proofs/STATUS_ROUTE_B_CLAUDE.md), 155c230644 (proofs/MILESTONE_B_FILTERS_CLAUDE.md), HEAD b16affa.
+Scope: the twenty status lines of rounds 1765 to 1784 against Sections 633 to 652 of the milestone file. Read
+completely: the author text of Sections 633 to 652 and the auditor revisions of runs 150 (second part), 151, 151
+(second part), 152. NOT read in this pass: the run 153 revision after Section 655 (its verdicts on 650 to 652 are
+taken from checklist row 26c-42-r153); the author programs; the registry rows. No proof was rederived line by line
+in this pass (weaker scope than pass 49); the verdicts on the proofs are those of runs 150 to 153.
+
+### Findings by round
+- 1765 (R805): OK. 1766 (R806): gap repaired in run 150 (K1), carried. 1767 (R807): OK (K2). 1768 (R808): OK.
+- 1769 (R809): OK, (d), (e) computer-assisted. 1770 (R810, F390): OK. 1771 (R811): OK, no longer conditional
+  (R802 (i) audited in run 156); N1 MINOR. 1772 (R812), 1773 (R813), 1774 (R814): reproduced in run 151.
+- 1775 (R815), 1776 (R816): OK (run 152); confirmed by T1 at d = 7. 1777 (R817): data; depth 3 confirmed by T1.
+- 1778 (R818): OK under its hypotheses; first machine check of k = 3 (T1). 1779 (R819): (i) beta defect repaired
+  by the author (F392); (ii) OK. 1780 (R820): Q1 (false as stated for all pendants), P1 (gap repaired), carried.
+- 1781 (R821): OK. 1782 (R822), 1783 (R823), 1784 (R824): run 153, carried; data rows beyond d = 4 not rerun.
+
+### Tests
+T0 (negative control): the same program with every pendant selected, 20000 forms: F(k) and (I_k) fail in 12,676
+  cycles, the tree vector is outside the left kernel in 5,580. The checks are not vacuous.
+T1. gcc -O2 -o depth3 audits/scripts/audit_r1765_r1784_pass50_depth3.c; ./depth3 1000000 seed pm keep   (7 s each)
+  Family: see the header of the program (planted cycle and chain of depth 3 at d = 7, beta a random bit).
+  Definitions as in 646.1: candidate of level k = point of R_2 off E(k) and off the pendants, exactly one arc from
+  T(k-1), no arc to E(k), no arc from levels <= k - 2; selected iff candidate + parent is outside R_2; Z(k) = points
+  of R_2 off E(k) and the pendants, annihilated by the levels <= k - 2, with an odd number of arcs from T(k-1).
+Output:
+  == ./depth3 1000000 1 30 900
+  forms 1000000 | 3-cycles 811792 | tree depth 0..8: 37508 42807 458365 273112 0 0 0 0 0
+  nodes of T(1)..T(5): 850920 1176103 293127 0 0 | selected pendants with beta = 1: 363125 | trees of depth >= 3 with such a pendant: 123303 | nodes with >= 2 arcs from C: 0
+  failures: F(k) 0 | Z = L = T 0 | (I_k) 0 | (N_k) 0 | P1 0 | tree vector not in left kernel 0
+  == ./depth3 1000000 2 60 700
+  forms 1000000 | 3-cycles 443308 | tree depth 0..8: 62542 61572 209277 109917 0 0 0 0 0
+  nodes of T(1)..T(5): 418165 488423 116952 0 0 | selected pendants with beta = 1: 146552 | trees of depth >= 3 with such a pendant: 39965 | nodes with >= 2 arcs from C: 0
+  failures: F(k) 0 | Z = L = T 0 | (I_k) 0 | (N_k) 0 | P1 0 | tree vector not in left kernel 0
+  == ./depth3 1000000 3 100 950
+  forms 1000000 | 3-cycles 625700 | tree depth 0..8: 70907 68533 303984 182276 0 0 0 0 0
+  nodes of T(1)..T(5): 603396 748106 192979 0 0 | selected pendants with beta = 1: 275890 | trees of depth >= 3 with such a pendant: 86915 | nodes with >= 2 arcs from C: 0
+  failures: F(k) 0 | Z = L = T 0 | (I_k) 0 | (N_k) 0 | P1 0 | tree vector not in left kernel 0
+  == ./depth3 1000000 4 20 500
+  forms 1000000 | 3-cycles 642896 | tree depth 0..8: 46964 55593 349523 190816 0 0 0 0 0
+  nodes of T(1)..T(5): 657352 858660 205469 0 0 | selected pendants with beta = 1: 167608 | trees of depth >= 3 with such a pendant: 50332 | nodes with >= 2 arcs from C: 0
+  failures: F(k) 0 | Z = L = T 0 | (I_k) 0 | (N_k) 0 | P1 0 | tree vector not in left kernel 0
+  Totals: 2,523,696 three-cycles; depth 0 / 1 / 2 / 3: 217,921 / 228,505 / 1,321,149 / 756,121; nodes of T(1), T(2),
+  T(3): 2,529,833 / 3,271,292 / 808,527; selected pendants with beta = 1: 953,175; no failure.
+  Limits: one planted shape (a chain; every planted tree node is a basis vector, as in the author families, though
+  the program analyses all 3-cycles and all tree nodes it finds); 3-cycles only; depth 4 not reached (needs d = 8).
+
+### Verdict
+second AI audit: no new gap in rounds 1765 to 1784. Carried: two gaps repaired earlier (K1 in R806, P1 in R820),
+one statement false as written and true for selected pendants (648.1), F392 repaired by the author. One new machine
+check (induction at depth 3 with beta free) without exception. Not an independent human review.
