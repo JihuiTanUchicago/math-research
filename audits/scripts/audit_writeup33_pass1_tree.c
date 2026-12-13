@@ -4,6 +4,7 @@
    no earlier auditor code read).
    usage: prog d mode L q_percent nforms seed
      mode 0: random normal form, each off-diagonal product nonzero w.p. q
+     mode 2: exhaustive, form number 0 .. nforms-1 (use d = 4, nforms = 16777216)
      mode 1: planted L-cycle on e_0..e_(L-1) (B(e_i,e_(i+1)) = e_i, zero on
              non-neighbours, B(e_i,f) in span(e_i,e_(i-1))), products of the
              other basis vectors f_a,f_b drawn from {0,f_a,f_b} w.p. q each
@@ -143,7 +144,8 @@ int main(int argc,char**argv){
   for(long f=0;f<nf;f++){
     for(int i=0;i<d;i++) Bt[i][i]=1<<i;
     for(int i=0;i<d;i++) for(int j=i+1;j<d;j++){ int val=0;
-      if(mode==0){ if((int)(rnd()%100)<q) val=rnd()%NP; }
+      if(mode==2){ static int pos; if(i==0&&j==1) pos=0; val=(int)((f>>pos)&(NP-1)); pos+=d; }  /* exhaustive: form number f, d <= 4 */
+      else if(mode==0){ if((int)(rnd()%100)<q) val=rnd()%NP; }
       else if(j<PL){ if(j==i+1) val=1<<i; else if(i==0&&j==PL-1) val=1<<j; else val=0; }
       else if(i<PL){ if((int)(rnd()%100)<q){ int pi=(i+PL-1)%PL; int r=rnd()%4; val=((r&1)?(1<<i):0)^((r&2)?(1<<pi):0); } }
       else { int r=rnd()%100; if(r<q) val=1<<i; else if(r<2*q) val=1<<j; else if(r<2*q+5) val=rnd()%NP; }

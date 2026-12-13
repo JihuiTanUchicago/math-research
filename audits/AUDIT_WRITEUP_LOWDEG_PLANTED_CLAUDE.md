@@ -565,3 +565,57 @@ d=6 seed 3, 60000 forms, density 15%, planted L=6: mean |R_2| 7.00, max |R_2| 7 
 - Verdict: Section 31: second AI audit: no gap found (four annotations; one sample-specific sentence).
 - A later pass should look at: Sections 13 to 30 (next: 30, 29, backwards).
 
+## Pass 7 (Section 30), 2026-12-13 (second AI audit, run 211, third unit; checklist row 26c-43c-r211c)
+
+- Audited blob: proofs/WRITEUP_LOWDEG_PLANTED_CLAUDE.md f44f069ad3 (HEAD 99438cb), lines 671 to 691.
+- Scope: Section 30 read completely; verdicts of runs 148, 149, 156 taken from audits/STATUS.md and from
+  audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md (remark Y2); tables of milestone Sections 620.1 and 630 looked at.
+  Milestone Sections 608 to 621 NOT reread. Data of R784, R785 (two-repair forms), R791 (spanning), R792, R793 NOT
+  rerun. Author programs not read.
+- Findings by item:
+  - 30.1 lemma: OK. Rederived: N' k_b is zero on unmodified rows and delta_a . k_b on row i_a; if W is singular a
+    kernel combination survives; if the unmodified rows are dependent N' is singular (unstated, trivial); if W is
+    invertible, a dependency sum c_a (N_(i_a) + delta_a) in the span of the unmodified rows pairs to c W = 0.
+    MINOR wording: 'F2^2, a cyclic group of order 3' (annotated). E3 of run 148 (mod-3 TYPE rule false at d = 6)
+    not carried (annotated). Data sentences (3360 forms, 291 forms): reproduced at d = 4 in run 148, not again.
+  - 30.2: OK. F387 count and the cycle census at d = 4 recomputed (below). 'Depth one suffices through d = 5':
+    consistent with 6,534,153 planted 3-cycles at d = 5 (no depth 2); data only.
+  - 30.3: scope of 0.625 (Y2), annotated; recomputed 5/8 (5 edges) and 21/32 (7 edges).
+  - 30.4: OK (states what is proved and what is observed). Table 'pending' outdated.
+- Tests.
+  (a) audits/scripts/audit_writeup30_pass1.py (python3, 5 s):
+    (a) pairing lemma: cases 58403 mismatches 0 ; (corank, N invertible after modification): [((1, False), 8144), ((1, True), 3177), ((2, False), 12371), ((2, True), 3408), ((3, False), 8659), ((3, True), 1811), ((4, False), 5986), ((4, True), 1152), ((5, False), 4223), ((5, True), 850), ((6, False), 3017), ((6, True), 602), ((7, False), 2105), ((7, True), 509), ((8, False), 1271), ((8, True), 349), ((9, False), 530), ((9, True), 239)]
+    (b) star with 5 edges, D = 2: ratio C(m,2)|c2|/4 for g = e_2: 5/8 ; for g = e_1 + e_2: 0
+    (b) star with 6 edges, D = 2: ratio C(m,2)|c2|/4 for g = e_2: 15/32 ; for g = e_1 + e_2: 15/32
+    (b) star with 7 edges, D = 2: ratio C(m,2)|c2|/4 for g = e_2: 0 ; for g = e_1 + e_2: 21/32
+    (b) star with 8 edges, D = 2: ratio C(m,2)|c2|/4 for g = e_2: 7/16 ; for g = e_1 + e_2: 7/16
+  (b) audits/scripts/audit_writeup33_pass1_tree.c, mode 2 (exhaustive) and planted d = 5 (lines with failures or
+  cycle counts only for the last four runs; no failure line was printed):
+    == ./t33 4 2 0 0 16777216 0
+    A indep C            checks 58800 failures 0
+    B 1_C N = 1_P        checks 58800 failures 0
+    P pendant products   checks 40320 failures 0
+    Q cosets             checks 40320 failures 0
+    F identity           checks 20160 failures 0
+    Z = L = T            checks 20160 failures 0
+    I indep tree         checks 58800 failures 0
+    W rows of nodes      checks 20160 failures 0
+    X 31.3 pendants      checks 40320 failures 0
+    Y 31.4 level >= 2    checks 0 failures 0
+    forms 16777216 (cycle cap reached in 0)
+    L=3 cycles 53760; by depth (0 = no selected pendant): 0:33600 1:20160
+    L=4 cycles 5040; by depth (0 = no selected pendant): 0:5040
+    == ./t33 3 2 0 0 512 0
+    forms 512 (cycle cap reached in 0)
+    L=3 cycles 56; by depth (0 = no selected pendant): 0:56
+    == ./t33 5 1 3 20 2000000 520
+    L=3 cycles 2209439; by depth (0 = no selected pendant): 0:1739261 1:470178
+    == ./t33 5 1 3 30 2000000 530
+    L=3 cycles 2183077; by depth (0 = no selected pendant): 0:1561623 1:621454
+    == ./t33 5 1 3 40 2000000 540
+    L=3 cycles 2141637; by depth (0 = no selected pendant): 0:1422375 1:719262
+  55440 singular forms + 3360 forms with two cycles = 58,800 cycles, as in runs 148, 153.
+- Verdict: Section 30: second AI audit: no gap found (three annotations, one MINOR wording, two earlier auditor
+  remarks not carried by the write-up).
+- A later pass should look at: Sections 13 to 29 (next: 29, 28, backwards; 29 contains the F385 correction).
+
