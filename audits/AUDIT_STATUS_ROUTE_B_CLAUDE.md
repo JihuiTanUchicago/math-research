@@ -3413,3 +3413,54 @@ T2. gcc -O2 -o n1 audits/scripts/audit_r1705_r1724_pass47_n1.c && ./n1   (62 s)
 second AI audit: no new gap in rounds 1705 to 1724. Carried ERROR in the status sentences of rounds 1722 to 1724
 (withdrawn lemma R762 (i)). Two auditor lemmas added (equality case and gap of N_1), one MINOR in data. The lemmas are
 by an AI of the author's family: not an independent human review.
+
+## Audit pass 48 (run 208, second unit, 2026-12-13): rounds 1725 to 1744 (queue items 115 and 116; carry-over check, hand rederivation of four lemmas, independent test of R766)
+
+Audited blobs: proofs/STATUS_ROUTE_B_CLAUDE.md da67e8aeab, proofs/MILESTONE_B_FILTERS_CLAUDE.md bdd736e4ac (HEAD 35df2295).
+Content: R765 to R784, F377 to F385, C1519 to C1523.
+
+Scope: the twenty status entries read line by line against Sections 593 to 612. Read completely: the author text of
+593 to 612 and the auditor revisions of run 146 (B1 to B3) and run 147 (C1 to C4, D1 to D4) inside them. Taken from
+the checklist: the run 148 verdicts on 608 to 612 (E2, E3). No author program was read or run. No external paper.
+
+### Findings by round
+- 1725 (R765): ERROR in the conclusion carried (B3). 1726 (R766): OK; matching rows rederived (T1).
+- 1727 (R767): OK, equality by B2. 1728 (R768): OK. Hand check of 596.1: (row k of M_x) . x = (M_x x)_k = x_k; on a
+  2-dimensional row space the functional r -> r . x is nonzero (take k with x_k = 1), so its kernel has exactly one
+  nonzero vector.
+- 1729 (R769): OK (C1).
+- 1730 (R770): OK. Hand check: R_(x+y) is contained in R_x + R_y, so W_V is a subspace; if x != 0 lies in W_V and in
+  V^perp, every row of M_x is orthogonal to x, so M_x x = 0, against M_x x = x; hence dim W_V <= d - dim V^perp.
+- 1731 (R771): OK. B(x, y) = M_x y lies in im M_x and equals M_y x in im M_y.
+- 1732 (R772): (i) OK. Hand check: arc y -> x iff B(x, y) = x; diagonal 1 since B(x, x) = x; arcs both ways between
+  x != y would give x = B(x, y) = B(y, x) = y; a topological order makes N unitriangular; independent f_x of degree
+  <= 2 give N_2 <= 1 + d + C(d, 2). Wording: 'cyclic iff singular' is data here.
+- 1733 (R773): OK (exhaustive). 1734 (R774): d = 5 split not reproducible (C3).
+- 1735 (R775): general reading false (D3). 1736 (R776): OK (D1, D2). 1737 (R777): OK for rule G.
+- 1738, 1739 (R778, R779): data; 'at most two' is an artifact of d <= 6 (D4).
+- 1740 (R780): OK. 1741 (R781), 1742 (R782): OK. 1743 (R783): (i) OK; d = 4 data. 1744 (R784): d = 4 counts OK; E3.
+
+### Tests
+T1. python3 audits/scripts/audit_r1725_r1744_pass48_growD.py   (10 s)
+  Method: F = square wave of period 2D of the number of present edges of a matching with m edges; by R748, R749
+  planted - null = sum_j C(m,j) P_2j (-1)^j a_j with a_j the Fourier coefficient of any j matching edges. Float scan
+  over m <= 1.3 D^2 and all 2D shifts for the maximum of m abs(a_1); exact integers for a_1, ..., a_5 at the
+  maximizer; terms j >= 6 bounded by Parseval, abs(C(m,j) a_j) <= C(m,j)^(1/2). n = 10^6.
+  D   m    c   level-1 sum  Adv/(rho D)   table      a_2 = 0 exactly   bound on abs(full/first - 1), k = 32, 251, 501
+  2   3    0   1.5000       0.7500        0.7500     True              2.2e-19  1.3e-15  2.0e-14
+  4   13   1   2.5137       0.6284        0.6284     True              2.5e-18  1.4e-14  2.3e-13
+  8   51   6   4.8341       0.6043        0.6043     True              1.1e-17  6.1e-14  9.9e-13
+  16  207  8   9.5759       0.5985        0.5985     True              4.5e-17  2.6e-13  4.2e-12
+  32  827  2   19.1060      0.5971        0.5970     True              1.8e-16  1.0e-12  1.7e-11
+  64  3311 8   38.1891      0.5967        0.5967     True              7.3e-16  4.1e-12  6.8e-11
+  Reading: the matching rows of 594.1 and 'worst abs(full/first - 1) < 1e-10' are confirmed, also for the cell
+  D = 64, k = 501 that the table leaves empty. The second-order term vanishes exactly at each maximizer (m odd and
+  F(m - w) = -F(w), so all even levels are 0), which is why the first order is so accurate for this family: it is a
+  symmetry of the extremal family, not evidence about general polynomials. MINOR: at D = 16 the maximizer is m = 207
+  (9.5759), not m = 205 (9.5756, R749); at D = 32 the value rounds to 0.5971, not 0.5970.
+  Limit of the test: the scan uses floats (the maximizer is then evaluated exactly, so each printed value is a true
+  lower bound on the maximum); star rows not covered.
+
+### Verdict
+second AI audit: no new gap in rounds 1725 to 1744. Carried ERRORs in conclusions (R765; cycle lengths; number of
+modified witnesses; ZZ). One independent confirmation (R766 matching rows), one MINOR. Not an independent human review.

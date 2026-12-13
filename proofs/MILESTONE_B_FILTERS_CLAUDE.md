@@ -20363,6 +20363,8 @@ Entries: Adv/(rho D).
 3. The range D <= 64 is far below where higher orders could matter for these families.
 
 
+[Auditor note, run 208, second unit (2026-12-13, audit pass 48): independent test of the matching rows of 594.1. With exact integers at the maximizers and a Parseval bound for the vertex levels j >= 6 (audits/scripts/audit_r1725_r1744_pass48_growD.py): Adv/(rho D) = 0.7500, 0.6284, 0.6043, 0.5985, 0.5971, 0.5967 for D = 2, 4, 8, 16, 32, 64 (maximizers m = 3, 13, 51, 207, 827, 3311), and abs(full/first - 1) <= 6.8e-11 for k = 32, 251, 501, including the empty cell D = 64, k = 501. MINOR: 0.5971, not 0.5970, at D = 32. Remark: at each maximizer m is odd and F(m - w) = -F(w), so every even Fourier level vanishes and the second order is exactly 0; the accuracy of the first order in these rows is a symmetry of the family. The star rows were not re-run.]
+
 ## 595. Round 1727: explicit lower bound at t = 2 (R767), F378
 
 ### 595.1 Lemma

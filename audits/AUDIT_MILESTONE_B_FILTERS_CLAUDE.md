@@ -7495,3 +7495,11 @@ u = 2 is 0.0010, not 0.0005. Auditor lemmas N1EQ (N_1 = d + 1 iff diagonal orbit
 (N_1 = d never occurs), with proofs, in a note inserted after Section 580; a note inserted after Section 576. Record,
 commands and outputs: audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, audit pass 47. Not audited: random and hill-climbed rows
 of 576.2. Verdict: second AI audit: no gap found.
+
+## Pass of run 208, second unit (2026-12-13): Section 594.1 (R766), matching rows, independent test
+
+Audited blob: proofs/MILESTONE_B_FILTERS_CLAUDE.md bdd736e4ac (HEAD 35df2295). The matching rows of 594.1 rederived with
+audits/scripts/audit_r1725_r1744_pass48_growD.py (exact at the maximizers, Parseval tail bound): all six values
+confirmed (0.5971 against 0.5970 at D = 32, last digit), abs(full/first - 1) <= 6.8e-11 for k = 32, 251, 501 and
+D <= 64. Note inserted after Section 594. Record and output: audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, audit pass 48.
+Star rows not re-run. Verdict: second AI audit: no gap found (data only).
