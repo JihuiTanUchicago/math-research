@@ -619,3 +619,71 @@ d=6 seed 3, 60000 forms, density 15%, planted L=6: mean |R_2| 7.00, max |R_2| 7 
   remarks not carried by the write-up).
 - A later pass should look at: Sections 13 to 29 (next: 29, 28, backwards; 29 contains the F385 correction).
 
+## Pass 8 (Sections 28 and 29), 2026-12-13 (second AI audit, run 212; checklist row 26c-43c-r212)
+
+- Audited blob: proofs/WRITEUP_LOWDEG_PLANTED_CLAUDE.md 469d877df3 (HEAD acb5973), lines 633 to 670.
+- Scope: Sections 28, 29 and the two correction paragraphs (rounds 1741, 1742) between them read completely.
+  Compared with registry rows R755, R764 to R767, R770 to R776, R778 to R783 (read completely), the C1522 entry of
+  OPEN_PROBLEMS.md (round 1738), and the auditor notes B3, D1 to D4 of runs 146, 147 in the milestone file (read);
+  B2, E3 taken from audits/STATUS.md. Milestone Sections 592 to 611 NOT reread. Author programs not read. NOT
+  re-run: R765 (hill climbing, second order), R766 (series), the d = 5, 6 hill-climbing rows of R774, R778, R779,
+  the 6.1e8 checks of R782.
+- Findings by item:
+  - 28.1: ERROR in a data conclusion (carried from run 146, B3): 'below 0.2 rho D' false (0.3021 at n = 6, k = 4,
+    D = 2). Annotated. Identity (R764) OK; the withdrawn bound is marked by the author's correction paragraph.
+  - 28.2: MINOR: D = 64 is the matching family only; '4.8 digits' is the star family. Annotated.
+  - 28.3: OK. Rederived by hand:
+    degree lemma (h(M_x z) factors through rank M_x linear forms);
+    capacity lemma (M_x linear in x, so W_V is a subspace; z in V^perp is killed by every M_x with rows in V; x in
+    W_V cap V^perp, x != 0 contradicts M_x x = x; hence dim W_V <= d - dim V^perp);
+    image-intersection (B(x,y) lies in im M_x and in im M_y);
+    R772 (i) (B(x,x) = x gives the unit diagonal; B(x,y) = x and B(y,x) = y force x = y; the point 0 has arcs to
+    all points and none into it; acyclic implies unitriangular in a topological order);
+    C1500 at t = 2 from an invertible evaluation matrix of functions of degree <= 2.
+    MINOR: 1 + L + Q is an equality (B2), annotated; re-tested.
+  - 29.1: ERROR in three summary sentences (carried from runs 147, 148: D3, D4, E3), all true at d <= 4 and false
+    as general statements: girth 3 or 4; two kernel indicators never repair; at most two modified witnesses.
+    Counterexamples recomputed below (C_5 to C_8; C_3 + C_3; C_3 + C_3 + C_3). New remark: at t = 3 both sentences
+    fail already at d = 4 (girth up to 7 on R_3; 47040 of the 87360 two-repair forms are repaired by two kernel
+    indicators). 'This is the witness statement C1522': C1522 has no bound on the number of modifications.
+    R776 (i) rederived (B(p,x) = p gives p = M_x p). No proof depends on the false sentences; Section 35.1
+    supersedes them at t = 2.
+  - 29.2: OK as restatement; triangle numbers of R780, R781 recomputed exactly.
+  - Tables: 'pending' outdated (see the revision section in the write-up).
+- Tests.
+  (a) audits/scripts/audit_writeup28_29_pass1_wit.c (gcc -O2; './wit 3 2', './wit 4 2' 30 s, './wit 4 3' 95 s):
+    d=3 T=2: 512 forms, max |R_T| 7; opposite arc pairs 0; cyclic 56; N singular 56; singular but acyclic 0; cyclic but invertible 0
+     girth of singular forms: 3:56
+     minimal number of modified witnesses: one 56, two 0, more than two 0
+     single-repair forms: with a repair at a rank-1 fibre 0; rank-2 fibre on a shortest cycle with target 0: 56, target predecessor p: 56, target x+p: 0; target 0 or p: 56
+     two-repair forms repaired by two kernel indicators (targets 0,0): 0
+    d=4 T=2: 16777216 forms, max |R_T| 11; opposite arc pairs 0; cyclic 55440; N singular 55440; singular but acyclic 0; cyclic but invertible 0
+     girth of singular forms: 3:50400 4:5040
+     minimal number of modified witnesses: one 52080, two 3360, more than two 0
+     single-repair forms: with a repair at a rank-1 fibre 0; rank-2 fibre on a shortest cycle with target 0: 52080, target predecessor p: 52080, target x+p: 40320; target 0 or p: 52080
+     two-repair forms repaired by two kernel indicators (targets 0,0): 0
+    d=4 T=3: 16777216 forms, max |R_T| 15; opposite arc pairs 0; cyclic 3803232; N singular 3233712; singular but acyclic 0; cyclic but invertible 569520
+     girth of singular forms: 3:2506560 4:529200 5:165312 6:26880 7:5760
+     minimal number of modified witnesses: one 3146352, two 87360, more than two 0
+     single-repair forms: with a repair at a rank-1 fibre 0; rank-2 fibre on a shortest cycle with target 0: 1028160, target predecessor p: 1008000, target x+p: 322560; target 0 or p: 1169280
+     two-repair forms repaired by two kernel indicators (targets 0,0): 47040
+  Agreement with the registry: R772 (56; 55440, singular exactly on cyclic forms), R773 (52080 / 3360 / 0), R775
+  (girth 50400 / 5040; rank-1 repairs 0), R776 (target 0: 52080, target p: 52080, target x + p: 40320), R783 (ii)
+  (0), R778 (3233712; 3146352 / 87360), remark of D4 (3803232 cyclic at t = 3). The shortest-cycle columns at t = 3
+  refer to rank-2 fibres only and are not a statement of the write-up.
+  (b) audits/scripts/audit_writeup28_29_pass1_span.py (python3, 10 s):
+    random forms 1490 : (1) degree lemma checks 488062 violations 0 ; (2) dim span != 1+L+Q in 0 forms (1+L+Q > N_2 in 942 forms) ; (3) capacity checks 16680 violations 0 ; (4) image-intersection pairs 4836 violations 0
+    C_3 d 3 |R_2| 7 girth 3 corank N 1 choices of 1 kernel indicators at rank-2 fibres that make N invertible: 3
+    C_4 d 4 |R_2| 5 girth 4 corank N 1 choices of 1 kernel indicators at rank-2 fibres that make N invertible: 4
+    C_5 d 5 |R_2| 6 girth 5 corank N 1 choices of 1 kernel indicators at rank-2 fibres that make N invertible: 5
+    C_6 d 6 |R_2| 7 girth 6 corank N 1 choices of 1 kernel indicators at rank-2 fibres that make N invertible: 6
+    C_7 d 7 |R_2| 8 girth 7 corank N 1 choices of 1 kernel indicators at rank-2 fibres that make N invertible: 7
+    C_8 d 8 |R_2| 9 girth 8 corank N 1 choices of 1 kernel indicators at rank-2 fibres that make N invertible: 8
+    C_3 + C_3 d 6 |R_2| 13 girth 3 corank N 2 choices of 2 kernel indicators at rank-2 fibres that make N invertible: 9
+    C_3 + C_4 d 7 |R_2| 11 girth 3 corank N 2 choices of 2 kernel indicators at rank-2 fibres that make N invertible: 12
+    C_3 + C_3 + C_3 d 9 |R_2| 19 girth 3 corank N 3 choices of 3 kernel indicators at rank-2 fibres that make N invertible: 27
+    (6) triangle, F2-degree <= 1 : max real degree 3 ; max |W_1| 1 ; max |W_2| 1 ; max |W_2| with A_1 = 0: 1 ; max |W_2|/A_1: 0
+    (6) triangle, F2-degree <= 2 : max real degree 3 ; max |W_1| 3/2 ; max |W_2| 3/2 ; max |W_2| with A_1 = 0: 3/2 ; max |W_2|/A_1: 2
+    (6) triangle, F2-degree <= 3 : max real degree 3 ; max |W_1| 3/2 ; max |W_2| 3/2 ; max |W_2| with A_1 = 0: 3/2 ; max |W_2|/A_1: 2
+- Verdict: second AI audit: no gap found in the proved statements quoted by Sections 28, 29; four data or summary
+  sentences false as written (known since runs 146 to 148, now annotated in the write-up). No status changed.
