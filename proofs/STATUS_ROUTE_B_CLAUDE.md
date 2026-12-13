@@ -2828,7 +2828,7 @@ Topic check: C1243' fails for thresholds near the centre (ratio about sqrt(log M
 Self-critique (research gaps): (1) Most serious: prove C1243'': phi'' = sum_i d/dq E[D_i g]; for the 0/1 functions h_i = D_i g, d/dq E h_i = sum_j E[D_j h_i]; bound sum_j |E D_j h_i| by the edge-boundary of h_i relative to its measure (a log-Sobolev / Talagrand isoperimetric inequality E|grad h| <= C sqrt(M log(1/E h)) E h type) and sum over i using E h_i = Inf_i; the log(M/phi'^2) form suggests Cauchy-Schwarz over i with sum Inf_i = phi'; literature search on edge isoperimetry for non-monotone 0/1 functions. (2) Random monotone DNFs / CNFs for M up to 30 were not tested (planned); include them. (3) The multi-vertex extension (two-star analogue of Lemma STAR) is untouched.
 
 ## Round 1246 (item 67, round 2/10)
-Topic check: C1243'' is exactly a signed level-2 Fourier inequality (R308); the standard squared level-2 machinery (Talagrand) with Cauchy-Schwarz only reaches order M (F177), and random monotone DNFs/CNFs up to M = 20 stay below ratio 0.45 (r1246). Direct bearing: the analytic premise of single-star (SPR) is isolated as a signed level-2 inequality for monotone functions.
+Topic check: C1243'' is exactly a signed level-2 Fourier inequality (R308); the standard squared level-2 machinery (Talagrand) with Cauchy-Schwarz only reaches order M (F177), and random monotone DNFs/CNFs up to M = 20 stay below ratio 0.45 (r1246). Direct bearing: the analytic premise of single-star (SPR) is isolated as a signed level-2 inequality for monotone functions. [auditor note, run 193: (a) carried from audit run 79 (MILESTONE_B_FILTERS Section 106): 'only reaches order M' is true for the chain as written (it uses sum ghat(i)^2 <= W_1^2); with the true level-1 weight the same Talagrand route gives the form of C1243'' for equal-influence functions, so the explanation of F177 by 'lost sign cancellation' is wrong. (b) 0.45 is the value of the samples, not a bound: AND of M bits has ratio 0.4496 (M = 20), 0.4523 (M = 100), limit 0.4513, and thresholds reach 0.4996 (M = 102400); all below 1/2. See the Auditor revision of run 193.]
 Self-critique (research gaps): (1) Most serious: a signed level-2 bound: write sum_{|S|=2} ghat(S) = (sigma^2/2) phi'' and use the Russo-type representation phi'' = sum_i d/dq Inf_i; for monotone g, d/dq Inf_i = E[pivotal at i under q] derivative = (1/sigma) sum_j cov-type terms; try the 'two-sided' decomposition Inf_i(q) = Pr[g(x^{i=1}) = 1] - Pr[g(x^{i=0}) = 1] where both terms are monotone functions of the other coordinates, so d/dq Inf_i is a difference of two total influences of monotone functions, each bounded by sqrt(M log)-type Talagrand / KKL upper bounds on total influence relative to the measure (I(f) <= C sqrt(M mu log(1/mu))?) — literature search for upper bounds on total influence of monotone functions in terms of their measure. (2) Multi-vertex extension untouched. (3) Hypothesis (S) unverified.
 
 ## Round 1247 (item 67, round 3/10)
@@ -4204,3 +4204,31 @@ had v = 3 only). Confirms the proposition for fixed F; uniformity in v(F) still 
 (2) Round 1244: the exhaustive search over monotone functions on at most 6 bits is reproduced (7,828,354 functions,
 553 level vectors, maxima 0.4088 to 0.6292). MINOR: the finite 'maxima' quoted for the original C1243 are grid
 artefacts of an unbounded ratio; the constant needed in C1243' is at least 0.6521 (AND of 17 bits), not 0.6292.
+
+## Auditor revision (second AI audit, run 193, 2026-12-13): rounds 1245 to 1254
+Scope: rounds 1245 to 1254 (queue item 67; lines 2826 to 2865 of the file as of blob 48ae4ad749). Original text
+unchanged except for one bracketed note (round 1246). Details: audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, pass 19. The
+proved statements named in these rounds (R308 FD2, R309 PL1, R310 SST with Lemma WR, R311 MV3, R312 RV, R313 MONL,
+R314 CID, R315 PLK; F176 to F180; C1243'', C1249, C1252) have their audit passes on
+proofs/MILESTONE_B_FILTERS_CLAUDE.md (runs 79, 80; checklist rows 26c-42m, 26c-42n, 26c-42o); verdicts unchanged:
+R308, R313 to R315 no gap found; R309, R310 no gap found, conditional on LV1; R311, R312 no gap found, conditional on
+the level-k inequalities LVk; the explanation of F177 is wrong (the statement about the chain as written stands). The
+status text agrees with those sections; the only correction not carried into it was the one on F177 (note at round
+1246). No new GAP or ERROR.
+New in this run (computations of rounds 1245 to 1247 that earlier passes had not re-run; script
+audits/scripts/audit_r1245_r1247_levels.py, standard library, closed forms, no high-precision arithmetic needed):
+(1) Round 1245: the exhaustive maxima of the C1243'' ratio over all monotone functions on M <= 6 bits are reproduced
+exactly (0.3023, 0.3722, 0.4016, 0.4171, 0.4263 for M = 2..6; 7,828,354 functions at M = 6; maximisers AND / OR).
+F176 reproduced from closed forms (C1243' ratio at theta = M/2: 1.0004, 1.1698, 1.3067, 1.4335 for M = 100 to 6400).
+MINOR: 'structured families about 0.49' (0.4904 at M = 400, theta = 300) is the maximum over the author's instances;
+over all thresholds the maximum is 0.4846 (M = 100), 0.4926 (M = 400, theta = 134), 0.4964, 0.4982, 0.4991, 0.4996
+(M = 1600 to 102400): increasing to 1/2 from below, as the Pinsker argument predicts. No counterexample to C1243''.
+(2) Round 1246: an independent sample of random monotone DNFs / CNFs (M = 12, 14, 16, exact level counts) stays below
+0.39; the author's worst values 0.4447 (M = 12) and 0.4480 (M = 16) are those of AND / OR of all bits (AND of 12 bits:
+0.4447 exactly).
+(3) Round 1247: PL1 ratio over all monotone functions on M <= 6 bits: maxima 0.3531, 0.4499, 0.4971, 0.5253, 0.5440,
+attained by AND / OR. MINOR: the quoted 0.5653, 0.5791, 0.5890 (M = 8, 10, 12) are values on the author's grid of q;
+AND gives 0.5674, 0.5815, 0.5908, and 0.6382 = sup_q (1 - q)/sqrt(log(1/q)) in the limit.
+Not re-run: r1248 at n = 3000, r1249, r1250 (n = 6 tables), r1251, r1253, r1254.
+Verdict: second AI audit: no gap found (beyond the findings of rows 26c-42m to 26c-42o). Not PROVEN: this is an AI
+audit of the same family as the author.

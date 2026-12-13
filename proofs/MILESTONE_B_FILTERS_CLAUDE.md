@@ -4257,6 +4257,12 @@ Exhaustive over all monotone functions with M <= 6: max ratio 0.3023, 0.3722, 0.
 Structured families (98 instances: tribes and dual tribes up to w = 8, t = 100; thresholds, x_1 AND / OR threshold for M = 20, 100, 400;
 weighted thresholds M = 30, 200; recursive 3-majority depth <= 5; AND / OR of majorities): max 0.4904 (threshold M = 400, theta = 300),
 after replacing the artefact point (recomputed at 400 digits: threshold theta = 100: 0.49032; x_1 OR threshold theta = 100: 0.48964).
+    [Auditor note, run 193: exhaustive maxima 0.3023, 0.3722, 0.4016, 0.4171, 0.4263 reproduced independently (all 7,828,354
+    monotone functions at M = 6; maximisers AND / OR). MINOR: 0.4904 is the maximum over the 98 instances; over ALL thresholds
+    (closed forms phi' = M b(theta - 1; M - 1, q), phi''/phi' = (theta - 1)/q - (M - theta)/(1 - q)) the maximum is 0.4846
+    (M = 100), 0.4926 (M = 400, theta = 134, q = 0.582), 0.4964 (1600), 0.4982 (6400), 0.4991 (25600), 0.4996 (102400):
+    increasing to 1/2 from below. AND of M bits: 0.4496 (M = 20), 0.4523 (M = 100), limit 0.4513 = sup_q (1 - q)/sqrt(2 log(1/q)).
+    Script audits/scripts/audit_r1245_r1247_levels.py.]
 Consequence for R307. With C1243'' the single-star bound reads N |defect| <= C kappa^3 (1 - p')^2 phi' sqrt(1 + log^+(n/phi'^2)) /
 (4 q (1 - q) sqrt(n)): the logarithm is at most log n + 2 log^+(1/phi'), so the conclusion (RCH relative condition once
 sqrt(n) >> kappa^3 sqrt(log n)/(tau Delta), with the window restriction of audit 78) is unchanged.
@@ -4291,6 +4297,9 @@ Cauchy-Schwarz over C(M,2) pairs does not see). A signed level-2 inequality is n
 Computation (experiments/s41/r1246_random_dnf.py, r1246_out.txt; random monotone DNFs and CNFs with up to 3M terms of random widths,
 M = 12 (150 functions), 16 (150), 20 (60), exact level counts over all 2^M points): worst C1243'' ratio 0.4447 (M = 12), 0.4480 (16),
 0.4125 (20), all at width-1-dominated (OR / AND-like) functions; below the exhaustive M <= 6 maximum 0.4263 only slightly above it.
+    [Auditor note, run 193: MINOR, garbled sentence. The values exceed the M <= 6 maximum 0.4263, as they must: 0.4447 is exactly
+    the ratio of AND (or OR) of all 12 bits, and AND of M bits gives 0.4263 (M = 6), 0.4447 (12), 0.4496 (20), 0.4523 (100),
+    limit 0.4513. An independent sample (M = 12, 14, 16; 230 functions, exact level counts) stays below 0.39.]
 Bearing: direct (exact Fourier reformulation of the analytic premise of single-star (SPR); the standard level-2 machinery is shown
 insufficient; numerical support up to M = 20).
 
@@ -4317,6 +4326,9 @@ remaining log loss is real for this method when phi' ~ sqrt(M)/sigma: there C124
 Computation (experiments/s41/r1247_pivot_level1.py, r1247_out.txt; random monotone DNFs, their duals, and all thresholds; q in
 {0.02, ..., 0.95}): max R = |phi''| q(1-q) / (sqrt(M) phi' sqrt(log(eM/phi'))) is 0.5653 (M = 8), 0.5791 (M = 10), 0.5890 (M = 12),
 attained by OR / AND; empirical level-1 constant over all pivot indicators: max min(q,1-q) K_emp = 0.5981, 0.6217, 0.6377.
+    [Auditor note, run 193: R over all monotone functions on M <= 6 bits: 0.3531, 0.4499, 0.4971, 0.5253, 0.5440 (M = 2..6), attained
+    by AND / OR. MINOR: 0.5653, 0.5791, 0.5890 are values on the grid of q; AND gives 0.5674, 0.5815, 0.5908 (M = 8, 10, 12) and
+    0.6382 = sup_q (1 - q)/sqrt(log(1/q)) in the limit M -> infinity.]
 Bearing: direct. The analytic premise of single-star (SPR) (R307) is now proved, modulo the standard LV1, in the regime phi' <= 1, and
 up to sqrt(1 + log M) in general. Open: whether D2S (R307) tolerates the extra sqrt(log M) (the per-slice target has only (log N)^{o(1)}
 slack, so it does not automatically), or whether the phi' > 1 regime can be avoided in D2S (phi' > 1 means the star statistic is in its

@@ -1262,3 +1262,63 @@ NOT reproduced: r1236, r1238 (n = 6 enumeration of the VB identity; row 26c-42l 
 second AI audit: no gap found (beyond the findings of rows 26c-42k to 26c-42m); two MINOR on round 1244, annotated.
 
 Next slice: from '## Round 1245 (item 67, round 1/10)' (line 2826 before the notes of this run).
+
+## Audit pass 19 (run 193, 2026-12-13): rounds 1245 to 1254 (lines 2826 to 2865)
+
+Audited blob: proofs/STATUS_ROUTE_B_CLAUDE.md 48ae4ad749 (HEAD ba251f0) before the notes of this run;
+proofs/MILESTONE_B_FILTERS_CLAUDE.md blob 689196a9af, Sections 105 to 114. Queue item 67 ((SPR) analytic premise:
+F176, C1243'', R308 FD2, F177, R309 PL1, R310 SST / WR, R311 MV3, C1249, R312 RV, F178, R313 MONL, F179, C1252,
+R314 CID, R315 PLK, F180).
+
+Scope: the ten status entries read line by line against Sections 105 to 114 and against the earlier audit verdicts.
+Sections 105 to 107 read completely again; Sections 108 to 114 only compared with the status text (statements,
+hypotheses, which conjecture each round leaves open), not rederived.
+
+Covered by earlier passes (not redone): rows 26c-42m (R308, R309; F177 explanation ERROR), 26c-42n (R310, WR),
+26c-42o (R311 to R315, F178 to F180).
+
+New in this pass: the computations of rounds 1245 to 1247, which rows 26c-42m listed as 'not rerun (numpy / mpmath)'.
+
+### Findings
+
+- Round 1245 / Section 105: OK. Exhaustive maxima of the C1243'' ratio for M = 2..6 reproduced exactly: 0.3023,
+  0.3722, 0.4016, 0.4171, 0.4263 (grids of 197 and 4001 points; maximisers AND / OR). F176 reproduced.
+  MINOR: '0.4904' is the maximum over the author's 98 instances; over all thresholds the maximum at M = 400 is 0.4926
+  (theta = 134), and it increases to 1/2 from below (0.4996 at M = 102400). Large-deviation argument rechecked by
+  hand: |phi''| q(1-q)/phi' ~ M |x - q|, denominator ~ M sqrt(2 KL(x || q)), Pinsker gives 1/2.
+- Round 1246 / Section 106: Lemma FD2 OK (earlier pass). MINOR: (a) the correction of run 79 on F177 was not carried
+  into the status file: note added; (b) the sentence comparing 0.4447 with 0.4263 is garbled; 0.4447 is exactly AND
+  (or OR) of all 12 bits; 'below 0.45' is a property of the samples (AND of 100 bits: 0.4523).
+- Round 1247 / Section 107: Theorem PL1 OK (earlier pass; Jensen step and the constant rechecked by hand: F'' < 0,
+  sigma^2 K_q <= C_0 (1 - lambda)). MINOR: quoted maxima of R are grid values (AND: 0.5674, 0.5815, 0.5908 for
+  M = 8, 10, 12; limit 0.6382).
+- Rounds 1248 to 1254: the status text agrees with Sections 108 to 114 and with the verdicts of rows 26c-42n, 26c-42o
+  (SST conditional on LV1 only; MV3 and RV conditional on LVk; F178 and F180 are computations with the caveat of run
+  80 on the table of F178). Nothing in these entries claims more than the sections prove.
+- No GAP, no ERROR.
+
+### Tests
+
+    gcc -O2 -o lv audits/scripts/audit_r1244_levels.c ; ./lv > levels.txt
+    python3 audits/scripts/audit_r1245_r1247_levels.py exh levels.txt 197      (0.4 s; same maxima with 4001)
+    M = 2: C1243'' max 0.3023 (AND) ; PL1 ratio max 0.3531
+    M = 3: 0.3722 ; 0.4499      M = 4: 0.4016 (OR) ; 0.4971      M = 5: 0.4171 ; 0.5253      M = 6: 0.4263 ; 0.5440
+    python3 audits/scripts/audit_r1245_r1247_levels.py and
+    AND of 6 / 12 / 20 / 100 / 10^4 / 10^6 bits: 0.4263, 0.4447, 0.4496, 0.4523, 0.4513, 0.4513 ; limit 0.4513 at q = 0.284
+    python3 audits/scripts/audit_r1245_r1247_levels.py thr                     (0.7 s; q on a grid of step 0.001)
+    M = 100: C1243' max 1.0146, at theta = M/2 1.0004 ; C1243'' max 0.4846 (theta 74)
+    M = 400: 1.1752, 1.1698 ; 0.4926 (theta 134, q 0.582)      M = 1600 (every 16th theta): 1.3087, 1.3067 ; 0.4964
+    M = 6400: 1.4343, 1.4335 ; 0.4982      M = 25600: 0.4991      M = 102400: 0.4996
+    quoted points: M = 100, theta = 50: C1243' 1.0004, C1243'' 0.4590 ; M = 400, theta = 300: 0.4905 ; theta = 100: 0.49033
+    (for M >= 25600 the C1243' column is limited by the q grid and is not used)
+    python3 audits/scripts/audit_r1245_r1247_levels.py dnf                     (0.7 s)
+    random monotone DNF/CNF: M = 12 (150 functions): worst 0.3860 ; M = 14 (60): 0.3317 ; M = 16 (20): 0.3349
+    PL1 ratio of AND (inline): 0.5674 (M = 8), 0.5815 (10), 0.5908 (12), 0.6324 (100), 0.6382 (10^6)
+
+NOT reproduced: r1248 at n = 3000; r1249, r1250 (n = 6 tables); r1251, r1253, r1254; LV1 / LVk against the literature.
+
+### Verdict of pass 19
+
+second AI audit: no gap found (beyond the findings of rows 26c-42m to 26c-42o); three MINOR, annotated.
+
+Next slice: from '## Round 1255 (item 68, round 1/10)'.
