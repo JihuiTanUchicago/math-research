@@ -17333,6 +17333,8 @@ The worst small forms spread their rank over all coordinates with several terms 
 2. Small N cannot show whether the infimum over all N is positive, which is the content of C1471.
 3. The forms are general trilinear forms; C1458 concerns symmetric trilinear forms of cubics, a subclass, so these minima are lower bounds for the relevant constant only if the subclass behaves no worse.
 
+[Auditor note, 2026-12-13, run 204 (second AI audit; first audit of Section 472, which run 131 did not read). The displayed values are reproduced exactly: the N = 4 form has arank 1.830 and ratios 0.090, 0.254, 0.620, 0.949 at q = 0.5, 0.7, 0.9, 0.99; monomial 0.699; diagonal 0.886 (audits/scripts/audit_r1605_r1624_pass42_c1478.py, U1). MINOR, data: 0.620 is not the minimum at N = 4. The symmetric trilinear form of one cubic monomial, x_i y_j z_k summed over the six permutations of three coordinates, has 2^(-arank) = 22/64 (arank 1.541) and E_S 2^(-a(S)) = 1 - 21 q^3/32 (note of run 127 after 451.2), so its ratio at q = 0.9 is 0.6095; an independent local search (audits/scripts/audit_r1607_pass42_search.py, 840 restarts, single-entry flips) ends at this form and finds nothing lower. Idle coordinates do not change the ratio, so the minimum over forms on N coordinates is non-increasing in N: the rows 0.720 (N = 5) and 0.767 (N = 6) are artifacts of short searches (the author's item 1). With 0.6095 the exponent of 472.2 is ln 0.6095 / ln 0.9 = 4.70. The N = 5, 6 minimizers are not displayed and were not reproduced. No statement of a lemma is affected; C1471 was superseded by R679.]
+
 
 
 ## Section 473 (round 1608, item 103 round 4/10): the multipartite rank bound for s = 5 (R650); C1476

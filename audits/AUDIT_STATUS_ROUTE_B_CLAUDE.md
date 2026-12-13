@@ -2879,3 +2879,101 @@ The s = 4, 5, 6 statements of these rounds stand at the level 'second AI audit: 
 degree: R668), R575, R622, R643. Not PROVEN: AI audit of the same family as the author.
 
 Next slice: from '- Round 1605 (topic check)'.
+
+
+## Audit pass 42 (run 204, second unit, 2026-12-13): rounds 1605 to 1624 (queue items 103 and 104; carry-over check, first audit of Section 472, independent tests of C1478 and of the single-slice proof)
+
+Audited blobs: proofs/STATUS_ROUTE_B_CLAUDE.md 2916471186, proofs/MILESTONE_B_FILTERS_CLAUDE.md 720b9822d5 (HEAD 3ae58e5).
+Content: R647 to R665, F336 to F345, C1474 to C1479.
+
+Scope: the twenty status entries read line by line against the verdicts of runs 131 (Sections 470 to 486) and 133 (487, 488).
+In MILESTONE_B_FILTERS_CLAUDE.md, Sections 470 to 489 (lines 17257 to 17816) were read completely, including Sections 472
+(R649) and 478 (R655), which no earlier run had read. proofs/SGEN_MULTIPARTITE_CLAUDE.md was NOT reread (audited in runs 131
+to 133); Sections 477, 480, 481, 483 are summaries of it and are carried from those audits. No author script rerun; not
+reproduced: tables 471.3, 473.3, 474.4, 477.3, 478.2, 480.3, 484.2, 485.3, 486.3, 487.1, 488.2, the N = 5, 6 rows of 472.1.
+Rederived by hand in this pass: the nondegeneracy check of 471.2 (iv), NONDEGENERACY 474.3, the lemma of 476.2, the proof of
+482.2 (all four steps), 485.2 (b) for k = 2, 486.2, 488.1. The other verdicts are those of runs 131, 133.
+
+### Findings
+
+| round | result | verdict carried / note |
+|---|---|---|
+| 1605 | R647, F336, C1474 | no gap found |
+| 1606 | R648, C1475 | no gap found (s = 4, p = 1/2) |
+| 1607 | R649 | FIRST AUDIT: values reproduced (U1); NEW MINOR F1: 0.620 is not the minimum at N = 4 (0.6095); N = 5, 6 rows are artifacts |
+| 1608 | R650, C1476 | step (v) superseded (F337); s = 5 covered by SGEN and S5_CHAIN |
+| 1609 | R651, C1477 | NONDEGENERACY no gap found; 'every fixed s': OPEN GAP for s >= 7 at this state (run 131), closed later (runs 132, 133) |
+| 1610 | R652, F337, F338 | SGEN: no gap found for s <= 6, conditional on R574, R622, R640, R646 |
+| 1611 | R653, C1478 | no gap found, conditional on the conjecture C1478; 'would close the cubic case of C1373': OPEN GAP of 447.3; NEW test U3 |
+| 1612 | R654 | through SGEN: no gap found for s <= 6; 10 (i) for s >= 7 was the gap R4 |
+| 1613 | R655 | FIRST READ: local search, not rerun; U3 as an independent sample |
+| 1614 | R656 | summary; three precisions (s >= 7; cubic case; single slices proved only in round 1617) |
+| 1615 | R657 | no gap found for s <= 6 (every p); table 480.3 not reproduced |
+| 1616 | R658, F339, F340 | no gap found in the two repairs |
+| 1617 | R659 | no gap found; extended tests U2 |
+| 1618 | R660 | repair for s = 6; 'no known gap' overtaken by run 131 |
+| 1619 | R661 | pencil formula no gap found; tables not rerun |
+| 1620 | R662, F341 | proved pieces no gap found (U2, U4); (I1), (I2) k >= 3 open |
+| 1621 | R663, F342 | no gap found (U4) |
+| 1622 | R664, F343 | observation, reproduced in run 133 |
+| 1623 | R665, F344 | no gap found (U4) |
+| 1624 | F345, C1479 | reports run 131 correctly; wording 'independent audit' / 'confirms' |
+
+### F1 (NEW, MINOR, data): Section 472.1, 'min arank^(0.9)/arank found' (status line of round 1607)
+
+The table gives 0.620 (N = 4), 0.720 (N = 5), 0.767 (N = 6, short search) and displays the N = 4 form. That form is
+reproduced exactly (U1: arank 1.830; ratios 0.090, 0.254, 0.620, 0.949). But a smaller value exists already on three
+coordinates: the symmetric trilinear form of one cubic monomial, T = sum over the six permutations (i, j, k) of {1, 2, 3} of
+x_i y_j z_k. For it T(x, y, .) = 0 iff x, y are linearly dependent in F2^3, 22 of 64 pairs, so arank = log2(64/22) = 1.5406,
+and E_S 2^(-a(S)) = 1 - q^3 (1 - 22/64) = 1 - 21 q^3/32; at q = 0.9 the ratio is -log2(0.52159)/1.5406 = 0.6095. The
+independent local search of this pass (random sparse starts, single-entry flips, accept strict decrease; 40 + 400 + 400
+restarts with three seeds) ends at this form (on one of the triples of coordinates) each time and finds nothing lower at
+N = 4. Consequences: (a) the table's N = 4 entry is a local minimum of the author's search, not the minimum; (b) adding idle
+coordinates does not change a(S) statistics (f_T(q) and arank are unchanged), so the minimum over forms on N coordinates is
+non-increasing in N and the entries 0.720, 0.767 are artifacts of short searches (the author's 472.3 item 1 names this risk);
+(c) the exponent quoted in 472.2 becomes ln 0.6095/ln 0.9 = 4.70; (d) the minimizer is the symmetric form of a cubic, i.e.
+inside the class C1458 is about (472.3 item 3 asked whether the subclass behaves better: at this size it contains the worst
+form found). Whether 0.6095 is the true minimum at N = 4 is not established (local search). Nothing downstream uses these
+numbers: C1471 was superseded by the proof of C1458 (R679). A note was inserted after 472.3 of the milestone file.
+
+### Tests
+
+Command: python3 audits/scripts/audit_r1605_r1624_pass42_c1478.py     (python3, standard library, exact where stated, 2 s)
+Output:
+  U1 472.1 N = 4 minimizer    arank 1.830; arank^(q)/arank at q = 0.5, 0.7, 0.9, 0.99: 0.090, 0.254, 0.620, 0.949
+  U1 monomial x1 y2 z3        arank 0.415; arank^(q)/arank at q = 0.5, 0.7, 0.9, 0.99: 0.110, 0.312, 0.699, 0.966
+  U1 diagonal, 5 terms        arank 2.075; arank^(q)/arank at q = 0.5, 0.7, 0.9, 0.99: 0.464, 0.669, 0.886, 0.988
+  U1 bootstrap exponent ln 0.62 / ln 0.9 = 4.54
+  U2 one-variable inequalities, r = 1..400, exact integers: violations 0, equality cases [('g1', 1), ('g2', 2)]
+  U2 coloop facts (d <= 2; d >= 1 only on Rc u Cc; d = 2 only on Rc n Cc; |Rc|, |Cc| <= r; 2 #{d=2} + #{d=1} <= 2r): 71535 matrices, failures 0
+  U3 C1478 on general trilinear forms: 1836 forms (N = 4, 5), all restrictions S: violations 0, restrictions with equality 550, max ratio at S = [N]: 3.0000
+  U3 C1478 on symmetric trilinear forms of cubics: 221 forms (N = 5, 6), all restrictions: violations 0, max ratio at S = [N]: 3.0000
+  U4 300 random pencils (n = 3, 4; k = 2, 3, 4): structure lemma failures 0, disjoint supermultiplicativity failures 0, rank subadditivity failures 0
+
+Command: python3 audits/scripts/audit_r1607_pass42_search.py 40 472     (float; 1 s; also run with '400 7' and '400 99': same best value 0.6095, same form up to the choice of three coordinates)
+Output:
+  restarts 40: local minima (rounded) [0.61, 0.62, 0.621, 0.626, 0.627, 0.631, 0.637, 0.646, 0.648, 0.659, 0.665, 0.671, 0.673, 0.681, 0.691, 0.702, 0.712, 0.717, 0.729, 0.741, 0.743, 0.744, 0.755, 0.758, 0.759, 0.762, 0.764, 0.768]
+  best ratio arank^(0.9)/arank = 0.6095, arank 1.541, 6 monomials x_i y_j z_k: [(0, 2, 3), (0, 3, 2), (2, 0, 3), (2, 3, 0), (3, 0, 2), (3, 2, 0)]
+
+U1. a(S) by 2^(-a(S)) = E_(x in F2^S) 2^(-rank T(x,.,.)[S,S]), all S, exact rationals; f_T(q) exact; only the final
+logarithms are floating point.
+U2. The inequalities r g(1) <= f(r) and r g(2) <= 2 f(r) are compared as integers after exponentiation:
+((2^r + 2)/(2^r + 1))^r <= 2^(r+1)/(2^r + 1) and ((2^r + 4)/(2^r + 1))^r <= (2^(r+1)/(2^r + 1))^2 (for r = 1, g(2) is
+f(1) - f(0) = f(1), convention max(r - 2, 0) of 482.2 (1)). Run 131 had r <= 200 in floating point and the 4 x 4 matrices;
+here r <= 400 exactly and 6000 more matrices of size 5 and 6.
+U3. C1478 is tested in the product form prod_(v in S) B(S - v) <= B(S)^(|S| - 3), exact rationals, for every restriction S
+with a(S) > 0 of every sampled form. General forms: random 0/1 tensors of density 0.03, 0.08, 0.2, 0.5 (N = 4: 1500 draws,
+N = 5: 400 draws, empty ones skipped). Symmetric forms of cubics: densities 0.1 to 0.8 on the triples (N = 5: 200, N = 6: 40).
+Equality occurs (550 restrictions): single monomials and their symmetric versions. This is a random sample of a conjecture,
+not a search for counterexamples; it is independent of the author's hill climbing (476.3, 478.2).
+U4. Exact on 300 random pencils of k = 2, 3, 4 matrices of size 3 or 4: the structure lemma for every x and g; pi(A u B) >=
+pi(A) pi(B) for all disjoint nonempty A, B; rank(M + N) <= rank M + rank N.
+
+### Verdict of pass 42
+
+Second AI audit: no new gap beyond the findings of runs 131 and 133 (at the state of these rounds: OPEN GAP for s >= 7 in the
+multipartite route, closed later at AI-audit level; 'C1478 would close the cubic case of C1373' is the OPEN GAP of 447.3;
+C1478 itself is an open conjecture). One new MINOR in data (F1, Section 472, first audit of that section). Not PROVEN: AI audit
+of the same family as the author.
+
+Next slice: from '- Round 1625 (topic check)'.
