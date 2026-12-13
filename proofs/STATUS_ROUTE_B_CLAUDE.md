@@ -3541,63 +3541,83 @@ Topic check: item 84 split the planted-clique advantage into cheap switches (nea
 
 ## Round 1425 (item 85, round 1/10)
 Topic check: for the chain detector the single approximation error on the planted clique's certificate is of Razborov size except with probability about p^2, which tends to about 2 percent for k = ln n (R468); the low shares seen last item came from extra cliques at small n. The task now is the same statement for general circuits, where the first discarded union is not at a fixed place.
+[Auditor, run 199 (audit pass 33), carry-over from run 106: CHAIN1 (R468) (i) to (iii): no gap found, table reproduced; 'about p^2' is 0.021 at 64 bits (limit e^(-4) = 0.018). Part (iv) ('K is the only k-clique of Y with probability tending to 1') is false at threshold density (X itself has k-cliques with probability 1 - beta); repaired by conditioning on X clique-free. The Monte Carlo table of Section 286 was not rerun.]
 
 ## Round 1426 (item 85, round 2/10)
 Topic check: exact enumeration over all background patterns inside the planted clique shows that natural exact detectors almost always carry an expensive Razborov-size approximation error on the clique's certificate (61 to 100 percent, and more for branching trees), R469. The audit's correction makes cheap switches polynomially rather than superpolynomially rare, which still leaves them negligible; the open target is small circuits that err.
+[Auditor, run 199 (audit pass 33), carry-over from run 106: TREE (R469): no gap found; all 13 rows of the exact table reproduced by an independent evaluator (k = 5, 6 only).]
 
 ## Round 1427 (item 85, round 3/10)
 Topic check: a circuit can make its approximation errors on the planted clique cheap by offering many overlapping candidate triangles, but the same feature makes it fire on almost every random graph without a clique (R470, F231). The remaining statement is this trade-off: a circuit that stays off on null graphs and has no local false positives must pay Razborov-size errors in a constant share (C1350).
+[Auditor, run 199 (audit pass 33), carry-over from run 106: UNC (R470) (i), (ii): no gap found. The OR-chain rate exp(-C(L2,2) p^3) is an ERROR (exact: P[Bin(L2,p) <= 1] P[no full-degree vertex in G(L2,p)]); the conclusion of F231 is unchanged. 'Fires on almost every random graph' is proved by the common-neighbour argument of the run 106 note, not by the first moment. C1350 is a conjecture.]
 
 ## Round 1428 (item 85, round 4/10)
 Topic check: a detector built as an OR over k-sets can only dodge the expensive approximation errors by accepting k-sets with missing edges, and each missing edge multiplies its false alarms on random graphs by about 1/p (R471); all such relaxations tried fire on every null graph. So within this class detection forces near-exact structure, where the expensive errors dominate (C1351); circuits not of this form remain open.
+[Auditor, run 199 (audit pass 33), carry-over from run 107: DENSE (R471): first moment, no gap found; the hypothesis is uniform over all k-sets (a detector omitting edges on a sparse subfamily is not covered), and 'fire on every null graph' is about the relaxations tried. 'Detection forces near-exact structure' is conjecture C1351, not a consequence.]
 
 ## Round 1429 (item 85, round 5/10)
 Topic check: for every monotone circuit, the planted-clique advantage per certificate is negligible unless the certificate contains an almost complete k-clique, and the total is controlled by the null-side probability via Janson (R472). This works whenever the certificate family does not overlap heavily, so the remaining condition is again an overlap condition, now at the level of certificates (C1352), closely tied to C1329.
+[Auditor, run 199 (audit pass 33), carry-over from run 107: SHAPE (R472) (i), (ii): no gap found. 'Negligible unless the certificate contains an almost complete k-clique' is an ERROR as a general statement: the complete (k/2)-partite graph with parts of size 5 contains no K_k minus fewer than k/2 edges and has R_F >= (10p)^(k/2) - 1 = 10^3.55 at 64 bits. Second AI audit: OPEN GAP for SHAPE (iv) and C1352; the sentence holds for the seven computed shapes only.]
 
 ## Round 1430 (item 85, round 6/10)
 Topic check: grouping certificates by their almost-complete k-clique core removes the overlap problem, and at threshold density these cores are automatically almost independent (R473). Any detector accepting cores with even one missing edge fires on random null graphs with probability above 0.9998, so a working detector must essentially accept exact k-cliques; what remains is that its approximation then pays Razborov-size errors in a constant share (C1353 (b)).
+[Auditor, run 199 (audit pass 33), carry-over from run 107: CORE (R473): the second-moment display of (ii) was false (independent pairs dropped) and is repaired with 1/(1 + 1/mu + Delta/mu^2), which adds a factor 1/beta; the figure 0.9998 was computed with the correct form and stands. (iii) is proved for extension-free certificates only, and the core-free term of (i) carries the OPEN GAP of round 1429. So 'removes the overlap problem' holds for exact-core, extension-free certificates; 'a working detector must essentially accept exact k-cliques' is not proved.]
 
 ## Round 1431 (item 85, round 7/10)
 Topic check: every certificate of the planted clique contains at least one place where the approximation must throw away a large union, and when each input piece contributes one candidate term this place is of Razborov size with probability at least 1 - 3p^2, about 94 percent for k = ln n, whatever the shape of the circuit (R474). The remaining case is input pieces offering many candidate terms inside the clique, whose null-side cost still has to be quantified (C1354).
+[Auditor, run 199 (audit pass 33), carry-over from run 107: ONE (R474) (i) to (iii): no gap found, for single-candidate leaves of size in [3, L2] and a tree that does not depend on X (supplied by R476, T(K) chosen from E(K)). 1 - 3p^2 = 0.937 at 64 bits. 'Razborov size' is used here for 'minimal switching size above L2'; the size bound it would give is subject to the OPEN GAP of round 1421 (see round 1434).]
 
 ## Round 1432 (item 85, round 8/10)
 Topic check: an input piece that offers even one candidate term inside a random planted clique must have so many terms that it is already on in the null graph except with probability about 10^(-50) or less (R475). So candidate-rich pieces cannot create the cheap switches that would avoid Razborov-size errors, up to a pair-moment condition (C1355); the X-side errors along the certificate remain the open point.
+[Auditor, run 199 (audit pass 33), carry-over from run 107: CAND (R475) (ii): gap repaired (Chebyshev: P[leaf off in X] <= (1 + Delta/mu)/mu, no condition on mu); the N* table reproduced. The sentence 'an input piece that offers even one candidate term inside a random planted clique ... is on in the null graph except with probability about 10^(-50)' is true for a leaf with E_K[N(K)] >= 1 and bounded Delta/mu, and false for the leaves on the tree of K, which are selected by K (size bias): OR of the 364 triangles on the first 14 vertices of V has mu = 1.11 and is off in X with probability >= 0.329. R475 (iv) / C1355: ERROR in the displayed bound, second AI audit: OPEN GAP; replacement hypothesis (H5') summed over all leaves of the circuit.]
 
 ## Round 1433 (item 85, round 9/10)
 Topic check: approximation errors inside the planted clique that are already present in the null graph are astronomically rare (below 10^(-162) at n = 2^64), and choosing the certificate from the planted clique alone makes it independent of the background (R476). The route's lower bound is now conditional on one null-side statement: the negative-error rates of the gates on a random clique's certificate sum to less than 1/2 (C1356).
+[Auditor, run 199 (audit pass 33), carry-over from run 107: XS (R476) (i): the minimum of |E(H)| was wrong; the correct bound is p^(C(floor((L2+1)/2),2) + C(ceil((L2+1)/2),2)), that is 10^(-101.5) at n = 2^64 (not 10^(-162)), 10^(-1655) at 256 bits; still negligible, gap repaired. (ii), (iii): no gap found (uses the exact-core hypothesis). C1356 is unproved.]
 
 ## Round 1434 (item 85 closed)
 Topic check: item 85 assembled a conditional planted-clique lower bound for monotone circuits; after the audit priced the positive plucking errors, it gives S >= n^(c sqrt(log n)) at k = ln n, superpolynomial, under four unproved hypotheses (R477). The open inputs are the null-side error sum on a random certificate (C1356) and a robust-sunflower bound that would restore n^(Omega(log n)).
+[Auditor, run 199 (audit pass 33), carry-over from run 107: CHAIN85 (R477): no gap found in the combination itself, with (H3), (H4), (H5'), (H6) as hypotheses; (H5) as stated is refuted in form (round 1432) and (H4) is not a checkable statement as worded. New in this pass (final inequality rederived, script audits/scripts/audit_r1425_r1444_pass33_pluck_price.py): the figures n^2.8, n^4.7, n^8.5, n^15.8 of run 105 are reproduced exactly with P = p^(-C(l,2)) petals, but that choice only makes one plucking step err with probability <= 1/e; the inequality needs S max_g P[delta^+_g] <= adv/2, hence P = p^(-C(l,2)) ln(4 S L^2), and the figures become n^2.1, n^4.3, n^8.2, n^15.6 (64, 256, 1024, 4096 bits). MINOR: the form n^(c sqrt k) is unchanged; asymptotically the exponent is the maximum over l of l - ln(1/p) l^3/k, that is (2/3) sqrt(k/(3 ln(1/p))) = 0.272 sqrt(k) at p = e^(-2) (attained at l = sqrt(k/6)), so 'about 0.3 sqrt(k) to 0.4 sqrt(k)' of run 105 is a finite-size range.]
 
 ## Round 1435 (item 86, round 1/10)
 Topic check: for detectors whose gates each look at one fixed vertex set, the null-side error hypothesis holds with a wide margin and plucking never occurs (R478), but such detectors are huge by simple counting. The hypothesis has content only for gates that mix different vertex sets, which is exactly how small circuits would share work (C1357).
+[Auditor, run 199 (audit pass 33), carry-over from run 108: LOCAL (R478): no gap found with two hypotheses added (the top OR selects the gate of K, i.e. exact cores; gates are AND-trees of single-candidate leaves, since a vertex-local gate containing an OR can be plucked). Tables reproduced with the author scripts.]
 
 ## Round 1436 (item 86, round 2/10)
 Topic check: gates that mix different vertex sets do no harm to the Razborov count once they are above the size where the approximation discards, and one branch of the certificate staying inside a single vertex set up to that size already guarantees an expensive error with probability about 0.94 (R479). A small circuit escaping this would have to mix at every level below that size (C1358).
+[Auditor, run 199 (audit pass 33), carry-over from run 108: MIX0 (R479): no gap found; the figure 0.94 is 1 - 3p^2 of R474 at 64 bits (same hypotheses as round 1431).]
 
 ## Round 1437 (item 86, round 3/10)
 Topic check: a short direct argument shows that every detected clique's certificate passes through a layer of gates that must already be on in the null graph unless the circuit has very many of them, giving size at least about n^(0.18 k), superpolynomial for k = ln n, provided the clique families accepted by these gates do not overlap like sunflowers (R480). This removes the approximation machinery and leaves exactly the sunflower obstruction (C1359).
+[Auditor, run 199 (audit pass 33), carry-over from run 108: CUT (R480) (ii): ERROR. A fan-in-2 certificate need not contain a cut whose nodes have unions of size in [s, 2s] (caterpillar certificates, the chain structure of item 85: 925 of 946 root-to-leaf paths have lowest large node of union > 2s at k = 44, s = 11); such a cut exists if and only if the certificate is s-balanced. So 'every detected clique's certificate passes through a layer of gates ...' is false in general, and n^(0.18 k) is proved for s-balanced certificates only; the general cut gives about n^2. Second AI audit: OPEN GAP (R480, C1359). The sunflower condition (D bounded) is a second hypothesis and is never satisfied with D taken over all gates.]
 
 ## Round 1438 (item 86, round 4/10)
 Topic check: each gate on the certificate cut costs either its core-coverage or its spread bound, so constant-size sunflower cores give only polynomial lower bounds, cores of size sqrt(k) give n^(Omega(sqrt log n)), and spread families give n^(Omega(log n)) (R481). The remaining step is a spread/sunflower decomposition of the accepted clique families in the style of Alweiss-Lovett-Wu-Zhang (C1360); all of this stays within monotone circuits.
+[Auditor, run 199 (audit pass 33), carry-over from run 108: CORECUT (R481): no gap found in the per-gate bounds, conditional on the cut hypothesis of R480 (s-balanced certificates); table recomputed, agrees. All three exponents of this line inherit that hypothesis.]
 
 ## Round 1439 (item 86, round 5/10)
 Topic check: a family of clique sets that is spread to degree about n^(u/k) behaves like a random family for the null-side estimate, and that degree is far below what random families achieve (R482). So the monotone planted-clique bound on this route now rests only on how many pieces a core-plus-spread decomposition of the accepted families needs, which is the quantitative sunflower question (C1361).
+[Auditor, run 199 (audit pass 33), carry-over from run 108: SPREAD (R482) (ii): gap repaired (Sigma(R) <= 1/2 gives only a constant; Janson with Sigma <= 1/(4 ln(1/N*)) gives 1.48 N* per core-free piece); (iii): the minimum over the two bounds is an ERROR for a cored piece (input gate x_e), corrected to a maximum. 'Behaves like a random family' holds at the repaired spread threshold only; every family of u-sets has D >= mu C(u,2)/(C(n,2) p) - 1. 'Rests only on ... the quantitative sunflower question' omits the cut hypothesis of round 1437.]
 
 ## Round 1440 (item 86, round 6/10)
 Topic check: the number of sunflower pieces in a gate's accepted family turns out not to matter (R483), but this exposes the real limit of looking at one layer of the certificate: gates anchored at two fixed vertices are cheap at any single layer, so one-layer arguments give only polynomial bounds (F233). Superpolynomial bounds on this route need to follow such anchors from layer to layer (C1362), which is where the classical approximation method does its work.
+[Auditor, run 199 (audit pass 33), carry-over from run 109: PIECES (R483) (ii): ERROR in the displayed bound (1 + D_core) exp(-N p^C(c,2) q) (all triangles on 6 vertices, p = 0.7 to 0.9); gap repaired: cost of a gate <= 2 (1 + D) max_i N*_(c_i)/(e m0), D the Janson ratio of the whole family. 'The number of pieces does not matter' stands in that form, conditional on the cut of R480. F233 (anchors at two fixed vertices are cheap at one layer) agrees with the run 108 counterexample x_e.]
 
 ## Round 1441 (item 86, round 7/10)
 Topic check: across layers a gate either grows its core, keeps a fixed anchor (as in the usual recursive 'clique through a fixed pair' detector), or mixes anchors and pays the null-side price (R484). If anchored sub-circuits could share work only through mixing gates, the recursion would force size about n^(k/4); whether real circuits can share common subfunctions across anchors more cheaply is the circuit-versus-formula question that remains (C1363).
+[Auditor, run 199 (audit pass 33), carry-over from run 109: ANCHOR (R484) (i): gap repaired by a hypothesis (every clique accepted by g_i, of any size, contains its anchor; windowed anchors do not survive an AND). The recursion giving n^(k/4) is a heuristic (the factor C(n_j,2)/C(k_j,2) is an assumption; first step n^1.83, last steps n^(o(1))); arithmetic of the table agrees. No verdict beyond the arithmetic.]
 
 ## Round 1442 (item 86, round 8/10)
 Topic check: the exponent k/4 that the anchor recursion would give is exactly Rossman's known, tight average-case lower bound for monotone circuits detecting k-cliques at threshold density (R485). So the monotone planted-clique line of items 82-86 has converged to a published theorem; its only possible novelty is uniformity in k, and it cannot reach non-monotone circuits (F235).
+[Auditor, run 199 (audit pass 33), carry-over from run 109: CAL (R485): 'exactly Rossman's known, tight average-case lower bound ... at threshold density' needs three corrections of scope (paper read through a fetch in run 109): Rossman's theorems are for constant k; the task is computing k-Clique on G(n,p), not separating a planted clique; the lower bound needs correctness at two densities (for a single threshold n^(k/4 + O(1)) is a conjecture there). 'Converged to a published theorem' at k = ln n in the planted setting is an extrapolation.]
 
 ## Round 1443 (item 86, round 9/10)
 Topic check: the monotone planted-clique line is covered by known theorems also for growing k (Cavalar-Kumar-Rossman), and every circuit step of items 82-86 depends on monotonicity, so only the random-graph estimates are reusable (R486). The one setting where monotone methods would reach general circuits is the fixed-edge-number slice, and item 87 proposes to locate exactly where the cut argument fails there.
+[Auditor, run 199 (audit pass 33), carry-over from run 109: SLICE-RECORD (R486): attribution corrected. Cavalar-Kumar-Rossman is a worst-case bound for CLIQUE and does not cover detectors that only reject G(n,p) with probability beta; the paper covering the planted setting at growing k is Blasiok-Meierhofer (CCC 2025, arXiv 2501.09545), with exponent Omega(delta^2 alpha). The conclusion 'the monotone line is known in form' stands with that reference; a human should confirm the parameter range at alpha = beta = ln n.]
 
 ## Round 1444 (item 86 closed)
 Topic check: item 86 is closed with the monotone line identified as known (R485, R486). R487 shows that on the fixed-edge slice the cut argument survives its monotone step but fails at the certificate-shape step, because threshold literals have dense certificates of constant null probability. Item 87 tests whether pricing mixed certificates (clique pieces plus non-edges) repairs it.
+[Auditor, run 199 (audit pass 33), carry-over from run 109: SLICE-BREAK (R487): no gap found. MINOR: the break is one step earlier than stated (on the input E(K), below the slice, all threshold literals are 0, so P[detected] = 0 and step (i) holds vacuously); the estimates for mixed certificates are heuristics.]
 
 ## Round 1445 (item 87, round 1/10)
 Topic check: R488 shows that non-edge conditions on fewer than about n^2/k^2 edges change the planted/null ratio of a gate by at most a constant factor, so the slice threshold literals are not where the cut argument loses. The remaining slice question (C1365) is whether gates testing global non-edge conditions are needed, and the overlap term D for gates with non-edge literals is still to be done.
@@ -4526,3 +4546,26 @@ of runs 102 to 105 were read in their first 420 characters, which contain the ve
 Verdict: second AI audit: no new gap beyond the findings of runs 102 to 105; R463: second AI audit: no gap found (now all
 parts). second AI audit: OPEN GAP stands for R451 (ii) to (iv) as stated, R461 (iii) and the Razborov figure of R464.
 Not PROVEN: AI audit of the same family as the author.
+
+## Auditor revision (second AI audit, run 199, 2026-12-13): rounds 1425 to 1444
+
+Scope: the twenty status entries of rounds 1425 to 1444 (items 85 and 86; R468 to R487, F231 to F235, C1350 to C1363) read
+line by line against the findings of audit runs 106 to 109 (Sections 286 to 305 of proofs/MILESTONE_B_FILTERS_CLAUDE.md).
+Original text kept; twenty bracketed notes '[Auditor, run 199 (audit pass 33), ...]' inserted, one per round.
+Carried over (the status lines did not show them): ERROR in the shape claim of R472 (round 1429: complete (k/2)-partite
+graph with parts of 5), hence OPEN GAP for SHAPE (iv), C1352 and the core-free term of R473; ERROR in R475 (iv) / C1355 /
+(H5) (round 1432: leaves of the tree are selected by K); ERROR in R480 (ii) (round 1437: no cut with unions in [s, 2s] for
+caterpillar certificates; n^(0.18 k) only for s-balanced certificates), inherited by rounds 1438 to 1441; repaired gaps of
+R468 (iv), R470, R473 (ii), R475 (ii), R476 (i), R482 (ii), (iii), R483 (ii), R484 (i); literature scope of R485, R486
+(rounds 1442, 1443: Rossman is for constant k and not planted; the planted case is Blasiok-Meierhofer, not
+Cavalar-Kumar-Rossman).
+New in this run (audits/scripts/audit_r1425_r1444_pass33_pluck_price.py, 1 s): the final inequality of R477 and the pricing
+n^(c sqrt k) of audit run 105, left unrederived by run 107, were rederived and recomputed. The run 105 figures are
+reproduced, but they need a union bound over gates and plucking steps: n^2.1, n^4.3, n^8.2, n^15.6 instead of n^2.8, n^4.7,
+n^8.5, n^15.8. MINOR (auditor's own figures); the form n^(c sqrt k) is unchanged.
+Not reread in this pass: the author's text of Sections 286 to 305 outside Section 295 (the notes of runs 106 to 109 were
+read in their first 900 characters, which contain the verdicts and counterexamples); no Monte Carlo table rerun; the cited
+papers were not fetched again.
+Verdict: second AI audit: no new gap beyond the findings of runs 106 to 109. second AI audit: OPEN GAP stands for R472 (iv)
+/ C1352, R475 (iv) / C1355, R480 (ii) / C1359. R477: second AI audit: no gap found in the combination, conditional on
+(H3), (H4), (H5'), (H6). Not PROVEN: AI audit of the same family as the author.

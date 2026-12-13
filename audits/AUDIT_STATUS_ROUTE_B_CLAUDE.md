@@ -2130,3 +2130,73 @@ second AI audit: OPEN GAP stands for R451 (ii) to (iv) as stated, R453 to R455 o
 figure n^(0.44 k) of R464.
 
 Next slice: from '## Round 1425 (item 85, round 1/10)'.
+
+## Audit pass 33 (run 199, 2026-12-13): rounds 1425 to 1444 (queue items 85 and 86; carry-over check, final inequality of R477 rederived)
+
+Audited blobs: proofs/STATUS_ROUTE_B_CLAUDE.md 25201e0382, proofs/MILESTONE_B_FILTERS_CLAUDE.md 541b7b273f (HEAD 3b47dd4, after the
+notes of pass 32). Content: R468 to R487, F231 to F235, C1350 to C1363.
+
+Scope: the twenty status entries read line by line against the verdicts of rows 26c-42zu to 26c-42zy (runs 106 to 109). In
+MILESTONE_B_FILTERS_CLAUDE.md: Section 295 (Lemma CHAIN85, R477) and the run 105 note of Section 282 on the pricing were
+reread completely; for Sections 286 to 305 the auditor notes of runs 106 to 109 were read in their first 900 characters
+(verdicts and counterexamples), together with the checklist rows and run log. No Monte Carlo table rerun; no paper fetched.
+
+### Findings
+
+| round | result | verdict carried / note |
+|---|---|---|
+| 1425 | R468 CHAIN1 | (i)-(iii) no gap found; (iv) false unconditionally, repaired by conditioning (run 106) |
+| 1426 | R469 TREE | no gap found, 13 rows reproduced (run 106) |
+| 1427 | R470 UNC, F231 | OR-chain rate ERROR, exact formula, conclusion unchanged; C1350 conjecture |
+| 1428 | R471 DENSE | first moment no gap found; 'forces near-exact structure' is C1351, not proved |
+| 1429 | R472 SHAPE | status line states the general shape claim: ERROR (K_(5 x k/2)); OPEN GAP for (iv), C1352 |
+| 1430 | R473 CORE | (ii) repaired (factor 1/beta); (iii) extension-free only; core-free term OPEN |
+| 1431 | R474 ONE | no gap found, tree must not depend on X (R476) |
+| 1432 | R475 CAND | status sentence false for leaves selected by K (size bias; 0.329 against 10^(-64)); (iv) / C1355 OPEN GAP |
+| 1433 | R476 XS | figure 10^(-162) is 10^(-101.5) after the repair of (i); conclusion unchanged |
+| 1434 | R477 CHAIN85 | combination no gap found, conditional; NEW: pricing figures corrected (MINOR, below) |
+| 1435 | R478 LOCAL | no gap found with two added hypotheses |
+| 1436 | R479 MIX0 | no gap found |
+| 1437 | R480 CUT | status line states the cut for every certificate: ERROR (caterpillar); OPEN GAP, n^(0.18 k) for s-balanced only |
+| 1438 | R481 CORECUT | no gap found, conditional on the cut hypothesis |
+| 1439 | R482 SPREAD | (ii) repaired, (iii) min -> max; status line omits the cut hypothesis |
+| 1440 | R483 PIECES | (ii) ERROR repaired (Janson form); conditional on the cut |
+| 1441 | R484 ANCHOR | (i) repaired by hypothesis; recursion is a heuristic |
+| 1442 | R485 CAL | Rossman: constant k, two densities, not planted; 'converged to a published theorem' is an extrapolation |
+| 1443 | R486 | planted case at growing k is Blasiok-Meierhofer, not CKR |
+| 1444 | R487 | no gap found; break one step earlier (MINOR) |
+
+NEW (MINOR, on the auditor's own figures of run 105, quoted by R477): rederivation of the pricing. From R464 (i), (ii):
+c adv <= S (kappa_large + max_g P[delta^+_g(X)]) with kappa_large <= L^2 [k]_(l+1)/[n]_(l+1) for AND unions of at most l
+vertices and at most L terms per approximator. One plucking step with a core of at most one vertex and P petals of size l
+has positive error (1 - p^C(l,2))^P under G(n,p). Run 105 took P = p^(-C(l,2)) (error <= 1/e) and L = l! P^l. For the
+inequality to bound S one needs the positive part below c adv/2 after a union bound over the S gates and the at most L^2
+plucking steps of a gate: P = p^(-C(l,2)) ln(4 S L^2). Solving for S self-consistently (variant C; variant B has the union
+over gates only):
+
+Command: python3 audits/scripts/audit_r1425_r1444_pass33_pluck_price.py   (1 s)
+
+    bits  k     p      A: e (l)      B: e (l)      C: e (l)    e_A/sqrt(k)  e_C/sqrt(k)
+       64    44 0.1450    2.80 (  3)    2.18 (  3)    2.11 (  3)   0.422       0.318
+      256   177 0.1396    4.73 (  6)    4.29 (  5)    4.27 (  5)   0.355       0.321
+     1024   710 0.1372    8.45 ( 11)    8.18 ( 11)    8.17 ( 11)   0.317       0.307
+     4096  2839 0.1359   15.76 ( 22)   15.59 ( 22)   15.58 ( 22)   0.296       0.292
+    16384 11357 0.1355   30.29 ( 44)   30.19 ( 44)   30.19 ( 44)   0.284       0.283
+    check: (1 - x)^(1/x) -> 1/e: 0.3678794513918439
+
+Variant A equals the run 105 figures to two decimals (independent program; exact integer logs, no lgamma). Variants B, C:
+n^2.1, n^4.3, n^8.2, n^15.6. Asymptotics: exponent = max_l (l - ln(1/p) l^3/k) = (2/3) sqrt(k/(3 ln(1/p))) = 0.272 sqrt(k)
+at p = e^(-2); the logarithmic factor costs 3 l ln k/ln n in the exponent, which vanishes relative to l.
+Limits of this check: it prices the method (Erdos-Rado term bound, worst core), it is not a lower bound on S; the constant c
+of 'c adv' and the hypotheses (H3) to (H6) are untouched.
+
+### Verdict of pass 33
+
+second AI audit: no new gap beyond the findings of runs 106 to 109; twenty carry-over notes added (status lines of rounds
+1429, 1432, 1437, 1442, 1443 state conclusions that the audits do not support). second AI audit: OPEN GAP stands for
+R472 (iv) / C1352, R475 (iv) / C1355 / (H5), R480 (ii) / C1359 (and what inherits it: R481 to R484 are conditional on
+s-balanced certificates). R477: no gap found in the combination, conditional on four unproved hypotheses; pricing figures
+corrected (MINOR).
+
+Next slice: from '## Round 1445 (item 87, round 1/10)'.
+
