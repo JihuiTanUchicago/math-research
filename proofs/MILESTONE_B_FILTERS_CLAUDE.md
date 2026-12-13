@@ -2208,6 +2208,17 @@ R276(b) / R277; here it holds sample by sample). The giant-part control reproduc
 grows linearly in m).
 Bearing: direct (computational confirmation at the fluctuation level that SPW removes the mechanism of F165; R275-type
 narrow gates have zero discrepancy on SPW in all samples).
+[Auditor, run 191: MINOR, conclusion unchanged. 'Zero' is the contribution of ONE of the three ways a planted pair vu'
+can flip g, namely codeg(v, u') >= theta2; the script discards the samples with deg v = theta - 1 (there every planted
+pair at v flips the degree gate) and does not count the pairs vu' that raise the codegree of a present edge vu from
+theta2 - 1 to theta2 (u' adjacent to u). With these, E g(X + e) - E g(X) on SPW is not zero: n * discrepancy is about
+1/(Delta (1 - w_a) rho) = 14.3 for theta in the degree range of v (measured 12.2, 13.3, 14.4 at m = 500, 1000, 2000)
+plus about 3.5 to 4.4 from raised codegrees, with no growth in m. This is the single-probe scale of R280, so SPW is
+still not broken by the F165 mechanism (209 and 488, growing linearly, on the giant-part witness, where the two
+omitted terms are also O(1)). The statement 'planted codegrees at v stay below the largest present-edge codegree in
+every sample' is confirmed (0 of 1100 samples). Read 'zero discrepancy' in this Section, in the closing summary of
+Section 53 and in the note of OPEN_PROBLEMS as 'zero codegree-branch contribution; total O(1/n)'. Script:
+audits/scripts/audit_routeB_r1193_full_discrepancy.py.]
 
 ## 53. Round 1194: dense cores on SPW (computation); closing summary of item 61
 Computation (experiments/s41/r1194_dense_core.py, output r1194_out.txt; exhaustive over all 13552 connected rooted
@@ -2225,6 +2236,20 @@ hence at least C(q, 2) edges, costing p^(-C(q,2)) = m^(Theta(log m)) in the CLIQ
 of polynomial size. Conjecture DC (recorded in OPEN_PROBLEMS): on SPW with eps <= p/2, every rooted pattern R with
 t_R(host) > 0 and t_R(planted) > t_R(host) contains, within distance 1 of u, a subgraph whose dense-side colourings use
 all q dense parts; in particular e(R) >= C(q, 2).
+[Auditor, run 191: the first clause of Conjecture DC is FALSE as stated; the search above is confirmed exactly (13552
+patterns, 1 with host density 0, maxima 7/3 and 18/35, and at q = 4 all 10 patterns with ratio > 1 have a K_4 inside
+N(u)). Counterexample for every q >= 2: R_q = K_(q-2) joined to the 5-cycle u x1 x2 x3 x4, with v adjacent to
+everything except u and x2 (q + 2 extras, so outside the search for q = 4, 6). Then N(u) = K_(q-2) + {x1, x4} has
+chromatic number q - 1, its colourings need not use all dense parts, and t_R(planted)/t_R(host) =
+(1 - w_a)/w_a + 2 q (eps/p)^q exactly (7/3 + ... at w_a = 0.3 for every q; brute force for q = 2..6). Mechanism: R - v
+is not q-colourable (C_5 joined to K_(q-2) has chromatic number q + 1), the forcing sits at distance 2 from u (x2),
+and in the host case the only vertex that can take the sparse part is x2. For q = 2 the exhaustive search with 4 extras
+already gives 132 violating patterns with N(u) independent at w_a = 0.3, eps = p/2 (plain 5-cycles through u). The
+same graph C_5 join K_(k-3) refuted Conjecture PC in audit run 69. What survives on all data (auditor variant DC', NOT
+proved): every pattern with t_R(host) > 0 and t_R(planted) > t_R(host) has R - v not q-colourable (0 exceptions among
+all violating patterns with 4 extras, q = 2, 3, 4, ten parameter sets); this would give e(R) >= C(q + 1, 2), so the
+cost conclusion p^(-Omega(q^2)) and the 'in particular' clause are not contradicted. Details: Auditor revision of run
+191 at the end of this file; script audits/scripts/audit_routeB_r1194_dense_core.py.]
 Closing summary of item 61 (rounds 1185-1194).
 - R274 (JH, DNFs up to spreadness parameters; constant repaired by audit 71), R273 aligned to SF'.
 - NEGATIVE: R275 / F165: the giant-part witness fails at the B-scale (local degree-gated codegree test, failure factor
@@ -22722,3 +22747,41 @@ modifications repairs, exactly 60 of the 2415 pairs at distinct fibres repair an
 (in/in 0 of 147, out/out 0 of 1176, mixed 60 of 1092), s = 24 with B(x, 24) = 0 for x = 4, 5, 7. So F396
 (C1544, C1545, C1546 false at d = 5, t = 3) is confirmed independently of the hill-climbing programs. The value
 s = 0 in the registry row R844 is wrong, as R845 says.
+
+## Auditor revision (2026-12-13, second AI audit, run 191: Sections 52 and 53, rounds 1193 and 1194)
+
+Scope and details: audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, pass 13. Two bracketed auditor notes were inserted (end of
+Section 52; after Conjecture DC in Section 53); no original text deleted. Statuses unchanged.
+
+(1) Section 52 (MINOR). The reported 'n * discrepancy = 0.00 at every grid point' on SPW counts only planted pairs vu'
+with codeg(v, u') >= theta2. Two further flip types exist for g = [deg v >= theta] OR OR_u (x_vu AND [codeg(v, u) >=
+theta2]): (B) deg v = theta - 1; (C) a present edge vu with codeg(v, u) = theta2 - 1 and u adjacent to u'. First
+order for (B): given v in part a, deg v is Bin with mean (1 - w_a) rho p m, so for theta in the degree range
+Pr[deg v = theta - 1] = 1/(Delta (1 - w_a) rho m), every one of the |a| - 1 planted pairs at v flips, and
+n * discrepancy = 1/(Delta (1 - w_a) rho) = 14.29 for the parameters of the experiment. Measured (independent sampler):
+12.2, 13.3, 14.4 at m = 500, 1000, 2000 for (B), and 3.5, 3.6, 4.4 for (C) averaged over theta2. So the discrepancy of
+the R275-type test on SPW is Theta(1/n), not 0; the comparison with the giant-part witness (n * discrepancy linear in
+m) and the conclusion of the Section stand.
+
+(2) Section 53, Conjecture DC (false as stated; counterexample family). Let R_q have extras K (a clique on q - 2
+vertices), x1, x2, x3, x4; edges: K complete to u, x1, x2, x3, x4; the 5-cycle u x1 x2 x3 x4 u; v adjacent to K, x1,
+x3, x4. Planted density (v, u in the sparse part a): every extra except x2 is adjacent to a root, hence dense. If x2
+is dense, the graph on the extras is K joined to the path x1 x2 x3 x4, with q!/2 choices for K and 2 colourings of the
+path by the two remaining parts: q! labellings of weight w^(q+2). If x2 is in a, K takes q!/2 labellings and
+(x1; x3, x4) take 2 * 2 labellings by the two remaining parts: 2 q! labellings of weight w_a w^(q+1), in which the q
+edges at x2 have density eps instead of p. Host density (u in a dense part b): K joined to C_5 has chromatic number
+q + 1, so some extra lies in a, and it cannot be a neighbour of v: x2 is in a. Then K takes (q - 1)!
+labellings avoiding b, x1 = x4 = the remaining part c, x3 = b: (q - 1)! labellings of weight w_a w^(q+1), with the q
+edges at u of density p instead of eps and the q edges at x2 of density eps instead of p. All other edge factors are
+equal, so
+    t_R(planted)/t_R(host) = (q! w^(q+2) eps^q p^q + 2 q! w_a w^(q+1) eps^(2q)) / ((q - 1)! w_a w^(q+1) p^q eps^q)
+                           = q w / w_a + 2 q (eps/p)^q = (1 - w_a)/w_a + 2 q (eps/p)^q,
+which exceeds 1 for every w_a < 1/2 and every eps, p, although N(u) = K + {x1, x4} is (q - 1)-colourable and no
+subgraph within distance 1 of u forces all q dense parts. Confirmed by brute force over all labellings for q = 2..6
+(exact rational equality, 15 parameter sets). e(R_q) = C(q - 2, 2) + 5 (q - 2) + 5 + (q + 1) >= C(q + 1, 2), so the
+'in particular' clause and the cost reading (superpolynomial in the CLIQUE range) are not contradicted.
+Suggested restatement (auditor variant DC', supported only by the exhaustive search with 4 extras at q = 2, 3, 4, not
+proved): on SPW with eps <= p/2, t_R(host) > 0 and t_R(planted) > t_R(host) imply that R - v has no proper colouring
+by the q dense parts; since such a graph contains a (q + 1)-critical subgraph, which has minimum degree >= q, this
+gives e(R) >= C(q + 1, 2). The status-line wording 'violations only from colour-forcing K_q cores next to u' holds for
+the searched range (4 extras, q = 4, 6) and not in general.

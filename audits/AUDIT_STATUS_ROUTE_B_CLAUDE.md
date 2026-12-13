@@ -804,3 +804,191 @@ second AI audit: no gap found; one MINOR (exact values next to the Monte Carlo t
 proofs/MILESTONE_B_FILTERS_CLAUDE.md). No entry in the shared files.
 
 Next slice: from '## Round 1175 (item 60, round 1/10)' (line 2541).
+
+## Audit pass 13 (run 191, 2026-12-13): rounds 1175 to 1194 (lines 2541 to 2620)
+
+Audited text: proofs/STATUS_ROUTE_B_CLAUDE.md blob 06bfe49bef as left by run 190 (HEAD 64656bf), before the notes of
+this pass. Topic lines and self-critiques of rounds 1175 to 1194 read completely (queue items 60 and 61: host
+domination on the giant-part CLIQUE witness, its refutation by a degree-gated codegree test, the sparse-part witness
+SPW and its local, count and probe layers).
+
+Covered by AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, passes of runs 69 to 72 (not redone): R269 (Theorem MS), Lemmas HYB, RC,
+F160, F161, CF-sparse, LR, SC, F163, GATE, BR / R270, UBP / R271, SPARSE / R272, SF / R273 (OPEN GAP for petal pairs
+inside the core), CT60, JH / R274, LCT / R275 / F165, GRAM / R276, DOM / R277, UNI / R278, HD / R279, SP2 / R280,
+MS2 / R281. Status lines that state a result in its original form: round 1181 (size cap n^(Theta(log log log n)) from
+R270: ERROR found in run 70, withdrawn by the author in round 1183), round 1182 ((*)_s: GAP of run 70), round 1185
+(R274 constant: repaired in run 71), round 1187 (R276 (b): restriction to adjacent parts, run 71), round 1191 (R280:
+constant 4 by auditor Lemma PM, run 72). Not new findings.
+
+New in this pass: the two computations that run 72 read without re-running (Sections 52 and 53 of
+proofs/MILESTONE_B_FILTERS_CLAUDE.md, rounds 1193 and 1194), re-done with independent implementations, and
+Conjecture DC, which no earlier pass examined.
+
+### Findings
+
+- Round 1193 / Section 52 (R275-type test on SPW): MINOR. The author's script counts, per sample, the planted pairs
+  vu' with codeg(v, u') >= theta2, and skips the samples with deg v + 1 >= theta. The test
+  g = [deg v >= theta] OR OR_u (x_vu AND [codeg(v, u) >= theta2]) has two more flip types: (B) deg v = theta - 1
+  (all |a| - 1 planted pairs at v flip the degree gate); (C) a present edge vu with codeg(v, u) = theta2 - 1 and u
+  adjacent to u'. First order of (B): Pr[deg v = theta - 1 | v in a] = 1/(Delta (1 - w_a) rho m) for theta in the
+  degree range, times Pr[e at v | v in a] = 2/(w_a m), times Pr[v in a] = w_a: n * discrepancy =
+  1/(Delta (1 - w_a) rho) = 14.29. Measured below: 12.2, 13.3, 14.4 (B) and 3.5, 3.6, 4.4 (C) at m = 500, 1000, 2000.
+  So 'exactly zero' is the value of one branch; the discrepancy of g on SPW is Theta(1/n) (the single-probe scale of
+  R280). The claim 'planted codegrees never exceed the largest present-edge codegree at v' holds in 1100 of 1100
+  independent samples, and the comparison with the giant-part witness (209, 488, linear in m) is unaffected.
+  Annotated in both proof files.
+- Round 1194 / Section 53, the search: OK. Reproduced by an exact implementation with a different method (label
+  classes under permutations of the dense parts, rational arithmetic): 13552 patterns, 1 with host density 0 and
+  planted density > 0, maxima 7/3 and 18/35. (The pattern attaining 18/35 printed by the author's script differs from
+  mine: ties.) At q = 4 exactly 10 patterns have ratio > 1, all with a K_4 inside N(u).
+- Round 1194 / Section 53, Conjecture DC: ERROR in the statement of a conjecture (first clause false; nothing proved
+  depends on it). Counterexample family for every q >= 2: R_q = K_(q-2) joined to the 5-cycle u x1 x2 x3 x4, v
+  adjacent to K, x1, x3, x4. N(u) = K + {x1, x4} is (q - 1)-colourable, nothing within distance 1 of u forces all q
+  dense parts, and t_R(planted)/t_R(host) = (1 - w_a)/w_a + 2 q (eps/p)^q > 1 for all w_a < 1/2 (hand proof in the
+  Auditor revision of run 191 of proofs/MILESTONE_B_FILTERS_CLAUDE.md; exact brute force for q = 2..6 below). The
+  pattern has q + 2 extras, outside the author's search at q = 4, 6. For q = 2 the search with 4 extras itself gives
+  132 violating patterns with N(u) independent at the author's parameters (w_a = 0.3, eps = p/2): odd cycles through
+  u. For q = 3 the 5-wheel with u on the rim is a second example (ratio > 1 for w_a <= 0.2). The mechanism is the one
+  that refuted Conjecture PC in run 69 (chromatic number, not clique number: C_5 join K_(k-3)).
+  Not contradicted: the clause e(R) >= C(q, 2) and the cost reading. Auditor variant DC' (R - v not q-colourable,
+  hence e(R) >= C(q + 1, 2) through a (q + 1)-critical subgraph of minimum degree >= q): 0 exceptions among all
+  violating patterns with 4 extras for q = 2, 3, 4 and ten parameter sets. DC' is NOT proved.
+- No GAP in a proved statement.
+
+### Tests
+
+    python3 audits/scripts/audit_routeB_r1194_dense_core.py            (16 s)
+    r = 4: 13552 connected rooted patterns (connectivity counted with vu), 52 planted label classes, 151 host label
+        classes
+    --- (1) Section 53 reproduced exactly
+    q=4 wa=3/10 eps=1/4 p=3/5: host density 0 and planted > 0: 1; max finite ratio 7/3 = 2.3333 at [(0, 2), (0, 3), (0,
+        4), (1, 2), (1, 3), (1, 4), (1, 5), (2, 3), (2, 4), (2, 5), (3, 4), (3, 5), (4, 5)]; patterns with ratio > 1: 10,
+        chromatic number of R[N(u)]: {4: 10}
+    q=4 wa=3/10 eps=3/10 p=3/5: host density 0 and planted > 0: 1; max finite ratio 7/3 = 2.3333 at [(0, 2), (0, 3), (0,
+        4), (1, 2), (1, 3), (1, 4), (1, 5), (2, 3), (2, 4), (2, 5), (3, 4), (3, 5), (4, 5)]; patterns with ratio > 1: 10,
+        chromatic number of R[N(u)]: {4: 10}
+    q=6 wa=3/10 eps=3/10 p=7/10: host density 0 and planted > 0: 0; max finite ratio 18/35 = 0.5143 at [(0, 2), (0, 3),
+        (0, 4), (0, 5), (1, 2)]; patterns with ratio > 1: 0, chromatic number of R[N(u)]: {}
+    --- (2) Conjecture DC for other (q, wa), eps <= p/2: violators with chi(R[N(u)]) < q
+    q=2 wa=3/10 eps=3/10 p=3/5: max ratio 13.2222; ratio > 1: 2682; of these with chi(R[N(u)]) < q: 132; with R - v
+        q-colourable (auditor variant DC' fails): 0 (labels of N(u) not even forced by the whole pattern to use all q parts:
+        108);
+          fewest edges: 6 edges, ratio 91/72 = 1.2639, edges [(0, 4), (1, 4), (1, 5), (2, 3), (2, 5), (3, 4)],
+        chi(R[N(u)]) = 1, forced by the whole pattern: False
+          largest ratio: 3.3333, 8 edges, edges [(0, 2), (0, 3), (0, 5), (1, 2), (1, 3), (2, 4), (3, 5), (4, 5)],
+        chi(R[N(u)]) = 1
+    q=2 wa=1/5 eps=3/10 p=3/5: max ratio 64.0000; ratio > 1: 2952; of these with chi(R[N(u)]) < q: 180; with R - v
+        q-colourable (auditor variant DC' fails): 0 (labels of N(u) not even forced by the whole pattern to use all q parts:
+        144);
+          fewest edges: 5 edges, ratio 24/19 = 1.2632, edges [(1, 4), (1, 5), (2, 3), (2, 5), (3, 4)], chi(R[N(u)]) = 1,
+        forced by the whole pattern: False
+          largest ratio: 5.0000, 8 edges, edges [(0, 2), (0, 3), (0, 5), (1, 2), (1, 3), (2, 4), (3, 5), (4, 5)],
+        chi(R[N(u)]) = 1
+    q=2 wa=1/10 eps=1/4 p=3/5: max ratio 1049.7600; ratio > 1: 2952; of these with chi(R[N(u)]) < q: 180; with R - v
+        q-colourable (auditor variant DC' fails): 0 (labels of N(u) not even forced by the whole pattern to use all q parts:
+        144);
+          fewest edges: 5 edges, ratio 1122/457 = 2.4551, edges [(1, 4), (1, 5), (2, 3), (2, 5), (3, 4)], chi(R[N(u)]) =
+        1, forced by the whole pattern: False
+          largest ratio: 9.6944, 8 edges, edges [(0, 2), (0, 3), (0, 5), (1, 2), (1, 3), (2, 4), (3, 5), (4, 5)],
+        chi(R[N(u)]) = 1
+    q=3 wa=3/10 eps=3/10 p=3/5: max ratio 7.2593; ratio > 1: 546; of these with chi(R[N(u)]) < q: 0; with R - v
+        q-colourable (auditor variant DC' fails): 0
+    q=3 wa=1/5 eps=3/10 p=3/5: max ratio 21.3333; ratio > 1: 658; of these with chi(R[N(u)]) < q: 0; with R - v
+        q-colourable (auditor variant DC' fails): 0
+    q=3 wa=1/10 eps=1/4 p=3/5: max ratio 155.5200; ratio > 1: 666; of these with chi(R[N(u)]) < q: 0; with R - v
+        q-colourable (auditor variant DC' fails): 0
+    q=3 wa=1/20 eps=3/10 p=3/5: max ratio 481.3333; ratio > 1: 666; of these with chi(R[N(u)]) < q: 0; with R - v
+        q-colourable (auditor variant DC' fails): 0
+    q=4 wa=1/5 eps=3/10 p=3/5: max ratio 4.0000; ratio > 1: 14; of these with chi(R[N(u)]) < q: 0; with R - v
+        q-colourable (auditor variant DC' fails): 0
+    q=4 wa=1/10 eps=3/10 p=3/5: max ratio 9.0000; ratio > 1: 15; of these with chi(R[N(u)]) < q: 0; with R - v
+        q-colourable (auditor variant DC' fails): 0
+    q=4 wa=1/20 eps=1/10 p=3/5: max ratio 19.0000; ratio > 1: 15; of these with chi(R[N(u)]) < q: 0; with R - v
+        q-colourable (auditor variant DC' fails): 0
+    q=5 wa=1/20 eps=3/10 p=3/5: max ratio 0.6250; ratio > 1: 0; of these with chi(R[N(u)]) < q: 0; with R - v
+        q-colourable (auditor variant DC' fails): 0
+    --- (3) hand example (q = 2): u ~ x1, x2; path x1 - y - z - x2; v ~ y, z.  Closed form w^2 p^2 / (wa (wa eps^2 + w
+        p^2))
+       wa=3/10 eps=3/10 p=3/5: exact ratio 49/51 = 0.9608; closed form 0.9608; chi(R[N(u)]) = 1
+       wa=1/5 eps=3/10 p=3/5: exact ratio 16/9 = 1.7778; closed form 1.7778; chi(R[N(u)]) = 1
+       wa=1/5 eps=1/10 p=3/5: exact ratio 144/73 = 1.9726; closed form 1.9726; chi(R[N(u)]) = 1
+
+    python3 audits/scripts/audit_routeB_r1194_dense_core.py 0 join     (0.3 s; brute force over all labellings)
+    q=2 (4 extras, 8 edges, C(q,2) = 1) wa=3/10 eps=3/10 p=3/5: planted/host = 10/3 = 3.3333; formula 3.3333; equal:
+        True; N(u) = K_(q-2) joined to two non-adjacent vertices, chi = 1
+    q=2 (4 extras, 8 edges, C(q,2) = 1) wa=3/10 eps=1/10 p=7/10: planted/host = 355/147 = 2.4150; formula 2.4150; equal:
+        True; N(u) = K_(q-2) joined to two non-adjacent vertices, chi = 1
+    q=2 (4 extras, 8 edges, C(q,2) = 1) wa=9/20 eps=1/4 p=3/5: planted/host = 23/12 = 1.9167; formula 1.9167; equal:
+        True; N(u) = K_(q-2) joined to two non-adjacent vertices, chi = 1
+    q=3 (5 extras, 14 edges, C(q,2) = 3) wa=3/10 eps=3/10 p=3/5: planted/host = 37/12 = 3.0833; formula 3.0833; equal:
+        True; N(u) = K_(q-2) joined to two non-adjacent vertices, chi = 2
+    q=3 (5 extras, 14 edges, C(q,2) = 3) wa=3/10 eps=1/10 p=7/10: planted/host = 2419/1029 = 2.3508; formula 2.3508;
+        equal: True; N(u) = K_(q-2) joined to two non-adjacent vertices, chi = 2
+    q=3 (5 extras, 14 edges, C(q,2) = 3) wa=9/20 eps=1/4 p=3/5: planted/host = 53/32 = 1.6562; formula 1.6562; equal:
+        True; N(u) = K_(q-2) joined to two non-adjacent vertices, chi = 2
+    q=4 (6 extras, 21 edges, C(q,2) = 6) wa=3/10 eps=3/10 p=3/5: planted/host = 17/6 = 2.8333; formula 2.8333; equal:
+        True; N(u) = K_(q-2) joined to two non-adjacent vertices, chi = 3
+    q=4 (6 extras, 21 edges, C(q,2) = 6) wa=3/10 eps=1/10 p=7/10: planted/host = 16831/7203 = 2.3367; formula 2.3367;
+        equal: True; N(u) = K_(q-2) joined to two non-adjacent vertices, chi = 3
+    q=4 (6 extras, 21 edges, C(q,2) = 6) wa=9/20 eps=1/4 p=3/5: planted/host = 3793/2592 = 1.4633; formula 1.4633; equal:
+        True; N(u) = K_(q-2) joined to two non-adjacent vertices, chi = 3
+    q=5 (7 extras, 29 edges, C(q,2) = 10) wa=3/10 eps=3/10 p=3/5: planted/host = 127/48 = 2.6458; formula 2.6458; equal:
+        True; N(u) = K_(q-2) joined to two non-adjacent vertices, chi = 4
+    q=5 (7 extras, 29 edges, C(q,2) = 10) wa=3/10 eps=1/10 p=7/10: planted/host = 117679/50421 = 2.3339; formula 2.3339;
+        equal: True; N(u) = K_(q-2) joined to two non-adjacent vertices, chi = 4
+    q=5 (7 extras, 29 edges, C(q,2) = 10) wa=9/20 eps=1/4 p=3/5: planted/host = 167689/124416 = 1.3478; formula 1.3478;
+        equal: True; N(u) = K_(q-2) joined to two non-adjacent vertices, chi = 4
+    q=6 (8 extras, 38 edges, C(q,2) = 15) wa=3/10 eps=3/10 p=3/5: planted/host = 121/48 = 2.5208; formula 2.5208; equal:
+        True; N(u) = K_(q-2) joined to two non-adjacent vertices, chi = 5
+    q=6 (8 extras, 38 edges, C(q,2) = 15) wa=3/10 eps=1/10 p=7/10: planted/host = 823579/352947 = 2.3334; formula 2.3334;
+        equal: True; N(u) = K_(q-2) joined to two non-adjacent vertices, chi = 5
+    q=6 (8 extras, 38 edges, C(q,2) = 15) wa=9/20 eps=1/4 p=3/5: planted/host = 319753/248832 = 1.2850; formula 1.2850;
+        equal: True; N(u) = K_(q-2) joined to two non-adjacent vertices, chi = 5
+
+    python3 audits/scripts/audit_routeB_r1194_dense_core.py 5 wheel    (0.1 s)
+    q=3 5-wheel, u on the rim, v isolated, 10 edges: wa=3/10 eps=3/10 p=3/5: planted/host = 0.6169; chi(R[N(u)]) = 2; R -
+        v 3-colourable: False
+    q=3 5-wheel, u on the rim, v isolated, 10 edges: wa=1/5 eps=3/10 p=3/5: planted/host = 0.9462; chi(R[N(u)]) = 2; R -
+        v 3-colourable: False
+    q=3 5-wheel, u on the rim, v isolated, 10 edges: wa=1/10 eps=1/4 p=3/5: planted/host = 1.9686; chi(R[N(u)]) = 2; R -
+        v 3-colourable: False
+    q=3 5-wheel, u on the rim, v isolated, 10 edges: wa=1/20 eps=1/10 p=3/5: planted/host = 4.5992; chi(R[N(u)]) = 2; R -
+        v 3-colourable: False
+    q=3 5-wheel, u on the rim, v ~ one rim vertex, 11 edges: wa=3/10 eps=3/10 p=3/5: planted/host = 0.6302; chi(R[N(u)])
+        = 2; R - v 3-colourable: False
+    q=3 5-wheel, u on the rim, v ~ one rim vertex, 11 edges: wa=1/5 eps=3/10 p=3/5: planted/host = 1.0270; chi(R[N(u)]) =
+        2; R - v 3-colourable: False
+    q=3 5-wheel, u on the rim, v ~ one rim vertex, 11 edges: wa=1/10 eps=1/4 p=3/5: planted/host = 2.3796; chi(R[N(u)]) =
+        2; R - v 3-colourable: False
+    q=3 5-wheel, u on the rim, v ~ one rim vertex, 11 edges: wa=1/20 eps=1/10 p=3/5: planted/host = 6.0563; chi(R[N(u)])
+        = 2; R - v 3-colourable: False
+    q=3 5-wheel, u on the rim, v ~ hub, 11 edges: wa=3/10 eps=3/10 p=3/5: planted/host = 0.7722; chi(R[N(u)]) = 2; R - v
+        3-colourable: False
+    q=3 5-wheel, u on the rim, v ~ hub, 11 edges: wa=1/5 eps=3/10 p=3/5: planted/host = 1.2055; chi(R[N(u)]) = 2; R - v
+        3-colourable: False
+    q=3 5-wheel, u on the rim, v ~ hub, 11 edges: wa=1/10 eps=1/4 p=3/5: planted/host = 2.3809; chi(R[N(u)]) = 2; R - v
+        3-colourable: False
+    q=3 5-wheel, u on the rim, v ~ hub, 11 edges: wa=1/20 eps=1/10 p=3/5: planted/host = 4.7587; chi(R[N(u)]) = 2; R - v
+        3-colourable: False
+
+    python3 audits/scripts/audit_routeB_r1193_full_discrepancy.py M T      (numpy; 1 s, 2 s, 10 s)
+    M = 500, T = 600:  samples with a planted codegree >= max present-edge codegree: 0; (A) 0.00; (B) central window
+                       12.22; (C) averaged over theta2 3.45; maxima over the grid (noisy): (B) 18.25, (C) 7.69
+    M = 1000, T = 300: 0; (A) 0.00; (B) 13.26; (C) 3.63; maxima (B) 27.20, (C) 8.94
+    M = 2000, T = 200: 0; (A) 0.00; (B) 14.42; (C) 4.39; maxima (B) 50.36, (C) 16.12
+    (first-order prediction for (B): 14.29. The grid maxima are maxima of noisy estimates, one sample contributing
+    m/T, and are not evidence of growth; the window averages are the unbiased figures.)
+
+NOT reproduced: experiments r1178 to r1181, r1186, r1187, r1189 (numpy simulations and searches; r1188 was re-run in
+run 71), the giant-part half of r1193, the ChatGPT theorems these rounds transfer, literature. The (B) and (C) terms
+were not computed for the giant-part witness (first order: also O(1)). DC' was tested only on patterns with 4 extras.
+
+### Verdict of pass 13
+
+second AI audit: no gap found in the proved statements of rounds 1175 to 1194 (beyond the findings of runs 69 to 72);
+one MINOR (round 1193: 'zero discrepancy' is one branch, the total is Theta(1/n)); Conjecture DC (round 1194) is
+false as stated (counterexample family), annotated in proofs/MILESTONE_B_FILTERS_CLAUDE.md and in the status log, with
+entries in AUDIT.md and CHANGELOG.md. OPEN_PROBLEMS.md (notes of rounds 1193, 1194) and proofs/JOINT_MILESTONE_B.md
+(round 1194) still carry the original wording: for the research session to restate.
+
+Next slice: from '## Round 1195 (item 62, round 1/10)' (line 2621).

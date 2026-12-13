@@ -2611,11 +2611,11 @@ Topic check: the mixed-primitive sprinkling theorem transfers to SPW with a harm
 Self-critique (research gaps): (1) Most serious: a direct computational stress test of SPW against R275-type narrow gates and against the strongest local battery (degree-gated codegree, triangle-in-common-neighbourhood, K_(2,t) thresholds) at m = 1000..3000, to confirm that the first-order domination (R277, R279) holds at the fluctuation level, i.e. n * discrepancy stays O(1). (2) Dense cores adjacent to both endpoints. (3) Round 1194 closes item 61: summary, pequalnp recheck, item 62 (C1179 on SPW, JOINT with the matroid-side round-25 lemma).
 
 ## Round 1193 (item 61, round 9/10)
-Topic check: R275-type gated codegree tests with adversarially optimised thresholds have n * discrepancy 209 and 488 on the giant-part witness but exactly zero on SPW at m = 1000 and 2000, because planted codegrees never exceed the largest present-edge codegree at v. Direct bearing: computational confirmation that SPW is not broken by the F165 mechanism.
+Topic check: R275-type gated codegree tests with adversarially optimised thresholds have n * discrepancy 209 and 488 on the giant-part witness but exactly zero on SPW at m = 1000 and 2000, because planted codegrees never exceed the largest present-edge codegree at v. [auditor note, run 191: 'exactly zero' is the codegree-branch contribution only; with the degree-gate flips (deg v = theta - 1) and the raised codegrees, which the script does not count, n * discrepancy on SPW is about 14 from the degree gate plus about 4 from raised codegrees, constant in m (single-probe scale); the comparison with the giant-part witness stands; see the Auditor revision of run 191 at the end of this file] Direct bearing: computational confirmation that SPW is not broken by the F165 mechanism.
 Self-critique (research gaps): (1) Most serious: the next item must attack C1179 on SPW itself (all small monotone circuits), now with a witness that passes every layer tested; the natural route is the JOINT averaged statement with the ChatGPT round-25 scalar sprinkling lemma (narrow critical gates are wide on most critical samples). (2) Dense cores adjacent to both endpoints remain uncovered locally. (3) Stress tests used only codegree gates; triangle- and K_(2,t)-gates are covered at first order (R277, R279) but not simulated.
 
 ## Round 1194 (item 61 closed; item 62 opens)
-Topic check: exhaustive search over all rooted patterns with four extras finds domination violations on SPW only from colour-forcing K_q cores next to u, which cost p^(-C(q,2)) and are superpolynomial in the CLIQUE range (Conjecture DC); item 61 closes with SPW as the working witness. Direct bearing: the remaining statement is C1179 on SPW, the CLIQUE-side counterpart of the ChatGPT round-25 lemma.
+Topic check: exhaustive search over all rooted patterns with four extras finds domination violations on SPW only from colour-forcing K_q cores next to u, which cost p^(-C(q,2)) and are superpolynomial in the CLIQUE range (Conjecture DC) [auditor note, run 191: true for the searched range (4 extras, q = 4, 6); Conjecture DC is false as stated: K_(q-2) joined to a 5-cycle through u, with v adjacent to all extras but one, has ratio (1 - w_a)/w_a + 2q(eps/p)^q > 1 and N(u) is (q-1)-colourable; the edge bound and the cost conclusion are not contradicted; see the Auditor revision of run 191 at the end of this file]; item 61 closes with SPW as the working witness. Direct bearing: the remaining statement is C1179 on SPW, the CLIQUE-side counterpart of the ChatGPT round-25 lemma.
 Self-critique (research gaps): (1) Most serious: C1179 on SPW needs a mechanism for narrow critical gates; start with depth-2 circuits whose bottom gates are arbitrary small-fan-in ANDs of literals (narrow), and prove that on SPW their critical samples are dominated by host directions using R277-R279 per gate plus Lemma JH aggregation. (2) Conjecture DC: prove that a pattern beating the host needs a colour-forcing core (chromatic argument). (3) Second-order (fluctuation) local tests on SPW.
 
 ## Round 1195 (item 62, round 1/10)
@@ -4132,3 +4132,29 @@ consequence for a registry statement other than the wording of R181 to R183. Sta
 of rank-two 4 x 4 matrices (R195, F100) exist over every field, not only in characteristic != 2 (idempotents of rank 2
 with tau = (1, 1, 1, 1); 560 pairs over F_2, 554 of them with A not diagonal). R193, R194, R195, the evaluation
 argument of round 811 and the deletion inequality of rounds 808 and 814: second AI audit: no gap found.
+
+## Auditor revision (second AI audit, run 191, 2026-12-13): rounds 1175 to 1194
+
+Scope and details: audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md (pass 13). Two bracketed auditor notes were inserted in
+rounds 1193 and 1194; no original text deleted.
+(1) Round 1193. The value 0 of 'n * discrepancy' on SPW counts only planted pairs vu' whose own codegree reaches
+theta2. The test g also flips when deg v = theta - 1 (every planted pair at v) and when u' raises the codegree of a
+present edge from theta2 - 1 to theta2; experiments/s41/r1193_spw_stress.py discards the first case and does not count
+the second. Including them, n * discrepancy on SPW is 1/(Delta (1 - w_a) rho) = 14.3 at first order from the degree
+gate (measured 12.2 to 14.4 for m = 500 to 2000) plus about 4 from raised codegrees: Theta(1/n), not 0, and not
+growing with m. The claim that planted codegrees stay below the largest present-edge codegree is confirmed in all
+1100 independent samples. Conclusion of the round unchanged.
+(2) Round 1194. The exhaustive search is reproduced exactly by an independent exact implementation (13552 patterns;
+1 with host density 0; maxima 7/3 and 18/35). Conjecture DC is false as stated: for every q >= 2 the pattern
+'K_(q-2) joined to the 5-cycle u x1 x2 x3 x4, v adjacent to K, x1, x3, x4' has t_R(planted)/t_R(host) =
+(1 - w_a)/w_a + 2 q (eps/p)^q (7/3 plus a positive term at w_a = 0.3), while N(u) is (q - 1)-colourable; proof and
+brute-force check in the Auditor revision of run 191 of proofs/MILESTONE_B_FILTERS_CLAUDE.md. It needs q + 2 extras,
+which is why the search with 4 extras at q = 4, 6 did not see it; for q = 2 the same search finds 132 violating
+patterns with N(u) independent. The 'in particular' clause e(R) >= C(q, 2) and the cost conclusion are not
+contradicted (auditor variant DC': R - v is not q-colourable, hence e(R) >= C(q + 1, 2); supported by the search, not
+proved). The entries of OPEN_PROBLEMS.md (notes of rounds 1193, 1194) and of proofs/JOINT_MILESTONE_B.md (round 1194)
+carry the original wording and were not edited by the auditor.
+All other status lines of rounds 1175 to 1194: covered by the passes of runs 69 to 72 on the proof file; where a
+status line states a result in its original form (R270 size cap in round 1181, (*)_s in round 1182, R274 constant in
+round 1185, R276 (b) in round 1187, R280 constant in round 1191), the correction is in the proof file and, for R270,
+in round 1183 itself. Statuses unchanged.
