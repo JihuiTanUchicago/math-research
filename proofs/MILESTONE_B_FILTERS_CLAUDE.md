@@ -2573,6 +2573,16 @@ pair must beat the maximum of about p (deg H) B fluctuating codegrees of present
 the giant-part witness (r1193). The R275 mechanism is absent on VTW at margin 0; the C_13 host is separated only by the
 rooted triangle count (margin -2, Section 61), not by codegree.
 Bearing: direct (VTW passes the optimised codegree test at the fluctuation level; ties are harmless for this test).
+[Auditor, run 191: MINOR, same omission as in Section 52. The script counts only planted pairs vu' with codeg(v, u') >=
+theta2 (reproduced with an independent sampler: 0.76, 0.57, 0.55, 0.47). A planted pair also flips g when u' is
+adjacent to a present neighbour u of v with codeg(v, u) = theta2 - 1 (the new neighbour u' raises codeg(v, u)). This
+term is larger and does not decrease with m: averaged over theta2 in the central range of the maximal present-edge
+codegree it is 2.4 (C_18, m = 720 and 1440) and 3.5 (C_13, m = 780 and 1560). So n * discrepancy of the optimised test
+on VTW is about 3 to 4, constant in m: Theta(1/n), not 'decreasing in m'. The comparison with the giant-part witness
+and the conclusion 'R275 mechanism absent at margin 0' stand. The exhaustive search of Section 61 is confirmed by an
+independent implementation (285, 34, 12; the 12 hosts are 4 at n = 17 and 3 at n = 18 with k = 7, and 5 at n = 22
+with k = 9; no host with n <= 22 has a strictly positive codegree margin), as are the six quoted circulants.
+Script: audits/scripts/audit_routeB_r1202_r1203_vtw.py.]
 
 ## 63. Round 1204: first growing-family search for VTW (computation); closing summary of item 62
 Computation (experiments/s41/r1204_family_search.py, output r1204_out.txt; random connection sets of circulants C_n(S),
@@ -22785,3 +22795,12 @@ proved): on SPW with eps <= p/2, t_R(host) > 0 and t_R(planted) > t_R(host) impl
 by the q dense parts; since such a graph contains a (q + 1)-critical subgraph, which has minimum degree >= q, this
 gives e(R) >= C(q + 1, 2). The status-line wording 'violations only from colour-forcing K_q cores next to u' holds for
 the searched range (4 extras, q = 4, 6) and not in general.
+
+(3) (second item of run 191: Sections 61 to 63, rounds 1202 to 1204; one bracketed note at the end of Section 62.)
+The test of Section 62, g = OR_u (x_vu AND [codeg(v, u) >= theta2]), has the flip type (C) of point (1) as well, and
+experiments/s41/r1203_vtw_stress.py does not count it. With it, n * discrepancy on the VTW blow-ups is about 3 to 4
+and does not decrease with m ((A) alone: 0.47 to 0.76, as reported). First order of (C): Pr[max present-edge codegree
+= theta2 - 1] is of order 1/(range of that maximum), proportional to 1/B, and the number of planted candidates u'
+adjacent to the maximising neighbour is of order p B, so the product with n/|G| is of order 1. The searches of
+Sections 61 and 63 are confirmed on the points recomputed (all circulants with n <= 22; the three hosts quoted for
+n = 31, 33, 35); the random search r1204 itself was not re-run. Conclusions unchanged.

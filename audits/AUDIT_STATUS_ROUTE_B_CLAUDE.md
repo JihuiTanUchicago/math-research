@@ -992,3 +992,69 @@ entries in AUDIT.md and CHANGELOG.md. OPEN_PROBLEMS.md (notes of rounds 1193, 11
 (round 1194) still carry the original wording: for the research session to restate.
 
 Next slice: from '## Round 1195 (item 62, round 1/10)' (line 2621).
+
+## Audit pass 14 (run 191, 2026-12-13): rounds 1195 to 1204 (lines 2621 to 2660)
+
+Audited text: same blob as pass 13 (06bfe49bef), topic lines and self-critiques of rounds 1195 to 1204 read
+completely (queue item 62: DNFs on SPW, the label-revealing obstruction, the vertex-transitive witness VTW).
+
+Covered by AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, passes of runs 72 and 73 (not redone): DNF-SPW / R282 (read only in
+run 72), LAM / R283, GRP / R284, REC / R285 (OPEN GAP), ADD / R286 (ERROR, counterexample E1), F166, F167, C1201, the
+twin lemma of Section 61. Rounds 1198, 1199 and the closing line of round 1204 state R285 and R286 in their original
+form; they are withdrawn in round 1207 and by the registry note of run 73. Not new findings.
+
+New in this pass: the computations of rounds 1202 and 1203, which run 73 could not re-run (no numpy then; six quoted
+circulants only).
+
+### Findings
+
+- Round 1202 / Section 61 (exhaustive circulant search, n <= 22): OK. Independent implementation (bitmasks, own clique
+  routine, no networkx): 285 K_k-saturated circulants with clique number >= 3, 34 with codegree margin >= 0, 12 with
+  both margins >= 0, as reported. The 12 are four connection sets at n = 17 (k = 7), three at n = 18 (k = 7) and
+  five at n = 22 (k = 9; not mentioned in the text). No host with n <= 22 has a strictly positive codegree margin.
+  Counts are of connection sets, not of isomorphism classes (the four sets at n = 17 are multiples of one another).
+- Round 1203 / Section 62 (optimised codegree test on VTW blow-ups): MINOR, same omission as in round 1193. The
+  reported n * discrepancy 0.52 to 0.72 'decreasing in m' counts planted pairs vu' with codeg(v, u') >= theta2
+  (reproduced: 0.76, 0.57, 0.55, 0.47). Not counted: u' adjacent to a present neighbour u of v with codeg(v, u) =
+  theta2 - 1. That term is about 2.4 (C_18) and 3.5 (C_13) averaged over the central range of theta2, the same at
+  both sizes. Total about 3 to 4, constant in m: Theta(1/n). Conclusion (no R275 mechanism at margin 0) unchanged.
+  Annotated in both proof files.
+- Round 1204 / Section 63: the three quoted hosts (n = 31, 33, 35) recomputed: k = 6, 7, 8, saturated, margins
+  (1, 0), (1, 3), (3, 12), as reported. The random search itself (400 tries per n) was not re-run.
+- No GAP, no ERROR.
+
+### Tests
+
+    python3 audits/scripts/audit_routeB_r1202_r1203_vtw.py search       (0.5 s)
+    K_k-saturated circulants C_n(S), 7 <= n <= 22, clique number >= 3: 285; codegree margin >= 0: 34; both margins
+        >= 0: 12   (reported: 285, 34, 12)
+    both margins >= 0: (17, [1,2,3,4,5,8], 7, 0, 0), (17, [1,2,4,6,7,8], 7, 0, 0), (17, [1,3,4,5,6,7], 7, 0, 0),
+        (17, [2,3,5,6,7,8], 7, 0, 0), (18, [1,2,4,5,6,7,9], 7, 0, 1), (18, [1,2,5,6,7,8,9], 7, 0, 1),
+        (18, [1,4,5,6,7,8,9], 7, 0, 1), (22, [1,2,3,4,5,6,7,10,11], 9, 0, 1), (22, [1,2,3,4,5,8,9,10,11], 9, 0, 1),
+        (22, [1,2,4,5,6,7,8,9,11], 9, 0, 1), (22, [1,3,4,6,7,8,9,10,11], 9, 0, 1), (22, [2,3,5,6,7,8,9,10,11], 9, 0, 1)
+    largest k among hosts with codegree margin >= 0: 9 ; strictly positive codegree margin: []
+      C_17([1,2,3,4,5,8]): k = 7, saturated True, codegree margin 0, triangle margin 0
+      C_18([1,2,4,5,6,7,9]): k = 7, saturated True, codegree margin 0, triangle margin 1
+      C_13([1,2,3,5]): k = 5, saturated True, codegree margin 0, triangle margin -2
+      C_31([1,2,3,4,6,8,12,14,15]): k = 6, saturated True, codegree margin 1, triangle margin 0
+      C_33([2,3,4,6,7,10,11,12,14,16]): k = 7, saturated True, codegree margin 1, triangle margin 3
+      C_35([2,5,6,7,8,9,11,13,15,16,17]): k = 8, saturated True, codegree margin 3, triangle margin 12
+
+    python3 audits/scripts/audit_routeB_r1202_r1203_vtw.py stress 300   (numpy; 16 s)
+    C_18, B = 40 (m = 720):   max over theta2 of n * disc: (A) only 0.764; (A) + (C) 6.141; (C) central average 2.411
+    C_18, B = 80 (m = 1440):  (A) only 0.570; (A) + (C) 10.957; (C) central average 2.350
+    C_13, B = 60 (m = 780):   (A) only 0.552; (A) + (C) 7.022;  (C) central average 3.518
+    C_13, B = 120 (m = 1560): (A) only 0.466; (A) + (C) 11.216; (C) central average 3.535
+    ((A) + (C) maxima are maxima of noisy estimates over about 100 to 250 thresholds, one sample contributing up to
+    several units; the central averages are the unbiased figures.)
+
+NOT reproduced: r1195, r1197, r1199 (DNF simulations on SPW), the random search r1204, literature. R282 has still
+not been rederived independently (open item of run 72).
+
+### Verdict of pass 14
+
+second AI audit: no gap found (beyond the findings of runs 72 and 73); one MINOR (round 1203: the reported values
+omit the raised-codegree flips; total Theta(1/n), not decreasing), annotated in both proof files. No entry in the
+shared files for this pass.
+
+Next slice: from '## Round 1205 (item 63, round 1/10)' (line 2661).

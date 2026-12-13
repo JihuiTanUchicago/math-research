@@ -2651,7 +2651,7 @@ Topic check: blow-ups of vertex-transitive K_k-saturated hosts make all vertices
 Self-critique (research gaps): (1) Most serious: a family H_k with k growing: try Cayley graphs on Z_n with S a union of cyclotomic classes, or Kneser-type / Paley-type graphs, and test K_k-saturation plus non-elevation of rooted K_r counts for r up to 4 or 5; record growth of margins. (2) Ties (margin 0) mean second-order effects decide the local layer: simulate the R275-type optimised test on the blow-up of the n = 18 example. (3) Round 1204 closes item 62 with pequalnp recheck and a report; item 63 should probably be VTW (C1202) rather than SPW.
 
 ## Round 1203 (item 62, round 9/10)
-Topic check: on VTW blow-ups with first-order codegree ties, the threshold-optimised local codegree test has n * discrepancy between 0.52 and 0.72, decreasing in m, i.e. only fluctuation-level advantage (giant-part control 209/488). Direct bearing: VTW passes the test that broke the giant-part witness, without the label-revealing obstruction of SPW.
+Topic check: on VTW blow-ups with first-order codegree ties, the threshold-optimised local codegree test has n * discrepancy between 0.52 and 0.72, decreasing in m, i.e. only fluctuation-level advantage (giant-part control 209/488). [auditor note, run 191: these values count only planted pairs whose own codegree reaches the threshold; the pairs vu' that raise the codegree of a present edge vu from theta2 - 1 to theta2 add about 2.4 (C_18) and 3.5 (C_13) to n * discrepancy, constant in m; total Theta(1/n), conclusion unchanged; see the Auditor revision of run 191 at the end of this file] Direct bearing: VTW passes the test that broke the giant-part witness, without the label-revealing obstruction of SPW.
 Self-critique (research gaps): (1) Most serious: C1202, a growing family of vertex-transitive K_k-saturated hosts with non-elevated rooted K_r counts (r <= 4); without it VTW gives no lower bound for growing k. (2) The rooted triangle count separates the C_13 example (margin -2): simulate the optimised triangle-in-common-neighbourhood test on both hosts. (3) Round 1204 closes item 62: summary, pequalnp recheck, item 63 (VTW / C1202), report.
 
 ## Round 1204 (item 62 closed; item 63 opens)
@@ -4158,3 +4158,11 @@ All other status lines of rounds 1175 to 1194: covered by the passes of runs 69 
 status line states a result in its original form (R270 size cap in round 1181, (*)_s in round 1182, R274 constant in
 round 1185, R276 (b) in round 1187, R280 constant in round 1191), the correction is in the proof file and, for R270,
 in round 1183 itself. Statuses unchanged.
+(3) (second item of run 191, rounds 1195 to 1204) One more bracketed note in round 1203: the optimised codegree test
+on VTW blow-ups has n * discrepancy about 3 to 4, constant in m, once the raised-codegree flips are counted (the
+reported 0.52 to 0.72 is the own-codegree term, reproduced as 0.47 to 0.76). The exhaustive circulant search of round
+1202 is reproduced by an independent implementation (285, 34, 12; among the 12 hosts there are five with n = 22,
+k = 9, which the round does not mention; no host with n <= 22 has a strictly positive codegree margin); the hosts
+quoted in round 1204 are confirmed. R282 to R284, F166, F167, C1201: covered by the passes of runs 72 and 73 on the
+proof file; R285 (OPEN GAP) and R286 (ERROR) are stated in rounds 1198, 1199 and in the closing line of round 1204 in
+their original form and are withdrawn in round 1207 and in the registry note of run 73. Statuses unchanged.
