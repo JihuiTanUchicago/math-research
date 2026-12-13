@@ -1561,3 +1561,78 @@ second AI audit: no gap found beyond the findings of runs 85, 86. second AI audi
 (general vertex-local gates). Three carry-over notes added.
 
 Next slice: from '## Round 1295 (item 72, round 1/10)'.
+
+## Audit pass 24 (run 195, 2026-12-13): rounds 1295 to 1304
+
+Audited blobs: proofs/STATUS_ROUTE_B_CLAUDE.md 138260d6d4, proofs/MILESTONE_B_FILTERS_CLAUDE.md 0639a0b47a (HEAD d3334d7,
+before the notes of this pass). Queue item 72: R350 SPLIT, R351 LOCPAT, R352 REM, R353 DISJ, F190, R354 DIFF-Phi / SUB,
+R355 EDGE, R356 BIN-DIFF, R357 DEG-EDGE, C1291 to C1294.
+
+Scope: the ten status entries read line by line against the verdicts of rows 26c-42x, 26c-42y (runs 86, 87). In
+MILESTONE_B_FILTERS_CLAUDE.md: Sections 155 to 164 and the auditor revisions of runs 86, 87 reread completely.
+Angle of this pass: the two items the run 87 row left open (DEG-EDGE (c) had no numerical test; BIN-DIFF tested only
+for M <= 1600) and the author's own doubt in self-critique (1) of round 1304 (the bound on mu_q(S)).
+
+### Findings
+
+- Rounds 1295 to 1299 (C1291, R350, R351, R352, C1292, computations): OK as status lines. SPLIT, LOCPAT, REM reread:
+  the case analysis of SPLIT (F_loc = 1, F_loc = 0, non-constant) and the bound 2^(v_0 + 1) C(|K|, v_0) are right;
+  LOCPAT only needs 'monotone and F(empty) = F(K) implies constant'. Not retested in this pass (400 + 400 random
+  instances in run 86). The Monte Carlo tables of rounds 1295 to 1297, 1299 were NOT rerun.
+- Round 1300 (R353, F190): OK. DISJ rederived: e in supp(L_i) is pivotal for the OR iff pivotal for L_i and all other
+  L_j are 0; independence by disjoint supports.
+- Round 1301 (R354, SUB): OK. Degree count: a product of j + 1 pair monomials has support <= 2(j + 1) vertices.
+- Round 1302 (R355): OK as a status line ('modulo C1294' was discharged in round 1303).
+- Round 1303 (R356): MINOR in the status file: the proof route named there ('mean value theorem and polygamma
+  bounds') is the one whose steps (ii) to (iv) were corrected in run 87 (gap repaired); not carried: note added.
+  MINOR: 'effective constant below 0.6' (author) and 'below 0.64' (run 87, M <= 1600) are not bounds: at j = 1,
+  |z| = sigma / 4, p' = 1/2 the effective constant is (2/9) sigma / (2 + sigma / 4) -> 8/9. Notes added in the status
+  file and in the run 87 revision. The statement of BIN-DIFF is not affected.
+- Round 1304 (R357): no gap found. MINOR (constant made explicit, note added in Section 164 (c)): 'mu_q(S) <= |S| a^2
+  polylog' is true only after the large-|K| reduction and with a polylog that depends on q:
+      mu_q^(L)(S) := E[#q-sets of pairs of S inside E(K); |K| <= L] <= |S| a^2 C(C(L, 2) - 1, q - 1) / q,
+  because C(m, q) = (m / q) C(m - 1, q - 1), m = |S cap E(K)| <= C(L, 2) and E[m] = |S| a^2. No hypothesis on how S
+  meets K is needed, so self-critique (1) of round 1304 is settled. With the C^j of BIN-DIFF written out (the display
+  of (c) hides it in 'polylog'), the j-th term is <= |S| a^2 (C e L^2 (2 + |z|) / (2 sigma_S))^j e^(-z^2/2) / sigma_S
+  (use C(n, j) <= (e n / j)^j and (1 + |z| + sqrt(j)) / j <= 2 + |z|): geometric with ratio <= 1/2 for
+  sigma_S >= C e L^2 (2 + |z|). This is the explicit form of '|S| >= polylog'; it implies j <= sigma_S^2 / 4.
+- No GAP, no ERROR.
+
+### Tests
+
+    python3 audits/scripts/audit_r1295_r1304_pass24.py subc muq e2e      (about 20 s)
+    python3 audits/scripts/audit_r1295_r1304_pass24.py bindiff           (about 150 s)
+    subc: 400 random instances (|K| in 4..6, v0 in 3..6, p' in {1/5..4/5}): mismatches 0; nonzero tails 301;
+          T_{j+1} != 0 with j < ceil(v0/2)-1: 0
+    muq: S = all pairs, n = 1000, kappa = 7, L = 51: mu_q / (|S| a^2) = 1, 19.2, 336, 9.33e4, 4.14e8, 3.29e13, 3.43e23
+         for q = 1, 2, 3, 5, 8, 12, 20 (n = 1e6, kappa = 14: 1, 63, 3.24e3, 6.28e6, 3.73e11, 6.66e17, 1.8e30)
+    muq: truncated bound, n = 10, full enumeration of K, 6 families of S x 3 a x 3 L x 4 q = 216 cases: violations 0,
+         max ratio 0.9996
+    e2e (p' = 1/2, E|K cap V(S)| = 1/2 per side, truncated at 6 resp. 4 + 4 vertices of K in V(S)): the ratio
+         E[Tail] / (|S| a^2 Pr[Bin(|S|, 1/2) = k] sigma_S^(-(ceil(v_0/2) - 1))) at z = 0, 1, 3:
+         v0 = 3: clique |S| = 780 .. 51040: -0.009 .. -0.001, 0.132 .. 0.139, 0.478 .. 0.428;
+                 bipartite |S| = 900 .. 57600: -0.008 .. -0.001, 0.148 .. 0.153, 0.514 .. 0.467
+         v0 = 4: clique 0.013 .. 0.015 (z = 1), 0.074 .. 0.050 (z = 3); bipartite 0.028 .. 0.030, 0.124 .. 0.095
+         v0 = 5: clique -0.0056 .. -0.0071 (z = 0), 0.074 .. 0.061 (z = 3); bipartite -0.013 .. -0.015, 0.139 .. 0.123
+         v0 = 6: clique -0.0001 .. -0.0002, 0.0042 .. 0.0019; bipartite -0.0008 .. -0.0011, 0.0150 .. 0.0094
+         (bounded and convergent in every column: the order sigma_S^(-(ceil(v_0/2) - 1)) of (c) is attained, not beaten;
+         at z = 0 and v0 = 3, 4 the ratio decays like 1 / sigma_S, the odd Hermite term vanishing at the centre)
+    bindiff: M = 6400, p' = 1/2, all j <= 400, 8 values of z: max C_eff = 0.7415 at (j, z) = (1, 10.0); without sqrt(j): 11.78
+    bindiff: M = 6400, p' = 1/3, all j <= 355: 0.7601 at (1, -9.42); without sqrt(j): 10.90
+    bindiff: M = 10000, p' = 1/2, all j <= 625: 0.7668 at (1, 12.5); without sqrt(j): 14.72
+    bindiff: M = 10000, p' = 1/3, all j <= 555: 0.7882 at (1, -11.78); without sqrt(j): 13.65
+
+Limits of the tests: e2e is at p' = 1/2 with a truncation of |K cap V(S)| (mass beyond it about 1e-6 for the clique,
+3e-4 per side for the bipartite graph, not bounded rigorously), and E|K cap V(S)| = O(1), not kappa = log n; it tests the
+order in sigma_S and the factor |S| a^2, not the polylog. bindiff at M = 40000 (mode 'bindiff big') did not finish in
+280 s: NOT run. subc is exact but small (|K| <= 6).
+
+NOT reproduced / not reread: the author's Monte Carlo scripts r1295 to r1299; r1301 (B); r1303 at 200 digits.
+
+### Verdict of pass 24
+
+second AI audit: no gap found (R350 to R355, R357); R356 as in run 87 (second AI audit: gap repaired; statement
+unchanged). Four notes added (rounds 1303, 1304 of the status file; Section 164 (c) and item 3 of the run 87 revision
+of MILESTONE_B_FILTERS_CLAUDE.md).
+
+Next slice: from '## Round 1305 (item 73, round 1/10)'.

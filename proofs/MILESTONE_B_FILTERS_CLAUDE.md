@@ -6534,6 +6534,7 @@ tau (1 + Delta I(g)) / (2N) >= c tau Delta e^(-z^2/2) / (n sigma_x). Ratio: poly
 inside K) <= |S| a^2 polylog, the ratio is polylog N sigma_S^(-ceil(v_0/2)+1) a^2 / ... = polylog sigma_S^(1 - ceil(v_0/2)) kappa^2 (N / n^2):
 it tends to 0 whenever sigma_S >= (log n)^(C(v_0)), i.e. |S| >= polylog; for |S| polylogarithmic the gate is local (activity
 probability |S| a^2 = polylog / n^2) and the encoding / repair-mass bounds apply.
+[Auditor, run 195 (pass 24 of audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md): MINOR, constant made explicit; this also answers self-critique (1) of round 1304. The bound 'mu_q(S) <= |S| a^2 polylog' is not uniform in q without the large-|K| reduction (for S = all pairs, mu_q / (|S| a^2) is a moment of |K| of order 2(q - 1): 19, 336, 9.3e4, 4.1e8 for q = 2, 3, 5, 8 at kappa = 7), but with it no hypothesis on how S meets K is needed: on {|K| <= L} the number m of pairs of S inside E(K) is at most C(L, 2) and C(m, q) = (m / q) C(m - 1, q - 1), so mu_q^(L)(S) := E[#q-sets of pairs of S inside E(K); |K| <= L] <= |S| a^2 C(C(L, 2) - 1, q - 1) / q (E[m] = |S| a^2). With q = j + 1 and sqrt(j) <= j the j-th term of the display, with the factor C^j of BIN-DIFF written out (the display hides it in 'polylog', which is not legitimate for j unbounded), is at most |S| a^2 (C e L^2 (2 + |z|) / (2 sigma_S))^j e^(-z^2/2) / sigma_S, a geometric series of ratio <= 1/2 as soon as sigma_S >= C e L^2 (2 + |z|); this is the explicit meaning of '|S| >= polylog' (it also gives j <= sigma_S^2 / 4 for BIN-DIFF and keeps the binomial point probabilities on the window within a constant factor). Exact checks (audits/scripts/audit_r1295_r1304_pass24.py): the per-(K, pattern) identity behind (c) on 400 random instances; the truncated bound on 216 cases by enumeration of K; E[Tail] / (|S| a^2 Pr[B = k] sigma_S^(-(ceil(v_0/2) - 1))) bounded and convergent for S a clique or a complete bipartite graph, |S| up to 57600, v_0 = 3 to 6. No gap found.]
 Proof. (a) is R355 with R356 and the large-|K| reduction. (b) and (c): same template: condition on K and on the pairs of E(K); the
 threshold distance is binomial (independent of the K-part); apply R349 (single star) or R354 (general count, t = 2) and R356; average over
 K with |K| <= L; the allowance by Russo. []
@@ -6719,6 +6720,10 @@ of run 87.
    1600): the effective constant stays below 0.64; without the sqrt(j) term it grows with j (5.6 at M = 1600), so the sqrt(j) of
    the statement cannot be dropped in a bound of the form C^j (it is the hypothesis LLT' of Section 162 with C_j = C^j that would
    be false, not BIN-DIFF).
+   [Auditor, run 195: '0.64' is the maximum for M <= 1600 only, not a bound on the constant. At j = 1, |z| = sigma / 4, p' = 1/2
+   the effective constant is (2/9) sigma / (2 + sigma / 4), which increases to 8/9 (0.74 at M = 6400, 0.77 at M = 10000; 0.76, 0.79
+   at p' = 1/3). All j <= sigma^2 / 4 tested at M = 6400 and 10000 for eight values of z: the maximum is attained at j = 1,
+   |z| = sigma / 4. The statement of BIN-DIFF (some absolute C) is not affected.]
 4. Section 162 and 163, Proposition EDGE (R355): no gap found, with three reading notes. (a) (Delta^j w)_1 is, up to sign, the
    j-th difference of the binomial probabilities at x = theta - c - 1 - j, so BIN-DIFF is applied on the window [x, x + j] ending
    at theta - c - 1. (b) 'e^(-z^2/2) / sigma' stands for the binomial point probability at theta; it is the Gaussian value up to a
