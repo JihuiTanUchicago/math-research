@@ -3461,63 +3461,83 @@ Topic check: item 82 ends with the approximator side of the planted-clique bound
 
 ## Round 1405 (item 83, round 1/10)
 Topic check: in a concrete shared circuit, the approximation error that pays for a detected clique almost always sits exactly at the discard threshold, and the cheap small-set channel dies off polynomially in n at the predicted rate (R448). This is the first circuit where the small switching sets provably vanish; the open question is circuits whose gates carry many overlapping small terms (the CAP gap, R444).
+[Auditor, run 198 (audit pass 32), carry-over from run 102: Lemma DROP3 (R448): (i), (ii), (iv) no gap found; in (iii) an error is switched iff the missing part of its gate lies in K (the gate's vertex set need not).]
 
 ## Round 1406 (item 83, round 2/10)
 Topic check: when a gate's inputs are already on half the time, the planted clique can flip its error by completing just one small piece, and this does not get rarer as n grows (R449, F225). So the decay found last round holds only for gates whose inputs are rarely on, and the question becomes whether small circuits must route most cliques through such rarely-on gates (C1335).
+[Auditor, run 198 (audit pass 32), carry-over from run 102: Lemma CAPS (R449): (i) no gap found; (ii) is an 'about' statement (the incidence count is an upper bound for the switching pairs); what is proved is E N_2(D_g) = (1 - p) dP[D_g]/dp >= Var_X(D_g)/p for monotone D_g.]
 
 ## Round 1407 (item 83, round 3/10)
 Topic check: an exact lemma now separates cheap error switches (one small piece, possible only because of the random background) from Razborov-type switches (two inputs completed at once), and the latter can each be triggered by at most a superpolynomially small fraction of planted cliques (R450). If small circuits cannot pay for detection with cheap switches alone (C1336), the bound S >= n^(Omega(log n)) follows; that is now the single open statement on this route.
+[Auditor, run 198 (audit pass 32), carry-over from run 102: Lemma TWO-OFF (R450): (i), (ii) no gap found; (iii), (iv) gap repaired: for fan-in >= 3 a minimal switching set of size above l need not lie in the union of two terms (path counterexample); for fan-in 2 the capacity is L^2 [k]_(l+1)/[n]_(l+1). 'The bound follows from C1336' also needs the Razborov part priced (OPEN GAP at round 1421).]
 
 ## Round 1408 (item 83, round 4/10)
 Topic check: for depth-2 circuits the cheap small switches can pay at most a vanishing amount of the advantage, however many gates the circuit has, so detection must be paid by Razborov-type switches there (R451). Beyond depth 2 the same step fails because internal gates are not tied to the output being off; C1337 is the statement that would carry it to all depths and give S >= n^(Omega(log n)).
+[Auditor, run 198 (audit pass 32), carry-over from run 102: Lemma D2 (R451): (i) no gap found; (ii) to (iv) OPEN GAP as stated (Harris used in the wrong direction; counterexample: S copies of one gate), so 'however many gates the circuit has' is not proved; it holds for pairwise edge-disjoint gates, or with the Janson term that the author adds in round 1414 (R457 (i), no gap found in run 103). Also 'both inputs off' does not imply a large switching set.]
 
 ## Round 1409 (item 83, round 5/10)
 Topic check: for formulas without sharing, the cheap background switches can pay only a vanishing part of the advantage up to depth about 4 log_2 n, so detection must be paid by Razborov-type switches there (R452). What remains for genuine circuits is fan-out: a shared gate's cheap switch is counted along many paths, and controlling that multiplicity is now the exact open step.
+[Auditor, run 198 (audit pass 32), carry-over from run 103: Lemma D3 (R452): no gap found in the statements (the proof's Harris step is in the wrong direction, but the read-once product gives the same inequality exactly).]
 
 ## Round 1410 (item 83, round 6/10)
 Topic check: charging each output switch to one canonical path removes the fan-out problem of last round, as long as the input-level pieces are not shared; the price is only the expected number of simultaneously-on witnesses below a gate (R453), and simulations with fan-out up to 8 show no growth. What remains is sharing at the leaves themselves and keeping these witness counts small over many levels (C1338).
+[Auditor, run 198 (audit pass 32), carry-over from run 103: Lemma SHARE (R453): (ii) no gap found; ERROR in the constant of (iii) (4, not 2; exact counterexample) and (iv) false as stated; the output step has an OPEN GAP under sharing (Janson term missing). The simulations were not rerun.]
 
 ## Round 1411 (item 83, round 7/10)
 Topic check: sharing the bottom pieces of a circuit is also harmless for the cheap-switch ceiling, at the price of counting witnesses shared by both inputs of a gate (R454), and the earlier labeling of double switches is corrected. The one remaining ingredient is correlation between different bottom pieces that overlap in edges (gamma in C1339), which is where the random background really enters.
+[Auditor, run 198 (audit pass 32), carry-over from run 103: Lemma LEAF (R454): (i), (ii) no gap found; constant of (iii) is rho* (4 nu + nu_sh); the output step has the OPEN GAP of R453.]
 
 ## Round 1412 (item 83, round 8/10)
 Topic check: overlapping bottom pieces are now handled with an explicit Janson-type factor, and in simulations the overlap actually weakens the correlation (R455). The cheap-switch ceiling is thus a product of per-level witness counts, and what remains for the n^(Omega(log n)) bound is to show these stay n^(o(1)) per level (C1340).
+[Auditor, run 198 (audit pass 32), carry-over from run 103: Lemma GAMMA (R455): (i) to (iii) no gap found; (iv) output step OPEN GAP under sharing. Simulations not rerun.]
 
 ## Round 1413 (item 83, round 9/10)
 Topic check: multiplying correction factors level by level makes the cheap-switch ceiling blow up with depth even though the measured cheap part does not (F226). Charging each cheap switch to the single input piece that causes it gives a depth-free ceiling, rho* times the expected number of pivotal input pieces (R456). The remaining statement is one expansion over how many input pieces must switch together (C1341).
+[Auditor, run 198 (audit pass 32), carry-over from run 103: Lemmas NU and INF (R456): no gap found (INF has no output Harris step); the last sentence of NU is false for a single gate.]
 
 ## Round 1414 (item 83 closed)
 Topic check: item 83 separated the cheap background switches from Razborov-type ones and ended with a depth-free ceiling for the cheap part (R456); the audit found that the per-level route used Harris in the wrong direction, now corrected with Janson (R457). The open statement is the leaf-level expansion over how many input pieces must switch together (C1341), which item 84 attacks.
+[Auditor, run 198 (audit pass 32), carry-over from run 103: CON83 (R457): (i) no gap found, with witnesses listed per gate with multiplicity; under fan-out above the leaves the Janson term can be of the order of the mean times the fan-out.]
 
 ## Round 1415 (item 84, round 1/10)
 Topic check: the advantage of a monotone circuit now has an exact expansion by the number of input pieces that must switch together, and in test circuits each extra piece costs a factor of about 10 (R458). The open part is a counting statement: the number of minimal jointly pivotal piece sets must not grow faster than about n^2 per extra piece in small circuits (C1342).
+[Auditor, run 198 (audit pass 32), carry-over from run 103: Lemma EXP (R458): no gap found (negative association step checked exactly). 'A factor of about 10 per extra piece' is a simulation, not rerun.]
 
 ## Round 1416 (item 84, round 2/10)
 Topic check: weighting the expansion correctly turns it into a count of minimal ways to switch the output off among present input pieces, at most W^t for certificate size W (R459). It also exposes that the disjoint-support hypothesis used in the last rounds only covers circuits that cannot detect anything (F227), so the whole difficulty is the correlation of overlapping pieces (C1343).
+[Auditor, run 198 (audit pass 32), carry-over from run 103: Lemma KILL (R459): ERROR in (i): the re-weighted sum counts sets of on pivotal leaves, not minimal kill sets (counterexample AND(a, b)); gap repaired: adv <= (1 - beta)((1 + rho*)^W - 1). 'At most W^t' is to be read in that form (the author accepts the repair in round 1424).]
 
 ## Round 1417 (item 84, round 3/10)
 Topic check: input pieces that share a vertex switch together somewhat more often than independent ones (factor 1.1 to 1.5 per shared vertex, 3 to 4 per shared edge), while disjoint pieces are strongly anti-correlated (R460). Splitting the expansion at k/2 pieces separates a background regime with constant factors from a forced-overlap regime that is exactly Razborov's counting (C1344); what is still missing is a bound on certificate size W and the shared-edge case.
+[Auditor, run 198 (audit pass 32), carry-over from run 104: Lemma OVL (R460): (i), (ii), (iv) no gap found. C1344 (a) is FALSE with an absolute constant (leaves through one common vertex: factor of order n/k per extra leaf).]
 
 ## Round 1418 (item 84, round 4/10)
 Topic check: the canonical clique detector never switches through a few input pieces: each switch needs at least k - 2 triangle pieces, so all of its power lies in the forced-overlap regime (R461). The background-driven cheap channel studied over the last items therefore only affects approximators, and the open statement is Razborov's error counting in that regime (C1345).
+[Auditor, run 198 (audit pass 32), carry-over from run 104: Lemma CERT (R461): (i), (ii) no gap found; (iii) OPEN GAP (R460 (iii) applied to leaves that share edges; conjectural factor C^t). 'Never switches through a few input pieces' holds for the canonical detector only; the cover detector of round 1419 is exact and switches with one piece.]
 
 ## Round 1419 (item 84, round 5/10)
 Topic check: some exact detectors do switch through a single input piece, but only when X already contains an almost complete copy of K, which is superpolynomially rare for k = ln n; for circuits that err, cheap switches are exactly their local false positives (R462). This ties the cheap channel to the approximator term and the expensive channel to Razborov counting, the two halves of the main open statement (C1346).
+[Auditor, run 198 (audit pass 32), carry-over from run 104: Lemma EXACT (R462): ERROR in (iii): 'superpolynomially rare' is false. The event 'X contains a k-clique minus one pair and K contains that pair' has probability about k^4/(2 n^2 p) = n^(-2+o(1)) (Monte Carlo on the cover detector: 0.0275 against the claimed 2.3e-4), so the single-piece channel of an exact detector is polynomially small, of the same order as the approximator term of round 1420. (i), (ii), (iv): no gap found.]
 
 ## Round 1420 (item 84, round 6/10)
 Topic check: the cheap background channel is bounded, with no loss, by the approximator's own advantage, which is about n^(-2) per expected term unless the terms overlap heavily (R463). So the whole background question of items 82-84 collapses into the overlap condition C1329, and the remaining lower-bound content is Razborov's counting in the forced-overlap regime (C1345).
+[Auditor, run 198 (audit pass 32): Lemma FP (R463). (i): no gap found (run 104). (ii), (iii), not rederived in run 104, were rederived and recomputed in this run: no gap found. The table is reproduced with the full sum over a (nine rows; three exponents differ by 0.01 in the last digit); the pair term dominates for every l <= k - 2, not only up to 3k/4. Remark: (ii) is weaker than its sources: PIV' with Harris gives adv <= mu rho(l) with no overlap factor, and MIX gives the pair term plus (1 + Delta/mu) times the a >= 3 part with no factor mu; so the small channel needs Delta/mu of order n^(1-o(1)), not n^(0.8). MINOR of run 104 in (iv) carried (second-moment bound mu/(1 + mu + Delta/mu)). 'With no loss' refers to (i).]
 
 ## Round 1421 (item 84, round 7/10)
 Topic check: the Razborov part of the error budget, computed with the repaired capacity and the sunflower bound, alone would force circuits of size about n^(0.44 k), superpolynomial for k = ln n (R464). But errors already present in the random background and cheap switches cannot be excluded gate by gate (F228), so the remaining claim is that along the certificate of each missed detection at least one error is of Razborov size (C1348).
+[Auditor, run 198 (audit pass 32), carry-over from run 105: Lemma RZ (R464): (i), (ii) no gap found; (iii) gap repaired (plucking is needed after AND gates as well). OPEN GAP for 'size about n^(0.44 k)': the table prices the negative errors only; the positive errors of plucking are not priced, and with Erdős-Rado plucking the route gives at most n^(Theta(sqrt(k))).]
 
 ## Round 1422 (item 84, round 8/10)
 Topic check: a cheap approximation loss is not a false positive of the approximation, so the planned reduction to the approximator advantage fails, and choosing one certificate path does not remove the sum over all gates because the path depends on the background (R465). In test circuits every missed detection is paid by such cheap losses, but those circuits detect only through their own local false positives, which is a separate quantity to bound on the true circuit (F229).
+[Auditor, run 198 (audit pass 32), carry-over from run 105: Lemma PATH (R465): (iii) no gap found (first-moment inequality); (ii) is a description. Monte Carlo table not rerun.]
 
 ## Round 1423 (item 84, round 9/10)
 Topic check: in genuine clique detectors only about a third to three quarters of the missed detections carry an expensive Razborov-size error on their certificate, so the clean path statement is false (F230), but a constant share would already give circuits of size n^(0.44 k) (C1349). The true circuit's cheap switches reduce to its own local false positives (R466).
+[Auditor, run 198 (audit pass 32), carry-over from run 105: 'a constant share would already give circuits of size n^(0.44 k)' does not follow (OPEN GAP of round 1421). SMALLC (R466): inequality no gap found; its first term is n^(-2+o(1)) p^(-1), not n^(-k+O(log log n)) (run 104). Monte Carlo shares 0.28 to 0.77 not rerun.]
 
 ## Round 1424 (item 84 closed)
 Topic check: item 84 split the planted-clique advantage into cheap switches (near-cliques or local false positives) and forced-overlap switches, where the Razborov part alone would force size n^(0.44 k); the audit's repair of KILL changes constants but not conclusions (R467). The open link is that a constant share of missed forced-overlap detections carries a Razborov-size error on its certificate (C1349), measured at 0.28 to 0.77 for small n, which item 85 attacks.
+[Auditor, run 198 (audit pass 32), carry-over from run 105: CON84 (R467): 'the Razborov part alone would force size n^(0.44 k)' has the OPEN GAP of round 1421 (positive plucking errors unpriced; R464 (iii) needs plucking after AND gates).]
 
 ## Round 1425 (item 85, round 1/10)
 Topic check: for the chain detector the single approximation error on the planted clique's certificate is of Razborov size except with probability about p^2, which tends to about 2 percent for k = ln n (R468); the low shares seen last item came from extra cliques at small n. The task now is the same statement for general circuits, where the first discarded union is not at a fixed place.
@@ -4489,3 +4509,20 @@ Not reread in this pass: the author's text of Sections 246 to 264 outside Sectio
 no Monte Carlo table rerun; depth-2 nested stars not computed exactly.
 Verdict: second AI audit: no new gap beyond the findings of runs 99 to 102; second AI audit: OPEN GAP stands for R444
 (Lemma CAP, F222). Not PROVEN: AI audit of the same family as the author.
+
+## Auditor revision (second AI audit, run 198, third part, 2026-12-13): rounds 1405 to 1424
+Scope: rounds 1405 to 1424 (queue items 83 and 84). Original text unchanged except for twenty bracketed notes (one per
+round). Details: audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, pass 32. The statements named in these rounds (R448 to R467, F225 to
+F230, C1335 to C1349) have their audit passes on proofs/MILESTONE_B_FILTERS_CLAUDE.md (runs 102 to 105; checklist rows
+26c-42zq to 26c-42zt); verdicts unchanged: R448, R449 (i), R452, R455 (i) to (iii), R456, R457 (i), R458, R460, R465 (iii),
+R466 no gap found; R450 (iii), (iv), R459, R464 (iii) gap repaired; R451 (ii) to (iv), R453 to R455 output step, R461 (iii),
+and the figure n^(0.44 k) of R464, R466, R467: OPEN GAP; R462 (iii) ERROR (the single-piece channel is n^(-2+o(1)), not
+superpolynomially small); C1344 (a) false.
+New in this run (audits/scripts/audit_r1405_r1424_pass32_fp_table.py, 2 s): Lemma FP (R463) (ii), (iii), left open by run
+104, rederived from PIV' and MIX and recomputed: no gap found; table reproduced with the untruncated sum; the pair term
+dominates up to l = k - 2; exact check of the three bounds on 240 triangle families on 5 vertices, no violation.
+Not reread in this pass: the author's text of Sections 266 to 285 outside Section 281 and the annotated sentences (the notes
+of runs 102 to 105 were read in their first 420 characters, which contain the verdicts); no Monte Carlo table rerun.
+Verdict: second AI audit: no new gap beyond the findings of runs 102 to 105; R463: second AI audit: no gap found (now all
+parts). second AI audit: OPEN GAP stands for R451 (ii) to (iv) as stated, R461 (iii) and the Razborov figure of R464.
+Not PROVEN: AI audit of the same family as the author.

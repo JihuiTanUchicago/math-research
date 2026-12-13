@@ -2070,3 +2070,63 @@ second AI audit: no new gap beyond the findings of runs 99 to 102; sixteen carry
 status lines that state unsupported conclusions: rounds 1388, 1401). second AI audit: OPEN GAP stands for R444 (Lemma CAP).
 
 Next slice: from '## Round 1405 (item 83, round 1/10)'.
+
+## Audit pass 32 (run 198, third part, 2026-12-13): rounds 1405 to 1424 (queue items 83 and 84; carry-over check, R463 (ii), (iii) rederived)
+
+Audited blobs: proofs/STATUS_ROUTE_B_CLAUDE.md ec2657c01f, proofs/MILESTONE_B_FILTERS_CLAUDE.md 433a1e0558 (HEAD 39f974c, after the
+notes of pass 31). Content: R448 to R467, F225 to F230, C1335 to C1349.
+
+Scope: the twenty status entries read line by line against the verdicts of rows 26c-42zq to 26c-42zt (runs 102 to 105). In
+MILESTONE_B_FILTERS_CLAUDE.md: Section 281 (Lemma FP) and the statement and proof of MIX (Section 257) were reread
+completely; for Sections 266 to 285 the auditor notes of runs 102 to 105 were read in their first 420 characters only (the
+verdict part), together with the checklist rows. Nothing else recomputed; no Monte Carlo table rerun.
+
+### Findings
+
+- The author has already carried two audit findings into these rounds (round 1414: Harris direction of R451, corrected with
+  a Janson term; round 1424: repair of KILL). Not carried by the author, notes added: R451 (ii) to (iv) as stated at round
+  1408; constants and output step of R453 to R455 (rounds 1410 to 1412); C1344 (a) false (1417); R461 (iii) (1418);
+  R462 (iii) ERROR at round 1419 ('superpolynomially rare' is false: n^(-2+o(1))); the figure n^(0.44 k) at rounds 1421,
+  1423, 1424 (OPEN GAP: positive plucking errors unpriced).
+- Round 1420 (R463 FP): (ii), (iii) had not been rederived (run 104). Done now.
+  (ii): from PIV' (pivotal sets inside a term) and Harris, E N_a <= C(l,a) p^(-C(a,2)) mu P[C~(X) = 0]; bounding the last
+  factor by 1 gives adv <= mu rho(l), bounding mu P[C~(X) = 0] by 1 + Delta/mu (Chebyshev) gives MIX. The stated bound
+  (1 + Delta/mu) mu rho(l) is the product of the two factors and is therefore valid but weaker than either; mixed term sizes
+  at most l are covered. OK.
+  (iii): table reproduced (nine rows) with the full sum; pair term dominant up to l = k - 2. MINOR: three exponents differ
+  by 0.01. Consequence for (iv): the threshold for the overlap is Delta/mu of order n^(1-o(1)).
+- No new GAP or ERROR in this pass.
+
+### Test
+
+Command: python3 audits/scripts/audit_r1405_r1424_pass32_fp_table.py   (2 s)
+
+    A. table of Section 281 (iii), full sum over a
+       bits  k    l    log10 p   log10 rho(l)  dominant a  exponent of n   pair term log10
+       64    44   11   -0.839    -32.68       2           n^-1.70        -32.68
+       64    44   22   -0.839    -32.05       2           n^-1.66        -32.05
+       64    44   33   -0.839    -31.69       2           n^-1.65        -31.69
+       256   177  44   -0.855    -145.80       2           n^-1.89        -145.80
+       256   177  88   -0.855    -145.20       2           n^-1.88        -145.20
+       256   177  133  -0.855    -144.84       2           n^-1.88        -144.84
+       1024  710  178  -0.863    -605.75       2           n^-1.97        -605.75
+       1024  710  355  -0.863    -605.15       2           n^-1.96        -605.15
+       1024  710  532  -0.863    -604.79       2           n^-1.96        -604.79
+    B. largest l for which the pair term dominates the full sum (and the sum is within a factor 2 of it)
+       bits 64, k = 44: pair term dominant up to l = 42 (0.955 k); sum <= 2 x pair term up to l = 42 (0.955 k)
+          log10 of the a-terms at l = k: a=2: -31.4, a=3: -46.3, a=11: -138.4, a=22: -184.4, a=33: -136.3, a=42: -30.1, a=43: -15.1, a=44: 0.0
+       bits 256, k = 177: pair term dominant up to l = 175 (0.989 k); sum <= 2 x pair term up to l = 175 (0.989 k)
+          log10 of the a-terms at l = k: a=2: -144.6, a=3: -215.9, a=44: -2443.6, a=88: -3270.2, a=132: -2471.1, a=175: -142.1, a=176: -71.2, a=177: -0.0
+       bits 1024, k = 710: pair term dominant up to l = 708 (0.997 k); sum <= 2 x pair term up to l = 708 (0.997 k)
+          log10 of the a-terms at l = k: a=2: -604.5, a=3: -905.9, a=177: -40457.4, a=355: -54044.0, a=532: -40570.1, a=708: -600.9, a=709: -300.6, a=710: -0.0
+    C. exact check on 5 vertices, k = 3, random triangle families (all 1024 graphs, all 10 planted sets)
+       240 cases; violations of [mu rho, MIX, (1 + Delta/mu) mu rho]: [0, 0, 0]; max adv/bound: 0.871, 0.286, 0.871
+
+### Verdict of pass 32
+
+second AI audit: no new gap beyond the findings of runs 102 to 105; twenty carry-over notes added (status lines of rounds 1408,
+1419, 1421, 1423, 1424 state conclusions that the audits do not support). R463: second AI audit: no gap found (all parts).
+second AI audit: OPEN GAP stands for R451 (ii) to (iv) as stated, R453 to R455 output step, R461 (iii), and the Razborov
+figure n^(0.44 k) of R464.
+
+Next slice: from '## Round 1425 (item 85, round 1/10)'.
