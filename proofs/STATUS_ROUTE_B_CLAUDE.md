@@ -3781,48 +3781,68 @@ Topic check: item 90 closes with the bipartite structure of the pivot recursion 
 
 ## Round 1485 (item 91, round 1/10)
 Topic check: R528 rewrites the averaged recursion C1392 exactly as a weighted sum over vertex subsets, and finds that neither subset-by-subset nor size-by-size nonnegativity holds (F247), although the total never fails. A proof must therefore move mass between subset sizes.
+[Auditor, run 200 (audit pass 36), carry-over from run 113: DOUBLE-COUNT (R528) (i): no gap found (rederived; confirmed as a polynomial identity on all graphs with at most 7 vertices). (ii) reproduced; MINOR misprint in the first example (the graph is the path 4-0-1-2 plus two isolated vertices). C1392, the statement being rewritten, is false: it fails on girth-5 graphs with 14 and 16 vertices (R541, F258, round 1498).]
 
 ## Round 1486 (item 91, round 2/10)
 Topic check: R529 turns the averaged recursion into a polynomial in t = q/(1-q) whose coefficients are integer counts of rank events over subsets of consecutive sizes, all nonnegative on every tested graph. The whole quadratic chain down to C1376 now rests on the q-free combinatorial inequality C1393.
+[Auditor, run 200 (audit pass 36), carry-over from run 113: T-CERT (R529) (i): no gap found. 'The whole quadratic chain down to C1376 now rests on C1393' is a record: C1393 is false at 12 vertices (R541, round 1498; negative coefficient reproduced in run 115). C1376 was proved later by another route (R544, round 1501).]
 
 ## Round 1487 (item 91, round 3/10)
 Topic check: R530 verifies the q-free certificate C1393 on every labelled graph with 7 vertices by a compiled exhaustive search, which proves the p-biased rank-bias bound C1376 for all quadratic forms of interaction order at most 7. A conceptual proof of C1393 for all orders is the remaining quadratic step.
+[Auditor, run 200 (audit pass 36), carry-over from run 113: R530: confirmed by an independent program computing the coefficients in two ways on all 2097151 labelled 7-vertex graphs; no gap found. The consequence 'C1376 for interaction order at most 7' is valid as a finite verification and is superseded by R544.]
 
 ## Round 1488 (item 91, round 4/10)
 Topic check: R531 proves a closed form of the certificate as P1 + P2 - N_bad with three explicit counts of rank events, and finds that the 4-drop configurations N_bad are always dominated by the rank-stable extensions P1 alone. The quadratic chain now rests on the injection statement C1394.
+[Auditor, run 200 (audit pass 36), carry-over from run 113: CLOSED-FORM (R531) (i), (ii): no gap found; the unfinished N = 7 run was completed by the auditor (47643288 cases, N_bad <= P1 in each). C1394 is false at 10 vertices (N_bad = 132 > P1 = 126, F257, confirmed in run 115).]
 
 ## Round 1489 (item 91, round 5/10)
 Topic check: R532 finds a local matching from the 4-drop configurations to rank-stable extensions inside the same vertex set, satisfying Hall on every graph with at most 6 vertices, so C1394 reduces to the local Hall statement C1395. Audit run 112 proved C1388 (b) and corrected the fill count of R523.
+[Auditor, run 200 (audit pass 36), carry-over from run 113 and 114: LOCAL-HALL (R532): reproduced, and (ii) confirmed by an independent implementation for N = 5, 6, 7 (run 114). C1395 is false at 8 vertices (the author's F250, reproduced). The second sentence is the author's record of audit run 112 and agrees with the audit log.]
 
 - Round 1490 (topic check): still on the quadratic rank-bias chain toward C1376, which bounds bias of quadratic forms under p-biased inputs as needed for the k = n^delta route. R533 replaces the global matching by a per-U fractional certificate valid for N <= 6. The cubic side (C1391) is untouched this round.
+[Auditor, run 200 (audit pass 36), carry-over from run 113: ERROR in the table and title of Section 351 (R533): at N = 6 the maximum of b(U) is 8, not 2 (the author's own program prints 8); 'b = 2 occurs only with I = 6' is false; C1396 (a) was false on the data of its own round. The fractional certificate itself (uniform load at most 3/4 for N <= 6, hence a saturating matching) is correct.]
 
 - Round 1491 (topic check): still on the quadratic rank-bias chain toward C1376 (bias of p-biased quadratic forms for the k = n^delta route). R534 gives an exact symplectic description of the bad 4-drop configurations and extends C1395 to order 7. The open core is now a weighting statement (revised C1396) for N >= 8.
+[Auditor, run 200 (audit pass 36), carry-over from run 113: DROP-OMEGA (R534): proof checked line by line, no gap found; verified on all sets of all labelled graphs with at most 7 vertices. C1395 at order 7: reproduced (independently in run 114). The 'revised C1396' is retired one round later (F251: the uniform load is unbounded).]
 
 - Round 1492 (topic check): still on the quadratic rank-bias chain toward C1376 for the k = n^delta route. The local matching route failed at N = 8 (F250, F251), but the global inequality C1394 holds on all 20000 sampled 8-vertex graphs (R535). Next: a non-local injection.
+[Auditor, run 200 (audit pass 36), carry-over from run 114: R535, F250, F251: reproduced with independent code (9 Hall failures, load k/4). ERROR in a descriptive sentence of 353.1 (the tight images at N = 7 do not all have the pendant-star shape; 90720 of 305760 have |Z| = 3); nothing depends on it. 'C1394 holds on all 20000 sampled 8-vertex graphs' is true of the sample; C1394 is false at 10 vertices (round 1498).]
 
 - Round 1493 (topic check): still on the quadratic rank-bias chain toward C1376 for the k = n^delta route. R536 shows one vertex outside U suffices for the injection in all samples and makes the j = 1 case explicit. Next round closes item 91.
+[Auditor, run 200 (audit pass 36), carry-over from run 114: R536: J1-FORM rederived, no gap found (verified for N <= 7); tables reproduced with seed 1493 (seeds not recorded in the text). 'One vertex outside U suffices in all samples' is an observation: C1397 implies C1394 and is therefore false at 10 vertices.]
 
 - Round 1494 (topic check): item 91 closed on the quadratic rank-bias chain toward C1376 (k = n^delta route); C1376 is proved for order <= 7 and the remaining gap is the counting inequality C1394. R537 isolates the j = 1 obstruction to configurations where u has a single neighbour in W. Item 92 targets exactly this case.
+[Auditor, run 200 (audit pass 36), carry-over from run 114: R537: star images in P1: no gap found; census reproduced from ranks for N = 5, 6, 7 (MINOR: class (2,3,2) omitted from the list). 'The remaining gap is the counting inequality C1394': C1394 is false at 10 vertices; C1376 for order at most 7 stands (R530).]
 
 - Round 1495 (topic check): on the quadratic rank-bias chain toward C1376 for the k = n^delta route, now proved for order <= 8 by an exhaustive check of C1394 (R538). The j = 1 target sharpens to C1398, where only star-shaped images are needed.
+[Auditor, run 200 (audit pass 36), carry-over from run 114: R538: all rows reproduced with independent code; completeness of the 7-vertex atlas verified. MINOR: the 'leaf images' are exactly the star images of R537. C1398 (stars dominate N_bad at j = 1) would give N_bad(1, m) <= P1(1, m), which fails at 10 vertices, so C1398 is false in general. C1376 for order at most 8: valid finite verification, superseded by R544.]
 
 - Round 1496 (topic check): on the quadratic rank-bias chain toward C1376 for the k = n^delta route, now proved for order <= 9 (R539). At j = 1 the injection is located: one swap of a W-vertex for an edge endpoint suffices for N <= 8 (C1399).
+[Auditor, run 200 (audit pass 36), carry-over from run 115: R539: the N = 9 exhaustive run was NOT re-run by any audit (the reduction through a minimum-degree vertex is correct). F255 checked by hand. C1399 is false (it is the case j = 1 of C1400; 10-vertex counterexample). 'Proved for order <= 9' rests on the author's run only; it is used nowhere after R544.]
 
 - Round 1497 (topic check): on the quadratic rank-bias chain toward C1376 for the k = n^delta route. R540 shows the one-swap injection works for every j on all graphs up to 9 vertices, so C1400 is now the single combinatorial statement behind C1376. Next: a proof at j = 1.
+[Auditor, run 200 (audit pass 36), carry-over from run 115: R540: Lemma 359.3 rederived, no gap found; tables not re-run. 'C1400 is now the single combinatorial statement behind C1376' is a record: C1400 is false at 10 vertices (round 1498, confirmed).]
 
 - Round 1498 (topic check): on the quadratic rank-bias chain toward C1376 for the k = n^delta route. The counting route behind it (C1400, C1394, C1393, uniform C1392) is refuted by girth-5 graphs (R541, F257, F258), while C1377 itself survives there; the proof for order <= 9 stands. The next step is a non-uniform pivot distribution.
+[Auditor, run 200 (audit pass 36), carry-over from run 115: R541, F257, F258: counterexample confirmed from the definitions with independent code (N_bad = 132, P1 = 126 at (1, 2)); GIRTH5 formulas rederived, no gap found; r1498_tpoly.py re-run (seeds not recorded, MINOR). 'The proof for order <= 9' means the exhaustive verifications of R530, R538, R539 (the last not re-run).]
 
 - Round 1499 (topic check): on the quadratic rank-bias chain toward C1376 for the k = n^delta route. Degree-aware pivots fix the recursion up to 16 vertices, but on girth-5 graphs with 19 and 20 vertices no pivot distribution works (F259), while C1382 and C1377 still hold. A two-step or direct binomial induction is needed.
+[Auditor, run 200 (audit pass 36), carry-over from run 115 and NEW in run 200: Section 361 (R542, F259) had never been reproduced. NEW: at level j = 1 the margin of pivot e is (1 - q^2) I_(B_e)(q) - I_A(q) (I = probability that a q-random set is independent), and the best distribution for one level is a point mass; an independent program (audits/scripts/audit_r1485_r1504_pass36_f259_j1.py, no LP, no author code) gives max_e F_1^e = -9.145e-4 at q = 0.062 (19 vertices) and -9.645e-4 at q = 0.065 (20 vertices), the author's two LP values; so F259 is confirmed and level 1 is the binding one. MINOR: the failure is not only 'at q about 0.06': max_e F_1^e < 0 on the whole range 0 < q <= 0.107 (resp. 0.115). 'Degree-aware pivots fix the recursion up to 16 vertices' (361.1, 361.2) was not re-run. C1382, C1377 on these graphs: confirmed in run 115 (all 2^19, 2^20 subsets).]
 
 - Round 1500 (topic check): on the quadratic rank-bias chain toward C1376 for the k = n^delta route. Lemma EXPAND explains the one-step failure exactly (fill edges of the Schur complement), and two pivots at once repair both F259 graphs (C1401).
+[Auditor, run 200 (audit pass 36), carry-over from run 115: EXPAND (R543): no gap found; q^2 coefficient confirmed on 295 pivots and again in run 200 for all 72 pivots of the two F259 graphs (values -1 and -3 only). The two-pivot data and C1401 (362.2 to 362.4) were NOT audited: superseded by R544.]
 
 - Round 1501 (topic check): on the quadratic rank-bias chain toward C1376 for the k = n^delta route. R544 proves C1382, and with it C1377 and C1376, for all quadratic forms by a mixed pivot recursion (pending audit). The quadratic side of the line is closed modulo audit; the cubic side C1391 is next.
+[Auditor, run 200 (audit pass 36), carry-over from run 115 and NEW in run 200: MIXED-PIVOT (R544) and GOOD-EDGE: checked line by line, GOOD-EDGE rederived without R534, domination verified in exact arithmetic for at most 7 vertices; second AI audit: no gap found ('pending audit' in this line is answered by that). NEW end-to-end test of C1376 as stated in 363.4 (ii), without coupling, Schur complements or random sets (audits/scripts/audit_r1485_r1504_pass36_c1376_direct.c, exact integers): |E_p[(-1)^P]| <= (1 - 2p^2)^r for ALL polynomials of degree <= 2 on at most 7 variables (2097152 alternating parts x 128 linear parts) at p = k/20, k = 1..10, and on samples with 8, 10, 12 variables: 0 violations, equality in about 4 percent of the triples. The hypothesis p <= 1/2 is necessary: for p > 1/2 the inequality fails for 86 percent of the triples (already x1 x2 + x1 + x2); the correct statement there has 1 - p in place of p.]
 
 - Round 1502 (topic check): the quadratic case of C1373 (AC0[parity]-style lower bound route for planted clique at k = n^delta) is assembled as QUAD-THM pending audit. For cubics the null-side domination by Bin(nu, s^3) holds in all tests (C1402), but the planted activation issue (R513, R514) remains.
+[Auditor, run 200 (audit pass 36), carry-over from run 116: QUAD-THM (R545): GAP in the explicit threshold, repaired (a term log2(1/eps) is missing; the displayed formula is sufficient only for eps >= about 10^(-6); two misprints: natural logarithm, and 2^(r-1) for R501); the qualitative quadratic case of C1373 is unaffected. ERROR: C1402 is false, not only untested: C_m = (x_1+..+x_m)(y_1+..+y_m)(z_1+..+z_m) has nu = m and X_T <= 1 for every T.]
 
 - Round 1503 (topic check): on the cubic side of the bias chain behind C1373 (k = n^delta). C1402 is restricted to s <= 1/2 (F262), and its perturbation-robust form C1403 holds in all tests and fits the monomial-pivot induction of R544.
+[Auditor, run 200 (audit pass 36), carry-over from run 116: ERROR: the restriction to s <= 1/2 does not save C1402 (the product of three linear forms on 6 variables has nu = 2 and X_T <= 1 for all T), and C1403 is false (at j = 2 for every s > 0, at j = 1 from m = 16 at s = 1/2). 'Holds in all tests' is a property of the 150 random tests, which cannot see product structures.]
 
 - Round 1504 (topic check): item 92 closed with the quadratic rank-bias line proved (R544, R545, pending audit). On the cubic side C1403 reduces to the on-D statement C1404 (R547), which holds in all tests. Item 93 targets C1404 and the planted side for cubics.
+[Auditor, run 200 (audit pass 36), carry-over from run 116: CUBIC-REDUCE (R547): the implication is correct (no gap found), but it connects two false statements for nu >= 2 (C1403 is false), so it proves nothing beyond nu = 1; C1404 fails for about 10 percent of the pivots of denser random pairs (in agreement with the author's later F266). The quadratic line (R544, R545) stands as audited: no gap found in R544, threshold of R545 repaired.]
 
 - Round 1505 (topic check): on the cubic null-bias part of the bias chain behind C1373 (k = n^delta). C1404 reduces to the shifted domination C1405 at a good pivot (R548), which holds for some pivot in every test; the planted side is next after a pivot rule is found.
 
@@ -4645,3 +4665,23 @@ is taken from the checklist rows; no author script rerun.
 Verdict: second AI audit: no new gap beyond the findings of runs 111 to 113. R508: second AI audit: no gap found (two
 MINOR). Not PROVEN: AI audit of the same family as the author.
 
+## Auditor revision (second AI audit, run 200, 2026-12-13): rounds 1485 to 1504
+
+Scope: the twenty status entries of rounds 1485 to 1504 (items 91 and 92; R528 to R547, F247 to F263, C1393 to C1404) read
+line by line against the findings of audit runs 113 to 116 (Sections 346 to 367 of proofs/MILESTONE_B_FILTERS_CLAUDE.md).
+Original text kept; twenty bracketed notes '[Auditor, run 200 (audit pass 36), ...]' inserted, one per round.
+Carried over (the status lines did not show them): C1392, C1393, C1394, C1395, C1397, C1398, C1399, C1400 are false
+(the author's own F250, F257, F258 for most; C1397 and C1398 by implication), so the lines of rounds 1486, 1488, 1494,
+1497 that say the chain 'rests on' one of them are records; ERROR in the table of R533 (max b(U) = 8, not 2; round 1490);
+ERROR in a descriptive sentence of R535 (round 1492); GAP in the explicit threshold of QUAD-THM, repaired (round 1502);
+ERROR: C1402 (also restricted to s <= 1/2) and C1403 are false (rounds 1502 to 1504); R544 'pending audit' is answered:
+no gap found (run 115).
+New in this run: (1) F259 (round 1499), never reproduced before, confirmed by an independent level-1 computation
+(audits/scripts/audit_r1485_r1504_pass36_f259_j1.py); MINOR: the failure holds for all 0 < q <= 0.107 (resp. 0.115).
+(2) C1376 (round 1501) tested directly and exactly on all polynomials of degree at most 2 with at most 7 variables
+(audits/scripts/audit_r1485_r1504_pass36_c1376_direct.c): 0 violations for p <= 1/2; the hypothesis p <= 1/2 is necessary.
+Not reread in this pass: the author's text of Sections 357 to 360, 362, 365 to 367 beyond headings, conjecture statements
+and the auditor notes (read completely); Sections 346 to 356, 361, 363, 364 were read completely. Not re-run: the N = 9
+exhaustive run of R539, 361.1, 361.2, 362.2 to 362.4, and every other author script.
+Verdict: second AI audit: no new gap beyond the findings of runs 113 to 116. F259 and C1376 (363.4 (ii)): second AI
+audit: no gap found. Not PROVEN: AI audit of the same family as the author.

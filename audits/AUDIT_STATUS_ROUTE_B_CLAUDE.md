@@ -2310,3 +2310,87 @@ R508: second AI audit: no gap found (two MINOR). C1381, C1383, C1386, C1391, C13
 
 Next slice: from '## Round 1485 (item 91, round 1/10)'.
 
+## Audit pass 36 (run 200, 2026-12-13): rounds 1485 to 1504 (queue items 91 and 92; carry-over check, F259 and C1376 verified)
+
+Audited blobs: proofs/STATUS_ROUTE_B_CLAUDE.md 08560ba639, proofs/MILESTONE_B_FILTERS_CLAUDE.md 5f4d6a7625 (HEAD e3f311d3, after the notes of
+pass 35). Content: R528 to R547, F247 to F263, C1393 to C1404.
+
+Scope: the twenty status entries read line by line against the verdicts of rows 26c-42zzzzzzz to 26c-42zzzzzzzzzzzzz
+(runs 113 to 116). In MILESTONE_B_FILTERS_CLAUDE.md: Sections 346 to 356, 361, 363, 364 read completely (author text and
+auditor notes, unlike passes 33 to 35 which read 850 characters per note); Sections 357 to 360, 362, 365 to 367: headings,
+conjecture statements (C1398 to C1401) and all auditor notes read completely, author text not reread. No author script rerun.
+
+### Findings
+
+| round | result | verdict carried / note |
+|---|---|---|
+| 1485 | R528, F247 | (i) no gap found; MINOR misprint; C1392 false (14, 16 vertices) |
+| 1486 | R529, C1393 | (i) no gap found; C1393 false at 12 vertices |
+| 1487 | R530 | confirmed independently; finite verification, superseded by R544 |
+| 1488 | R531, C1394 | no gap found; C1394 false at 10 vertices |
+| 1489 | R532, F248, C1395 | reproduced; C1395 false at 8 vertices |
+| 1490 | R533, C1396 | ERROR in table (max b(U) = 8); certificate for N <= 6 correct |
+| 1491 | R534 | no gap found; revised C1396 retired |
+| 1492 | R535, F250, F251 | reproduced; ERROR in one descriptive sentence |
+| 1493 | R536, C1397 | J1-FORM no gap found; C1397 false (implies C1394) |
+| 1494 | R537, F253 | no gap found; MINOR |
+| 1495 | R538, C1398 | reproduced; MINOR; C1398 false (implies N_bad <= P1 at j = 1) |
+| 1496 | R539, C1399 | N = 9 run never re-run; C1399 false |
+| 1497 | R540, C1400 | lemma no gap found; C1400 false |
+| 1498 | R541, F257, F258 | confirmed |
+| 1499 | R542, F259 | NEW check: confirmed; MINOR (failure range) |
+| 1500 | R543, C1401 | EXPAND no gap found; two-step data not audited |
+| 1501 | R544 | no gap found; NEW direct exact test of C1376 |
+| 1502 | R545, C1402 | threshold GAP repaired (run 116); C1402 false |
+| 1503 | R546, C1403 | revised C1402 and C1403 false |
+| 1504 | R547, C1404 | implication correct, between false statements |
+
+NEW test 1 (F259, Section 361.3). Reduction: X_A >= 1 iff S is not independent, so P(X_A >= 1) = 1 - I_A(q) and
+F_1^e = (1 - I_A) - q^2 - (1 - q^2)(1 - I_(B_e)) = (1 - q^2) I_(B_e) - I_A. The LP value max_w min_j sum_e w_e F_j^e is at
+most max_w sum_e w_e F_1^e = max_e F_1^e.
+
+Command: python3 audits/scripts/audit_r1485_r1504_pass36_f259_j1.py experiments/s41/r1499_girth5_big.txt   (0.2 s)
+
+    line 4: N = 19, |E| = 34, degrees [3, 4]
+      q^2 coefficients |E| - 1 - |E(B_e)| over pivots: [-3, -1] ; equal to 1 - (d_u-2)(d_v-2) for every pivot: True
+      max_e F_1^e(q) < 0 for q in [0.001, 0.107] (107 grid points of 0.001..0.399, contiguous: True)
+      most negative value of max_e F_1^e: -9.145e-04 at q = 0.062
+      q = 0.062: max_e F_1^e = -9.145e-04
+      q = 0.065: max_e F_1^e = -9.113e-04
+    line 9: N = 20, |E| = 38, degrees [3, 4]
+      q^2 coefficients |E| - 1 - |E(B_e)| over pivots: [-3, -1] ; equal to 1 - (d_u-2)(d_v-2) for every pivot: True
+      max_e F_1^e(q) < 0 for q in [0.001, 0.115] (115 grid points of 0.001..0.399, contiguous: True)
+      most negative value of max_e F_1^e: -9.645e-04 at q = 0.065
+      q = 0.062: max_e F_1^e = -9.596e-04
+      q = 0.065: max_e F_1^e = -9.645e-04
+
+Reading: the author's LP optima (-9.1e-4 at 0.062, -9.6e-4 at 0.065) coincide with the level-1 single-pivot maxima, so
+F259 is confirmed and j = 1 is the binding level. Limits: grid step 0.001, doubles; only the upper bound max_e F_1^e was
+computed (it suffices for F259), not the LP itself.
+
+NEW test 2 (C1376, Section 363.4 (ii)). Exact integers; W(L) = sum_x (-1)^(Q(x)+L.x) k^|x| (20-k)^(N-|x|), test
+|W| 20^(2r) <= (400 - 2k^2)^r 20^N in 128-bit arithmetic.
+
+Command: gcc -O2 -o c1376 audits/scripts/audit_r1485_r1504_pass36_c1376_direct.c; ./c1376 N (N = 2..7); ./c1376 N cnt 200
+
+    N=6 alternating parts=32768 linear parts each=64
+      p=k/20, k=1..10 (claimed range): triples=20971520 violations=0 equalities=1183769 max ratio=1.000000000000
+      p=k/20, k=11..19 (outside the hypothesis): triples=18874368 violations=16066890 by r: r=0:0 r=1:135113 r=2:8103847 r=3:7827930
+    N=7 alternating parts=2097152 linear parts each=128
+      p=k/20, k=1..10 (claimed range): triples=2684354560 violations=0 equalities=118185749 max ratio=1.000000000000
+      p=k/20, k=11..19 (outside the hypothesis): triples=2415919104 violations=2088504688 by r: r=0:0 r=1:802298 r=2:262858680 r=3:1824843710
+    N=8 alternating parts=30000 ... triples=76800000 violations=0 equalities=3445944
+    N=10 alternating parts=3000 ... triples=30720000 violations=0 equalities=1343100
+    N=12 alternating parts=300 ... triples=12288000 violations=0 equalities=568329
+
+(N = 2..5 also run: 0 violations; 47 s for N = 7, 3 s for the samples.) Limits: p on the grid k/20 only; N >= 8 sampled.
+
+### Verdict of pass 36
+
+second AI audit: no new gap beyond the findings of runs 113 to 116; twenty carry-over notes added (status lines of rounds
+1486, 1488, 1494, 1497 name as 'the remaining step' conjectures that are false: C1393, C1394, C1400; lines of rounds 1502
+to 1504 present C1402, C1403 as holding in all tests, both are false). F259: second AI audit: no gap found (one MINOR).
+C1376 as a consequence of R544 and R503: second AI audit: no gap found.
+
+Next slice: from '- Round 1505 (topic check)'.
+
