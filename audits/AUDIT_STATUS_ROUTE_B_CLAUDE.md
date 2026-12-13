@@ -2470,3 +2470,102 @@ Lemma CUBIC-BIAS: second AI audit: no gap found.
 
 Next slice: from '- Round 1525 (topic check)'.
 
+
+## Audit pass 38 (run 201, 2026-12-13): rounds 1525 to 1544 (queue items 95 and 96; carry-over check, SPARSE-VDC and SPLIT-PIVOT verified exhaustively)
+
+Audited blobs: proofs/STATUS_ROUTE_B_CLAUDE.md 92d19ec2e9, proofs/MILESTONE_B_FILTERS_CLAUDE.md 964d7b3f21 (HEAD 1e17245a).
+Content: R568 to R587, F275 to F288, C1416 to C1429.
+
+Scope: the twenty status entries read line by line against the verdicts of rows 26c-42zzzzzzzzzzzzzzzzz to
+26c-42zzzzzzzzzzzzzzzzzzz, 26c-43, 26c-43b (runs 119 to 121, 160, 162). In MILESTONE_B_FILTERS_CLAUDE.md, Sections 390 to 409
+were read completely (author text and auditor notes, about 137 KB). The F entries F275 to F288 were read only as they appear
+inside these sections. No author script rerun. Proof of AVG-DELETION (407.1) rederived by hand.
+
+### Findings
+
+| round | result | verdict carried / note |
+|---|---|---|
+| 1525 | R568, F275 | no gap found |
+| 1526 | R569, F276 | ERROR in the constant of 391.1 (repaired, run 119); 391.2 OPEN GAP (superseded by 396.4) |
+| 1527 | R570 | 392.2 no gap found; write-up audited in rows 26c-43* |
+| 1528 | R571, F277, C1416 | no gap found; STS-SIGMA re-confirmed on 6000 samples |
+| 1529 | R572, F278 | no gap found; NEW MINOR: planted bound at C(k,2) = N^0.76 vacuous for N < 2^399 |
+| 1530 | R573, C1417 | no gap found; conditional (Kaufman-Lovett quoted; C1417; middle regime) |
+| 1531 | R574, F279, C1418 | no gap found; NEW exhaustive test of SPARSE-VDC; NEW MINOR: C1418 needs a range of k |
+| 1532 | R575, F280, C1419 | no gap found; rate is in (n - k)^2; MINOR crossover |
+| 1533 | R576, F281, C1420 | numerical; C1420 corrected (run 120); NEW: STS rows of 397.6 reproduced |
+| 1534 | R577 | summary; quadratic case as audited in run 116 |
+| 1535 | R578, F282, C1421 | no gap found; MINOR threshold 3688 |
+| 1536 | R579, F283, C1422 | no gap found; vacuous below n - k of about 1.25e7 |
+| 1537 | R580, F284, C1423, C1424 | no gap found for fixed s; C1423 proved in 403.1 |
+| 1538 | R581, F285, C1425 | no gap found; MINOR (j >= 3, rate /s, 403.4 sentence) |
+| 1539 | R582, F286 | no gap found; 'copies' are subgraph copies |
+| 1540 | R583, F287, C1426 | no gap found; MINOR (iii) |
+| 1541 | R584, F288, C1427 | no gap found; experiment not rerun |
+| 1542 | R585, C1428 | no gap found; rederived |
+| 1543 | R586, C1429 | SPLIT-PIVOT no gap found, NEW exhaustive test; reduction to C1429: gap repaired in run 121 (target C1430) |
+| 1544 | R587 | 'general cubic case reduced to C1429': OPEN GAP as stated (null half: C1430; planted half needs C1428 in addition); join patterns only for fixed H |
+
+NEW test 1 (SPARSE-VDC, 396.1, d = 3 and d = 2; SPLIT-PIVOT, 408.1, q_1 = p and q_1 = p/2). Left sides from truth tables,
+all linear parts at once by a Walsh-Hadamard transform; right sides from integer counts of the 3^N coordinate states by
+(size, rank); p = k/20 (k = 1..10), e^(-2), 0.01; a violation is lhs > rhs + 1e-12.
+
+Command: gcc -O2 -o ss audits/scripts/audit_r1525_r1544_pass38_sparse_split.c -lm; ./ss N 1 (N = 3, 4, 5); ./ss N 3 (N = 4, 5, 6);
+./ss 6 0; ./ss 6 2
+
+    N=5 mode=1 cubic masks [0,1024): polynomials=33554432, values of p=12 (k/20 for k=1..10, e^-2, 0.01)
+      SPARSE-VDC d=3     violations=0, max ratio=1.000000000000, max ratio with nonzero cubic part=1.000000 (p=0.5000, cubic mask 1)
+      SPLIT-PIVOT q1=p   violations=0, max ratio=1.000000000000, max ratio with nonzero cubic part=0.999997 (p=0.0100, cubic mask 1)
+      SPLIT-PIVOT q1=p/2 violations=0, max ratio=1.000000000000, max ratio with nonzero cubic part=0.999997 (p=0.0100, cubic mask 1)
+    N=6 mode=3 (SPARSE-VDC, d = 2): polynomials=2097152, values of p=12: violations=0, max ratio=1.000000000000, with nonzero quadratic part=1.000000000000
+    N=6 mode=0 cubic masks [0,1048576): polynomials=67108864, values of p=12 (k/20 for k=1..10, e^-2, 0.01)
+      SPARSE-VDC d=3     violations=0, max ratio=1.000000000000, max ratio with nonzero cubic part=1.000000 (p=0.5000, cubic mask 1)
+      SPLIT-PIVOT q1=p   violations=0, max ratio=1.000000000000, max ratio with nonzero cubic part=0.999997 (p=0.0100, cubic mask 1)
+      SPLIT-PIVOT q1=p/2 violations=0, max ratio=1.000000000000, max ratio with nonzero cubic part=0.999997 (p=0.0100, cubic mask 1)
+    N=6 mode=2 cubic masks [0,1048576): polynomials=67108864, values of p=12 (k/20 for k=1..10, e^-2, 0.01)
+      SPARSE-VDC d=3     violations=0, max ratio=1.000000000000, max ratio with nonzero cubic part=1.000000 (p=0.5000, cubic mask 188)
+      SPLIT-PIVOT q1=p   violations=0, max ratio=0.999979044535, max ratio with nonzero cubic part=0.999979 (p=0.0100, cubic mask 492560)
+      SPLIT-PIVOT q1=p/2 violations=0, max ratio=0.999979361273, max ratio with nonzero cubic part=0.999979 (p=0.0100, cubic mask 492560)
+
+(N = 3, 4 mode 1 and N = 4, 5 mode 3: 0 violations as well. The ratio 1 with zero cubic part is the trivial case rhs = 1,
+lhs = 1 for the zero polynomial.) Equality in SPARSE-VDC by hand: P = x_1 x_2 x_3, p = 1/2: bias = 3/4, lhs = 9/16; S is
+everything, rank M_h = 2 unless h misses {1, 2, 3} (probability 1/8), rhs = 7/16 + 1/8 = 9/16.
+Limits: doubles with tolerance 1e-12; 12 values of p; at N = 6 one quadratic part per cubic part; only the null inequalities
+(the planted versions are the null ones for P_K on fewer coordinates in the case of SPARSE-VDC; the planted sketch of
+SPLIT-PIVOT was not tested); d >= 4 not tested here (run 119: d = 4 at N = 6, a few polynomials).
+
+NEW test 2 (STS rows of the Monte Carlo table 397.6, never re-run before).
+
+Command: python3 audits/scripts/audit_r1525_r1544_pass38_sts_mc.py 2000 201
+
+    p = 0.135335, s = 0.234039, pi_0 = 0.0466804, samples = 2000, seed = 201
+    m = 5, N = 31: SPARSE-VDC functional 0.421969 (se 0.007525); CUBIC-BIAS functional 0.8610 (se 0.0011); STS-SIGMA violations 0 (odd supports checked: 1027)
+    m = 6, N = 63: SPARSE-VDC functional 0.068002 (se 0.002934); CUBIC-BIAS functional 0.7214 (se 0.0013); STS-SIGMA violations 0 (odd supports checked: 981)
+    m = 7, N = 127: SPARSE-VDC functional 0.000602 (se 0.000093); CUBIC-BIAS functional 0.5066 (se 0.0013); STS-SIGMA violations 0 (odd supports checked: 996)
+
+Text (200 samples): m = 6: 0.0641, 0.725; m = 7: 0.000387, 0.499. Consistent (the m = 7 SPARSE-VDC mean is heavy-tailed;
+the author's standard error is not printed, mine with 200 samples would be about 0.0003). Random-cubic rows not re-run.
+
+NEW computation 3 (size of the planted corollary of STS-BIAS, 394.3).
+
+Command: python3 audits/scripts/audit_r1525_r1544_pass38_sts_planted_threshold.py
+
+    null m=10: ln bound=-2.049 r=1 ... null m=40: ln bound=-2.403e+07 r=8      (as in the run 119 note of 394.4)
+    C(k,2)=N^0.76: planted bound <1 first (and for the next 40 m) at m=437; smaller m with bound < 1: [399, 403, 408, ..., 435]
+    C(k,2)=N^0.75: ... at m=235; smaller m with bound < 1: [219, 223, 224, 227, 228, 231, 232, 233]
+    C(k,2)=N^0.70: ... at m=69; smaller m with bound < 1: [66]
+    C(k,2)=N^0.60: ... at m=30; smaller m with bound < 1: [27, 28]
+    C(k,2)=N^0.50: ... at m=18; smaller m with bound < 1: []
+
+So 'planted advantage as small for C(k,2) <= N^0.76' is an asymptotic statement whose first nontrivial instance at the
+endpoint has N = 2^399 (1.3e120). MINOR; nothing depends on it. (A first version of this remark, written from the
+'first m' line alone, said 'vacuous for every m <= 436'; the list of smaller m corrected it before commit.)
+
+### Verdict of pass 38
+
+second AI audit: no new gap beyond the findings of runs 119 to 121 and 162; twenty carry-over notes added (the status
+lines of rounds 1526, 1533, 1543 state as in place a constant, a conjecture and a reduction that earlier audits corrected;
+the line of round 1544 says the general cubic case 'is reduced to' C1429, which is an OPEN GAP as stated). SPARSE-VDC
+(d = 2, 3) and SPLIT-PIVOT: second AI audit: no gap found. Two new MINOR remarks (394.3 size; C1418 range of k).
+
+Next slice: from '- Round 1545 (topic check)'.
