@@ -1375,3 +1375,52 @@ NOT reproduced: r1255 beyond run 81, r1258, Section 122 computations; (H1) again
 second AI audit: no gap found beyond the gap of R321 repaired in run 81; one MINOR carry-over note (round 1261).
 
 Next slice: from '## Round 1265 (item 69, round 1/10)'.
+
+## Audit pass 21 (run 193, 2026-12-13): rounds 1265 to 1274 (lines 2906 to 2945)
+
+Same blobs as pass 19; Sections 125 to 134 of MILESTONE_B_FILTERS_CLAUDE.md and the auditor revisions of runs 82, 83.
+Queue item 69 ((H2) for DNFs: F182, R326 KFD', C1265, R327 LIN, C1266, R328 LINB, R329 PDB, F183, C1269, R330 KER1,
+C1270, R331 HVY, R332 MH, C1272, R333 CLU, R334 TRUNC).
+
+Scope: the ten status entries read line by line against the verdicts of rows 26c-42r, 26c-42s, 26c-42t. Sections 125
+to 134 were NOT reread in full in this pass (only Section 125 and the statements quoted by the status file); the run
+83 revision (Lemma ENC, Theorem ENC, Corollary ENC') was read completely and rederived, because the carried
+corrections rest on it and the checklist asked for an independent route.
+
+### Findings
+
+- Rounds 1265, 1267, 1268, 1271, 1272, 1274: MINOR in the status file only: the corrections of runs 82, 83 (C1265
+  false as stated; (H2) deductions of R328 / R329; single-pair step of R331 / R332 (b); ENC' removes the 'support
+  O(log n)' obstacle of round 1274) were not carried; two notes added (rounds 1265, 1274). The author's round 1279
+  adopts ENC'.
+- Lemma ENC (auditor, run 83), hostile reading: OK. Checked: Pr[W] = rho^|G| Pr[W + G]; for t inside W', F_t(W) =
+  t cap G, for other t F_t(W) is not inside G, so 'minimal missing set inside G' = 'minimal trace'; Phase A guesses
+  are disjoint from X because G_0 = G cap X; Phase B: B = t* cap G_0 is nonempty since G_0 meets every term of E, and a
+  term with t cap G_0 inside B that misses G - G_0 would have a trace properly inside F; every step adds a pair, at
+  most k steps, (2^k m + 1)^k <= (2^(k+1) m)^k leaves.
+- Theorem ENC: OK (at most v_0 minimal repairs with union >= v_0; Fact 1; K independent of W).
+- Corollary ENC': OK (off the bad event every minimal repair inside K is V(F) with F on fewer than j_0 vertices,
+  hence at most C(j_0 - 1, 2) pairs; restricted sets form a subfamily of Val_k; L (e s a)^(j_0) = n^(-5 + o(1))).
+  One reading note: the lemma is applied with the alternative (q + 1)^k, q = C(s, 2) = n^(o(1)), so the constant is
+  n^(o(1)) only for constant v_0, as stated.
+- No GAP, no ERROR.
+
+### Tests
+
+    python3 audits/scripts/audit_r1271_enc_independent.py        (9 s)
+    (1) q = 2, all 32767 nonempty families of 2-sets on 6 points: max #valid G with |G| <= 1, 2, 3, 4: 2, 4, 8, 20
+        (families with 1, 2, 2, 3 sets) ; N(k, q) = 12, 1024, 262144, 268435456
+    (1) q = 3, 3000 random families of 3-sets on 8 points (1 to 56 sets): max #valid G with |G| <= 1, 2, 3: 3, 9, 27
+        (families with 1, 2, 2 sets) ; N(k, q) = 16, 4096, 2097152
+    (2) 6 vertices: 9 DNFs x 2 parameter pairs x v_0 in (3, 4) = 36 exact tests; Fact 1 failures: 0;
+        Pr[B'] <= sum_G a^|V(G)| Pr[G valid] in all (max ratio 0.9876); size-restricted form (j_0 = 4) in all (max ratio
+        0.9810); max E[|Val_k| ; D = 0] = 25.529
+
+NOT reproduced / not reread: Sections 126 to 134 in full (audited in runs 82, 83); R334 TRUNC; the author's computations.
+
+### Verdict of pass 21
+
+second AI audit: no gap found beyond the gaps repaired in runs 82, 83; carry-over notes added. Lemma ENC: second AI
+reading and independent test, no gap found; it remains the statement of this stretch that most needs a human reader.
+
+Next slice: from '## Round 1275 (item 70, round 1/10)'.

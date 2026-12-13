@@ -2904,7 +2904,7 @@ Topic check: Theorem CT68 (R325) makes milestone B via (SPR) conditional on the 
 Self-critique (research gaps): (1) Most serious: (H2) for DNFs via C1263 (Janson for the failure factor against the active union), first for bounded term support. (2) Semi-localized circuits and a depth reduction for (H2). (3) Hypothesis (S) has not been touched for many items; schedule it.
 
 ## Round 1265 (item 69, round 1/10)
-Topic check: the K-first Harris decoupling of R323 is valid but too lossy (F182: a shared outside pair can make failure and activity anticorrelated through the same edge), and Lemma KFD' (R326) repairs it by forcing the outside parts of the active family before evaluating failure; the DNF target is restated as C1265. Direct bearing: (H2) for DNFs is a sum over minimal active families of p'^|S_T| times a forced failure probability.
+Topic check: the K-first Harris decoupling of R323 is valid but too lossy (F182: a shared outside pair can make failure and activity anticorrelated through the same edge), and Lemma KFD' (R326) repairs it by forcing the outside parts of the active family before evaluating failure; the DNF target is restated as C1265. Direct bearing: (H2) for DNFs is a sum over minimal active families of p'^|S_T| times a forced failure probability. [auditor note, run 193, carried from audit run 82 (MILESTONE_B_FILTERS Sections 123, 125): KFD and KFD' are proved for the event of Section 123 (union over ALL sets V(F_t(W)) inside K), which contains the minimal-repair event of Section 121 but is not equal to it; for that larger event C1265 is false as stated (if both endpoints of e0 lie in K and e0 is absent, the probability is at least (1 - p') a^2 (1 - o(1))). F182 itself (C1263 false) stands.]
 Self-critique (research gaps): (1) Most serious: C1265: bound the number of minimal families T with |S_T| = s and union >= v_0 against p'^s Pr(D^{S_T} fails); idea: if D^{S_T} fails with non-negligible probability then the terms of T are 'locally rare', which should limit their number (an entropy / Kleitman-type count of families whose forced DNF still fails). (2) CNFs and depth 3 in the union form. (3) Hypothesis (S).
 
 ## Round 1266 (item 69, round 2/10)
@@ -2940,7 +2940,7 @@ Topic check: Lemma CLU (R333) completes the residual-witness step of R331 by a c
 Self-critique (research gaps): (1) Most serious: C1272 (moderate-degree heavy pairs): multi-scale degree thresholds. (2) Beyond DNFs: the CNF and depth-3 union forms of (H2) and general depth (where Fourier and standard approximation are excluded). (3) Hypothesis (S), untouched for many items; closing round 1274 should open item 70 including (S).
 
 ## Round 1274 (item 69, round 10/10; item closed)
-Topic check: Lemma TRUNC (R334) reduces (H2) for polynomial-size DNFs to support O(log n), but the bounded-support theorems lose a factor of the support in the exponent, so they reach only support about (log n / log log n)^(1/3); item 69 closes with (H2) proved for localized circuits and for bounded-support DNFs with bounded pair-degree or rich heavy residuals. Direct bearing: the next obstacle is quantitative (support O(log n)) or a genuine counterexample there.
+Topic check: Lemma TRUNC (R334) reduces (H2) for polynomial-size DNFs to support O(log n), but the bounded-support theorems lose a factor of the support in the exponent, so they reach only support about (log n / log log n)^(1/3); item 69 closes with (H2) proved for localized circuits and for bounded-support DNFs with bounded pair-degree or rich heavy residuals. Direct bearing: the next obstacle is quantitative (support O(log n)) or a genuine counterexample there. [auditor note, run 193, carried from audit runs 82, 83: (i) the deductions of (H2) in R328 / R329 and the single-pair step of R331 / R332 (b) had gaps, repaired in the proof file (split at n^(1/8); auditor Lemma ENC); (ii) by Theorem ENC and Corollary ENC' of the run 83 revision, (*') holds for every monotone DNF of support n^(o(1)) and, with R334, for every polynomial-size monotone DNF, with no heavy / light split, so the obstacle named here is removed; the author adopts this in round 1279 (R338). Lemma ENC is an AI argument of the auditing family; it was reread and retested in run 193 (no gap found) and still needs a human reader.]
 Self-critique (research gaps): (1) Most serious: support O(log n): either improve the s-dependence (the greedy extraction loses s(1 + C(s,2) d)) or construct a polynomial-size DNF of logarithmic support that violates (*'); the latter would show that (SPR) at scale 1/N fails for some small monotone circuit. (2) CNF / depth 3 in minimal-repair form. (3) Hypothesis (S).
 
 ## Round 1275 (item 70, round 1/10)
@@ -4257,3 +4257,30 @@ reproduced exactly (run 81 had recomputed one row).
 Not re-run: r1255 beyond the values of run 81, r1258, the grouping of Section 122.
 Verdict: second AI audit: no gap found beyond the repaired gap of R321 (run 81). Not PROVEN: this is an AI audit of
 the same family as the author.
+
+## Auditor revision (second AI audit, run 193, third part, 2026-12-13): rounds 1265 to 1274
+Scope: rounds 1265 to 1274 (queue item 69; lines 2906 to 2945 of the file as of blob 48ae4ad749). Original text
+unchanged except for two bracketed notes (rounds 1265, 1274). Details: audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, pass 21.
+The proved statements named in these rounds (R326 KFD', R327 LIN, R328 LINB, R329 PDB, R330 KER1, R331 HVY, R332 MH,
+R333 CLU, R334 TRUNC; F182, F183; C1265 to C1272) have their audit passes on proofs/MILESTONE_B_FILTERS_CLAUDE.md
+(runs 82, 83; checklist rows 26c-42r, 26c-42s, 26c-42t); verdicts unchanged: R326, R327, R330, R333 (with BK), R334
+no gap found; R328, R329 deduction of (H2) gap repaired; R331, R332 (b) gap repaired by auditor Lemma ENC; C1265 false
+as stated; calibration sentence of Section 132 false. The status entries of rounds 1265 to 1274 were written before
+those audits and did not carry them (two notes added); the author takes them up in round 1279. No new GAP or ERROR.
+New in this run: the auditor's own Lemma ENC / Theorem ENC / Corollary ENC' (run 83), on which the notes above rest,
+reread as a hostile referee and tested by an independent program (audits/scripts/audit_r1271_enc_independent.py):
+(1) Proof reread step by step: the map (W, G) -> W + G and the weight rho^|G|; missing sets inside G are exactly the
+traces t cap G of the terms inside W'; invariant G_0 = G cap X of the branching; in Phase B a term with t cap G_0
+inside B must meet G - G_0 by minimality of the trace through h; at most k steps. Theorem ENC: at most v_0 minimal
+repairs suffice, Fact 1, a^|V(G)| <= a^(v_0). Corollary ENC': restricted family is a subfamily of Val_k with
+k = v_0 C(j_0 - 1, 2); exponents n^(2c - j_0 + o(1)) and n^(-v_0 + o(1)). No gap found.
+(2) Counting core, exhaustive: for all 32767 nonempty families of 2-sets on 6 points the number of valid G with
+|G| <= 1, 2, 3, 4 is at most 2, 4, 8, 20 (attained by matchings of 1 to 3 sets, not by large families); for 3000 random
+families of 3-sets on 8 points at most 3, 9, 27 for |G| <= 1, 2, 3. The bound N(k, q) is far from sharp but the count
+is indeed independent of the number of terms.
+(3) Graph model on 6 vertices (all 2^15 graphs W, all 64 sets K; 9 DNFs, 2 parameter pairs, v_0 = 3, 4; exact
+integers): Fact 1 never fails; Pr[B'] <= sum_G a^|V(G)| Pr[G valid] in all 36 tests (ratio up to 0.988); the
+size-restricted form of ENC' (j_0 = 4) in all (ratio up to 0.981).
+Not re-run: the computations of Sections 125 to 134; R334 not rederived in this pass (run 83 did).
+Verdict: second AI audit: no gap found beyond the gaps repaired in runs 82, 83. Not PROVEN: this is an AI audit of
+the same family as the author, and Lemma ENC is itself an AI argument.

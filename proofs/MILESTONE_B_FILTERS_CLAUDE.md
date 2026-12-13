@@ -5441,6 +5441,11 @@ audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md, pass of run 83.
    Tests (script). dec: on 400 random hypergraphs the branching procedure lists every valid G (745 sets, none missed). enc: on 5
    vertices, 120 exact tests: Fact 1 never fails, Pr[B'] <= sum_G a^|V(G)| Pr[valid] always (ratio up to 1.000). unif: for random
    width-3 DNFs on 12 variables with 1 to 128 terms, E[#valid G of size 1, 2, 3 ; D = 0] stays below 0.9, 1.4, 1.5.
+   [Auditor, run 193: item 1 reread as a hostile referee (every step of Lemma ENC, Theorem ENC, Corollary ENC'): no gap found.
+   Independent program audits/scripts/audit_r1271_enc_independent.py: (i) for ALL 32767 nonempty families of 2-sets on 6 points the
+   number of valid G with |G| <= 1, 2, 3, 4 is at most 2, 4, 8, 20 (attained by matchings); 3000 random families of 3-sets on 8
+   points: at most 3, 9, 27; (ii) graph model on 6 vertices, 9 DNFs, exact: Fact 1 never fails, Pr[B'] <= sum_G a^|V(G)| Pr[G valid]
+   in 36 tests (ratio up to 0.988), size-restricted form of ENC' with j_0 = 4 in all (ratio up to 0.981). Still an AI argument.]
 2. Section 132, calibration: ERROR. For F182's DNF and a triangle pair h, every term through h contains e0, so eta_h >=
    Pr[e0 absent] = 1 - p'; exactly eta_h = (1 - p') + p' (1 - p'^2)^(n-2) when h is disjoint from e0 (91/128 on 5 vertices, p' = 1/2,
    script mode eta). 'All eta_h are exponentially small' is false and R332 (b) gives nothing for F182's DNF (its middle term is of
