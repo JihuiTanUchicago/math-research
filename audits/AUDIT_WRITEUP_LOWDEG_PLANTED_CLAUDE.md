@@ -748,3 +748,55 @@ d=6 seed 3, 60000 forms, density 15%, planted L=6: mean |R_2| 7.00, max |R_2| 7 
     d = 6 density 0.08 : {'forms': 1200, 't1': 0, 'Ieven': 0, 'Zeven': 0, 'dom': 0, 'eq1': 2, 'diag': 0}
 - Verdict: second AI audit: no gap found in the statements that still stand; one known withdrawn statement (27.3)
   now annotated in place. No status changed.
+
+## Pass 10 (Sections 25 and 26), 2026-12-14 (second AI audit, run 213; checklist row 26c-43c-r213)
+
+- Audited blob: proofs/WRITEUP_LOWDEG_PLANTED_CLAUDE.md 99ccc32901 (HEAD e200c08), lines 571 to 611.
+- Scope: Sections 25, 26 read completely; registry rows R738 to R753 read completely; verdicts of runs 142 to 144,
+  157, 208 taken from audits/STATUS.md. NOT reread: milestone Sections 566 to 581,
+  proofs/FIXED_DEGREE_PLANTED_CLAUDE.md (25.1 is a pointer to it), the hill-climbing data of R740, R751, the
+  n = 1000 and n = 10^4, 10^6 square-wave values of R741, R749, R750 (only the tail bound was recomputed).
+  NOT opened: the CHLT 2019 paper (the publisher PDF could not be fetched in an unattended run); its level-1
+  theorem is confirmed only through the verbatim quotation in arXiv 2107.10797, Section 1.2.
+- Findings by item:
+  - 25.1: pointer only; not audited here (FIXED_DEGREE_PLANTED_CLAUDE.md has its own audit file).
+  - 25.2: ERROR as written, MINOR in effect: 'has GF(2) degree <= D' needs D a power of 2 (hypothesis present in the
+    auditor note of run 142, dropped in the write-up). Counterexample D = 3, m = 6: degree 6. 'c_2 = 3/2': OK, now
+    exhaustive for N <= 7 by brute force and with a one-line proof (at most 2r + 1 unit vectors in an affine space
+    of dimension 2r); this gives L_(1,1) <= 3/2 for every quadratic.
+  - 25.3: OK (identity, level 1, M_2 rederived and tested). Carried ERROR 'level sum diverges' (author's own
+    correction is in 26.1). MINOR: p = 1/2 not stated; factor 2 between Adv of R739 and adv of Section 1.
+  - 25.4: carried ERROR 'general degree: only 2^(3D)' (F373, corrected in 26.1). MINOR wording on square waves.
+  - 26.1: OK. Lemma L_(1,2) <= 21/8 rederived (edges of a graph inside an affine space of dimension 2r: at most
+    max(C(2r + 1, 2), (r + 1)^2); times 2^(-r): 2, 5/2, 21/8, 9/4, ...) and confirmed exhaustively at N = 7 (brute
+    force) and N = 8 (coset count). Citation numbering: MINOR.
+  - 26.2: OK; three MINOR wordings (0.46 D^2 at D = 8; sublinear growth only for MAJ3 compositions; 'sum fails').
+  - 26.3: OK; MINOR (heuristic law at n = 7 stated without the word data).
+  - 26.4: OK; R752, R753 rederived by hand.
+- Tests.
+  (a) audits/scripts/audit_writeup25_26_pass1_quad.c (gcc -O2 -o quad; './quad A N' brute force, './quad B N' coset
+  count; A 7 takes 15 s, B 8 takes 5 minutes):
+    A N=3: max|W_1| = 12/8, max L_(1,1) = 12/8, max|W_2| = 12/8, max L_(1,2) = 12/8 = 1.5000
+    A N=4: max|W_1| = 24/16, max L_(1,1) = 24/16, max|W_2| = 24/16, max L_(1,2) = 32/16 = 2.0000
+    A N=5: max|W_1| = 48/32, max L_(1,1) = 48/32, max|W_2| = 80/32, max L_(1,2) = 80/32 = 2.5000
+    A N=6: max|W_1| = 96/64, max L_(1,1) = 96/64, max|W_2| = 160/64, max L_(1,2) = 160/64 = 2.5000
+    A N=7: 2097152 alternating parts x 128 linear parts; max|W_1| = 192/128, max L_(1,1) = 192/128, max|W_2| = 336/128, max L_(1,2) = 336/128 = 2.6250 (first maximizer: edge mask a43f, linear mask 1)
+    B N=3..6: identical maxima (3/2 and 3/2, 2, 5/2, 5/2)
+    B N=7: max L_(1,1) = 3/2^1; max L_(1,2) = 21/2^3 = 2.6250; max number of weight-2 vectors in a coset by r: r=0:1 r=1:4 r=2:10 r=3:21
+    B N=8: 268435456 alternating matrices; max L_(1,1) = 3/2^1; max L_(1,2) = 21/2^3 = 2.6250; by r: r=0:1 r=1:4 r=2:10 r=3:21 r=4:28
+  The values at N = 4, 5, 6 agree with R745 (2.0, 2.5, 2.5; 1.5 at level 1). Note: the first maximizer at N = 7 is
+  not the symmetric form e_2 + e_1 (edge mask a43f has 9 edges): the maximum is attained on a whole orbit under
+  linear changes of variables that preserve the coset of weight-2 vectors only up to the count; not analysed.
+  (b) audits/scripts/audit_writeup25_26_pass1_misc.py (python3, 3 s):
+    (1) degrees of the square wave, m = D, 2D, 12, 20, 40, 64: D = 2: 2 2 2 2 2 2; D = 3: 3 6 12 20 40 64;
+        D = 4: all 4; D = 5: 5 10 12 20 40 64; D = 6: 6 12 12 20 40 64; D = 8: all 8; D = 16: 16 16 12 16 16 16
+    (2) n = 6, random +-1 function and random integer function: Fourier form of Psi error 0; identity exact and
+        level-1 part = u = 2 vertex term, for k = 3 and 4
+    (3) matching (2 tables), star m = 4, clique r = 4, K_(2,3) (2 random tables each): 0 mismatches with the closed
+        forms; identity exact in every case
+    (4) 10^142.0, 10^440.7, 10^17878.6; controlled range v <= 13, 8, 4, 2 (D = 1, 2, 4, 16); matching tail:
+        n = 10^4, k = 16, m = 52: 4.6e-8 <= 1.4e-7 (0.019 rho with the crude 2^(j+1)); n = 10^6, k = 32, m = 208:
+        1.5e-13 <= 3.6e-13 (1.5e-4 rho); m = 600 (about n/k): 2.6 rho; m = 5000: 183 rho
+- Verdict: second AI audit: no gap found in the proved statements of Sections 25, 26; one new ERROR as written
+  (25.2, dropped hypothesis, no consequence) and two carried ERRORs in summary sentences (25.3, 25.4), all
+  annotated in place. No status changed.
