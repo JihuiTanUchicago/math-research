@@ -74,3 +74,12 @@ This answers the specific fourth-three-round output-range objective at the level
 ## 6. Research decision and limitations
 
 Round 43's seed order is now sharpened to the information-theoretically optimal order for the relevant linear hashing model. This changes the magnification theorem itself; it is not an unrestricted lower-bound breakthrough. The polynomial-sparsity deterministic obstruction frontier is exactly E-HARD in the above i.o. sense. As a P versus NP route, the CLY magnification conclusion still does not imply P!=NP, even if the obstruction were found. Do not confuse this equivalence with the earlier B-prime NP/poly equivalence. It is strategically appropriate to stop further routine hash seed optimization and either attack a genuinely new explicit obstruction construction as an E-hardness problem, or redirect the P versus NP primary objective to the established OPS or MMW/CHMY magnifying implications that actually separate P from NP. No proof of the needed obstruction, E-HARD, NE-HARD, or separation is claimed. The exact lower-bound thresholds in this note are conditional and derived from standard published graph/permutation/expander hash tools, the new combined sampler and path-witness parameter choice. Academic priority is not established; search did not identify the identical full result but was not exhaustive. No independent formal verification, human audit or numerical experiment performed. The earlier automated exterior algebra task is unchanged.
+
+## Auditor revision (2026-12-14, second AI audit, run 228)
+Scope: whole file read; Sections 1 to 5 rederived. Not checked (not opened): Chen-Li-Yang, Kaplan-Naor-Reingold, the Gabber-Galil eigenvalue bound, Chen-Kabanets Theorem 4.8(1), the Impagliazzo-Wigderson generator. No original text changed. No GAP and no ERROR found.
+1. Section 1: MINOR: the walk estimate is density (3/8)^(q-1); the factor density is dropped (harmless).
+2. Section 2: MINOR: the bound of 2M XOR gates uses that the Q - M padding edges are constants 0 (as in round 43).
+3. Section 2 (A): MINOR: 'sufficiently large n' depends on the girth constant; with degree 16k and girth log2 M/(8 log2 k) and lambda = 6L, p <= g needs L of order 2^18.
+4. Section 4: MINOR: gamma depends on C, hence on D, K and the verifier.
+
+Tests: audits/scripts/audit_optimal_seed_pass1.py. Details: audits/AUDIT_HARDNESS_MAGNIFICATION_OPTIMAL_SEED_OBSTRUCTION_EQUIVALENCE_CHATGPT.md. Verdict: second AI audit: no gap found, conditional on the cited results. Not PROVEN: AI audit only.
