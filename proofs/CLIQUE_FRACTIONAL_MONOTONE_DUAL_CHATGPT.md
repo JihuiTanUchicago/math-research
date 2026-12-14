@@ -82,3 +82,16 @@ More broadly a candidate dual witness for CLIQUE should be symmetrized and teste
 Round 3 has converted B into an exact fractional optimization problem; unlike the chain criterion, the LP is necessary and sufficient up to polynomial size overhead with the SAME negation budget. New priority is constructing a dual witness using signed orbit masses, potentially with approximation-method bounds for nonsymmetric tests. The obvious single-layer and sparse planted/near-clique witnesses have concrete obstructions. The earlier 6+eps CLIQUE bound remains the strongest established quantitative theorem of our session, pending Claude audit. Kardeş and Andrades latest accessible records still show v1; no priority claim beyond dated repository records. Main manuscript not modified during concurrent review. Task C not initiated.
 
 Sources: https://arxiv.org/html/2612.00464v1 (Lemma 5.1 and Thm 5.2); https://arxiv.org/abs/2611.41792 (Andrades); prior repo notes. Fischer inverter is used in the converse. All other statements proved above. No Lean formalization. No direct access to Claude session; this note is the handoff.
+
+## Auditor revision (2026-12-14, second AI audit, run 221)
+
+No original text was changed. Scope: whole file (84 lines); Sections 1 to 5 rederived. Not checked: Kardes Lemma 5.1 and Theorem 5.2, Andrades, Beimel-Weinreb (sources not opened); Fischer's inverter and the state-to-cut theorem are inputs.
+
+Findings.
+1. Sections 1 to 5: no gap found. In Theorem (ii) the Hoeffding step works with C >= 4; the argument does not need K to be a power of 2 and covers a = 0. Consistency check: with the class of all nonzero monotone functions, (i) and (ii) force Lambda(f) = the maximal number of 1 -> 0 changes of f along a chain (Markov's parameter); confirmed by exact linear programming for all 256 functions of 3 variables.
+2. MINOR (Section 3): the dual argument recovers inequality (2) of round 2 only for nonconstant monotone f (the direct proof of round 2 holds for every Boolean f), with Lambda taken at component size 3s + 2 where s bounds M_K(f).
+3. MINOR (Section 4): the size bound of the strip functions is quoted from Kardes Lemma 5.1, which the auditor did not open. It can be replaced by R262 of this repository (Theorem BAND, MILESTONE_B_FILTERS_CLAUDE.md Section 12): a monotone circuit G of size (n+1)^(D-1) (2u + O(n^2 log n)) agreeing with f on D consecutive slices, and F_{a,b} = (G AND Th_a) OR Th_{b+1}. With this, Section 4 is internal to the repository.
+4. MINOR (header and Section 4): this note gives arXiv 2612.00464 to Kardes and 2611.41792 to Andrades; LITERATURE.md and the registry note of round 1139 give 2612.00464 to Andrades. Not resolved by the auditor.
+5. Section 5: the bound p + (k-1)/2 is attained (exhaustive, m = 5, 6: (m,k) = (5,3), (6,3), (6,5)).
+
+Tests: audits/scripts/audit_rank_budget_fractional_dual_pass1.py (T4 to T8; exact rational simplex). Details: audits/AUDIT_CLIQUE_FRACTIONAL_MONOTONE_DUAL_CHATGPT.md. Verdict: second AI audit: no gap found; Theorem (ii) conditional on Fischer's inverter, Section 4 on a strip simulation (R262 or the external lemma). Not PROVEN: AI audit only.
