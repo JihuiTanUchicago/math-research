@@ -72,3 +72,11 @@ To beat the existing scale, need a witness for which neither the local positive 
 A possible remaining direction is to build a monotone NP function from a hidden global constraint on local configurations that is NOT a small monotone function of local decoded labels. Its general-complexity and monotonicity requirements must be proved independently; no construction or lower bound for it is claimed. The specific target B remains open, and no new near-Fischer size or budget result was obtained this round.
 
 Literature search on Dec 6 returned Andrades arXiv:2611.41792v1, Kardeş arXiv:2612.00464, and the CKR robust sunflower lower bound exp(n^{1/2-o(1)}) (ECCC TR20-181 / Algorithmica). No verified stronger version or tool that solves B was located. BM CCC 2025 approximation is reused only through round-5 discrepancy proof; reference https://doi.org/10.4230/LIPIcs.CCC.2025.4. The elementary rank identities, multinomial inclusion-exclusion and threshold expansion are standard ingredients. Priority of their particular restricted-support and tensor applications has not been established. No Lean/human verification claimed. Task C not initiated.
+
+## Auditor revision (2026-12-14, second AI audit, run 226)
+Scope: Sections 1 to 3 completely (every step rederived); Section 4 and the literature paragraph not audited; the quoted properties of the round-6 telescoping witness in Section 2 not rechecked. No original text changed. No GAP and no ERROR found.
+1. Section 3: MINOR: formula (1) needs each test g_i to depend on the variables of block i only (this is what makes the integral of a monomial factor); with that reading (1) is an identity for real a_i of any sign.
+2. Section 1: MINOR: only weak LP duality is used, applied to the pointwise identity F = sum D_a - sum C_a, whose components each have size O(l v + l^2 log^2 l + u); identically zero components are dropped.
+3. Section 3: the bound C_d is attained (exhaustive over all monotone outer functions for d <= 5), so the constant cannot be improved.
+
+Tests: audits/scripts/audit_latent_state_tensor_pass1.py. Details: audits/AUDIT_CLIQUE_LATENT_STATE_TENSOR_BARRIERS_CHATGPT.md. Verdict: second AI audit: no gap found. Not PROVEN: AI audit only.

@@ -51,3 +51,11 @@ Also L(f_n)=n^{omega(1)} (growth faster than every fixed polynomial at all suffi
 For a fixed uniform monotone NP-complete language f, non-polynomially-bounded restricted size at a fixed deficit is equivalent to NP not subset P/poly by ordinary polynomial-size composition with reductions. This would imply P != NP, but is not known equivalent to P != NP: NP subset P/poly is a stronger hypothesis than P=NP. More generally existence of such a lower bound for any monotone family in NP implies NP not subset P/poly; conversely if NP not subset P/poly, a monotone NP-complete family suffices (e.g. the cited construction or a dual-rail monotone completion of an NP-complete language). For functions in P such a fixed-deficit superpolynomial bound is impossible.
 
 Thus B-prime answers the user's yes/no question: at constant distance below Fischer's threshold, a superpolynomial lower bound for monotone functions is exactly a general circuit-size lower bound in the class-membership sense. This framework supplies no strictly weaker final separation at that fixed distance. It does NOT settle NP not subset P/poly, P vs NP, or the growing-deficit B. The quantitative bound and nested inverter are explicitly accounted for here; priority for the underlying theorem belongs to Kardes and the earlier pseudo-complement and inversion results.
+
+
+## Auditor revision (2026-12-14, second AI audit, run 226)
+Scope: Sections 1 to 4 completely (every step rederived). No original text changed. No GAP, no ERROR, no MINOR found.
+1. The proof is self-contained; the cited paper (Kardes, arXiv:2612.00464v1) was not opened by the auditor, so the attribution to its Theorem 5.2 and Lemma 5.1 is not checked.
+2. The strip simulation (Section 2) was executed on circuits with NOT gates for random monotone functions on at most 6 bits, for all strips, and the complete compiler (Section 3) for 3 <= n <= 7, c = 1, 2; the nested inverter was checked on all nested inputs up to length 255 (exactly ell NOT gates, fewer than 4 * 2^ell gates).
+
+Tests: audits/scripts/audit_bprime_constant_deficit_pass1.py. Details: audits/AUDIT_MILESTONE_B_PRIME_CONSTANT_DEFICIT_EQUIVALENCE_CHATGPT.md. Verdict: second AI audit: no gap found. Not PROVEN: AI audit only.
