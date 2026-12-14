@@ -154,3 +154,13 @@ Kardeş Theorem 5.2 says monotone P/poly admits polynomial-size circuits with ce
 - A. Razborov and S. Rudich, Natural Proofs, JCSS 1997.
 
 Internal notes: proofs/CLIQUE_NEGATION_LIMITED_CHATGPT.md; proofs/CLIQUE_GREEDY_BLOCK_HOSTS_CHATGPT.md; proofs/CLIQUE_AFFINE_BLOCK_HOSTS_CHATGPT.md. The affine construction supersedes earlier packing estimates. An independent LP-dual witness construction appears in proofs/CLIQUE_LP_AFFINE_WITNESSES_CHATGPT.md. No joint approval or Lean formalization is claimed.
+
+## Auditor revision (2026-12-14, second AI audit, run 222)
+Scope: whole draft (Sections 1 to 7), read line by line; every proof step of Lemma 2, Lemma 3, Propositions 4 and 5, Lemma 6, Theorem 7 (5a, 5b, 5c), the proof of Theorem 1, the density obstruction and the parameter arithmetic of Sections 6 and 7 rederived by hand. No original text changed. No GAP and no ERROR found. Notes:
+1. CONDITIONAL: Theorem 1 and Theorem 7 depend on Stevens-de Zeeuw Corollary 14 (dichotomy with exponent 8/7, range of k against the characteristic) and on Blasiok-Meierhoefer Corollary 5; neither published text could be opened in this audit (fetch not available). Section 6 depends on Raz-Wigderson, Goos-Pitassi and Pitassi-Robere as cited; the statements about Andrades and Kardes (Theorem 5.2) were not checked against the sources.
+2. MINOR (Lemma 2): a step removes one NOT gate and adds one OR gate, so the gate count does not grow; the subtraction of T is slack, and the proof in fact gives L_T(F) >= L_0(g). Harmless.
+3. MINOR (proof of Theorem 1): 'r=k' introduces r without definition; r is the number of vertices of the inner instance CLIQUE(r,k0), r = floor(R/2), and the count R-r-(k-k0) = R-2k+k0 >= k0 is correct.
+4. MINOR (Theorem 7): Bertrand's postulate gives a prime in (m/(2R), m/R]; the weaker bound m/(3R) stated is enough. As in the affine-host note, 'sufficiently large m' is astronomically large (k^(8/7) must dominate k log(k^2 R)).
+5. MINOR (density obstruction): uses k >= 3, which is the standing assumption of Section 3.
+
+Tests: audits/scripts/audit_affine_dimension_count_pass1.py (T4: case analysis of Lemma 2 for all 168 monotone B on 4 variables; T5: series of Lemma 6 and arithmetic of Proposition 4). Details: audits/AUDIT_clique_negation_limited_draft.md. Verdict: second AI audit: no gap found, conditional on the cited theorems. Not PROVEN: AI audit only.
