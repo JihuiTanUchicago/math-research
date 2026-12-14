@@ -1057,3 +1057,51 @@ Part E (R729, R730 (iii)): admissible degree, delta = 1/4, eps = 0.1
   (F354 presented as a refutation), annotated in place. No status changed.
 - A later pass should look at: Sections 13 to 20 (start at 20, backwards). R697 (ii) is still unaudited.
 
+
+## Pass 15 (Section 20), 2026-12-14 (second AI audit, run 216; checklist row 26c-43c-r216)
+
+- Audited blob of the proof file: 99111c36b8 (HEAD ae3a164), Section 20, lines 462 to 476.
+- Scope: Section 20 read completely against the registry rows R685 to R694 and the checklist verdicts of runs
+  135, 136, 140. NOT reread: milestone Sections 509 to 518. NOT opened: every external theorem named in the
+  section. The end-to-end K_5 check of R694 was not re-run (run 136 re-ran it).
+- Findings by subsection:
+  - 20.1: OK. Rederived without reading the source. One mode: bias = E over the first k - 2 arguments of
+    2^(-rank M); a column basis of M has rank M columns, each kept with probability q, so
+    E_S 2^(-rank M_S) <= (1 - q/2)^(rank M) = 2^(-a' rank M), a' = log2(1/(1 - q/2)) <= 1; Jensen (t -> t^a' is
+    concave) gives E_S bias <= bias^a'; the bias is symmetric in the modes. k independent (q/k)-random sets
+    S_1, ..., S_k give exponent a^k; the union has density 1 - (1 - q/k)^k <= q, so a q-random S can be coupled
+    to contain it, and the bias does not decrease when a mode is restricted, so
+    bias(T; S^k) <= bias(T; S_1 x ... x S_k). Tested exactly (96 cases).
+  - 20.2: OK as a summary (run 135). The reduction 'equivalent to its bounded-analytic-rank part' rests on the
+    cited theorems, as stated.
+  - 20.3: OK. Rederived: each coordinate of A_t contributes a factor of modulus at most exp(-4 p / M^2)
+    (1 - cos(2 pi / M) >= 8 / M^2, p <= 1/2), planted and null characters agree when E(K) misses A_t (probability
+    of meeting at most abs(A_t) C(k,2)/C(n,2)), split at abs(A_t) = n, TV <= (1/2) sum over t != 0. MINOR (1): the
+    exponent in the registry is c p n/(2 M^2) with c = 4; the write-up drops the 2, correct with c = 2.
+    MINOR (2): TV versus advantage for test functions in [-1, 1] (factor 2; accepted in R691 (i), not carried).
+    Degree range n^(1/2 - delta - eps) checked: needs M k^2/n -> 0 and M^2 = o(n / log n), both hold.
+  - 20.4: OK. Rederived: L_h = A D_h + D_h A + D_(Ah); principal blocks on supp(Ah) cap supp(h) and on
+    supp(Ah) minus supp(h) are identity matrices, so rank L_h >= wt(Ah)/2; Ah uniform on the column space;
+    information set; c0 = 0.2284. Upper bound: 6 slices per hyperbolic piece, rank(A)/2 pieces. Low rank M:
+    pieces w w^T (i^(W^2) depends on W mod 2) and u v^T + v u^T ((-1)^(UV)), remainder a classical linear phase;
+    rank(M) + 1 parities; R688 with M = 2. All steps follow. MINOR wording only.
+  - 20.5: OK. The L/8 part: the third derivative in one coordinate is e(4 c / 8) = (-1)^c, diagonal form.
+  - 20.6 and status line: out of date, annotated (run 136 audited R691 to R694; C1490 (b) = Tao-Ziegler
+    Theorem 1.20 per run 140, AI web read, human confirmation pending). Citation doubt, UNVERIFIED: the auditor
+    recalls that the abstract of arXiv 1212.3849 says 'any fixed prime p >= 2', against 'p > 2' in 20.6 and
+    LITERATURE.md round 1653; the page could not be opened in this run (fetch refused). Run 136 raised the same
+    question. Needs a human look; no proved statement depends on it.
+- Test: python3 audits/scripts/audit_writeup20_pass1.py (1 s). Output:
+
+```
+(a) inheritance and one-mode lemma: cases 96, failures 0, smallest slack 0.0000
+(b) LINEAR-MOD per frequency (c = 4): cases 198, failures 0, max ratio 0.750; TV <= half sum: failures 0
+(c),(d) third derivative of e(C/2 + Q/4 + L/8) equals (-1)^(T_C + T_Q + T_L): 8 phases, mismatches 0
+(c) c0 = 0.2284; graphs 81, failures of c0 rank A <= arank(T_Q) <= 3 rank A: 0; arank/rank in [0.467, 1.481]; rank L_h >= wt(Ah)/2 failures 0
+```
+
+  (Slack 0 in (a) is attained at q = 1 in the one-mode lemma, where a' = 1.)
+- Verdict: second AI audit: no gap found in the proved statements summarized by Section 20; no ERROR; three
+  MINOR; status line and 20.6 out of date, annotated in place. No status changed.
+- A later pass should look at: Sections 13 to 19 (start at 19, backwards). R697 (ii) is still unaudited. The
+  abstract of arXiv 1212.3849 (human).
