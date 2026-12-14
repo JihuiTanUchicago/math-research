@@ -507,13 +507,13 @@ Audit status from audits/STATUS.md: R685 to R690 second AI audit, no gap found (
 
 22.1 Integrable pieces. Pair pieces: T of e((2qt+W)(2qt2+W2)/8) is REAL(S(B,B2)) (R702), and they span exactly {L = 0} (R703). Linear quartic pieces: T of e(lt/16) is l^4 (R704). Slice pieces: e(lt P3) has a closed-form structure tensor (R706) that vanishes on (ker l)^4 and has partition rank at most 4, independent of supp l (R707). After audit run 138, F354 is withdrawn as a refutation and the remaining decomposition statement is the single conjecture C1493d.
 
-22.2 The halving map (R708). Phi(T)(x,y,z) = T(x,x,y,z); its kernel is the space of alternating forms (classical quartics) and Phi(T_P) = T3(2P). Hence the degree-4 step splits into a halved cubic part, controlled by the degree-3 integration lemma (R698), and a classical alternating part (C1495).
+22.2 The halving map (R708). Phi(T)(x,y,z) = T(x,x,y,z); its kernel is the space of alternating forms (classical quartics) and Phi(T_P) = T3(2P). Hence the degree-4 step splits into a halved cubic part, controlled by the degree-3 integration lemma (R698), and a classical alternating part (C1495). [Auditor note, run 215: the two proved statements (kernel, Phi(T_P) = T3(2P)): no gap found (run 138; the identity D_x D_x P = -D_x (2P) rechecked by hand). The sentence 'Hence the degree-4 step splits ...' is a route, not a result: the halving of the defining polynomials (R708 (iii)) is a sketch by the author's own account and has never been audited, 'controlled by R698' needs C1494, and the classical statement C1495 named here is FALSE (F362, round 1679, Section 23.2; no gap found in run 140); read C1495b in its place.]
 
-22.3 Reduction to the diagonal lemma (R709-R711). By Jensen over y, arank(Phi T) <= C arank(T) follows from the diagonal lemma C1496: Pr[B(x,z) = 0] <= (3/4)^(rank D) for symmetric bilinear B over F2 with D(x) = B(x,x). By monotonicity it suffices to treat the normal form x o z + A(x,z), where it reads |Z| <= 3^d.
+22.3 Reduction to the diagonal lemma (R709-R711). By Jensen over y, arank(Phi T) <= C arank(T) follows from the diagonal lemma C1496: Pr[B(x,z) = 0] <= (3/4)^(rank D) for symmetric bilinear B over F2 with D(x) = B(x,x). By monotonicity it suffices to treat the normal form x o z + A(x,z), where it reads |Z| <= 3^d. [Auditor note, run 215: no gap found. Here B is a symmetric bilinear MAP F2^n x F2^n -> F2^m (not a form), the A_k are alternating, d = rank D, Z = {(x, z) : x o z = A(x, z)}, and C = 1 / log2(4/3) = 2.4094. The reduction to the normal form was rederived independently in three steps (projection of the target onto im D; restriction to a complement U of ker D, where the affine terms can only lower the count because each Fourier coefficient has absolute value at most 2^(-rank); choice of bases) and each step was tested: audits/AUDIT_WRITEUP_LOWDEG_PLANTED_CLAUDE.md, Pass 13. Since C1496 holds for rank D <= 4 (22.4) and rank D_y <= N, the inequality arank(Phi T) <= C arank(T) is unconditional (computer-assisted) for N <= 4; it was confirmed there for all 32768 realizable forms. The constant cannot be lowered below log(3/4) / log(7/8) = 2.1544 (T = l^4), which is the maximum over all realizable forms at N <= 4.]
 
-22.4 The diagonal lemma for small rank (R712-R714). Exhaustive enumeration proves C1496 for rank D <= 4; the maximizers are exactly the GL orbit of the diagonal; the second largest values are 3^d - 4 and 3^d - 12 (d = 3, 4) and one-flip perturbations at d = 5 drop by at least 36, suggesting the stability conjecture C1499. Fixed-coordinate induction (F356), explicit coordinate rules (F357) and entry-deletion compression (F358) fail.
+22.4 The diagonal lemma for small rank (R712-R714). Exhaustive enumeration proves C1496 for rank D <= 4; the maximizers are exactly the GL orbit of the diagonal; the second largest values are 3^d - 4 and 3^d - 12 (d = 3, 4) and one-flip perturbations at d = 5 drop by at least 36, suggesting the stability conjecture C1499. Fixed-coordinate induction (F356), explicit coordinate rules (F357) and entry-deletion compression (F358) fail. [Auditor note, run 215: no gap found (run 139 for R712, R713 (i) to (iii), two implementations of the d = 4 enumeration; run 207 for R714, R713 (iv)). MINOR wording: one-flip perturbations at d = 5 have drop 0 (the flip stays in the orbit; 22400 of 4166400 flips) or at least 36; 'drop by at least 36' is about the nonzero drops. Not mentioned here: the good-coordinate conjecture C1497 (round 1669), on which the induction of R710 was to rest, is FALSE at d = 4 (run 207: 199 of 2^24 normal forms, e.g. A = (59, 47, 31, 1)); a basis-free replacement holds at d = 4 and is untested beyond. The F358 counts were not audited.]
 
-22.5 What remains: C1493d (equivalently: C1494 via C1496 in general, plus C1495), with C1490 (a) from the literature.
+22.5 What remains: C1493d (equivalently: C1494 via C1496 in general, plus C1495), with C1490 (a) from the literature. [Auditor note, run 215: 'equivalently' is not established. The record (OPEN_PROBLEMS, round 1667) is the implication 'C1494 + C1495 + R698 + R708 imply C1493d', which uses the unaudited sketch R708 (iii), and C1495 is false as stated (F362); the current form is C1494 (implied by C1496 through R709 and the cited arank / prank comparison) plus C1495b. Since Section 24 the degree-4 case is obtained instead from the literature route (Tao-Ziegler Theorem 1.20), so nothing later depends on this sentence.]
 
 | Item | Content | Audit status |
 |---|---|---|
@@ -525,6 +525,8 @@ Audit status from audits/STATUS.md: R685 to R690 second AI audit, no gap found (
 | R709 (i), (ii) | reduction to C1496 | no gap found (run 138) |
 | R710-R714, F356-F358 | diagonal lemma: reductions, counting form, rank <= 4, stability data | pending audit |
 | C1493d, C1495, C1496 (general), C1498, C1499 | remaining statements | open |
+
+[Auditor note, run 215, on the table above: the audit column is out of date. R706, R707: no gap found (run 139; the pair identification R706 (ii), a sketch in the source, was completed by the auditor). R710 (i) to (iv), R711 (i) (ii), R712 (i) to (iii), R713 (i) to (iii): no gap found (run 139; one MINOR on the wording of R710 (iv)). R710 (v), R711 (iii), R713 (iv), R714: no gap found (run 207). F356, F357: failure counts reproduced (runs 139, 207); F358 counts not audited. C1495: FALSE as stated (F362), replaced by C1495b; C1497 (not in the table): FALSE at d = 4 (run 207). C1493d, C1496 for rank D >= 5, C1498, C1499: open.]
 
 
 ## 23. Item 110: rank dominance, the classical part, and a conditional degree-4 theorem (rounds 1675-1683; R716-R723) [PA]
@@ -1059,3 +1061,18 @@ Findings.
 5. Table: MINOR, audit column out of date; C1502 listed as open.
 
 Tests: audits/scripts/audit_writeup23_pass1.py. Details: audits/AUDIT_WRITEUP_LOWDEG_PLANTED_CLAUDE.md (Pass 12). No status changed. Not PROVEN: AI audit of the same family as the author.
+
+
+## Auditor revision (2026-12-14, second AI audit, run 215: Section 22)
+
+Scope: Section 22 (lines 506 to 528 at the blob recorded in audits/AUDIT_WRITEUP_LOWDEG_PLANTED_CLAUDE.md, Pass 13) read completely and compared with milestone Sections 532 to 539 (reread completely), the registry row R708, OPEN_PROBLEMS rounds 1666 to 1688, and the auditor notes of runs 138, 139, 207. Milestone Sections 526 to 531 were NOT reread (their audits of runs 137 to 139 were taken as recorded). Five bracketed auditor notes were inserted; no original text was changed or deleted. Sections 13 to 21 are still not audited as write-up text.
+
+Findings.
+1. 22.1: no gap found; the withdrawal of F354 after run 138 is carried correctly.
+2. 22.2: proved statements: no gap found. Carried ERROR in the route sentence and in 22.5 and the table: C1495 (classical) is false (F362, the author's own result of round 1679, recorded in 23.2); annotated. The splitting itself rests on the unaudited sketch R708 (iii).
+3. 22.3: no gap found. MINOR: B is a bilinear map, A alternating, C unstated. The normal-form reduction, on which the extension of the enumeration to all maps rests, was rederived by the auditor and tested step by step. New: the chain is unconditional for N <= 4 and holds for all 32768 realizable forms there; best possible constant at least 2.1544.
+4. 22.4: no gap found. MINOR: 'drop by at least 36' means the nonzero drops. C1497 false at d = 4 (run 207), not mentioned in the section.
+5. 22.5: MINOR: 'equivalently' should read 'implied by' and C1495 should read C1495b.
+6. Table: MINOR, audit column out of date.
+
+Tests: audits/scripts/audit_writeup22_pass1_halving.c, audits/scripts/audit_writeup22_pass1_reduction.py. Details: audits/AUDIT_WRITEUP_LOWDEG_PLANTED_CLAUDE.md (Pass 13). No status changed. Not PROVEN: AI audit of the same family as the author.

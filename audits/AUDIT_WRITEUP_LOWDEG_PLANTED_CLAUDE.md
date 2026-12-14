@@ -943,3 +943,82 @@ Part E (R729, R730 (iii)): admissible degree, delta = 1/4, eps = 0.1
 - Verdict: second AI audit: no gap found in the proved statements summarized by Section 23; one carried ERROR
   (C1502 presented as holding in all data and used in route (b)), annotated in place. No status changed.
 - A later pass should look at: Sections 13 to 22 (start at 22, backwards).
+
+
+## Pass 13 (Section 22), 2026-12-14 (second AI audit, run 215; checklist row 26c-43c-r215)
+
+- Audited blob of the proof file: c2429ca313 (HEAD afc29b3), Section 22, lines 506 to 528.
+- Scope: Section 22 read completely, line by line, against milestone Sections 532 to 539 (reread completely, with
+  their auditor notes of runs 138, 207), the registry row R708, OPEN_PROBLEMS rounds 1666 to 1688, and the audit
+  passes of runs 138, 139, 207 in audits/AUDIT_MILESTONE_B_FILTERS_CLAUDE.md. NOT reread: milestone Sections 526
+  to 531 (R702 to R707; verdicts of runs 137 to 139 taken as recorded); registry rows R709 to R714 (the milestone
+  sections and the run 139 findings were used instead); author scripts; citations.
+- Findings by subsection:
+  - 22.1: OK. Agrees with runs 137 to 139; F354 withdrawn (run 138) is carried.
+  - 22.2: proved part OK: kernel of Phi = alternating forms (run 138); Phi(T_P) = T3(2P) rechecked by hand
+    (P(u + 2x) = P(u) over F2^N, so D_x D_x P = 2P(u) - 2P(u + x) = -D_x (2P); sign irrelevant in {0, 1/2}).
+    Carried ERROR in the route sentence: 'a classical alternating part (C1495)'. C1495 was refuted by the author
+    (F362, round 1679; no gap found in run 140) and replaced by C1495b; the write-up records this only in 23.2.
+    Also the splitting needs the halving of the defining polynomials (R708 (iii)), a sketch (532.5 item 1) that no
+    run has audited. Annotated.
+  - 22.3: OK. R709: bias(T) = E_y Pr[B_y = 0], bias(Phi T) = E_y 2^(-rank D_y); C1496 gives Pr[B_y = 0] <=
+    (2^(-rank D_y))^c with c = log2(4/3) < 1, Jensen (concave) gives bias(T) <= bias(Phi T)^c, i.e.
+    arank(Phi T) <= arank(T) / c. Rederived without reading 533.2. MINOR: B is a bilinear map, A alternating, the
+    constant is unstated.
+    'By monotonicity it suffices to treat the normal form': rederived from scratch (this step carries the whole
+    extension of the d <= 4 enumeration to arbitrary maps, 537.4 item 3):
+    (1) pi a projection of the target onto im D: Z(B) is contained in Z(pi B) and the diagonal of pi B is D.
+    (2) V = ker D + U (direct). For fixed k, k' in ker D the map (u, u') -> B'(u + k, u' + k') on U x U is
+        B'|U plus terms affine in u, u'. For each functional lambda the character sum of
+        b_lambda(u, u') + a(u) + a'(u') + c has absolute value at most 2^(-rank b_lambda) (sum over u first: the u'
+        with b_lambda(., u') = a form the empty set or a coset of the kernel). Averaging over lambda:
+        Pr[B'(u + k, u' + k') = 0] <= E_lambda 2^(-rank b_lambda) = Pr over U x U of [B' = 0]. Averaging over k, k':
+        Pr over V x V <= Pr over U x U.
+    (3) With a basis (e_i) of U and the basis (D e_i) of im D, B'(x, x) = x, so B' - x o z is symmetric with zero
+        diagonal, i.e. alternating: a normal form of size d = rank D.
+    No gap. Tested step by step (script 2).
+    New (auditor): because C1496 holds for rank D <= 4 and rank D_y <= N, arank(Phi T) <= 2.4094 arank(T) is
+    unconditional (computer-assisted) for N <= 4. Confirmed for ALL realizable forms at N = 3, 4, together with the
+    per-y inequality. The maximum of the ratio there is 2.1544 = log(3/4) / log(7/8), attained by l^4 (bias 7/8,
+    halved bias 3/4), so the constant of C1494 in arank form cannot be below 2.1544. The author's table 533.3 gives
+    max 1.937 at N = 5 for a sample, which is not the maximum (the sampled N = 5 run below reaches 2.1544).
+  - 22.4: OK. d = 3, 4 second values 23 = 27 - 4 and 69 = 81 - 12 agree with the spectra reproduced in run 139.
+    MINOR: 'drop by at least 36' holds for the nonzero drops (run 207: drop 0 for 22400 flips). C1497 false at
+    d = 4 (run 207) is not mentioned. F358 counts not audited by any run.
+  - 22.5: MINOR: 'equivalently' is an implication in the record, through R708 (iii); C1495 should read C1495b.
+  - Table: MINOR, out of date (R706, R707, R710 to R714 audited in runs 139, 207; C1495 false).
+- Tests.
+  gcc -O2 -o wr22 audits/scripts/audit_writeup22_pass1_halving.c -lm; ./wr22 3 0; ./wr22 4 0; ./wr22 4 2 200000 1;
+  ./wr22 5 1 60000 2; ./wr22 5 2 60000 3; ./wr22 6 1 3000 4; ./wr22 6 2 3000 5 (55 s in total). For N >= 5 the per-y
+  line is a hostile test of the open conjecture C1496 on the maps B_y that actually occur. Output:
+
+```
+ N=3 mode=0 (realizable, 7 coordinates) forms=128  per-y violations of C1496=0  per-y equality cases (rank D_y > 0)=784  max rank D_y=3  Jensen violations=0  max arank(Phi T)/arank(T)=2.1544 (C=2.4094)
+ N=4 mode=0 (realizable, 15 coordinates) forms=32768  per-y violations of C1496=0  per-y equality cases (rank D_y > 0)=284160  max rank D_y=4  Jensen violations=0  max arank(Phi T)/arank(T)=2.1544 (C=2.4094)
+ N=4 mode=2 (general symmetric) forms=200000  per-y violations of C1496=0  per-y equality cases (rank D_y > 0)=3974  max rank D_y=4  Jensen violations=0  max arank(Phi T)/arank(T)=1.7106 (C=2.4094)
+ N=5 mode=1 (realizable, 30 coordinates) forms=60000  per-y violations of C1496=0  per-y equality cases (rank D_y > 0)=287106  max rank D_y=5  Jensen violations=0  max arank(Phi T)/arank(T)=2.1544 (C=2.4094)
+ N=5 mode=2 (general symmetric) forms=60000  per-y violations of C1496=0  per-y equality cases (rank D_y > 0)=9  max rank D_y=5  Jensen violations=0  max arank(Phi T)/arank(T)=1.3171 (C=2.4094)
+ N=6 mode=1 (realizable, 56 coordinates) forms=3000  per-y violations of C1496=0  per-y equality cases (rank D_y > 0)=1857  max rank D_y=6  Jensen violations=0  max arank(Phi T)/arank(T)=1.8563 (C=2.4094)
+ N=6 mode=2 (general symmetric) forms=3000  per-y violations of C1496=0  per-y equality cases (rank D_y > 0)=0  max rank D_y=6  Jensen violations=0  max arank(Phi T)/arank(T)=1.1673 (C=2.4094)
+ (histogram lines of rank D_y omitted; at N = 5 realizable: 408034 pairs (T, y) with rank D_y = 5, at N = 6: 40286 with rank 6)
+```
+
+  python3 audits/scripts/audit_writeup22_pass1_reduction.py (3 s). Output:
+
+```
+ n=2 m=2 all: maps 64, failures step1 0, step2 0, step3 0, |Z(normal form)| > 3^d (d <= 4) 0; equality Pr[B=0] = (3/4)^d with d > 0: 27; rank D histogram [(0, 4), (1, 36), (2, 24)]
+ n=2 m=3 all: maps 512, failures step1 0, step2 0, step3 0, |Z(normal form)| > 3^d (d <= 4) 0; equality Pr[B=0] = (3/4)^d with d > 0: 147; rank D histogram [(0, 8), (1, 168), (2, 336)]
+ n=3 m=2 all: maps 4096, failures step1 0, step2 0, step3 0, |Z(normal form)| > 3^d (d <= 4) 0; equality Pr[B=0] = (3/4)^d with d > 0: 147; rank D histogram [(0, 64), (1, 1344), (2, 2688)]
+ n=3 m=3 random: maps 6000, failures step1 0, step2 0, step3 0, |Z(normal form)| > 3^d (d <= 4) 0; equality Pr[B=0] = (3/4)^d with d > 0: 319; rank D histogram [(0, 239), (1, 1424), (2, 3085), (3, 1252)]
+ n=4 m=3 random: maps 1500, failures step1 0, step2 0, step3 0, |Z(normal form)| > 3^d (d <= 4) 0; equality Pr[B=0] = (3/4)^d with d > 0: 4; rank D histogram [(0, 16), (1, 203), (2, 644), (3, 637)]
+ n=4 m=4 random: maps 1500, failures step1 0, step2 0, step3 0, |Z(normal form)| > 3^d (d <= 4) 0; equality Pr[B=0] = (3/4)^d with d > 0: 1; rank D histogram [(0, 8), (1, 83), (2, 404), (3, 699), (4, 306)]
+ n=5 m=3 random: maps 300, failures step1 0, step2 0, step3 0, |Z(normal form)| > 3^d (d <= 4) 0; equality Pr[B=0] = (3/4)^d with d > 0: 0; rank D histogram [(0, 1), (1, 20), (2, 96), (3, 183)]
+ n=5 m=5 random: maps 300, failures step1 0, step2 0, step3 0, |Z(normal form)| > 3^d (d <= 4) 0; equality Pr[B=0] = (3/4)^d with d > 0: 0; rank D histogram [(1, 2), (2, 28), (3, 71), (4, 150), (5, 49)]
+```
+
+- Verdict: second AI audit: no gap found in the proved statements summarized by Section 22; one carried ERROR
+  (C1495 presented as the open classical part; it is false, F362), annotated in place. No status changed.
+- A later pass should look at: Sections 13 to 21 (start at 21, backwards); in 21.5 the sentence 'the coordinate
+  version of the remaining statement fails (F354)' is the conclusion withdrawn after run 138 and 21.6 still names
+  C1493c: check and annotate. R708 (iii) (halving sketch) has no audit.
+
