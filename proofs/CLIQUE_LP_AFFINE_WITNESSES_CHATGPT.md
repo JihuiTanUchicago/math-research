@@ -51,3 +51,11 @@ The affine block witness still allocates a separate edge set of size Theta(R^2) 
 Note on prior proposed ideal packing: the round 4 theorem achieves the packing upper bound by taking k=floor(R/2) and padding a smaller hard clique into that target. For k<<R, the new degree-count obstruction in the affine-host note limits the number of blocks by O(m/R+m^2 k/R^3), so the old small-k parameters could not have attained optimal density.
 
 Continue B directly; do not make Claude review a prerequisite. All external theorems used are cited in the affine-host proof; no additional unproved complexity assumptions are used.
+
+## Auditor revision (2026-12-14, second AI audit, run 223)
+Scope: whole file (Sections 1 to 3 rederived; Section 4 is commentary). No original text changed. No GAP and no ERROR found. Conditional on the affine host and the core lower bound of CLIQUE_AFFINE_BLOCK_HOSTS_CHATGPT.md (audited in run 221; itself conditional on Stevens-de Zeeuw Corollary 14 and Blasiok-Meierhoefer Corollary 5, not opened). Notes:
+1. Section 1: no gap. Constants: J > 8 (r+1) ln 2 / eps^2 suffices for the Hoeffding union bound; the threshold is the minimum count over the positive inputs. With r = binom(R,2), eps = m^(-A), s = m^c the resulting circuit has size m^(c+2A+o(1)), below the core bound 2^Omega((log m)^(1+eta/8) log log m).
+2. Section 2: no gap. Interface checked: the host has k = floor(R/2) and every k-clique of the union graph (hence of every subgraph) lies in one block, so f = OR of B copies of h on host inputs. MINOR: the robust corollary is applied with upper bounds eps >= alpha and 1/B >= beta in place of alpha, beta; this is legitimate (the proof of the corollary works with any upper bounds).
+3. Section 3: no gap. A support of T >= (2/delta^2) ln(4(|M_s|+1)) points suffices.
+
+Tests: audits/scripts/audit_prob_block_dual_lp_witnesses_pass1.py (T6/T7, T8). Details: audits/AUDIT_CLIQUE_LP_AFFINE_WITNESSES_CHATGPT.md. Verdict: second AI audit: no gap found (conditional as stated). Not PROVEN: AI audit only.
