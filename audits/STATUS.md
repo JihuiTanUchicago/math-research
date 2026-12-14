@@ -440,7 +440,8 @@ that is not an auditor commit.
 | 31a | MILESTONE_B_PRIME_CONSTANT_DEFICIT_EQUIVALENCE_CHATGPT.md (ChatGPT round 31, 53 lines: explicit compiler to ceil(log2 n) - c NOT gates) | done | 2026-12-14 | blob 341ff189b5 before the auditor revision, HEAD 61c525d | run 226: no gap found; strip simulation by pseudo-complements executed on circuits with NOT gates (n <= 6, all strips), nested inverter on all nested inputs up to length 255, compiler end to end for n <= 7; no MINOR | attribution to Kardes Theorem 5.2 (paper not opened); a gate-list implementation would check the size formula directly |
 | 31b | HARDNESS_MAGNIFICATION_PATH_WITNESS_SHORT_SEED_CHATGPT.md (ChatGPT round 43, 57 lines, whole file: path-witness inequality (1), hash theorem (2), two magnification regimes) | done | 2026-12-14 | blob cc8f70c604 before the auditor revision, HEAD a5c2cf7 | run 227: no gap found, conditional on Chen-Li-Yang Theorems 2.8, 2.12, Lemmas 3.1, 3.5 (not opened: web fetch refused); (1) verified exactly at eta = 0 on 8 small graphs; six MINOR (p <= g at lambda = L^2/U only for astronomically large n) | the CLY parameters with the paper in hand; the round-42 schedule (VARIABLE_SHRINKAGE_GLOBAL_ENCODING, unaudited); a test of (1) with a non-uniform p-wise family |
 | 31c | HARDNESS_MAGNIFICATION_EXACT_MCSP_STREAMING_STATE_THRESHOLD_CHATGPT.md (ChatGPT round 35, 69 lines: counting bound (1), periodic family, common equality embedding, state bounds, correction to round 33) | done (Sections 2 to 6; Section 1 is literature) | 2026-12-14 | blob f8b8cf8512 before the auditor revision, HEAD a5c2cf7 | run 227: no gap found, conditional on the Lupanov bound; depth-first code implemented with decoder; two MINOR | end-to-end toy run needs exact circuit complexities for 4 or 5 variables (C program); MMW and CHMY quotations of Section 1 |
-| 31 | ChatGPT notes in proofs/ never listed in this checklist (found by run 226: the files proofs/*_CHATGPT.md whose name does not occur in this file): 62 files (1 BARRIER_*, 1 EXTERIOR_*, 38 HARDNESS_MAGNIFICATION_*, 14 MONOTONE_*, 8 UNIFORM_*); the reliable test is: no file audits/AUDIT_<name>.md exists; MONOTONE_SPARSE_HAMMING_BALL_SIMULATION and MONOTONE_SPARSE_STRIP_EFFICIENCY_BARRIER (named in old run logs, no audit file) belong here too. Two or three per run, shortest first, one sub-row 31b, 31c, ... per file; run 227: 31b, 31c done, 60 files remain | no | | | | several are status or programme notes: audit only the parts that claim a proof |
+| 31d | HARDNESS_MAGNIFICATION_ANTICHECKER_BATCHING_SPARSE_OBSTRUCTION_CHATGPT.md (ChatGPT round 33, 73 lines: constant-fraction elimination, batched selection with the round-35 correction, sparse NO against fixed one-sided probes) | done (Sections 2 to 4; Section 1 is literature) | 2026-12-14 | blob 8158e61c38 before the auditor revision, HEAD a501068 | run 227: no gap found, conditional on OPS and standard approximate counting (not opened); exact binomial and hypergeometric tails; two MINOR | sparse synthesis as an explicit gate list; round-32 partial-function synthesis lemma (which file?); gate accounting of Section 3 |
+| 31 | ChatGPT notes in proofs/ never listed in this checklist (found by run 226: the files proofs/*_CHATGPT.md whose name does not occur in this file): 62 files (1 BARRIER_*, 1 EXTERIOR_*, 38 HARDNESS_MAGNIFICATION_*, 14 MONOTONE_*, 8 UNIFORM_*); the reliable test is: no file audits/AUDIT_<name>.md exists; MONOTONE_SPARSE_HAMMING_BALL_SIMULATION and MONOTONE_SPARSE_STRIP_EFFICIENCY_BARRIER (named in old run logs, no audit file) belong here too. Two or three per run, shortest first, one sub-row 31b, 31c, ... per file; run 227: 31b, 31c, 31d done, 59 files remain | no | | | | several are status or programme notes: audit only the parts that claim a proof |
 | 29 | papers/upper_bounds_Qp.tex against R034_GENERALIZATION_01.md and R034_GENERALIZATION_CLAUDE_01.md (and the other manuscripts in papers/ not listed above) | no | | | | |
 
 ## Run log
@@ -4540,7 +4541,7 @@ that is not an auditor commit.
   notes without any audit: start with the shortest, HARDNESS_MAGNIFICATION_PATH_WITNESS_SHORT_SEED (57 lines),
   HARDNESS_MAGNIFICATION_EXACT_MCSP_STREAMING_STATE_THRESHOLD (69), then the MONOTONE_* notes that R267, R269 or the
   registry quote); 29. Then re-audits (item 5 next).
-- 2026-12-14, run 227 (start 14:21 UTC; rows 31b, 31c):
+- 2026-12-14, run 227 (start 14:21 UTC; rows 31b, 31c, 31d):
   Audited: proofs/HARDNESS_MAGNIFICATION_PATH_WITNESS_SHORT_SEED_CHATGPT.md (whole file) and
   proofs/HARDNESS_MAGNIFICATION_EXACT_MCSP_STREAMING_STATE_THRESHOLD_CHATGPT.md (Sections 2 to 6). No GAP; no ERROR;
   eight MINOR in total. Conditional parts, none opened: Chen-Li-Yang CCC 2022 (graph, sampler, final hash), KNR
@@ -4550,8 +4551,9 @@ that is not an auditor commit.
   Scripts: audits/scripts/audit_path_witness_pass1.py (0.2 s; cycle-space weight enumerator, trail counts, LCF graphs),
   audits/scripts/audit_streaming_state_pass1.py (5 s; depth-first circuit code with decoder, representative automaton).
   Setup note: as in run 226 (add_repo not available; HEAD detached: git checkout -B main origin/main).
-  Next (rows still "no", in table order): 26c-5 (only if rounds after 1805 exist); 26c-42 (as before); 31 (60 ChatGPT
-  notes without any audit; shortest next: HARDNESS_MAGNIFICATION_ANTICHECKER_BATCHING_SPARSE_OBSTRUCTION (73 lines;
-  its Section 3 verification paragraph was already checked in row 31c), HARDNESS_MAGNIFICATION_LINEAR_RECURRENCE_
-  FINGERPRINT_TRADEOFF (73), HARDNESS_MAGNIFICATION_OPTIMAL_SEED_OBSTRUCTION_EQUIVALENCE (75)); 29. Then re-audits
-  (item 5 next).
+  Third unit: proofs/HARDNESS_MAGNIFICATION_ANTICHECKER_BATCHING_SPARSE_OBSTRUCTION_CHATGPT.md (Sections 2 to 4):
+  no GAP, no ERROR, two MINOR; script audits/scripts/audit_antichecker_batching_pass1.py (1 s).
+  Next (rows still "no", in table order): 26c-5 (only if rounds after 1805 exist); 26c-42 (as before); 31 (59 ChatGPT
+  notes without any audit; shortest next: HARDNESS_MAGNIFICATION_LINEAR_RECURRENCE_FINGERPRINT_TRADEOFF (73 lines),
+  HARDNESS_MAGNIFICATION_OPTIMAL_SEED_OBSTRUCTION_EQUIVALENCE (75), EXTERIOR_BORDER_STRENGTH_SUMMARY (76)); 29.
+  Then re-audits (item 5 next).
