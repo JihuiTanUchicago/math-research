@@ -1135,3 +1135,63 @@ K_5 (N = 10), k = 2: {'chain': 44, 'fail': 0, 'kern': 0, 'kfail': 0, 'u3': 0, 'u
 - Verdict: second AI audit: no gap found in the proved statements summarized by Section 19; no ERROR; two MINOR;
   out-of-date audit column annotated. No status changed.
 - A later pass should look at: Sections 13 to 18 (start at 18, backwards). R697 (ii) is still unaudited.
+
+
+## Pass 17 (Sections 18 and 17), 2026-12-14 (second AI audit, run 217; checklist row 26c-43c-r217)
+
+- Audited blob of the proof file: 1f7970270c (HEAD 4e21366), Sections 17 and 18, lines 410 to 436.
+- Scope: both sections read completely against the registry rows R656 to R674, SGEN_MULTIPARTITE_CLAUDE.md
+  Section 18 with its run 133 revision (R9 to R11), and the checklist verdicts of runs 131 to 133, 204, 205.
+  NOT reread: milestone Sections 479 to 498, SGEN Sections 12 to 17, SPARSE_VDC_CLAUDE.md; 17.1, 17.2, 18.1 were
+  compared with checklist rows only. External theorems (Adiprasito-Kazhdan-Ziegler, Cohen-Moshkovitz, Lampert)
+  not opened. Author tables of R669, R672 to R674 not rerun.
+- Findings by subsection:
+  - 17.1: OK as history; at that state OPEN GAP for s >= 7 (run 131), closed later (run 132). Masked small ball
+    is immediate. The run 133 request (SGEN Section 12 at p < 1/2, one end-to-end pass) has no checklist row.
+  - 17.2: OK as history; 'no gap is known' out of date.
+  - 17.3: OK. Rederived: pencil formula (Fourier over z); single slice B(S) = 1/2 + 2^(-r-1); R659 (d_v in
+    {0,1,2}, a <= r, a + b <= 2r - a, loss <= a g(2) + (2r - 2a) g(1), linear in a, endpoints r g(1) <= f(r) and
+    r g(2) <= 2 f(r)); (I2) in W-form: sum_g (a - a(S - g)) <= a iff prod_g P(W_(-g) = 0) <= P(W = 0)^(k-1); k = 2:
+    P(W1 = 0) P(W2 = 0) = (1 + b1)(1 + b2)/4 <= (1 + b1 + b2 + b12)/4 iff b12 >= b1 b2 iff rank(M1 + M2) <=
+    rank M1 + rank M2; disjoint supermultiplicativity by the same subadditivity inside the pencil average.
+  - 17.4: out of date (SGEN audited; C1471 implied by R679).
+  - 18.1: OK as a summary of rows 26c-47, 26c-47b. MINOR: R4 is the gap, not a constant repair. Dependency list
+    out of date (R622, R640, R646 audited before round 1625; DET-FORM in run 133).
+  - 18.2: carried ERROR (wording; run 133 R11): the bound is for x_1, not c_s, and is exp(-Theta(s^2 log s)), not
+    quasi-polynomial; R9 exponent not carried. Arithmetic of the recursion and of the closed bound: OK (ratio
+    at most 0.3483 for s = 6..24). New: the optimal recursion itself has log2(1/x_1) >= s^2 log2 s from s = 16.
+  - 18.3: carried ERROR in data (run 205 G1): min chat at N = 4 is at most 0.4456 (cyclic form), not 0.6 to 0.7.
+    Equivalence C1458 / C1480 rederived (both directions; Jensen for the exponent 1/C; additive terms of Lampert
+    give a constant factor, MINOR). Greedy witness lemma, F349: OK.
+  - 18.4: out of date.
+- Test: python3 audits/scripts/audit_writeup17_18_pass1.py (2 s). Output:
+
+```
+T1 pencil formula, all S: cases 672 fail 0
+T2a single-slice closed form: cases 768 fail 0
+T2b n = 3: nonzero M 511, d_v outside [0,2]: 0, coloop counts violated: 0, C1478 violations: 0, max ratio 3.000000
+T2b n = 4: nonzero M 65535, d_v outside [0,2]: 0, coloop counts violated: 0, C1478 violations: 0, max ratio 3.000000
+T2c endpoint inequalities r = 1..400: violations 0 equality at [('g1', 1), ('g2', 2)]
+T3 k = 2, n = 2, families 256: (I2) violations 0 (max ratio 1.0), identity failures 0, disjoint supermult. violations 0, overlapping log-supermod. violations 0
+T3 k = 2, n = 3, families 400: (I2) violations 0 (max ratio 1.0), identity failures 0, disjoint supermult. violations 0, overlapping log-supermod. violations 0
+T3 k = 3, n = 3, families 400: (I2) violations 0 (max ratio 1.0), identity failures 0, disjoint supermult. violations 0, overlapping log-supermod. violations 90
+T3 k = 4, n = 3, families 200: (I2) violations 0 (max ratio 0.9375), identity failures 0, disjoint supermult. violations 0, overlapping log-supermod. violations 238
+T3 k = 3, n = 4, families 100: (I2) violations 0 (max ratio 0.9203798392987582), identity failures 0, disjoint supermult. violations 0, overlapping log-supermod. violations 6
+T4 recursion vs bound, s = 6..24, q in {1, 1/2, 1/10, 1/100}: max ratio log2(1/x_1)/bound = 0.3483
+   (s, log2(1/x_1), bound, log2(1/x_1)/(s^2 log2 s)) at q = 1: [(6, 4.0, 39.5, 0.043), (7, 33.9, 116.9, 0.246), (8, 79.4, 245.2, 0.413), (10, 220.5, 679.5, 0.664), (12, 433.6, 1380.8, 0.84), (14, 724.1, 2376.3, 0.97), (16, 1096.4, 3687.2, 1.071), (20, 2100.9, 7321.8, 1.215), (24, 3472.0, 12394.5, 1.315)]
+T5 subspace counts of F2^n, n = 1..4: [2, 5, 16, 67] (expected 2, 5, 16, 67)
+   srk(diagonal, N = 3, 4) = 3 4 ; srk(all-ones, N = 4) = 1 , nw(all-ones, N = 5) = 5
+   cyclic form x0 y1 z2 + x1 y2 z0 + x2 y0 z1: srk = 3 , srk of proper restrictions: [0] , chat(1/2) = 0.4456, chat(1/3) = 0.4278
+   N = 3, 289 nonzero random forms: deletion/monotonicity violations 0, ark <= srk violations 0, greedy violations 0, min chat(1/2) in sample 0.7449 (srk 1)
+   N = 4, 30 nonzero random forms: deletion/monotonicity violations 0, ark <= srk violations 0, greedy violations 0, min chat(1/2) in sample 0.7449 (srk 1)
+```
+
+  (T1: B(S) by enumeration of x, y, z against the pencil average, all S. T2: closed form; all n x n matrices for
+  n = 3, 4; endpoint inequalities. T3: exact pi(A) for all A; k = 2, n = 2 exhaustive, the rest random; the
+  overlapping log-supermodularity failures reproduce F344. T4: log-domain recursion with the largest admissible
+  c_j. T5: exact slice rank as min over subspaces X, Y of codim X + codim Y + rank of the functionals T(x, y, .);
+  the sample minimum 0.7449 is the monomial, the cyclic form is entered by hand.)
+- Verdict: second AI audit: no gap found in the proved statements summarized by Sections 17 and 18; two carried
+  ERRORs (18.2 wording of the constant, 18.3 sample constant), annotated in place; no status changed.
+- A later pass should look at: Sections 13 to 16 (start at 16, backwards). SGEN Section 12 at p < 1/2 end to end
+  (asked by run 133, never done). R697 (ii) is still unaudited.
