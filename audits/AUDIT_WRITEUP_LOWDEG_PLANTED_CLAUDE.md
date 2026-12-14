@@ -1022,3 +1022,38 @@ Part E (R729, R730 (iii)): admissible degree, delta = 1/4, eps = 0.1
   version of the remaining statement fails (F354)' is the conclusion withdrawn after run 138 and 21.6 still names
   C1493c: check and annotate. R708 (iii) (halving sketch) has no audit.
 
+
+## Pass 14 (Section 21), 2026-12-14 (second AI audit, run 215, second unit; checklist row 26c-43c-r215b)
+
+- Audited blob of the proof file: 191598f327 (HEAD 8ec3177), Section 21, lines 479 to 503.
+- Scope: Section 21 read completely against milestone Section 523 (with the auditor notes of runs 137, 206), the
+  registry row R698 (i) to (iii), OPEN_PROBLEMS rounds 1652 to 1663, and the checklist verdicts of runs 135 to
+  138, 206. NOT reread: milestone Sections 520 to 522, 524 to 528; 21.1 (R686, R687) and 21.4 (R701, F353) were
+  only compared with the recorded verdicts, not rederived.
+- Findings by subsection:
+  - 21.1: OK as a summary (run 135; external theorems not opened, as stated).
+  - 21.2: OK. Rederived: for symmetric T, T(x,x,y,z) = sum_a x_a T[a,a,y,z] (cross terms cancel), so symmetry in
+    (x, y, z) is T[aabc] = T[abbc] for all a, b, c, i.e. the entry depends only on the support; coordinates
+    D, C, Q, L = supports of size 4, 3, 2, 1, in bijection with the monomials x_S / 2^(j+1), |S| + j = 4. The second
+    displayed condition follows from the first (Phi(x,x,y) = Phi(y,x,x)) and, tested over all vectors, is also
+    equivalent to it. Remark only.
+  - 21.3: OK (m <= r + C(r,2) + 2r; (iii) conditional on Lampert, as the section says).
+  - 21.4: OK as a summary (run 137).
+  - 21.5: R702, R703, R704 summaries OK (runs 137, 138). Carried ERROR: last sentence (F354), withdrawn after run
+    138; the author's own correction is in 22.1 and milestone 535.1 but was not carried back here. Annotated.
+  - 21.6: MINOR (C1493c = C1493d). The implication 'C1493c gives the degree-4 case with C1490 (a)' is the chain
+    C1493c -> C1492 (R698, R702, R704 and the coset step) -> C1490 (b) in degree 4 -> C1373 in degree 4 (R686 to
+    R693); its links were audited in runs 135 to 138 and 206; not rederived as a whole in this pass.
+  - Table: MINOR, out of date.
+- Test: python3 audits/scripts/audit_writeup21_pass1.py (1 s). Output:
+
+```
+ N=3: unknowns 15, rank of (1) 8, solution dimension 7, supports of size <= 4: 7, support-only forms satisfy (1): True, rank of (1)+(2) 8, rank of (2) alone 8
+ N=4: unknowns 35, rank of (1) 20, solution dimension 15, supports of size <= 4: 15, support-only forms satisfy (1): True, rank of (1)+(2) 20, rank of (2) alone 20
+ N=5: unknowns 70, rank of (1) 40, solution dimension 30, supports of size <= 4: 30, support-only forms satisfy (1): True, rank of (1)+(2) 40, rank of (2) alone 40
+```
+
+- Verdict: second AI audit: no gap found in the proved statements summarized by Section 21; one carried ERROR
+  (F354 presented as a refutation), annotated in place. No status changed.
+- A later pass should look at: Sections 13 to 20 (start at 20, backwards). R697 (ii) is still unaudited.
+

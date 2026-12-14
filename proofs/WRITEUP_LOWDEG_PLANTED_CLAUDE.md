@@ -480,15 +480,15 @@ Audit status from audits/STATUS.md: R685 to R690 second AI audit, no gap found (
 
 21.1 Large-rank side (R686, R687). In every degree, |bias_p P|^(2^(D-1)) <= E_S 2^(-arank_S T), and the planted side follows by the per-K reduction and prank <= f(arank) over every finite field (Milicevic; Moshkovitz-Zhu). Audit run 135: no gap found (external theorems not opened).
 
-21.2 Realization (R695, R696, R699). The derivative forms T_F of degree-4 phases are exactly the realizable symmetric 4-linear forms: T(x,x,y,z) symmetric in (x,y,z) and T(x,x,x,y) = T(x,x,y,y) = T(x,y,y,y), with coordinates D_abcd, C_abc, Q_ab, L_a in bijection with top monomials x_S/2^(j+1), |S| + j = 4. Audit run 137: R699 (ii) no gap found.
+21.2 Realization (R695, R696, R699). The derivative forms T_F of degree-4 phases are exactly the realizable symmetric 4-linear forms: T(x,x,y,z) symmetric in (x,y,z) and T(x,x,x,y) = T(x,x,y,y) = T(x,y,y,y), with coordinates D_abcd, C_abc, Q_ab, L_a in bijection with top monomials x_S/2^(j+1), |S| + j = 4. Audit run 137: R699 (ii) no gap found. [Auditor note, run 215: no gap found (R699 (ii), run 137). Remark: for a symmetric 4-linear form the two displayed conditions are equivalent to each other, each alone says that the entry T[abcd] depends only on the support set {a, b, c, d}, and so the second adds nothing to the first (linear algebra over all vectors at N = 3, 4, 5: solution dimension 7, 15, 30 = number of supports).]
 
 21.3 Degree-3 integration (R698). srk(T_F) <= r forces F = e(R) times a function of O(r^2) non-classical polynomials of degree at most 2. Audit run 137: no gap found, (iii) conditional on Lampert (not opened).
 
 21.4 A failed bypass (R701, F353). Small U4 norm does not control the planted advantage (clique indicator). Audit run 137: no gap found.
 
-21.5 Integration of pieces (R702, R703, R704). Pair pieces: T of e((2qt+W)(2qt2+W2)/8) is REAL(S(B,B2)) (R702; audit run 137: gap repaired by the auditor); they span exactly {L = 0} and squares vanish (R703, pending audit). Linear quartic pieces: T of e(lt/16) is l^4 (R704, pending audit). The coordinate version of the remaining statement fails (F354).
+21.5 Integration of pieces (R702, R703, R704). Pair pieces: T of e((2qt+W)(2qt2+W2)/8) is REAL(S(B,B2)) (R702; audit run 137: gap repaired by the auditor); they span exactly {L = 0} and squares vanish (R703, pending audit). Linear quartic pieces: T of e(lt/16) is l^4 (R704, pending audit). The coordinate version of the remaining statement fails (F354). [Auditor note, run 215: R703 and R704 are no longer pending: no gap found (run 138). Carried ERROR in the last sentence: F354 does not refute the coordinate version. The example l^4 vanishes on (ker l)^4 and is a legal remainder of C1493b (audit run 138, accepted by the author in round 1670 and in 22.1); C1493b, C1493c and C1493d are the same statement.]
 
-21.6 What remains: C1493c. A realizable form of partition rank r is a sum of O_r(1) pair, linear quartic and slice pieces plus a remainder on a subspace of codimension O_r(1). With C1490 (a) (Tao-Ziegler) this gives the degree-4 case of C1373.
+21.6 What remains: C1493c. A realizable form of partition rank r is a sum of O_r(1) pair, linear quartic and slice pieces plus a remainder on a subspace of codimension O_r(1). With C1490 (a) (Tao-Ziegler) this gives the degree-4 case of C1373. [Auditor note, run 215: by the above read C1493d for C1493c. The implication to the degree-4 case goes through C1492 and C1490 (b); its steps were audited separately (R702: gap repaired, run 137; coset step of R699 (iii): no gap found, run 206, with the caveat recorded there that the pair pieces of a partition-rank decomposition are not symmetrized, so 'pair pieces' must not be read as forms REAL(S(B, B2)) at that step). The route was superseded by the literature route of Sections 23, 24.]
 
 | Item | Content | Audit status |
 |---|---|---|
@@ -501,6 +501,8 @@ Audit status from audits/STATUS.md: R685 to R690 second AI audit, no gap found (
 | R703 | span of pair pieces | pending audit |
 | R704, F354 | linear quartic pieces; coordinate C1493b fails | pending audit |
 | C1493c | decomposition | open |
+
+[Auditor note, run 215, on the table above: the audit column is out of date. R703, R704: no gap found (run 138). R699 (iii), R700: no gap found (run 206, two MINOR). R697 (ii): still not audited. F354: withdrawn as a refutation (run 138). C1493c = C1493d: open.]
 
 
 ## 22. Degree 4 after items 108 and 109: integrable pieces, the halving map and the diagonal lemma (rounds 1661-1673; R702-R714) [PA]
@@ -1076,3 +1078,17 @@ Findings.
 6. Table: MINOR, audit column out of date.
 
 Tests: audits/scripts/audit_writeup22_pass1_halving.c, audits/scripts/audit_writeup22_pass1_reduction.py. Details: audits/AUDIT_WRITEUP_LOWDEG_PLANTED_CLAUDE.md (Pass 13). No status changed. Not PROVEN: AI audit of the same family as the author.
+
+
+## Auditor revision (2026-12-14, second AI audit, run 215, second unit: Section 21)
+
+Scope: Section 21 (lines 479 to 503 at the blob recorded in audits/AUDIT_WRITEUP_LOWDEG_PLANTED_CLAUDE.md, Pass 14) read completely and compared with milestone Section 523 (with its auditor notes of runs 137, 206), the registry row R698 (parts (i) to (iii)), OPEN_PROBLEMS rounds 1652 to 1663 and the verdicts of runs 135 to 138, 206 in audits/STATUS.md. Milestone Sections 520 to 522 and 524 to 528 were NOT reread; 21.1 and 21.4 were compared with the recorded verdicts only. Four bracketed auditor notes were inserted; no original text was changed or deleted. Sections 13 to 20 are still not audited as write-up text.
+
+Findings.
+1. 21.1, 21.3, 21.4: no gap found in the summaries (verdicts of runs 135, 137 carried correctly; m <= r + C(r,2) + 2r = O(r^2) in R698).
+2. 21.2: no gap found; remark: the second realization condition is redundant (tested).
+3. 21.5: carried ERROR in a summary sentence: 'the coordinate version of the remaining statement fails (F354)' is the conclusion withdrawn after audit run 138; annotated.
+4. 21.6: MINOR: C1493c is C1493d; pointer to the audits of the steps of the implication.
+5. Table: MINOR, audit column out of date.
+
+Tests: audits/scripts/audit_writeup21_pass1.py. Details: audits/AUDIT_WRITEUP_LOWDEG_PLANTED_CLAUDE.md (Pass 14). No status changed. Not PROVEN: AI audit of the same family as the author.
