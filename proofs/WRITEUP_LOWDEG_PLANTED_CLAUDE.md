@@ -395,15 +395,15 @@ All statements are PENDING AUDIT; proofs are in proofs/MILESTONE_B_FILTERS_CLAUD
 
 16.1 Why the bipartite route stops at s = 6. For s = 7 the top degree has completion types (3,4) and (4,3), and the apex-bit coefficients couple different apices through a second L-apex (F335); decoupling on an independent set of G_L gives only exp(-c m log m) (F336).
 
-16.2 MULTIPARTITE-FLAT (R647). With s parts and all inter-part edges free, the top degree C(s,2) is reached only by transversals, and every flattening entry is a sum over apex tuples of determinants of direction vectors, with no graph bits.
+16.2 MULTIPARTITE-FLAT (R647). With s parts and all inter-part edges free, the top degree C(s,2) is reached only by transversals, and every flattening entry is a sum over apex tuples of determinants of direction vectors, with no graph bits. [Auditor note, run 217: R647 was audited in run 131 (no gap found). Retested with new code (audits/scripts/audit_writeup16_pass1.py): the z_e z_f coefficient of D_h1 ... D_h(D-2) P by finite differences, with ALL s-cliques of the graph in P and random inner edges, equals the sum over apex tuples of the F2 determinants for s = 4 (m = 2, 3) and s = 5 (m = 2): 120 coefficients, 0 failures. The price of the route is the SPARSE-VDC exponent 2^(D-2), D = C(s,2).]
 
-16.3 Templates (R648, R650). For s = 4 the entry is det[u, v, w, z]; linearity in z, factorization over p4, RANK-CODE SELECTION in v and a row process over p3 give rank >= c m^2 except exp(-c m^2). For s = 5 one more peeling level handles the apex rows (unit-row reduction to 4 x 4 minors, NONDEGENERACY for all 255 sets).
+16.3 Templates (R648, R650). For s = 4 the entry is det[u, v, w, z]; linearity in z, factorization over p4, RANK-CODE SELECTION in v and a row process over p3 give rank >= c m^2 except exp(-c m^2). For s = 5 one more peeling level handles the apex rows (unit-row reduction to 4 x 4 minors, NONDEGENERACY for all 255 sets). [Auditor note, run 217: R648 was audited in run 131 (no gap found); step (v) of R650 was superseded by the COLUMN PROCESS of the SGEN document (F337). NONDEGENERACY for the 255 nonempty sets Delta in [8] was rechecked through the Laplace identity of 16.4 (each form takes the value 1 on at least 24 percent of random apex matrices).]
 
-16.4 Every s (R651, R652, R654). NONDEGENERACY holds for every s through the Laplace identity sum over j of minor(A, C - {j}) = det[A; chi]. The general proof (proofs/SGEN_MULTIPARTITE_CLAUDE.md) peels z, p4, p3 and a column process over p2; the column small ball is proved by induction over the apex parts with independent apex-apex blocks, and the shared apex-apex rows are made typical by a Janson bound for c m disjoint transversal cliques. Writing it found and repaired two gaps (F337, F338). Claimed theorem: for every fixed s, the s-clique parity of G(n,1/2) has bias exp(-c_s n^2), null and planted with k <= (1 - eps) n.
+16.4 Every s (R651, R652, R654). NONDEGENERACY holds for every s through the Laplace identity sum over j of minor(A, C - {j}) = det[A; chi]. The general proof (proofs/SGEN_MULTIPARTITE_CLAUDE.md) peels z, p4, p3 and a column process over p2; the column small ball is proved by induction over the apex parts with independent apex-apex blocks, and the shared apex-apex rows are made typical by a Janson bound for c m disjoint transversal cliques. Writing it found and repaired two gaps (F337, F338). Claimed theorem: for every fixed s, the s-clique parity of G(n,1/2) has bias exp(-c_s n^2), null and planted with k <= (1 - eps) n. [Auditor note, run 217: at the state of this section the claim was supported only for s <= 6: audit run 131 found an OPEN GAP for s >= 7 (F345, checklist row 26c-47: the induction over the apex parts was not a proof, because the J blocks depend on further eta rows), closed at AI-audit level by R666, R667 (run 132; see 18.1). The Laplace identity over F2 was retested (3000 random cases, 0 failures). Constants of the general document were repaired in runs 131 to 133 (R1 to R3, R9 to R11).]
 
-16.5 Cubic case (R653, R655). The inheritance conjecture C1458 follows, with c(q) of order q^(3 + eps), from the derivative inequality C1478: sum over v of (a(S) - a(S - v)) <= 3 a(S), by a deletion supermartingale. C1478 is sharp for a monomial and has no counterexample in exact searches up to N = 8.
+16.5 Cubic case (R653, R655). The inheritance conjecture C1458 follows, with c(q) of order q^(3 + eps), from the derivative inequality C1478: sum over v of (a(S) - a(S - v)) <= 3 a(S), by a deletion supermartingale. C1478 is sharp for a monomial and has no counterexample in exact searches up to N = 8. [Auditor note, run 217: C1478 is a conjecture; the implication is the conditional lemma R653 (run 131: no gap found). The supermartingale step was rederived: with D = a(S) - a(S - v) in [0, 3], 2^(lambda D) <= 1 + (D/3)(2^(3 lambda) - 1), so E_v 2^(-lambda a(S - v)) <= 2^(-lambda' a(S)) with lambda' = lambda - (2^(3 lambda) - 1)/(|S| ln 2). Iterating this recursion numerically (N = 10^4, 10^5) the largest admissible starting value is about 0.42 q^3 at q = 0.05 and 0.45 q^3 at q = 0.5, consistent with 'order q^(3 + eps)'. The searches of R655 were not rerun (run 204 sampled 2057 forms independently, 0 violations). C1458 was later proved directly with exponent alpha^3 (R679, 19.2), so this route is no longer needed.]
 
-16.6 Open: C1477 (every p for every s), C1478 (proof), C1472 (a) (bipartite s = 6 for p <= 0.08), and the audits of the S4, S5, S6 and SGEN documents.
+16.6 Open: C1477 (every p for every s), C1478 (proof), C1472 (a) (bipartite s = 6 for p <= 0.08), and the audits of the S4, S5, S6 and SGEN documents. [Auditor note, run 217: out of date. C1477 was claimed in 17.1 and its proof document audited in runs 131 to 133; C1478 is still open but no longer needed (19.4); SGEN was audited in runs 131 to 133. For the S4, S5, S6 documents and C1472 (a) see the checklist rows of those files in audits/STATUS.md; they were not looked at in this pass.]
 
 
 
@@ -1134,3 +1134,17 @@ Findings.
 6. 18.4: out of date.
 
 Tests: audits/scripts/audit_writeup17_18_pass1.py. Details: audits/AUDIT_WRITEUP_LOWDEG_PLANTED_CLAUDE.md (Pass 17). No status changed. Not PROVEN: AI audit of the same family as the author.
+
+
+## Auditor revision (2026-12-14, second AI audit, run 217, second unit: Section 16)
+
+Scope: Section 16 (lines 392 to 406 at the blob recorded in audits/AUDIT_WRITEUP_LOWDEG_PLANTED_CLAUDE.md, Pass 18) read completely and compared with the registry rows R647 to R655 and the verdicts of runs 131 and 204 in audits/STATUS.md. Milestone Sections 469 to 478 and proofs/SGEN_MULTIPARTITE_CLAUDE.md were NOT reread; 16.1, 16.3 and 16.4 were compared with the registry and checklist rows only (the peeling proofs for s = 4, 5 and general s were not rederived in this pass). Five bracketed auditor notes were inserted; no original text was changed or deleted. Sections 13 to 15 are still not audited as write-up text.
+
+Findings.
+1. 16.1: history of two failed approaches (F335, F336); not checked beyond the registry.
+2. 16.2: no gap found; the flattening formula was retested from the definition for s = 4 and s = 5.
+3. 16.3, 16.4: no gap found in the summary; the Laplace identity and NONDEGENERACY at s = 5 retested; 'every s' was an OPEN GAP for s >= 7 at that state, closed later (18.1).
+4. 16.5: no gap found; conditional on the conjecture C1478; supermartingale step rederived and the recursion iterated.
+5. 16.6: out of date.
+
+Tests: audits/scripts/audit_writeup16_pass1.py. Details: audits/AUDIT_WRITEUP_LOWDEG_PLANTED_CLAUDE.md (Pass 18). No status changed. Not PROVEN: AI audit of the same family as the author.

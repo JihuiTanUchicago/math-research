@@ -1195,3 +1195,41 @@ T5 subspace counts of F2^n, n = 1..4: [2, 5, 16, 67] (expected 2, 5, 16, 67)
   ERRORs (18.2 wording of the constant, 18.3 sample constant), annotated in place; no status changed.
 - A later pass should look at: Sections 13 to 16 (start at 16, backwards). SGEN Section 12 at p < 1/2 end to end
   (asked by run 133, never done). R697 (ii) is still unaudited.
+
+
+## Pass 18 (Section 16), 2026-12-14 (second AI audit, run 217, second unit; checklist row 26c-43c-r217b)
+
+- Audited blob of the proof file: 9fb7b5130d (HEAD 47c754c), Section 16, lines 392 to 406.
+- Scope: Section 16 read completely against the registry rows R647 to R655 and the checklist verdicts of runs 131
+  and 204. NOT reread: milestone Sections 469 to 478, SGEN_MULTIPARTITE_CLAUDE.md. NOT rederived in this pass: the
+  peeling proofs R648, R650, R651 (16.3, 16.4) and F335, F336 (16.1); they were compared with rows 26c-42-r131 and
+  26c-47 only. Author searches (R649, R655) not rerun.
+- Findings by subsection:
+  - 16.1: not checked beyond the registry (history).
+  - 16.2: OK. Top degree only on transversals (C(s,2) - sum C(n_i,2)); the quadratic part of D-2 derivatives of a
+    degree-D polynomial comes from degree-D monomials only, each contributing the permanent = determinant over F2.
+  - 16.3: OK as a summary. 16.4: OK as a summary; Laplace along the last row; chi != 0 because j0 lies in Delta and
+    outside {i, l, k}. 'Every s': OPEN GAP for s >= 7 at that state (run 131), closed later (run 132).
+  - 16.5: OK, conditional on C1478. Supermartingale step rederived (convexity on [0, 3]).
+  - 16.6: out of date.
+- Test: python3 audits/scripts/audit_writeup16_pass1.py (105 s, almost all in U4). Output:
+
+```
+U1 s = 4, m = 2: coefficients 72 (nonzero 20), failures 0
+U1 s = 4, m = 3: coefficients 24 (nonzero 9), failures 0
+U1 s = 5, m = 2: coefficients 24 (nonzero 8), failures 0
+U2 occupancy patterns 8774, top degree off transversals: 0
+U3 Laplace identity over F2: cases 3000 failures 0
+U3 NONDEGENERACY s = 5: Delta sets 255, forms never nonzero in 400 random evaluations: 0, least frequency 0.240
+U4 N = 10000, q = 0.50: largest lambda_N with lambda_(qN) <= 1 is 5.566e-02 = q^4.167
+U4 N = 10000, q = 0.20: largest lambda_N with lambda_(qN) <= 1 is 3.370e-03 = q^3.537
+U4 N = 10000, q = 0.05: largest lambda_N with lambda_(qN) <= 1 is 5.202e-05 = q^3.293
+U4 N = 100000, q = 0.50: largest lambda_N with lambda_(qN) <= 1 is 5.570e-02 = q^4.166
+U4 N = 100000, q = 0.20: largest lambda_N with lambda_(qN) <= 1 is 3.377e-03 = q^3.536
+U4 N = 100000, q = 0.05: largest lambda_N with lambda_(qN) <= 1 is 5.254e-05 = q^3.289
+```
+
+- Verdict: second AI audit: no gap found in the statements summarized by Section 16 within the scope above; no
+  ERROR; out-of-date sentences annotated. No status changed.
+- A later pass should look at: Sections 13 to 15 (start at 15, backwards); a from-scratch rederivation of the
+  s = 4 peeling (R648) as write-up text has not been done by any pass.
