@@ -4421,7 +4421,7 @@ that is not an auditor commit.
   corollaries are asymptotic with thresholds of the order log2 log2 m = 68 or more; arXiv number of Andrades
   inconsistent). Auditor revisions appended to both proof files. Shared files not touched.
   Scripts (reusable): audits/scripts/audit_negation_limited_chatgpt_pass1.py (T3: weighted clique-partition sums Z(E)
-  by first-edge recursion and by direct enumeration, any weights; about 4 minutes, reduce the k = 6 cases if short of
+  by first-edge recursion and by direct enumeration, any weights; about 1 s, reduce the k = 6 cases if short of
   time) and audits/scripts/audit_greedy_block_hosts_pass1.py (greedy process simulator; 1 minute).
   Setup note: as in run 219 (clone present; git checkout main; git merge --ff-only origin/main). The web-fetch agent
   did NOT work in this run (PROVENANCE_REQUIRED: permission prompt not answered, 5 minutes lost): do not wait on it,

@@ -44,7 +44,7 @@
     was not checked.
   - Section 5: halving barrier arithmetic OK (minterm DNF r 2^r; T <= log n - log log n - omega(1)); (3/4)^(2^(n-1))
     OK; Markov formula OK. Statements about Kardes 6.1 to 6.3 and the n^(2^d + O(1)) simulation: NOT checked.
-- Tests: python3 audits/scripts/audit_negation_limited_chatgpt_pass1.py (about 4 minutes, almost all in T3). Output:
+- Tests: python3 audits/scripts/audit_negation_limited_chatgpt_pass1.py (about 1 s, almost all in T3). Output:
 
 ```
 T1: 168 monotone B on 4 bits: case 1 34, case 2 134, step correct for every completion of C0, C1
