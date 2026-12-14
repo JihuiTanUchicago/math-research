@@ -1105,3 +1105,33 @@ Part E (R729, R730 (iii)): admissible degree, delta = 1/4, eps = 0.1
   MINOR; status line and 20.6 out of date, annotated in place. No status changed.
 - A later pass should look at: Sections 13 to 19 (start at 19, backwards). R697 (ii) is still unaudited. The
   abstract of arXiv 1212.3849 (human).
+
+## Pass 16 (Section 19), 2026-12-14 (second AI audit, run 216, second unit; checklist row 26c-43c-r216b)
+
+- Audited blob of the proof file: 5fd1d0b0ce (HEAD 3cc5632), Section 19, lines 439 to 460.
+- Scope: Section 19 read completely against the registry rows R675 to R684 and the checklist verdicts of runs
+  126 to 135. NOT reread: milestone Sections 499 to 508, C1458_PROOF_CLAUDE.md, SGEN_MULTIPARTITE_CLAUDE.md,
+  DET_FORM_CLAUDE.md; 19.1 was compared with checklist rows only. External theorems not opened.
+- Findings by subsection:
+  - 19.1: OK as a summary. MINOR: wording 'passed'; run 131 point R4 closed in run 132; the request of run 133
+    (SGEN Section 12 at p < 1/2) is not mentioned.
+  - 19.2: OK. alpha = log2(1/(1 - q/6)) is the case k = 3 of 20.1 (rederived in Pass 15).
+  - 19.3: OK. Checked the logic of each row: null large rank (R680 with R623 (i), exponent alpha^3/4); bounded
+    arank (U3^8 = bias(T) because the third derivative of a cubic is the constant T; Samorodnitsky; Kaufman-Lovett;
+    then LOW-R3); planted reduction (R679 on U_K, Jensen over K since alpha^3 <= 1); kernel (subtensor of high
+    slice rank on a bounded coordinate set R; if E(K) misses R then bias(T; U_K^3) <= bias(T; R^3) by
+    monotonicity; P(E(K) meets R) <= abs(R) C(k,2)/C(n,2)). MINOR: Lampert's bound has additive terms (run 135).
+    Audit column out of date (run 135 audited R683, R684).
+  - 19.4: OK. 19.5: one item out of date.
+- Test: python3 audits/scripts/audit_writeup19_pass1.py (1 s). Output:
+
+```
+K_4 (N = 6), k = 2, 3: {'chain': 198, 'fail': 0, 'kern': 240, 'kfail': 0, 'u3': 6, 'u3fail': 0}
+K_5 (N = 10), k = 2: {'chain': 44, 'fail': 0, 'kern': 0, 'kfail': 0, 'u3': 0, 'u3fail': 0}
+```
+
+  (chain: null and per-K planted inequalities; kern: kernel inequality for every 3-set R and the monotonicity
+  step; u3: U3^8 = bias(T) with one random base point per (h, g, k), exact because the derivative is constant.)
+- Verdict: second AI audit: no gap found in the proved statements summarized by Section 19; no ERROR; two MINOR;
+  out-of-date audit column annotated. No status changed.
+- A later pass should look at: Sections 13 to 18 (start at 18, backwards). R697 (ii) is still unaudited.

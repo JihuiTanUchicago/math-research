@@ -438,11 +438,11 @@ The constant is positive for each fixed s and quasi-polynomially small in s; thi
 
 ## 19. Audit closure of C1420; C1458; the cubic case of C1373 (rounds 1635-1643; R675-R684) [PA]
 
-19.1 Audit closure of C1420. Every dependency of the multipartite theorem (C1420: every fixed s, every p in (0, 1/2], null and planted) has passed a second AI audit: R622 (run 126), R640, R643 (run 130), R646 (run 130b), SGEN Sections 0-14 (run 131), Sections 15-17 and SPARSE-VDC in general degree (run 132), DET-FORM in general degree and the flattening R647 (R675, R676; run 133), the explicit constants (R671; run 133, with the correction that the constant is exp(-Theta(s^2 log s))). Round 1636 corrected earlier reports that had listed R622, R640, R646 as unaudited.
+19.1 Audit closure of C1420. Every dependency of the multipartite theorem (C1420: every fixed s, every p in (0, 1/2], null and planted) has passed a second AI audit: R622 (run 126), R640, R643 (run 130), R646 (run 130b), SGEN Sections 0-14 (run 131), Sections 15-17 and SPARSE-VDC in general degree (run 132), DET-FORM in general degree and the flattening R647 (R675, R676; run 133), the explicit constants (R671; run 133, with the correction that the constant is exp(-Theta(s^2 log s))). Round 1636 corrected earlier reports that had listed R622, R640, R646 as unaudited. [Auditor note, run 216: "passed a second AI audit" means "no gap found by an AI audit of the same family as the author"; none of these results is PROVEN in the sense of MASTER.md. The point left open by run 131 in SGEN (R4) was closed in run 132 (checklist row 26c-47b). R678 (i) records that run 133 asked for one more end-to-end pass of SGEN Section 12 at p < 1/2; that request is not mentioned here.]
 
 19.2 C1458 (R679; audited, run 134). For every trilinear form T over F2 and S q-random, E_S 2^(-arank_S(T)) <= 2^(-alpha^3 arank(T)), alpha = log2(1/(1 - q/6)). Proof: bias = E_x 2^(-rank M_x) and a fixed row basis give the ONE-MODE LEMMA E_W bias(T; X, Y, W) <= bias(T)^a (Jensen); three independent modes; monotonicity; a coupling of the same set S with three independent (q/3)-random sets. Document: proofs/C1458_PROOF_CLAUDE.md.
 
-19.3 The cubic case of C1373 (pending audit except where stated).
+19.3 The cubic case of C1373 (pending audit except where stated). [Auditor note, run 216: the audit column of the table is out of date. R683, R684 and Section 10 of C1458_PROOF_CLAUDE.md were audited in run 135 (second AI audit: no gap found; MINOR: the additive terms of the Lampert bound must be carried, so the kernel needs srk(T_R) >= r0 with (r0 - 4 log2(r0 + 1) - 29)/5 large, not r0/C0; the exponent alpha^3/4). The whole table is conditional on the four external theorems listed below it, none of which was opened by the auditor in this run. Every link of the null and planted chains was retested with new code on the edges of K_4 and K_5 (audits/scripts/audit_writeup19_pass1.py): 0 failures.]
 
 | part | result | audit |
 |---|---|---|
@@ -456,7 +456,7 @@ External theorems: A. Samorodnitsky, Low-degree tests at large distances, STOC 2
 
 19.4 Closed side routes: the witness programme for C1480 (F347 to F350) and C1478 are no longer needed for C1458.
 
-19.5 Open: quantitative bounds in the cubic case (the external constants are enormous); degree 4 and higher of C1373, where the inverse-theorem step does not transfer to characteristic 2 in the same form; audit of R683, R684 and the planted section of C1458_PROOF_CLAUDE.md.
+19.5 Open: quantitative bounds in the cubic case (the external constants are enormous); degree 4 and higher of C1373, where the inverse-theorem step does not transfer to characteristic 2 in the same form; audit of R683, R684 and the planted section of C1458_PROOF_CLAUDE.md. [Auditor note, run 216: the last item is done (run 135). For degree 4 and higher see Sections 20 to 24 and the auditor notes there.]
 
 
 ## 20. Every degree: the large-rank side; non-classical phases; what remains for degree 4 (rounds 1644-1653; R685-R694) [PA]
@@ -1106,3 +1106,16 @@ Findings.
 5. 20.6 and the status line: out of date (R691 to R694 audited in run 136; C1490 (b) later taken from Tao-Ziegler Theorem 1.20, human confirmation pending). One unverified doubt on a citation detail (abstract of arXiv 1212.3849).
 
 Tests: audits/scripts/audit_writeup20_pass1.py. Details: audits/AUDIT_WRITEUP_LOWDEG_PLANTED_CLAUDE.md (Pass 15). No status changed. Not PROVEN: AI audit of the same family as the author.
+
+
+## Auditor revision (2026-12-14, second AI audit, run 216, second unit: Section 19)
+
+Scope: Section 19 (lines 439 to 460 at the blob recorded in audits/AUDIT_WRITEUP_LOWDEG_PLANTED_CLAUDE.md, Pass 16) read completely and compared with the registry rows R675 to R684 and the verdicts of runs 126 to 135 in audits/STATUS.md. Milestone Sections 499 to 508, C1458_PROOF_CLAUDE.md, SGEN and DET_FORM were NOT reread; 19.1 was compared with the checklist rows only. External theorems not opened. Three bracketed auditor notes were inserted; no original text was changed or deleted. Sections 13 to 18 are still not audited as write-up text.
+
+Findings.
+1. 19.1: no gap found in the summary; MINOR wording (three remarks in the note).
+2. 19.2: no gap found; the proof was rederived in Pass 15 (general k) and tested there for k = 3.
+3. 19.3: no gap found; every row follows from the registry rows as stated, conditional on the cited theorems; audit column out of date; MINOR (Lampert additive terms).
+4. 19.4, 19.5: no gap found; one item of 19.5 out of date.
+
+Tests: audits/scripts/audit_writeup19_pass1.py. Details: audits/AUDIT_WRITEUP_LOWDEG_PLANTED_CLAUDE.md (Pass 16). No status changed. Not PROVEN: AI audit of the same family as the author.
