@@ -800,3 +800,107 @@ d=6 seed 3, 60000 forms, density 15%, planted L=6: mean |R_2| 7.00, max |R_2| 7 
 - Verdict: second AI audit: no gap found in the proved statements of Sections 25, 26; one new ERROR as written
   (25.2, dropped hypothesis, no consequence) and two carried ERRORs in summary sentences (25.3, 25.4), all
   annotated in place. No status changed.
+
+## Pass 11 (Section 24), 2026-12-14 (second AI audit, run 214; checklist row 26c-43c-r214)
+
+- Audited blob: proofs/WRITEUP_LOWDEG_PLANTED_CLAUDE.md d0ed751474 (HEAD 7f1a043), lines 550 to 570.
+- Scope: Section 24 read completely; registry rows R686, R687, R725 to R733 read completely; milestone Sections 555
+  (R728) and 557 (R730, with the auditor note of run 141) read completely; verdicts of runs 140, 141, 142, 207 taken
+  from audits/STATUS.md. NOT reread: milestone Sections 552 to 554, 556, 558 to 560. NOT opened: Tao-Ziegler
+  Theorem 1.20 and the rank theorems cited in R687. The random-form rows of 557.1 were only re-run with the author's
+  script (same seed, same values), not reimplemented.
+- Findings by item:
+  - 24.1: OK. Agrees with rows 26c-42-r140, r140b, r141.
+  - 24.2: OK as a summary of R726 to R728. Rechecked by hand: Gamma o P is a combination of at most 2^D phases
+    e(cP) with coefficients of modulus <= 1 (values in a coset of 2^(-D) Z); cancellation of the j_K = 0 terms in
+    Delta(S); the two bounds 2 Pr[j_K > 0] and 2 (1-2p)^(|S| - C(k,2)); the split at |S| = C(k,2) + m. The rate
+    n^(-(2 - 4 delta) + o(1)) needs m = 2 log n / log(1/(1-2p)) (with the m of 555.1 the second term is 2/n, larger
+    than the claimed rate for delta < 1/4): this is the MINOR 'm in 555.1' of run 141, in the source only; the
+    write-up does not quote the rate. Test C: formula against brute force (Walsh transform of the planted
+    distribution) for all 1023 and 32767 edge sets, 24 parameter choices, error < 1e-15, 0 bound violations.
+    Remark: at p = e^(-2) the supremum is at 3-sets (n = 6, k = 3: perfect matching, 0.6 t^2 (1 + t) = 0.5519).
+  - 24.3: OK. FIRST AUDIT of R730 (run 141 gave no verdict). (i) q = 1 trivial. (ii) DIAG: coordinates are
+    independent, E(-1)^(h_1..h_D) = 1 - 2^(-(D-1)) per coordinate, so bias = (1 - 2^(-(D-1)))^N and the restricted
+    bias is (1 - q 2^(-(D-1)))^N. BLOCK: the symmetrized product on one block is the permanent = determinant over F2
+    of the D x D matrix (h_j restricted to the block), so b_D = 1 - 2 prod_(i<=D)(1 - 2^(-i)) = 1/4, 11/32, 0.3848;
+    a partially kept block restricts to 0, so the restricted bias is (1 - q^D (1 - b_D))^m. Exponents 0.415, 0.464,
+    0.483 and 0.150, 0.080, 0.041: reproduced by direct enumeration over all subsets (test D, exact rationals) and
+    equal to the closed forms. Auditor lemma: c_BLOCK <= q^D (convexity of t -> b^t), so the loss q^D is necessary;
+    sufficiency of an exponent of order q^D is NOT proved (the registry row says 'genuine loss is about q^D', the
+    milestone 557.3 item 1 calls it heuristic: both are consistent with this). (iii) Recursion L_(D-1) = L_D +
+    (D-1) K_D + D with L = log2(1/eps): both tables reproduced (test E), also by hand for K_D = 1
+    (D_max = floor((log2 n - 2.32)^(1/2))). a^(-D) and a^D values reproduced. MINOR wording 'intrinsically
+    constant-degree'.
+  - 24.4: OK. R731 reproduced (test A). R732: identity rederived (chi_S averages to 0 unless S is inside E(K), then
+    equals (-1)^|S|); bound: Cauchy-Schwarz, sum_S Pr[S in E(K)]^2 <= max Pr * sum Pr <= (C(k,2)/C(n,2)) 2^C(k,2),
+    Parseval; test B, identity error < 1e-16, W <= bound in all 25 cases (W / bound <= 0.57). Threshold k about
+    2 (log2 n)^(1/2) confirmed numerically. MINOR: p = 1/2 not stated; factor 2 against adv of Section 1. C1508:
+    pointer to Section 25 and runs 142, 207 added.
+  - Table: MINOR, audit column out of date for R725, R730, R731 to R733 (annotated).
+- Tests: python3 audits/scripts/audit_writeup24_pass1.py (about 4 s). Output (rows for p = 0.4 and the individual
+  functions of part B omitted):
+
+```
+Part A (R731)
+  n=4 k=3: exists: degree 6 of 6, 11 monomials; count parity: degree 3, 4 monomials (C(n,k) = 4)
+  n=5 k=3: exists: degree 9 of 10, 155 monomials; count parity: degree 3, 10 monomials (C(n,k) = 10)
+  n=6 k=3: exists: degree 15 of 15, 4563 monomials; count parity: degree 3, 20 monomials (C(n,k) = 20)
+  n=5 k=4: exists: degree 9 of 10, 15 monomials; count parity: degree 6, 5 monomials (C(n,k) = 5)
+  n=6 k=4: exists: degree 13 of 15, 425 monomials; count parity: degree 6, 15 monomials (C(n,k) = 15)
+  n=6 k=5: exists: degree 14 of 15, 21 monomials; count parity: degree 10, 6 monomials (C(n,k) = 6)
+Part B (R732), p = 1/2
+  n=5 k=2: max identity error 1.30e-18, max W/bound 0.5503
+  n=5 k=3: max identity error 3.47e-18, max W/bound 0.5623
+  n=5 k=4: max identity error 2.34e-17, max W/bound 0.3019
+  n=6 k=3: max identity error 4.34e-19, max W/bound 0.5481
+  n=6 k=4: max identity error 1.73e-18, max W/bound 0.3348
+  log2 n = 10: largest k with degree-free bound < 1 is 6; 2 sqrt(log2 n) = 6.32; 2 log2 n = 20
+  log2 n = 100: largest k with degree-free bound < 1 is 20; 2 sqrt(log2 n) = 20.00; 2 log2 n = 200
+  log2 n = 1000: largest k with degree-free bound < 1 is 63; 2 sqrt(log2 n) = 63.25; 2 log2 n = 2000
+  log2 n = 10000: largest k with degree-free bound < 1 is 200; 2 sqrt(log2 n) = 200.00; 2 log2 n = 20000
+Part C (R728 (i))
+  n=5 k=2 p=0.1353: all 1023 sets, formula error 1.7e-16, bound violations 0, s_1 = 0.275960 at |S| = 3 (single edge value 0.172933)
+  n=5 k=2 p=0.2500: all 1023 sets, formula error 1.1e-16, bound violations 0, s_1 = 0.150000 at |S| = 1 (single edge value 0.150000)
+  n=5 k=2 p=0.5000: all 1023 sets, formula error 5.6e-17, bound violations 0, s_1 = 0.100000 at |S| = 1 (single edge value 0.100000)
+  n=5 k=3 p=0.1353: all 1023 sets, formula error 2.2e-16, bound violations 0, s_1 = 0.756751 at |S| = 2 (single edge value 0.518799)
+  n=5 k=3 p=0.2500: all 1023 sets, formula error 1.1e-16, bound violations 0, s_1 = 0.450000 at |S| = 1 (single edge value 0.450000)
+  n=5 k=3 p=0.5000: all 1023 sets, formula error 1.1e-16, bound violations 0, s_1 = 0.300000 at |S| = 1 (single edge value 0.300000)
+  n=5 k=4 p=0.1353: all 1023 sets, formula error 2.5e-16, bound violations 0, s_1 = 1.107099 at |S| = 3 (single edge value 1.037598)
+  n=5 k=4 p=0.2500: all 1023 sets, formula error 6.5e-16, bound violations 0, s_1 = 0.900000 at |S| = 1 (single edge value 0.900000)
+  n=5 k=4 p=0.5000: all 1023 sets, formula error 7.4e-16, bound violations 0, s_1 = 0.600000 at |S| = 1 (single edge value 0.600000)
+  n=6 k=2 p=0.1353: all 32767 sets, formula error 3.3e-16, bound violations 0, s_1 = 0.183973 at |S| = 3 (single edge value 0.115289)
+  n=6 k=2 p=0.2500: all 32767 sets, formula error 5.6e-17, bound violations 0, s_1 = 0.100000 at |S| = 1 (single edge value 0.100000)
+  n=6 k=2 p=0.5000: all 32767 sets, formula error 1.4e-17, bound violations 0, s_1 = 0.066667 at |S| = 1 (single edge value 0.066667)
+  n=6 k=3 p=0.1353: all 32767 sets, formula error 3.3e-16, bound violations 0, s_1 = 0.551920 at |S| = 3 (single edge value 0.345866)
+  n=6 k=3 p=0.2500: all 32767 sets, formula error 5.6e-17, bound violations 0, s_1 = 0.300000 at |S| = 1 (single edge value 0.300000)
+  n=6 k=3 p=0.5000: all 32767 sets, formula error 1.4e-16, bound violations 0, s_1 = 0.200000 at |S| = 1 (single edge value 0.200000)
+  n=6 k=4 p=0.1353: all 32767 sets, formula error 6.5e-16, bound violations 0, s_1 = 0.829510 at |S| = 3 (single edge value 0.691732)
+  n=6 k=4 p=0.2500: all 32767 sets, formula error 5.3e-16, bound violations 0, s_1 = 0.600000 at |S| = 1 (single edge value 0.600000)
+  n=6 k=4 p=0.5000: all 32767 sets, formula error 2.8e-16, bound violations 0, s_1 = 0.400000 at |S| = 1 (single edge value 0.400000)
+Part D (R730 (ii)), q = 1/2
+  D=2 N=6 DIAG  bias 0.015625 restricted 0.177979 exponent c = 0.4150 (closed forms agree)  q^D = 0.2500  a^D = 0.03711
+  D=2 N=6 BLOCK bias 0.015625 restricted 0.536377 exponent c = 0.1498 (closed forms agree)  q^D = 0.2500  a^D = 0.03711
+  D=3 N=6 DIAG  bias 0.177979 restricted 0.448795 exponent c = 0.4642 (closed forms agree)  q^D = 0.1250  a^D = 0.00198
+  D=3 N=6 BLOCK bias 0.118164 restricted 0.842667 exponent c = 0.0802 (closed forms agree)  q^D = 0.1250  a^D = 0.00198
+  D=4 N=4 DIAG  bias 0.586182 restricted 0.772476 exponent c = 0.4833 (closed forms agree)  q^D = 0.0625  a^D = 0.00008
+  D=4 N=4 BLOCK bias 0.384766 restricted 0.961548 exponent c = 0.0411 (closed forms agree)  q^D = 0.0625  a^D = 0.00008
+  c_BLOCK / q^D <= 0.9776 over D = 2..12 and q in {0.05, .., 0.99} (always <= 1); limit (1 - b)/ln(1/b) with b -> 0.4223 is 0.6701
+Part E (R729, R730 (iii)): admissible degree, delta = 1/4, eps = 0.1
+  R686 bound, q = 1 (R729)
+    K_D linear   : log2 n = 10: 1, log2 n = 100: 2, log2 n = 1000: 3, log2 n = 10000: 3, log2 n = 1e+06: 4
+    K_D quadratic: log2 n = 10: 1, log2 n = 100: 2, log2 n = 1000: 2, log2 n = 10000: 2, log2 n = 1e+06: 2
+    K_D one      : log2 n = 10: 2, log2 n = 100: 9, log2 n = 1000: 31, log2 n = 10000: 99, log2 n = 1e+06: 999
+  p = 1/2 bound (557.2)
+    K_D linear   : log2 n = 10: 2, log2 n = 100: 3, log2 n = 1000: 5, log2 n = 10000: 6, log2 n = 1e+06: 8
+    K_D quadratic: log2 n = 10: 1, log2 n = 100: 2, log2 n = 1000: 3, log2 n = 10000: 3, log2 n = 1e+06: 3
+    K_D one      : log2 n = 10: 2, log2 n = 100: 9, log2 n = 1000: 31, log2 n = 10000: 99, log2 n = 1e+06: 999
+  a^(-D), q = 1, D = 2..6: 5.8, 54.9, 726.1, 12323.6, 255562.1
+```
+
+  Author script re-run: python3 experiments/s41/r1690_restrict.py, random symmetric rows at q = 0.5: c = 0.357, 0.503
+  (D = 2), 0.326, 0.367 (D = 3), 0.287, 0.257 (D = 4), as in 557.1.
+- Verdict: second AI audit: no gap found (Section 24 as a summary; R730 first audit: no gap found). Four bracketed
+  notes and an 'Auditor revision' section added to the write-up. Conditional on Tao-Ziegler Theorem 1.20 (unopened).
+- A later pass should look at: Sections 13 to 23 (start at 23, backwards); is there a T with restricted-bias
+  exponent below c_BLOCK (search over small symmetric forms at D = 2, N <= 6 is exhaustive-feasible); Theorem 1.20
+  on the published text (human).

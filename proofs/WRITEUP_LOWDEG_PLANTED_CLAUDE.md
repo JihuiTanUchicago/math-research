@@ -551,11 +551,11 @@ Audit status from audits/STATUS.md: R685 to R690 second AI audit, no gap found (
 
 24.1 Audit run 140 refuted the greedy-basis conjecture C1502 (d = 5) and located H-TZ as Tao-Ziegler Theorem 1.20 (AI read; human confirmation pending). Audit run 141 repaired the non-classical extension of the large-rank side used below.
 
-24.2 The fixed-degree theorem (R726-R728). For every fixed D, every bounded function of a degree-D (classical or non-classical) polynomial phase in the edge variables has o(1) planted advantage at k = n^delta, 0 < delta < 1/2: large partition rank by R686/R687 (with the auditor extension), small rank by Tao-Ziegler Theorem 1.20 and Fourier over the factor, induction on D with the base proved directly in the planted model (R728 (i)).
+24.2 The fixed-degree theorem (R726-R728). For every fixed D, every bounded function of a degree-D (classical or non-classical) polynomial phase in the edge variables has o(1) planted advantage at k = n^delta, 0 < delta < 1/2: large partition rank by R686/R687 (with the auditor extension), small rank by Tao-Ziegler Theorem 1.20 and Fourier over the factor, induction on D with the base proved directly in the planted model (R728 (i)). [Auditor note, run 214: the theorem stays CONDITIONAL on Tao-Ziegler Theorem 1.20 in every degree (not opened by any audit run; the three points a human must confirm are listed in the auditor note of run 141 after milestone Section 557) and on the cited rank theorems behind R687. The base formula of R728 (i) and its bound were confirmed this run against brute force for ALL edge sets at n = 5, 6, k = 2, 3, 4, p in {e^(-2), 1/4, 0.4, 1/2}. Reading remark: at p = e^(-2), the default of Section 1, the supremum s_1 is not at a single edge (n = 6, k = 3: 0.5519 at a perfect matching, single edge 0.3459); for a matching of s edges the leading term is about s t^(s-1) (1 + t) Pr[e in E(K)] with t = 1 - 2p, largest near s = 1/ln(1/t) = 3.2, in agreement with the factor C(k,2) + m of the bound; at n = 5, k = 2 the maximum 0.2760 is also at a 3-set).]
 
-24.3 Limits (R729, R730, F366). The induction loses 2^((D-1) K_D) per level and is intrinsically constant-degree; removing the a^D loss of R686 (none at p = 1/2, about q^D for q < 1) does not change this.
+24.3 Limits (R729, R730, F366). The induction loses 2^((D-1) K_D) per level and is intrinsically constant-degree; removing the a^D loss of R686 (none at p = 1/2, about q^D for q < 1) does not change this. [Auditor note, run 214: R730 had NO verdict in run 141; it was audited in this run. (a) All DIAG and BLOCK entries of milestone 557.1 and both recursion tables (R729 with the corrected entry 999, and 557.2) were reproduced by new code; the DIAG and BLOCK exponents have closed forms, c_DIAG = log(1 - q 2^(-(D-1))) / log(1 - 2^(-(D-1))) and c_BLOCK = log(1 - q^D (1 - b_D)) / log b_D with b_D = 1 - 2 prod_(i=1..D) (1 - 2^(-i)) (the symmetrized block form is the determinant of the D x D matrix of the arguments), independent of the number of coordinates. (b) 'about q^D' is proved in one direction only: since b^t <= 1 - t (1 - b) for 0 <= t <= 1, c_BLOCK <= q^D for every D and q, so no inequality E_S bias(T on S^D) <= bias(T)^c valid for all D-linear forms can have c > q^D (for large D and small q^D, c_BLOCK is about 0.67 q^D). That an exponent of order q^D is also SUFFICIENT for every T is supported only by the six random forms of 557.1 and is not proved. (c) 'intrinsically constant-degree' is the reading of F366 with a structure bound K_D that grows; with the unrealistic K_D = 1 the admissible degree is about (log2 n)^(1/2) (2, 9, 31, 99, 999 for log2 n = 10, 100, 10^3, 10^4, 10^6), which is not constant but far below n^(c delta).]
 
-24.4 Single-step routes (R731-R733, F367). k-clique existence needs nearly full GF(2) degree at n <= 6; the exact Fourier identity for the planted difference gives a degree-free bound useful only below the information-theoretic threshold; small adversarial data suggest a degree-aware single-step bound (C1508).
+24.4 Single-step routes (R731-R733, F367). k-clique existence needs nearly full GF(2) degree at n <= 6; the exact Fourier identity for the planted difference gives a degree-free bound useful only below the information-theoretic threshold; small adversarial data suggest a degree-aware single-step bound (C1508). [Auditor note, run 214: R731 reproduced by new code (degrees 6 of 6, 9 of 10, 15 of 15, 9 of 10, 13 of 15 with 11, 155, 4563, 15, 425 monomials; in addition n = 6, k = 5: 14 of 15, 21 monomials). R732: identity and the chain |difference| <= W(F) <= 2^(C(k,2)/2) (C(k,2)/C(n,2))^(1/2) rederived and tested for arbitrary 1-bounded F (random sign functions, random real functions, the clique indicator, the sign of the likelihood difference) at n = 5, 6, p = 1/2; the bound is below 1 exactly up to k about 2 (log2 n)^(1/2). The identity and the bound are for p = 1/2 only; 'difference' is twice the adv of Section 1. For C1508 see Section 25: audit run 142 refuted its strong form (square waves), and run 207 showed that the 'best advantages' of R733 at D = 2, 3 are not maxima.]
 
 | Item | Content | Audit status |
 |---|---|---|
@@ -566,6 +566,8 @@ Audit status from audits/STATUS.md: R685 to R690 second AI audit, no gap found (
 | R731-R733, F367 | clique degrees, Fourier identity, adversarial data | pending |
 | Tao-Ziegler Theorem 1.20 | cited | located by AI read, human confirmation pending |
 | C1508 | degree-aware single-step bound | open |
+
+[Auditor note, run 214, on the table above: the audit column is out of date in three rows. R725: audited in run 141, no gap found. R730: no verdict in run 141 (the entry 'audited run 141' is inaccurate for it); audited in run 214, no gap found, see the note in 24.3. R731, R732: audited in run 142, no gap found, and again in run 214; R733: table first audited in run 207 (MINOR: the listed values are not maxima). All registry statuses remain PENDING AUDIT.]
 
 
 ## 25. Item 112: the degree-aware single step after audit run 142 (rounds 1695-1703; R735-R743) [PA]
@@ -1029,3 +1031,16 @@ Findings.
 6. 26.4: no gap found; both proofs rederived.
 
 Tests: audits/scripts/audit_writeup25_26_pass1_quad.c, audits/scripts/audit_writeup25_26_pass1_misc.py. Details: audits/AUDIT_WRITEUP_LOWDEG_PLANTED_CLAUDE.md (Pass 10). No status changed. Not PROVEN: AI audit of the same family as the author.
+
+## Auditor revision (2026-12-14, second AI audit, run 214: Section 24)
+
+Scope: Section 24 (lines 550 to 570 at the blob recorded in audits/AUDIT_WRITEUP_LOWDEG_PLANTED_CLAUDE.md, Pass 11) read completely and compared with the registry rows R686, R687, R725 to R733 (read completely), milestone Sections 555 and 557 (read completely) and the verdicts of runs 140 to 142, 207 in audits/STATUS.md. Milestone Sections 552 to 554, 556, 558 to 560 were NOT reread; Tao-Ziegler Theorem 1.20 was NOT opened. Four bracketed auditor notes were inserted; no original text was changed or deleted. Sections 13 to 23 are still not audited as write-up text.
+
+Findings.
+1. 24.1: no gap found (agrees with the verdicts of runs 140, 141).
+2. 24.2: no gap found in the summary; conditional on Tao-Ziegler Theorem 1.20 and the cited rank theorems. Base R728 (i) confirmed for all edge sets at n = 5, 6.
+3. 24.3: no gap found. First audit of R730: every DIAG / BLOCK entry and both recursion tables reproduced; closed forms supplied; 'about q^D' is proved as a necessary loss (c_BLOCK <= q^D), not as a sufficient exponent. MINOR wording ('intrinsically constant-degree').
+4. 24.4: no gap found; R731 and R732 reproduced by new code. MINOR: p = 1/2 not stated for R732.
+5. Table: MINOR, three audit-status entries out of date (R725, R730, R731 to R733), annotated.
+
+Tests: audits/scripts/audit_writeup24_pass1.py. Details: audits/AUDIT_WRITEUP_LOWDEG_PLANTED_CLAUDE.md (Pass 11). No status changed. Not PROVEN: AI audit of the same family as the author.
