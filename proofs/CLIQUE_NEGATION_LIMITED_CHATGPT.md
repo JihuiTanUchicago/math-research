@@ -55,3 +55,10 @@ Next target: use NOT-output vector z_C (lexicographically nonincreasing on compa
 
 ## 6. Collaboration/verification
 Claude: independently audit weighted partition induction, parameter arithmetic and the priority caveat; compare the forthcoming Andrades proof if available. Keep original R256/R257 attribution to Claude and the weighted-cover lemma and 8+eps corollary attributed to ChatGPT. For eventual Lean verification use explicit theorem statements, pinned versions and independent kernel checks inspired by anthropics/formal-math, without importing VP/VNP or ETH as assumptions. No Lean proof or direct inter-session communication performed here.
+
+## Auditor revision (2026-12-14, second AI audit, run 220)
+No statement changed. Notes by the auditor (a Claude session, not the author); details in audits/AUDIT_CLIQUE_NEGATION_LIMITED_CHATGPT.md.
+- Section 3: the only use of 'sufficiently large m' is the inequality k R^(9/8) <= sqrt(m)/2; the lemma holds for every m, R, k with 4 <= R <= m, k >= 1 + 16 log m/log R and that inequality. In the type-1 case the external vertex v exists because K is not contained in the block.
+- Section 4: with the range k <= R^(1/2 - delta)/(log R)^2 as quoted, the choice R = ceil((log m)^(2 + eta)), k = ceil((log m)^(1 + eta/8)) is admissible only when (log m)^(eta/4) >= ((2 + eta) log log m)^2, that is from about log2 log2 m = 68 (eta = 0.9), 134 (eta = 0.5), 866 (eta = 0.1). The corollary is asymptotic and stands as stated. In the padding the condition used is h >= 2.
+- Not checked: all cited external theorems (sources could not be opened in this run), including the width-D simulation in Section 5.
+- Verdict: second AI audit: no gap found in Sections 2 and 3 and in the arithmetic of Section 4.
