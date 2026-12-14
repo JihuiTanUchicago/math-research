@@ -81,3 +81,13 @@ References checked or reused:
 - Current searches still identify CKR exp(n^{1/2-o(1)}) as the strongest established explicit general monotone circuit exponent; no external source found that automatically yields B.
 
 No claim that this is the first published middle-budget size tradeoff; the specific improvement over our earlier documented constructions is proved. Novelty relative to announced unpublished results is unknown. No Lean or human verification claimed. No changes to manuscript or concurrent registry, no task C work. Round-7 sharp near-Fischer bound remains the best budget in this project.
+
+
+## Auditor revision (2026-12-14, second AI audit, run 225)
+Scope: Sections 1 to 4 completely (every step rederived); Section 5 and the reference list not audited. No original text changed. No GAP and no ERROR found.
+1. The theorem is CONDITIONAL on two external statements not opened by the auditor: Stevens-de Zeeuw Corollary 14, used here for k-sets of F_q^2 with k = floor(q/2) (k of order q, a new range compared with the polylogarithmic hosts of the earlier rounds; the note states the size condition as k = o(q^(7/6))), and Blasiok-Meierhoefer Corollary 5.
+2. Section 2: the counting of the affine-host note was redone with R = q, M = q^2, k = floor(q/2); it goes through. MINOR: the rich-line estimate needs theta < c0/2 (expected number theta q of retained lines from an external point to the line, against the threshold c0 k).
+3. Section 2: MINOR: the transfer used is the OR-composition statement R258 (N copies of h on disjoint variables), not R257 (whose blocks share at most one vertex); as registered it gives L_mon(h) - floor(log N) for every t <= floor(log N). With N = Theta(2^t) the difference from the displayed 'L_mon(h) - t' is O(1).
+4. Section 3 (colour-coding lemma, padding restriction, parameters) and Section 4 (exponents, comparisons): no gap. The probability formula and the restriction were verified exactly on small sizes.
+
+Tests: audits/scripts/audit_multipartite_blowup_pass1.py. Details: audits/AUDIT_CLIQUE_MULTIPARTITE_BLOWUP_TRADEOFF_CHATGPT.md. Verdict: second AI audit: no gap found, conditional as in item 1. Not PROVEN: AI audit only.
