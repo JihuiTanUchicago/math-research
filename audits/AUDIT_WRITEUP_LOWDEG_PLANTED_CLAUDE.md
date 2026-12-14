@@ -1344,3 +1344,43 @@ U5 DET-FORM s = 6 (R633): coefficients 424 (nonzero 96) failures 0
 - A later pass should look at: Section 13 (last unaudited section of the write-up; 13.3 carries the open gap of
   run 127); a from-scratch rederivation of the S5 row-span argument as write-up text has not been done.
 
+## Pass 21 (Section 13), 2026-12-14 (second AI audit, run 219; checklist row 26c-43c-r219)
+
+- Audited blob: d26b8702f6 (before the auditor notes of this pass), HEAD 15854ec.
+- Scope: Section 13 (13.1 to 13.4), read completely, compared with registry rows R617 to R625, F314 to F322
+  (titles), OPEN_PROBLEMS rounds 1579 to 1584 and 1638, checklist rows 26c-42-r126, 26c-42-r127, 26c-50,
+  26c-42-r135. NOT reread: milestone Sections 439 to 448. FIVE-FLAT, CROSS-SUPPORT, R618 (ii) compared with the
+  verdicts only. Monte Carlo of R617, R621 and the search of R625 not rerun.
+- Findings by subsection:
+  - 13.1 R618: OK (summary matches the row). Bound (i) retested exactly on all 3 x 3 patterns.
+  - 13.1 R619: MINOR / carried correction: 'an echelon count proves C1452 for p > 0.293'; the echelon step was
+    false as written and repaired in run 126 (pivot columns). Threshold: 2 log2(1/(1-p)) > 1 iff p > 1 - 2^(-1/2). OK.
+  - 13.1 R620: OK. Column bound rederived: for a fixed target v, P(Xk = v) <= P(X' k = v') with X' r independent
+    rows; given the non-pivot coordinates of k the r pivot coordinates are determined, probability <= (1-beta)^r
+    for beta <= 1/2; union over the ball. Tested on all X up to 3 x 4.
+  - 13.1 Conclusion: OK as a statement of what the chain gives; AI audits only. Annotated.
+  - 13.1 R621: 0.23 at m = 24 matches the row (0.232 and 0.228).
+  - 13.2: OK at the level of run 126. AFFINE-EXP-MOMENT identity and bound retested.
+  - 13.3 RESTRICTED-ARANK: OK. Exponent 4 rederived from SPARSE-VDC (d = 3) and Cauchy-Schwarz; identity
+    E_h 2^(-rank M_h[S,S]) = 2^(-arank_S) and the inequality tested exactly. MINOR: q = 2p and the convention
+    not stated. Planted case tested on K_4 with K a triangle (max ratio 0.92, so the inequality is not slack).
+  - 13.3 DIAGONAL-EXACT: OK; 2^(-a1) = 22/64 (pairs x, y in F2^3 linearly dependent); exact for m = 1, 2.
+  - 13.3 C1458 sentence: OPEN GAP of run 127 stands for this route (already annotated); superseded by R683.
+  - 13.4: out of date. Annotated.
+- Test: python3 audits/scripts/audit_writeup13_pass1.py (0.4 s). Output:
+
+```
+T1 identity E_h 2^-rank M_h[S,S] = 2^-arank_S: 40 cases, no exception
+T3 DIAGONAL-EXACT m = 1, 2 exact; a1 = 1.5406; (21/32)/ln 2 = 0.9468; /a1 = 0.6146; ratio at q = 1/2: 0.0802
+T6 AFFINE-EXP-MOMENT identity and bound: 40 families, no exception
+T4 BILINEAR-LIGHT column bound: 43500 cases (all X up to 3 x 4), no exception
+T5 MASKED-RANDOM-RANK (i): 15360 cases (all 3 x 3 patterns), 1852 with bound < 1, no exception
+T2 |bias_p P|^4 <= E_S 2^-arank_S: 180 (P, p) pairs, N = 5, 6, max lhs/rhs = 0.4061
+T2b planted (K_4, K a triangle): 180 pairs, max lhs/rhs = 0.9205
+```
+
+- Verdict: second AI audit: no gap found in the statements summarized by Section 13 within the scope above; no new
+  ERROR; one MINOR; one carried correction and 13.4 out of date, annotated. No status changed.
+- A later pass should look at: nothing specific in Section 13; row 26c-43c is closed (every section has one pass).
+  A from-scratch test of FIVE-FLAT by finite differences has not been repeated by the auditor since run 126.
+

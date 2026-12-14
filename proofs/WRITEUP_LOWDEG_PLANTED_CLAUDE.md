@@ -323,8 +323,10 @@ All statements are PENDING AUDIT; proofs are in proofs/MILESTONE_B_FILTERS_CLAUD
 13.1 The 4-clique parity at exponent n^2 (C1420, s = 4).
 - R618 (MASKED-RANDOM-RANK, G_L-Markov): the shared graph G_L is averaged out column by column; the one-column statement reduces to a 0/1-pattern statement C1452.
 - R619: the dual count is an average over uniform Lambda (no exceptional count needed) and reduces to single triples (u, R, C1); an echelon count proves C1452 for p > 0.293 (F316 for smaller p).
+[Auditor note, run 219: the 'echelon count' (LIGHT-SUBSPACE, 441.4) was false as written and was replaced in run 126 by a pivot-column argument with the same bound (row 26c-42-r126); the threshold 1 - 2^(-1/2) is unchanged. Since R620 covers every p, R619 is not used by the conclusion below.]
 - R620 (BILINEAR-LIGHT): if all rows of XY are light for independent iid matrices X (t x j, t <= j) and Y, then many columns of Y fall into the preimage of a Hamming ball under X, probability <= 2^(H(tau) t) (1 - beta)^(rank X) each; this proves C1452 (C1453) for every p in (0, 1/2].
 - Conclusion (chain R574, R605, R612-R615, R618-R620): |bias_p(4-clique parity)| <= exp(-c(p) n^2) for every fixed p in (0, 1/2], null and planted (k <= n/8), with the four parts fixed independently of the planted clique.
+[Auditor note, run 219: the chain has AI audits only (rows 26c-42-r126, 26c-44 and the earlier rows for R574, R605, R612 to R615); it is not PROVEN in the sense of MASTER.md. The single steps quoted in 13.1 (MASKED-RANDOM-RANK (i), the column bound of BILINEAR-LIGHT) were retested exhaustively on small sizes by new code, no exception.]
 - R621: Monte Carlo of E 2^(-rank F/2) shows the m^2 scaling (normalized exponent 0.23 at m = 24).
 
 13.2 The 5-clique parity (s = 5).
@@ -333,6 +335,7 @@ All statements are PENDING AUDIT; proofs are in proofs/MILESTONE_B_FILTERS_CLAUD
 
 13.3 The cubic case (C1373, degree 3).
 - RESTRICTED-ARANK (R623 (i)): |bias_p P|^4 <= E_S 2^(-arank_S(T)) for every cubic, S q-random (planted: S - E(K)).
+[Auditor note, run 219: here q = 2p (COUPLING-D, 7.1), arank_S is taken for the symmetric trilinear form of the cubic polynomial with x, y in F2^S and third slot e_g, g in S (the first of the two conventions noted in 14.1), and in the planted case the inequality is for each fixed K with S' = S - E(K) and directions in S' (note of run 160 in 7.2). Rederived: SPARSE-VDC at d = 3 gives |bias|^2 <= E 2^(-rank/2), Cauchy-Schwarz gives the fourth power. Tested exactly on 180 + 180 (P, p) pairs, null and planted, no exception.]
 - PRODUCT-CUBIC (R623 (ii)): random product cubics sum M1[a,b] M2[b,c] x_a y_b z_c have bias exp(-c N).
 - DIAGONAL-EXACT (R624): for disjoint monomials E_S 2^(-arank_S) = (1 - (21/32) q^3)^m exactly.
 - C1458: arank^(q)(T) >= c(q) arank(T) for every cubic (expectation form; the tail form is false, F322); with LOW-R3 it settles the cubic case of C1373, replacing the three-way split. R625: in an exact adversarial search at N <= 7 the minimum ratio is attained by disjoint monomials, suggesting the sharp form C1459.
@@ -340,6 +343,7 @@ All statements are PENDING AUDIT; proofs are in proofs/MILESTONE_B_FILTERS_CLAUD
 [Auditor note, run 127 (second AI audit): 'with LOW-R3 it settles the cubic case of C1373' is an OPEN GAP as stated: C1458 with PLANT-BIAS covers arank(T) >= 3 C(k,2) + C(eps), LOW-R3 covers r3 <= c' log2 n (and needs a cited structure theorem to pass from analytic rank to r3); the range in between is not covered. See the auditor note after 447.4 in MILESTONE_B_FILTERS_CLAUDE.md. R625: the N = 7 minimum is a search artifact; C1459 was verified exhaustively at N = 6 by the auditor. R626 (Section 449): gap in the one-variable inequality repaired.]
 
 13.4 Open: C1458/C1459, C1456/C1457 (s = 5 and beyond), the audit of the s = 4 chain, the degree barrier F275/F285.
+[Auditor note, run 219: 13.4 is out of date. C1458 was proved later (R679, C1458_PROOF_CLAUDE.md; second AI audit: no gap found in Sections 1 to 6, row 26c-50); the sharp form C1459 is still open. The cubic case of C1373 is now R683, conditional on external theorems not opened by an auditor (row 26c-42-r135), which supersedes the route with the open gap of run 127. s = 5 and every s were closed later (Sections 14 to 17). The s = 4 chain has been audited by AI sessions only.]
 
 
 
@@ -1178,3 +1182,16 @@ Findings.
 5. 14.5: out of date; the item 'C1458/C1460 (cubic case)' carries the open gap of run 127 (13.3).
 
 Tests: audits/scripts/audit_writeup14_pass1.py. Details: audits/AUDIT_WRITEUP_LOWDEG_PLANTED_CLAUDE.md (Pass 20). No status changed. Not PROVEN: AI audit of the same family as the author.
+
+
+## Auditor revision (2026-12-14, second AI audit, run 219: Section 13)
+
+Scope: Section 13 (13.1 to 13.4) read completely and compared with the registry rows R617 to R625, the list F314 to F322, OPEN_PROBLEMS rounds 1579 to 1584 and 1638, and the verdicts of runs 126, 127 (rows 26c-42-r126, 26c-42-r127) in audits/STATUS.md. Milestone Sections 439 to 448 were NOT reread; FIVE-FLAT and CROSS-SUPPORT (13.2) and the Markov reduction R618 (ii) were compared with the earlier verdicts only; R617, R621 Monte Carlo and the R625 search were not rerun. Four bracketed auditor notes were inserted (the note of run 127 in 13.3 was already there); no original text was changed or deleted. With this pass every section of this write-up has had one AI audit pass as write-up text.
+
+Findings.
+1. 13.1: no gap found at the level of the earlier audits. Carried correction: the echelon step of R619 (repaired in run 126) was not mentioned; annotated. MASKED-RANDOM-RANK (i) and the column bound of BILINEAR-LIGHT retested exhaustively on small sizes.
+2. 13.2: no gap found at the level of row 26c-42-r126; AFFINE-EXP-MOMENT retested.
+3. 13.3: RESTRICTED-ARANK rederived and tested exactly (null and planted); DIAGONAL-EXACT and its constants (11/32, 0.94, 0.61, 0.0802) recomputed. MINOR: q = 2p and the convention of arank_S were not stated. The OPEN GAP of run 127 on 'with LOW-R3 it settles the cubic case' stands for that route; it is superseded by R683 (conditional).
+4. 13.4: out of date, annotated.
+
+Tests: audits/scripts/audit_writeup13_pass1.py. Details: audits/AUDIT_WRITEUP_LOWDEG_PLANTED_CLAUDE.md (Pass 21). No status changed. Not PROVEN: AI audit of the same family as the author.
