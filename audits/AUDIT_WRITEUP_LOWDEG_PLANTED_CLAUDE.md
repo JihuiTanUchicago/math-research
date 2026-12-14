@@ -1233,3 +1233,66 @@ U4 N = 100000, q = 0.05: largest lambda_N with lambda_(qN) <= 1 is 5.254e-05 = q
   ERROR; out-of-date sentences annotated. No status changed.
 - A later pass should look at: Sections 13 to 15 (start at 15, backwards); a from-scratch rederivation of the
   s = 4 peeling (R648) as write-up text has not been done by any pass.
+
+## Pass 19 (Section 15), 2026-12-14 (second AI audit, run 218; checklist row 26c-43c-r218)
+
+- Audited file: proofs/WRITEUP_LOWDEG_PLANTED_CLAUDE.md, blob b30f525fd6 (before this pass), HEAD 83115f9.
+- Scope: Section 15 (15.1 to 15.5), read completely, compared with proofs/S6_CHAIN_CLAUDE.md Sections 7, 9, 10, 11
+  and its Auditor revision (run 130), milestone Sections 466 (R644) and 467 (R645), registry rows R642 to R646, and
+  checklist rows 26c-42-r129, 26c-46, 26c-42-r130b, 26c-5zzg. NOT reread: S6 Sections 1 to 6 and 8, milestone
+  Sections 459 to 465 and 468; the chain of 15.2 was not rederived (rows of runs 129, 130 only). Author scripts not
+  rerun.
+- Findings by subsection:
+  - 15.1: OK. Agrees with R645 (null, p in (0.08, 1/2]) and R646 (planted, k <= (1 - eps) n). Conditional on R574
+    (degree 9), R575, R622, R633, R643 as registered; later status noted.
+  - 15.2: OK as a summary. MINOR (a): 'four nested processes' lists five steps (7.1 to 7.5). MINOR (b): 'typical
+    types fail' wording. MINOR (c): the range p > 0.08 is not forced by the 31 types. S6 Section 10 item 3 uses
+    beta_gamma = 0.08 with classes of at most 1.1 |C1|/31 = 0.0355 |C1|; a Delta in C1 with
+    |Delta| > 1.1 |C1|/31 + 30 gamma m meets two classes in gamma m points each, and R643 needs only beta_gamma < p,
+    so any beta_gamma in (0.036, p) serves and the argument as written covers p > 0.036. The value 0.08 > 0.071 =
+    2 (1.1)/31 carries the factor 2 of F334, which comes from the halved set 'D1 and delta' of 7.4 (run 130 note
+    (3) already said that 0.04 suffices there when type counts are controlled inside delta). Checked at the level
+    of this arithmetic only. No consequence after R657 (17.1).
+    TYPE lemma (R642 (2)) rechecked exhaustively: det[e_i, e_k1, e_j, e_0, v, w] = 2 x 2 minor of (v, w) on the two
+    remaining coordinates of S5; nonzero for some (i, j, k1) iff v|S5, w|S5 are nonzero and distinct.
+  - 15.3: OK. Hostile points checked: (1) the top degree is counted in free cross edges after conditioning the
+    edges inside the parts, so 'top degree' is D = floor(s/2) ceil(s/2) in the bipartite route and C(s,2) in the
+    multipartite one; both counts drop strictly when one vertex is lost. (2) The edges inside V - K are untouched
+    by the planting, so the conditioned problem has the null law there. (3) The bound must depend only on the
+    degree-D part: true for SPARSE-VDC (quadratic part of D - 2 derivatives). Tested (T4).
+  - 15.4: OK. DELETION rederived: restricting x to S costs 2^(-(N - |S|)), and an N x N slice has rank at most the
+    rank of its S x S block plus 2 (N - |S|); total 3 per coordinate. BOOTSTRAP: Jensen for t -> t^(c0^k) needs
+    c0 <= 1 (true by MONOTONE) and uses the hypothesis only for restrictions of T; monotonicity of f_T in q covers
+    the rates between powers of q0. Tested (T3).
+  - 15.5: out of date; annotated.
+- Test: python3 audits/scripts/audit_writeup15_pass1.py (1.2 s). Output:
+
+```
+T1 TYPE lemma: 4096 pairs (v,w), failures 0 | det != 2x2 minor on the two remaining coordinates: 0 | pairs with a nonzero cofactor: 3720 (= 64*64*(31*30)/(32*32) = 3720 )
+T2 thresholds: largest type class fraction 1.1/31 = 0.0355; a set Delta of fraction beta has a second class with at least (beta - 1.1/31)/30 of C1: beta = 0.08 -> 0.00148, beta = 0.04 -> 0.00015
+   p = 0.500  beta=0.08: D(beta,p)=0.41438; beta=0.04: D(beta,p)=0.52520
+   p = 0.200  beta=0.08: D(beta,p)=0.05528; beta=0.04: D(beta,p)=0.11065
+   p = 0.100  beta=0.08: D(beta,p)=0.00237; beta=0.04: D(beta,p)=0.02531
+   p = 0.081  beta=0.08: D(beta,p)=0.00001; beta=0.04: D(beta,p)=0.01368
+   p = 0.050  beta=0.08: not < p; beta=0.04: D(beta,p)=0.00113
+   p = 0.040  beta=0.08: not < p; beta=0.04: not < p
+   quantitative TWO-TYPES (intersection profiles, t = 3, 4, class size <= 4): 1053 cases, failures 0
+T3 R644: {'forms': 100, 'mono': 0, 'dele': 0, 'tower': 0, 'boot': 0, 'boot_cases': 99, 'del_sharp': 0} | min of arank^(q0^2)/(c0^2 arank) = 1.0019 (must be >= 1)
+   monomial at q=0.9: 0.6994 (registry 0.699); diagonal: 0.8860 (registry 0.886)
+T4 PLANTED-REDUCTION: 32 instances (s = 4, 5, 6), failures 0
+   s=4 |L|=2 |R|=2 |K|=1 D=4: top parts equal True; max degree of the difference 2 < D; derivative check True
+   s=4 |L|=2 |R|=3 |K|=2 D=4: top parts equal True; max degree of the difference 1 < D; derivative check True
+   s=4 |L|=3 |R|=3 |K|=2 D=4: top parts equal True; max degree of the difference 1 < D; derivative check True
+   s=5 |L|=2 |R|=3 |K|=2 D=6: top parts equal True; max degree of the difference 2 < D; derivative check True
+   s=5 |L|=3 |R|=3 |K|=1 D=6: top parts equal True; max degree of the difference 4 < D; derivative check True
+   s=6 |L|=3 |R|=3 |K|=2 D=9: top parts equal True; max degree of the difference 4 < D; derivative check True
+   s=6 |L|=3 |R|=4 |K|=2 D=9: top parts equal True; max degree of the difference 4 < D; derivative check None
+   s=6 |L|=3 |R|=3 |K|=3 D=9: top parts equal True; max degree of the difference 6 < D; derivative check True
+   bound of R646: floor((s-1)/2) ceil((s-1)/2) < floor(s/2) ceil(s/2) for s = 2..40: True | multipartite: C(s-1,2) < C(s,2): True
+```
+
+- Verdict: second AI audit: no gap found in the statements summarized by Section 15 within the scope above; no
+  ERROR; three MINOR; 15.5 out of date, annotated. No status changed.
+- A later pass should look at: Sections 13 and 14 (14 next); whether the S6 chain really runs for p in
+  (0.036, 0.08] with beta_gamma just above 1.1/31 (only the threshold arithmetic was checked; moot after R657).
+
