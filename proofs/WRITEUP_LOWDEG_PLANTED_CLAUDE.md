@@ -529,13 +529,13 @@ Audit status from audits/STATUS.md: R685 to R690 second AI audit, no gap found (
 
 ## 23. Item 110: rank dominance, the classical part, and a conditional degree-4 theorem (rounds 1675-1683; R716-R723) [PA]
 
-23.1 Rank dominance (R716-R719). The diagonal lemma C1496 follows from rank dominance C1500 (#{x : rank M_x <= t} <= sum_{j<=t} C(d,j)) by Abel summation; C1500 is exhaustive at d = 4 and proved for t <= 1 (rank-one fibres are independent); pointwise rank bounds fail (F360). C1500 matches Sauer-Shelah: the coordinate basis fails (F361) but the greedy basis built from the lowest-rank fibres gives VC(R_t) <= t in all data (C1502).
+23.1 Rank dominance (R716-R719). The diagonal lemma C1496 follows from rank dominance C1500 (#{x : rank M_x <= t} <= sum_{j<=t} C(d,j)) by Abel summation; C1500 is exhaustive at d = 4 and proved for t <= 1 (rank-one fibres are independent); pointwise rank bounds fail (F360). C1500 matches Sauer-Shelah: the coordinate basis fails (F361) but the greedy basis built from the lowest-rank fibres gives VC(R_t) <= t in all data (C1502). [Auditor note, run 214: C1502 is FALSE. Audit run 140 found five explicit normal forms at d = 5, t = 3 in which the greedy basis fails (one with both tie orders); 'in all data' described the author's samples only. C1501 (some basis) and C1500 survive; the correction appears in this write-up only in 24.1. The t = 1 lemma (R717 (ii)) and the Abel step (R716 (i)) were rederived by hand in this run; C1500 at t = 2 is proved later (Section 35).]
 
 23.2 The classical part (R720). The symmetric quartic shows that the classical version of C1495 is false (F362): its alternating form J4 has partition rank at most 10, but sigma_4 needs a non-classical cubic (|x|/8). The statement is reformulated as C1495b with non-classical polynomials of degree <= 3.
 
-23.3 A conditional degree-4 theorem (R721-R723). ||e(P)||_U4^16 = bias(T_P). Under H-TZ (measurability form of the Tao-Ziegler low-characteristic theory; the correlation form is confirmed by a search snippet), every bounded function of a degree <= 4 phase in the edge variables has o(1) planted advantage at k = n^delta (R722). H-TZ in degree 4 reduces to derivative integration C1503, half of which (many derivatives are structured) follows from R698 (R723). Small-N tests cannot probe C1503 (F363).
+23.3 A conditional degree-4 theorem (R721-R723). ||e(P)||_U4^16 = bias(T_P). Under H-TZ (measurability form of the Tao-Ziegler low-characteristic theory; the correlation form is confirmed by a search snippet), every bounded function of a degree <= 4 phase in the edge variables has o(1) planted advantage at k = n^delta (R722). H-TZ in degree 4 reduces to derivative integration C1503, half of which (many derivatives are structured) follows from R698 (R723). Small-N tests cannot probe C1503 (F363). [Auditor note, run 214: H-TZ was located as Tao-Ziegler Theorem 1.20 (run 140, AI web read only; human confirmation pending), and the outline R722 is replaced by the full argument R726 to R728 of Section 24.2, where the non-classical extension of the large-rank side had to be repaired (run 141). R723 (iii) and the F363 data at N = 5, 6 were audited in run 207 (no gap found; N = 7 not audited).]
 
-23.4 Two routes to an unconditional degree-4 case: (a) literature: confirm H-TZ or prove C1503; (b) explicit: C1502 (hence C1500, C1496, C1494) plus C1495b and C1493d.
+23.4 Two routes to an unconditional degree-4 case: (a) literature: confirm H-TZ or prove C1503; (b) explicit: C1502 (hence C1500, C1496, C1494) plus C1495b and C1493d. [Auditor note, run 214: route (b) as written is closed, because C1502 is false; an explicit route would need C1501 or C1500 directly (C1500 implies C1496 by R716). Route (a) is the one taken in Section 24.]
 
 | Item | Content | Audit status |
 |---|---|---|
@@ -545,6 +545,8 @@ Audit status from audits/STATUS.md: R685 to R690 second AI audit, no gap found (
 | R721, R722 | U4 identity; conditional degree-4 theorem | pending |
 | R723, F363 | derivative step; small-N tests fail | pending |
 | H-TZ, C1495b, C1500-C1503 | remaining statements | open |
+
+[Auditor note, run 214, on the table above: the audit column is out of date. R718, R719 (t = 1): no gap found (run 140); C1502: REFUTED (run 140), not open. R720, R721 (i), R723 (i) (ii): no gap found (run 140); R721 (ii) (iii) are literature statements, not audited. R722: no verdict (outline, superseded by R726). R723 (iii), F363 at N = 5, 6: no gap found (run 207). H-TZ: located as Theorem 1.20, unopened. All registry statuses remain PENDING AUDIT.]
 
 
 ## 24. Item 111: the fixed-degree theorem and the limits of its architecture (rounds 1685-1693; R725-R733) [PA]
@@ -1044,3 +1046,16 @@ Findings.
 5. Table: MINOR, three audit-status entries out of date (R725, R730, R731 to R733), annotated.
 
 Tests: audits/scripts/audit_writeup24_pass1.py. Details: audits/AUDIT_WRITEUP_LOWDEG_PLANTED_CLAUDE.md (Pass 11). No status changed. Not PROVEN: AI audit of the same family as the author.
+
+## Auditor revision (2026-12-14, second AI audit, run 214, second unit: Section 23)
+
+Scope: Section 23 (lines 530 to 548 at the blob recorded in audits/AUDIT_WRITEUP_LOWDEG_PLANTED_CLAUDE.md, Pass 12) read completely and compared with the registry rows R716 to R723 (read completely) and the verdicts of runs 139, 140, 141, 207 in audits/STATUS.md. Milestone Sections 541 to 549 were NOT reread. Four bracketed auditor notes were inserted; no original text was changed or deleted. Sections 13 to 22 are still not audited as write-up text.
+
+Findings.
+1. 23.1: carried ERROR in a summary sentence: 'the greedy basis ... gives VC(R_t) <= t in all data (C1502)' is the conjecture refuted by audit run 140 (d = 5, t = 3); annotated. The proved parts (Abel summation, t = 1 lemma): no gap found, both rederived by hand.
+2. 23.2: no gap found; the ten-term decomposition of J4 and the Lucas statement were rederived and tested.
+3. 23.3: no gap found in the summary; out of date (H-TZ located; R722 replaced by R726), annotated.
+4. 23.4: route (b) depends on the refuted C1502; annotated.
+5. Table: MINOR, audit column out of date; C1502 listed as open.
+
+Tests: audits/scripts/audit_writeup23_pass1.py. Details: audits/AUDIT_WRITEUP_LOWDEG_PLANTED_CLAUDE.md (Pass 12). No status changed. Not PROVEN: AI audit of the same family as the author.

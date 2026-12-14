@@ -904,3 +904,42 @@ Part E (R729, R730 (iii)): admissible degree, delta = 1/4, eps = 0.1
 - A later pass should look at: Sections 13 to 23 (start at 23, backwards); is there a T with restricted-bias
   exponent below c_BLOCK (search over small symmetric forms at D = 2, N <= 6 is exhaustive-feasible); Theorem 1.20
   on the published text (human).
+
+## Pass 12 (Section 23), 2026-12-14 (second AI audit, run 214, second unit; checklist row 26c-43c-r214b)
+
+- Audited blob: proofs/WRITEUP_LOWDEG_PLANTED_CLAUDE.md 2a5461545e (HEAD 3145989), lines 530 to 548.
+- Scope: Section 23 read completely; registry rows R716 to R723 read completely; verdicts of runs 139 (row
+  26c-42-r139b), 140 (rows 26c-42-r140, r140b), 141, 207 taken from audits/STATUS.md. NOT reread: milestone
+  Sections 541 to 549. NOT opened: Tao-Ziegler, BFHHL. The explicit counterexamples to C1502 of run 140 were not
+  recomputed in this run.
+- Findings by item:
+  - 23.1: Abel summation (R716 (i)): OK, rederived (sum_x 2^(-r(x)) is a positive combination of the N_t, t < d,
+    plus N_d 2^(-d), and N_d = 2^d). t = 1 lemma (R717 (ii)): OK, rederived line by line (M_x = x v_x^T with
+    v_x . x = 1; a minimal dependent set has at least 3 elements and sums to 0; linearity of x -> M_x gives equal
+    v_i; y = x_i + x_j has M_y y = 0, contradiction). 'pointwise rank bounds fail (F360)': data, run 139. Carried
+    ERROR in the last sentence: C1502 was refuted by run 140; annotated. Sauer-Shelah direction (VC <= t gives the
+    binomial bound) is correct.
+  - 23.2: OK. Moebius coefficient of a set partition is prod (-1)^(|B|-1) (|B|-1)!, odd iff all blocks have size
+    <= 2: 1 + 6 + 3 = 10 partitions of a 4-set; every term is a product of forms in disjoint argument sets, of
+    partition rank 1 (the all-singletons term is a product of four linear forms). C(w, 4) mod 2 = bit 2 of w
+    (Lucas), and |x|/8 mod 1 is non-classical of degree 3. Test A.
+  - 23.3: OK as a summary of R721 (i), R722, R723 at the time of writing; out of date, annotated (H-TZ = Theorem
+    1.20 by an AI read; R722 superseded by R726; run 207 for R723 (iii), F363).
+  - 23.4: route (b) rests on the refuted C1502; annotated.
+  - Table: MINOR, out of date; C1502 'open' is wrong since run 140.
+- Tests: python3 audits/scripts/audit_writeup23_pass1.py (under 1 s). Output:
+
+```
+  Part A: N = 5, 625 entries, mismatches 0 (10 of 15 partitions)
+  Part A: N = 6, 1296 entries, mismatches 0 (10 of 15 partitions)
+  Part A: C(w,4) mod 2 = bit 2 of w for all w < 4096
+  Part B: d = 3, all 512 forms: dominance 512, R1 independent 512, |Z| <= 27 512, max |R1| = 3
+  Part B: d = 4, 4000 forms (half dense, half with at most two nonzero values): dominance 4000, R1 independent 4000, |Z| <= 3^d 4000, max |R1| = 4
+  Part B: d = 5, 1500 forms (half dense, half with at most two nonzero values): dominance 1500, R1 independent 1500, |Z| <= 3^d 1500, max |R1| = 5
+  Part B: d = 6, 400 forms (half dense, half with at most two nonzero values): dominance 400, R1 independent 400, |Z| <= 3^d 400, max |R1| = 2
+  Part B: d = 7, 100 forms (half dense, half with at most two nonzero values): dominance 100, R1 independent 100, |Z| <= 3^d 100, max |R1| = 1
+```
+
+- Verdict: second AI audit: no gap found in the proved statements summarized by Section 23; one carried ERROR
+  (C1502 presented as holding in all data and used in route (b)), annotated in place. No status changed.
+- A later pass should look at: Sections 13 to 22 (start at 22, backwards).
