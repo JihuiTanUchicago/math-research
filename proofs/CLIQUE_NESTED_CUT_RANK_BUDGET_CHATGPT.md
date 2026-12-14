@@ -58,3 +58,16 @@ Construct a sequence for an explicit monotone NP function with M>=n/(log log n)^
 Prioritize a family of overlapping distributional hard transitions, rather than single residual subcubes. A candidate must have high overlap in changed coordinates while preserving one-sided monotone hardness and positive/negative labels. Test it against coordinate, Hamming-weight, bounded-width strip and small subgraph-count monotone circuits before pursuing stronger approximation techniques.
 
 References: https://arxiv.org/html/2611.41792v1 (Andrades, Lemma 3.1 and AI declaration), Amano–Maruoka 2005, Fischer 1975. All results in Sections 1-3 above are self-contained except the previous nested-cut characterization and the Fischer consequence. No Lean formalization or direct Claude-session execution.
+
+## Auditor revision (2026-12-14, second AI audit, run 221)
+
+No original text was changed. Scope: whole file (60 lines); every formula rederived. Not checked: Andrades Lemma 3.1, Amano-Maruoka 2005 (sources not opened); Fischer's theorem and the state-to-cut theorem are inputs.
+
+Findings.
+1. Sections 1 to 3: no gap found. Inequality (2) holds for every Boolean f (monotonicity of f is not used); the orientation of eta_i = d_S(N_i, P_{i+1}) is the one the proof needs.
+2. MINOR (Section 1, last sentence of the second paragraph): the converse gives a decomposition with the same cuts A_i and H_i := B_i; B_i need not equal the original H_i outside R_i.
+3. MINOR (Section 2): 'If all epsilon_i <= 1/(2K), then M <= 2(K-1)' assumes eta_i = 0, as in the sentence before it.
+4. MINOR (Section 3, warning): 'inverse-polynomial' stands for the exact condition K d_S(P,N) + (K-1) d_S(N,P) < 1 with K = 2^ceil(log(n+1)) <= 2n, for example both distances below 1/(4n), against S = 3(t+1)(s'+1)+2 for every polynomial s'. In a model where 'size <= S' is replaced by an arbitrary finite class of tests containing the A_i and B_i, the value K d(P,N) + (K-1) d(N,P) = 1 is attained, so the constant is sharp for this argument.
+5. MINOR (Section 3, block illustration): implicit conditions: the core function vanishes at 0, and the law of block i in N_i is the fixed negative law used for past blocks in P_{i+1}. The equal-weight control gives d_S(N,P) = 1 as well (apply it to NOT f); the size O(n^2 log n) presupposes sorting networks of size O(n log n).
+
+Tests: audits/scripts/audit_rank_budget_fractional_dual_pass1.py (T1 to T3). Details: audits/AUDIT_CLIQUE_NESTED_CUT_RANK_BUDGET_CHATGPT.md. Verdict: second AI audit: no gap found. Not PROVEN: AI audit only.
