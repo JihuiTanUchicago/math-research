@@ -348,23 +348,23 @@ All statements are PENDING AUDIT; proofs are in proofs/MILESTONE_B_FILTERS_CLAUD
 All statements are PENDING AUDIT; proofs are in proofs/MILESTONE_B_FILTERS_CLAUDE.md, Sections 449-458, and in the two proof documents below.
 
 14.1 Cubic case.
-- BLOCK-ARANK (R626): 2^(-arank(z x^T A y)) = 1/8 + (7/8) 4^(-rank A); C1459 (sharp inheritance) holds for block-disjoint cubics at q <= 0.7 (F324 near q = 1).
-- BIASED-ARANK (R628): E_S 2^(-arank_S(T)) equals an explicit expectation over biased pairs (x1, y1); C1458 follows from the biased inequality C1460; F326 explains why the bilinear pivot argument does not extend.
+- BLOCK-ARANK (R626): 2^(-arank(z x^T A y)) = 1/8 + (7/8) 4^(-rank A); C1459 (sharp inheritance) holds for block-disjoint cubics at q <= 0.7 (F324 near q = 1). [Auditor note, run 218: R626 was audited in run 127 (BLOCK-ARANK: no gap found; the grid argument for C1459 on this class was a gap, repaired there). Convention: z x^T A y is a cubic POLYNOMIAL in the single variable set {z} u X u Y and arank is that of its symmetric trilinear form, 2^(-arank) = E_u 2^(-rank M_u); for a trilinear form with three slots on one index set (the convention of R628, R644, R649) the monomial has restricted bias 1 - q^3/4, for the cubic monomial it is 1 - 21 q^3/32. Hypothesis of the block statement (run 127): the z_g are distinct single coordinates and all sets {z_g}, X_g, Y_g are pairwise disjoint. Rederived and retested with new code (audits/scripts/audit_writeup14_pass1.py, U1 to U3): the formula on 30 blocks, the restricted identity 1 - (7/8) q (1 - E 4^(-rank A[X_S, Y_S])) and its matching bound on 60 cases (exact rationals), factorization over two blocks, and the ratio g(rho)/(kappa(q) arank) >= 1.0132 for rho >= 2, q <= 0.7 (it drops below 1 at q = 0.72, which is F324). The matching bound uses only that the restricted matrix is nonzero when one edge of the matching survives; 'rank >= number of surviving matching edges' would be false.]
+- BIASED-ARANK (R628): E_S 2^(-arank_S(T)) equals an explicit expectation over biased pairs (x1, y1); C1458 follows from the biased inequality C1460; F326 explains why the bilinear pivot argument does not extend. [Auditor note, run 218: R628 was audited in run 127b (no gap found). Retested with new code (U4): identity and upper bound on 36 cases (N = 3, 4; symmetric zero-diagonal forms and general trilinear forms; q = 0.3, 0.7; exact rationals), 0 failures. The identity does not need 'w_v does not involve x1_v, y1_v'. C1460 is a conjecture; F326 was not checked. C1458 was later proved directly (R679, 19.2).]
 
-14.2 The 4-clique parity (s = 4). proofs/S4_CHAIN_CLAUDE.md (R627) is a self-contained proof of |bias_p| <= exp(-c(p) n^2) for every fixed p in (0, 1/2], null and planted, with every conditioning and constant explicit; its only external dependencies are R574 (SPARSE-VDC) and R575 (RANDOM-RANK). F325 lists the three loosely stated registry points that the document makes precise.
+14.2 The 4-clique parity (s = 4). proofs/S4_CHAIN_CLAUDE.md (R627) is a self-contained proof of |bias_p| <= exp(-c(p) n^2) for every fixed p in (0, 1/2], null and planted, with every conditioning and constant explicit; its only external dependencies are R574 (SPARSE-VDC) and R575 (RANDOM-RANK). F325 lists the three loosely stated registry points that the document makes precise. [Auditor note, run 218: MINOR: the planted version of the S4 document is for |K| <= n/8 (its Step 9), not for every k; the range k <= (1 - eps) n comes only with R646 (15.3). The dependencies were audited later: checklist row 26c-44 (S4 document, run 127: no gap found, conditional on R574 in degree 4 and R575). F325 was not checked in this pass.]
 
 14.3 The 5-clique parity (s = 5).
 - APEX-ROW (R629): bits h1(ad) with a in A1, d in D2 have no block in the (A1 x C) x (B x D1) submatrix and enter only through the apex g = d in row block a; the exponential moment factorizes over rows.
 - ROW-LINEAR TRIANGLE (R630) and ROW-SPAN (R631): with the row configuration fixed, each row of the one-row matrix is uniform on a span of masked random vectors; five independent variable families, used in a fixed order, give rank >= gamma m except exp(-c m^2).
 - proofs/S5_CHAIN_CLAUDE.md (R632) writes the whole argument with all S-masks (F330: the mask on B x D1 makes some coefficients biased, handled by the pivot bound) and the planted version: |bias_p(5-clique parity)| <= exp(-c(p) n^2) for every fixed p, null and planted (|K| <= n/20).
-- R635: an end-to-end simulation shows rank/m^2 about 0.19 at m = 10.
+- R635: an end-to-end simulation shows rank/m^2 about 0.19 at m = 10. [Auditor note, run 218: R629 to R632 and the S5 document were audited in run 128 (rows 26c-42-r128, 26c-45: no gap found, two MINOR constants repaired by annotation). This subsection was compared with those rows and the registry only; the row-span argument was not rederived in this pass. 'Five independent variable families' is a description, the proof in the S5 document has seven steps. R635 reports 4 samples at m = 10 (mean 0.193); it is an illustration, not evidence for the constant.]
 
 14.4 The 6-clique parity (s = 6).
 - DET-FORM (R633): every flattening coefficient is a sum over apex completions of a determinant over F2 of the direction bits on the remaining edges; for s = 6 there are two apices (x in L, g in R).
 - F331: the s = 5 off-block bits leak through the second apex.
-- APEX-PAIR (R634): bits on the apex part A2 x E enter through a single apex pair with a 6 x 6 cofactor, but the dual conditions are global (F332). Open: C1464.
+- APEX-PAIR (R634): bits on the apex part A2 x E enter through a single apex pair with a 6 x 6 cofactor, but the dual conditions are global (F332). Open: C1464. [Auditor note, run 218: R633, R634 were audited in run 128b (no gap found). DET-FORM at s = 6 retested with new code (U5): the z_(ac) z_(bd) coefficient of D_h1 ... D_h7 of the full 6-clique parity (all 6-sets, random edges inside L and R, |L|, |R| in {3, 4}) equals G_L[a,b] G_R[c,d] times the sum over apex pairs of the 7 x 7 determinants: 424 coefficients, 0 failures. C1464 was proved later through R636 to R642 (Section 15). F331, F332 not checked beyond the registry.]
 
-14.5 Open: C1458/C1460 (cubic case), C1464 and general s (C1463), the audits of the s = 4 and s = 5 proof documents, the degree barrier F275/F285.
+14.5 Open: C1458/C1460 (cubic case), C1464 and general s (C1463), the audits of the s = 4 and s = 5 proof documents, the degree barrier F275/F285. [Auditor note, run 218: out of date. C1464 and C1463: Sections 15 to 18; the s = 4 and s = 5 documents were audited in runs 127 and 128. 'C1458/C1460 (cubic case)': run 127 found that 'C1458 settles the cubic case of C1373' was an OPEN GAP as stated (the planted half needs more than inheritance); see the notes of that run after milestone Section 449 and write-up 19.2 to 19.4 for the state after R679.]
 
 
 
@@ -1163,3 +1163,18 @@ Findings.
 5. 15.5: out of date.
 
 Tests: audits/scripts/audit_writeup15_pass1.py. Details: audits/AUDIT_WRITEUP_LOWDEG_PLANTED_CLAUDE.md (Pass 19). No status changed. Not PROVEN: AI audit of the same family as the author.
+
+
+
+## Auditor revision (2026-12-14, second AI audit, run 218, second unit: Section 14)
+
+Scope: Section 14 (14.1 to 14.5) read completely and compared with the registry rows R626 to R635, milestone Section 449 with the run 127 note, the planted statements of proofs/S4_CHAIN_CLAUDE.md and S5_CHAIN_CLAUDE.md, and the verdicts of runs 127, 127b, 128, 128b in audits/STATUS.md. Milestone Sections 450 to 458 and the S4, S5 documents were NOT reread; 14.3 was compared with the checklist rows only; F324 to F332 were not checked except F324 (numerically). Six bracketed auditor notes were inserted; no original text was changed or deleted. Section 13 is still not audited as write-up text.
+
+Findings.
+1. 14.1: no gap found; BLOCK-ARANK and BIASED-ARANK rederived and retested; the two conventions for analytic rank (cubic polynomial, trilinear form with three slots) are now stated.
+2. 14.2: MINOR: planted range of the S4 document is |K| <= n/8.
+3. 14.3: no gap found at the level of the earlier audits; not rederived.
+4. 14.4: no gap found; DET-FORM at s = 6 retested from the definition.
+5. 14.5: out of date; the item 'C1458/C1460 (cubic case)' carries the open gap of run 127 (13.3).
+
+Tests: audits/scripts/audit_writeup14_pass1.py. Details: audits/AUDIT_WRITEUP_LOWDEG_PLANTED_CLAUDE.md (Pass 20). No status changed. Not PROVEN: AI audit of the same family as the author.

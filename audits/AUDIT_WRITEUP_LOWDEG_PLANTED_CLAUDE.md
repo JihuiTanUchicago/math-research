@@ -1296,3 +1296,51 @@ T4 PLANTED-REDUCTION: 32 instances (s = 4, 5, 6), failures 0
 - A later pass should look at: Sections 13 and 14 (14 next); whether the S6 chain really runs for p in
   (0.036, 0.08] with beta_gamma just above 1.1/31 (only the threshold arithmetic was checked; moot after R657).
 
+## Pass 20 (Section 14), 2026-12-14 (second AI audit, run 218, second unit; checklist row 26c-43c-r218b)
+
+- Audited file: proofs/WRITEUP_LOWDEG_PLANTED_CLAUDE.md, blob 1c9c2aa32c (before this pass), HEAD 93c04c5.
+- Scope: Section 14 (14.1 to 14.5), read completely, compared with registry rows R626 to R635, milestone Section 449
+  and its run 127 note, the planted statements of S4_CHAIN_CLAUDE.md (Step 9) and S5_CHAIN_CLAUDE.md (Section 9),
+  checklist rows 26c-42-r127, r127b, r128, r128b, 26c-44, 26c-45. NOT reread: milestone Sections 450 to 458, the S4
+  and S5 documents. 14.3 not rederived. F325 to F332 not checked. Author scripts not rerun.
+- Findings by subsection:
+  - 14.1 BLOCK-ARANK: OK. Rederived: for u_z = 1 the matrix M_u is the bordered [[0, A], [A^T, 0]] of rank 2 rho
+    (probability 1/2, value 4^(-rho)); for u_z = 0 it is a border of rank 2 or 0, zero iff A u_Y = 0 and
+    A^T u_X = 0 (probability 4^(-rho)); total 1/8 + (7/8) 4^(-rho). Restricted: z in S with probability q, so
+    E_S = 1 - (7/8) q (1 - E 4^(-rank A[X_S, Y_S])), and 1 - E 4^(-rank) >= (3/4) P(some matching edge survives).
+    Hostile point: a nonsingular rho x rho submatrix has a permutation of ones, but the surviving edges of it need
+    not give rank equal to their number (example [[1,1,0],[1,1,1],[0,1,1]], edges 1, 2 give the all-ones 2 x 2
+    block); the proof uses only rank >= 1, which is correct.
+    Interface: two conventions of analytic rank are in use (cubic polynomial via its symmetric form; trilinear
+    form with three slots on one index set). They agree when T is the symmetric form of the cubic; the monomial
+    values differ (1 - 21 q^3/32 against 1 - q^3/4). Annotated.
+  - 14.1 BIASED-ARANK: OK. Posterior theta = (q/4)/(1 - 3q/4) rederived; the identity holds for every trilinear
+    form (the remark that w_v does not involve x1_v, y1_v is not needed).
+  - 14.2: MINOR, planted range |K| <= n/8 not stated.
+  - 14.3: OK as a summary at the level of rows 26c-42-r128, 26c-45.
+  - 14.4: OK; DET-FORM s = 6 retested.
+  - 14.5: out of date; carries the open gap of run 127 on 'C1458 settles the cubic case'.
+- Test: python3 audits/scripts/audit_writeup14_pass1.py (0.4 s). Output:
+
+```
+U1 BLOCK-ARANK (i): blocks 30 failures 0
+U2 BLOCK-ARANK (ii): cases 60 identity failures 0 | bound failures 0
+   two disjoint blocks: E_S factorizes: True
+U3 C1459 on blocks: min over q in 0.001..0.700, rho in 2..400 and rho = infinity of g(rho)/(kappa(q) arank) = 1.0132 at rho = 2, q = 0.700 (registry 1.0132)
+   q = 0.70: min ratio 1.0132 (rho = 2)
+   q = 0.71: min ratio 1.0058 (rho = 2)
+   q = 0.72: min ratio 0.9982 (rho = 2)
+   q = 0.73: min ratio 0.9904 (rho = 2)
+   q = 0.75: min ratio 0.9739 (rho = 2)
+   q = 0.80: min ratio 0.9163 (rho = 3)
+   q = 0.90: min ratio 0.7047 (rho = -1)
+U4 BIASED-ARANK: cases 36 (symmetric zero-diagonal and general trilinear forms, N = 3, 4), identity failures 0 | upper-bound failures 0
+   monomial x1 y2 z3 as a cubic: E_S 2^(-arank_S) = 1 - 21 q^3/32: True
+U5 DET-FORM s = 6 (R633): coefficients 424 (nonzero 96) failures 0
+```
+
+- Verdict: second AI audit: no gap found in the statements summarized by Section 14 within the scope above; no new
+  ERROR; one MINOR; 14.5 out of date, annotated. No status changed.
+- A later pass should look at: Section 13 (last unaudited section of the write-up; 13.3 carries the open gap of
+  run 127); a from-scratch rederivation of the S5 row-span argument as write-up text has not been done.
+
