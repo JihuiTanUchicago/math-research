@@ -79,3 +79,15 @@ Sources checked:
 - Blasiok and Meierhoefer, CCC 2025, Corollary 5: https://drops.dagstuhl.de/storage/00lipics/lipics-vol339-ccc2025/html/LIPIcs.CCC.2025.4/LIPIcs.CCC.2025.4.html
 - Andrades https://arxiv.org/abs/2611.41792, Kardeş https://arxiv.org/abs/2612.00464. Checked Dec 6: latest accessible records v1. Andrades already announces an unpublished (2-o(1))log m result; no leading-order priority claim. Our 4+eps bound for HALF-CLIQUE is stronger than the proved v1 bounds in the cited two papers. Kardeş's 4+eps coefficient for another monotone P family is not a HALF-CLIQUE result and must be credited. Independent novelty of our affine-plane thinning construction has not been exhaustively determined.
 The proof uses published lower bounds and incidence geometry, not an unproved conjecture or a finite computation. No claim of Lean verification. The block count is optimal in order, so further packing optimization cannot reduce the exponent 4 with this core size and this architecture. Milestone B remains open; the non-halving LP dual direction is still necessary. Continue immediately without waiting for another agent.
+
+## Auditor revision (2026-12-14, second AI audit, run 221)
+
+No original text was changed. Scope: whole file (81 lines); Sections 2, 3, 4 rederived. The two external theorems (Stevens-de Zeeuw Corollary 14; Blasiok-Meierhoefer Corollary 5) were NOT opened by the auditor: the main theorem is conditional on them as quoted.
+
+Findings.
+1. Sections 2 and 3: no gap found, given the two quoted theorems. The hypotheses of R257 (3 <= k <= R, pairwise intersections <= 1, every k-clique inside one block) are exactly what Section 2 delivers. R257 as registered subtracts floor(log2 N), not T; immaterial here.
+2. MINOR (2b): 'sufficiently large m' is astronomically large: k^(8/7) must dominate k log(k^2 R), which even with all constants set to 1 needs k of the order 2^51, that is log2 m of the order 2^25. The theorem is purely asymptotic.
+3. MINOR (Section 3): the k - k0 universal vertices are also joined to each other (as 'universal clique vertices' indicates).
+4. MINOR (Section 4): the claim 'v has <= k-2 neighbours in Q' needs k >= 3 (for k = 2 the block condition is empty and the claim fails); the proof uses that k - 1 >= 2 points of Q determine Q.
+
+Tests: audits/scripts/audit_affine_block_hosts_pass1.py. Details: audits/AUDIT_CLIQUE_AFFINE_BLOCK_HOSTS_CHATGPT.md. Verdict: second AI audit: no gap found, conditional on the two cited theorems. Not PROVEN: AI audit only.
