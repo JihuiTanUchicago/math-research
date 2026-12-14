@@ -38,3 +38,17 @@ Kardeş's weight-strip upper bound instantiates the cuts A_i as thresholds on |x
 Potential next lemma: construct a distribution over positive/negative test pairs for which every sequence of K small nested monotone cuts leaves one region containing a difficult separator instance. Alternatively, quantify the cost of simultaneously evaluating H_i on its whole region, not only on adjacent critical pairs. Need to exploit nesting or shared skeleton structure to improve the Andrades/Amano–Maruoka edge-cover accounting. No proof of this lemma yet; no assertion that such a distribution exists.
 
 Concrete negative control: for any monotone f, the n Hamming-weight threshold predicates already cover its edge boundary, because every edge increases weight by one. Thus an argument relying solely on boundary coverage must distinguish K=n/log^{o(1)} from n, and must not falsely attribute hard separation to an individual edge. For fixed c the Kardeş upper bound shows that such a lower bound for CLIQUE would solve NP not in P/poly. Stay at unbounded d(n) for B.
+
+## Auditor revision (2026-12-14, second AI audit, run 219)
+
+No original text was changed. Scope: whole file (40 lines). Sections 1 and 2 were rederived and tested; the upper bound attributed to Kardeş in Section 3 was NOT checked (the paper was not located by the auditor; it is not arXiv 2512.19515), nor were the statements attributed to Amano-Maruoka, Blais et al. and Andrades.
+
+Findings.
+1. Theorem of Section 1, forward direction: no gap found. The step the note leaves implicit is that x -> z(x) is antitone for the lexicographic order (if x <= y and z(x), z(y) first differ at i, then B_i(x, z_<i) <= B_i(y, z_<i) forces z_i(x) = 1, z_i(y) = 0); this is what makes A^w monotone, and it also follows from the explicit monotone circuit F_1. The recursion is correct for every w, including inputs whose actual prefix differs from w (F_i is only evaluated along the prefix that agrees with w).
+2. Converse: no gap found, conditional on Fischer's theorem (an inverter for m inputs with ceil(log(m + 1)) NOT gates and polynomial size), which is classical and was not rederived. With m = K - 1 = 2^t - 1 the count is exactly t; for t = 0 no inverter is needed.
+3. MINOR (Section 1): L_t(f) is not defined in this file (smallest size of a circuit with at most t NOT gates). Constants 0 and 1 are used as monotone circuits.
+4. MINOR (Section 3): the bound M_K(f) <= n^(D + O(1)) (s + 1) with weight strips can only hold for f monotone on each strip (for example f monotone), since each H_i must agree with f on its region; the sentence 'f has general size s' should read 'f monotone of general circuit size s'. Also, K = 2^(ceil(log n) - d) strips cover the n + 1 weights 0..n only if some strip has width D + 1 when n is a power of 2; this changes the exponent by at most one.
+5. MINOR (Section 3, last paragraph): 'for fixed c' refers to the constant called d elsewhere.
+6. Consistency check added by the auditor: ignoring sizes, a nested decomposition with K regions exists iff f has at most K - 1 decreases along every chain, which agrees with Markov's theorem; verified for all 256 functions of 3 variables and K = 1, 2, 4.
+
+Tests: audits/scripts/audit_nested_cuts_pass1.py. Details: audits/AUDIT_CLIQUE_NESTED_CUTS_CHATGPT.md. Verdict: second AI audit: no gap found in Sections 1 and 2; Section 3 rests on an uncited-in-detail external bound, not checked. Not PROVEN: AI audit only.
