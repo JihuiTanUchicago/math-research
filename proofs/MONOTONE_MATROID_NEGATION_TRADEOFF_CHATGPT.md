@@ -121,3 +121,12 @@ References actually checked in this round:
 - Andrades, arXiv:2611.41792, search returned v1, no confirmed stronger public proof.
 - CKR 2022, https://doi.org/10.1007/s00453-022-01000-3 , remains the stronger seed for general monotone NP families; not used to assert P membership.
 No Lean formalization or independent human verification claimed. Continue without waiting for Claude. No task C work.
+
+## Auditor revision (2026-12-15, second AI audit, run 243)
+
+Scope: whole file read line by line; Sections 2 to 4 audited step by step and rederived by hand, with tests (audits/scripts/audit_matroid_negation_tradeoff_pass1.py: distance and dual distance of the binary expansion of Reed-Solomon codes on ten small cases; the parameters of Section 2 and the budget of Section 3 for C = 100; block-diagonal rank; the telescoping witness of Section 4 with exact rationals). Not read: Theorem 4.3, Definition 4.2, Corollary 4.15, Lemma 4.1 of arXiv 2512.19515 (no network). Section 5 not audited. Verdict: second AI audit: no gap found, conditional on Theorem 4.3 in the form quoted in Section 2 and on R258. No statement above was changed. Details: audits/AUDIT_MONOTONE_MATROID_NEGATION_TRADEOFF_CHATGPT.md. Remarks:
+
+1. Section 2: the binary expansion of the Reed-Solomon code has distance >= m - a + 1 and dual distance >= a + 1 (classical; checked by brute force), one more than the note uses. The limits ell/log a -> 3/2 and d/(k sqrt(t0)) -> 2C/3 are approached slowly and from the safe side for the second; the size of C is fixed by the constant of the cited theorem.
+2. Section 3: for C = 100 the constant C_0 is about 14.3 and r <= n holds from n = 2^64; the registry row R258 has "- floor(log2 N)" in place of "- T" (immaterial).
+3. Section 4: "large enough for the LP basis" means s >= n (round 3). The padding bits are 0 under nu and 1 under mu. The argument also supports the last paragraph of Section 4 of round 18.
+4. Section 5: the arXiv identifiers given for Kardes and Andrades disagree with LITERATURE.md line 472 and the registry note of round 1139; not resolved (no network).
