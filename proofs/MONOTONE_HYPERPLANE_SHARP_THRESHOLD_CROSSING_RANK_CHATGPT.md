@@ -129,3 +129,15 @@ Literature checked:
 - Bazzi, bounded independence fools DNF, used exactly as round 28, https://doi.org/10.1137/070691954.
 - Round-21 low-width Lipschitz obstruction reused in the rare-trigger construction, not claimed as a new general DNF derivative theorem.
 The counterexamples, conditional quantitative coarse-gate obstruction, and common-chain signed theorem are proved here. Standard ingredients (Russo, beta integral, min/max, covariance, Friedgut's theorem) are not claimed novel; academic priority of their particular application is unverified. No independent human/Lean verification or numerical experiment claimed.
+
+## Auditor revision (2026-12-15, second AI audit, run 251)
+
+Scope: whole file read line by line; Sections 1 to 5 audited step by step with exact tests (audits/scripts/audit_sharp_threshold_crossing_rank_pass1.py; details in audits/AUDIT_MONOTONE_HYPERPLANE_SHARP_THRESHOLD_CROSSING_RANK_CHATGPT.md). Not audited: the existence and properties of the round-22/23 matrices (hypotheses here), Bazzi's theorem (paper not opened; (1) is conditional on it), the theorems of Friedgut, Bourgain and Hatami (discussed, never used in a proof), the B-prime paragraph of the header, Section 6. No statement of the note was changed.
+
+Verdict: second AI audit: no gap found. No GAP, no ERROR, five MINOR.
+
+1. MINOR, Section 2: the Chebyshev bounds are 2/K^2 (1+o(1)) per block and need K sqrt(r) -> infinity (ceiling in a; shift of the mean by at most one under Q0).
+2. MINOR, Section 2: the hypothesis "a <= m/2" is not needed for min(b2,a-1)-(b2-(m-a))_+ >= -1 (if b2 > m-a and b2 >= a the value is m-1-b2 >= -1; in the other cases it is >= 0).
+3. MINOR, Section 4: for a junta on J coordinates the score formula gives derivative at most sqrt(J)/(2 sqrt(z(1-z))); the argument needs J <= t-L-1.
+4. MINOR, Section 5: the step uses C_h(tau)-C_h(tilde tau) <= (4/(h+1)) (tau - tilde tau)_+; C_h is read as 1 beyond h+1. The inequality behind (4) holds chain by chain, before averaging.
+5. MINOR, Section 5: the passage from d0 to d costs at most 2 delta/(1-delta) for any pair of [0,1]-valued functions; monotonicity is not used there. Identity (2) needs the support bound <= t (it fails for the AND of four dependent columns when t = 3).
