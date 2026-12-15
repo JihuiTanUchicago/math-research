@@ -91,3 +91,14 @@ Literature checked in this round:
 - STACS 2026 Conditional Complexity Hardness: Monotone Circuit Size, Matrix Rigidity, and Tensor Rank, https://doi.org/10.4230/LIPIcs.STACS.2026.28 ; its stronger near-exponential monotone lower bound is conditional and not invoked.
 - Amano and Maruoka 2005, DOI 10.1137/S0097539701396959 (boundary covering).
 Priority of the full LP separation theorem as a specific formulation has not been exhaustively established. No human/Lean verification claimed. Task C not initiated. No manuscript overwrite.
+
+## Auditor revision (2026-12-15, second AI audit, run 242)
+
+Scope: whole file read line by line; Sections 1 to 4 audited step by step and rederived by hand, with tests (audits/scripts/audit_np_sharp_bound_boundary_dual_pass1.py: parameters and padding reduction of Section 1; the LPs B_s and Lambda_s solved exactly on 3 and 4 variables with both proofs of B_s <= 1 + Lambda_s; the witness of Section 3 against all monotone tests on 4 and 5 variables; exact law of the random chain for m = 4, 5, 6). Not audited: Section 5, the literature paragraph, the comparison with the cited papers. Cited theorems (CKR Theorem 2.19, Kardes, Andrades, Amano-Maruoka) were not read. Verdict: second AI audit: no gap found; Section 1 is conditional on the cited CKR bound and on R258. No statement above was changed. Details: audits/AUDIT_MONOTONE_NP_SHARP_BOUND_BOUNDARY_DUAL_SEPARATION_CHATGPT.md. Remarks:
+
+1. Section 1: take L = ceil(log2 n), U = ceil(log2 L) to make "ceil(L^2 U^2 h)" exactly computable; nothing else changes. The constant C = 4 suffices; c_1 can be any number below c_*/2.
+2. Section 1: h <= U is used only for log r = Theta(U). The registry row R258 has "- floor(log2 N)" in place of "- t"; immaterial.
+3. Section 2: in "f = sum a_g^+ g - sum a_g^- g" the coefficients are the a_g, b_g of round 3, not the increments a_g(e). d_s(N, P) = 0 uses the constant test 1.
+4. Section 2: B_s(f) <= n for every f (projections), so the demand B_{n^c}(f) >= n/(log log n)^C is the trivial maximum up to a polyloglog factor.
+5. Sections 3 and 4: "test size covering the thresholds" means s at least the monotone circuit size of the weight thresholds used (O(n^2) elementary). Explicit value of the witness: (1 + <nu,1> - 2 eta)/(4 eta) >= (1 - 3 eta)/(4 eta); the circuit count holds with C = 4.
+6. Section 4: K/n >= 1/5 holds exactly for m >= 15 and for even m >= 6; a = 16m < n needs m >= 34; then Pr[F(G_{j0}) = 1] <= exp(-2.5 m).
