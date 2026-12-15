@@ -134,3 +134,17 @@ Reproducible small check (not the proof): for d=4, use bitsets for ANF monomial 
 A: no class-separation claim; all actual new results are algebraic/circuit-model facts. B: polynomial determinant evaluation and small S4 controls; pointer example solved by three queries. C: R58 fixed short PH oracle; R53 ordinary algorithm; R60 actual Boolean quotient not a conflation with formal exterior multiplication. D: no new assumption of VP!=VNP, no circular implication from restricted synthesis to P!=NP. E: GKST primary PDF and screenshot checked; relevant classical and 2026 MC literature located, not exhaustive priority. F: top vs exact, d>=3, fixed vs growing degree, depth, free XOR, actual Boolean-ring quotient, finite-field size, total time vs update time, and oracle-totality distinguished. G: exact synthesis and a strict explicit gap rather than optimizing an FPT exponent.
 
 Recommendation: consolidate R53 as the strongest standalone algorithm paper candidate, with full implementation and literature priority review before making a novelty claim. R57/R58 can form a shorter joint query-complexity note, but compare with known learning/decision-tree formulations first. R60/R61 are an algebraic characterization note, with the explicit gap serving as a mandatory sanity control. None of these is a demonstrated P vs NP breakthrough. Do not allocate further rounds to arbitrary restricted lower bounds unless a concrete new class-separation mechanism is identified. This is a same-assistant audit, not independent peer review. No formal status promotion, no edit of Claude files or unrelated automation.
+
+
+## Auditor revision (2026-12-15, second AI audit, run 256)
+
+Scope: whole file read line by line; Section 4 (Theorem B), Section 5 (Theorem C and the d = 4 remarks) and the new observation of Section 3 audited step by step with tests (audits/scripts/audit_core_audit_exact_boolean_synthesis_pass1.py; details in audits/AUDIT_HARDNESS_MAGNIFICATION_CORE_AUDIT_EXACT_BOOLEAN_SYNTHESIS_CHATGPT.md); Lemma A of Section 2 by reasoning only. Not audited: Section 1, the assessments of rounds 53, 58 and 60 (they concern other files; the round-53 file has no audit yet), Section 6, the S4 searches.
+
+Verdict: second AI audit: no gap found. No GAP, no ERROR, six MINOR. The "audit passed" verdicts of this note on rounds 53, 58, 60 are not confirmed by this pass. No statement of the original text was changed.
+
+1. MINOR, Theorem B: only the alternating property of m_W is used; first-layer inputs may be affine; an unused first-layer gate still counts in dim W.
+2. MINOR, Theorem B: formula (1) was confirmed against a direct search for n = 3 (all 256 functions), where every quadratic is decomposable; the restriction on W first matters for n = 4 and is untested.
+3. MINOR, Theorem C: Cauchy-Binet is an identity in the polynomial ring F_2[x]; the reduction z_ij^2 = z_ij enters only when the determinant is read as a Boolean function of (y,z). Identities (2), (3) confirmed for d = 2, 3, 4, 5; no direction with constant Boolean difference for d = 3, 4, 5 (exhaustive), one for d = 2.
+4. MINOR, Section 5, side argument for d = 4: it uses that both first-layer quadratic parts are decomposable (otherwise the support claim fails: q_1 = y_1 y_2, q_2 = y_3 y_4 + y_1 z) and that Boolean products of forms in the y_i contain no z.
+5. MINOR, small check: the rows [32, 16, 8, 4, 2, 1] are obtained with the first pair (12) as the lowest bit.
+6. MINOR, scope: the assessments of rounds 53, 58, 60 are by the same author as those rounds.
