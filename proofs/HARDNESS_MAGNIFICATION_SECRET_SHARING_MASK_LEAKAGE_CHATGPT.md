@@ -133,3 +133,16 @@ Next bounded research direction: exploit time-bounded rather than time-unbounded
 | NP not subset P/poly / P vs NP | open |
 
 Rules A--G: the new results are tools/obstructions only; the main proposed time-hierarchy transfer would separate P and NP. Simple YES sources serve as negative controls. Local PH-oracle compatibility is explicit. No implication equating arbitrary succinct-mask hardness to P!=NP is asserted. Recent literature was searched; no identical mask-syndrome theorem was identified in the retrieved sources, but no exhaustive priority search or first-discovery claim is made. The NW reconstruction pattern, linear algebra, conditional description-length argument, and counting are standard ingredients. No numerical experiment or machine formalization was used.
+
+
+## Auditor revision (2026-12-15, second AI audit, run 256)
+
+Scope: whole file read line by line; Sections 2 to 7 audited step by step with tests (audits/scripts/audit_secret_sharing_mask_leakage_pass1.py; details in audits/AUDIT_HARDNESS_MAGNIFICATION_SECRET_SHARING_MASK_LEAKAGE_CHATGPT.md). Not audited: Section 1 (no paper was opened) and Section 8. The parameter regime, the form of the decoder of Hirahara's Lemma 8.1 and the claim that the published construction fits the abstraction of Section 2 are taken as quoted.
+
+Verdict: second AI audit: no gap found. No GAP, no ERROR, five MINOR. Theorem B is conditional on the quoted parameters and decoder; Proposition D also on item 3 below. No statement of the original text was changed.
+
+1. MINOR, Lemma A: the bound (3) uses the design inequality only between slots of one formula, and needs distinct slots to have distinct sets; two slots may carry the same variable.
+2. MINOR, Section 5: Z_0 and Z_1 have the same direction space, so B_0 = B_1, and this set contains the active set B of the full mask.
+3. MINOR, Proposition D, "use at most m t copies": correct when the design sets are indexed by the slot position a in [t] and shared by all formulas. With design sets depending on the formula the count is nu t, and for nu up to sqrt(lambda) the term nu t^2 rho 2^rho = lambda sqrt(wmax) polylog is not o(lambda / log lambda). The shared design is a hypothesis of the proposition.
+4. MINOR, Theorem C: in a linear scheme every party set either determines b or has identical view distributions for b = 0 and b = 1, so perfect privacy is automatic and not an extra hypothesis. Confirmed exhaustively for all linear schemes with at most 4 share bits and 3 random bits, with every partition into parties.
+5. MINOR, Theorem B: the bound is void when B is empty; by Section 5 this does not happen for Z_0 and Z_1.
