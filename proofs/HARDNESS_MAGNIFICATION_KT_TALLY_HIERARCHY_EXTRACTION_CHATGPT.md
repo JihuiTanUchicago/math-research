@@ -96,3 +96,13 @@ A: A resource-preserving reduction from L to MKTP at the chosen threshold implie
 | P vs NP | open |
 
 No formal proof assistant, numerical experiment, or exhaustive academic priority check performed. The direct precursor is explicitly credited. No first-discovery claim.
+
+## Auditor revision (2026-12-15, second AI audit, run 244)
+
+Scope: whole file read line by line; Sections 2 to 5 audited step by step and rederived by hand, with tests (audits/scripts/audit_kt_tally_hierarchy_extraction_pass1.py: dense refuting lengths, the first falsely answered YES query on 20000 random adaptive reductions, the packed function and its restriction, the seed counting of Theorem B, the exponent arithmetic of Theorems A and C with explicit constants). Section 6 was read for logic only and is NOT audited (a sketch resting on the MMW induction); Sections 1, 7, 8 not audited; no cited paper was opened. Verdict: second AI audit: no gap found, conditional on relation (1) (Allender, quoted). No statement was changed. Details: audits/AUDIT_HARDNESS_MAGNIFICATION_KT_TALLY_HIERARCHY_EXTRACTION_CHATGPT.md. Remarks:
+
+1. Section 2: a refuting M exists in [2^(m-1), 2^m) exactly for m >= e_B + 1; the diagonal works against every machine halting within M^3 steps on large unary inputs.
+2. Theorem A: malformed queries are answered as the true oracle answers them; only then is the first divergence a falsely answered YES. "Sufficiently large" can be very large with pessimistic constants (asymptotic statement).
+3. Theorem B: with the clock M^3 of Section 2 the time accounting works for every fixed kappa < 2 (the enumeration costs M^(1 + kappa + o(1))); a larger clock is needed only from kappa >= 2 on.
+4. Theorem C: an explicit choice is gamma' = gamma/(2 d B^beta).
+5. Section 6 is a sketch conditional on the MMW induction; its sentences "unconditional short PH-oracle algorithm" and "in N poly(p(N)) time" are not proved in this file.

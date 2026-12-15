@@ -52,7 +52,7 @@ Findings by section.
   accepting path that fixes q coordinates with N - q > D(s2) has a NO completion; a rejecting path with
   q <= q_minus has a YES completion (test T3 on the toy promise).
 - Section 4, Theorem: OK. For x outside A_j, w -> <w, x - a_j> is a nonzero linear form on V_j^perp because
-  (V_j^perp)^perp = V_j, so it vanishes on exactly half of V_j^perp (test T4: exact on all 1024 points for 17
+  (V_j^perp)^perp = V_j, so it vanishes on exactly half of V_j^perp (test T4: exact on all 1024 points for 15
   random subspaces of F_2^10); union bound K 2^-L <= delta; the acceptance of the union holds for every
   selection, the bound on Q on average, so one selection has both. Size K L parities of O(N) gates. Test T4:
   H built for six random covers and an adversarial Q (uniform on 40 points outside the union).
