@@ -118,3 +118,16 @@ Rule A: the main strategy-exclusion goal and precisely specified uniform hierarc
 | NP not subset P/poly / P vs NP | open |
 
 References: MMW, https://people.csail.mit.edu/rrw/MCSP-MKTP-stoc19.pdf, Theorems 1.1--1.3, Section 2.1, Lemma 3.1 (uniformity and merge verified in retrieved original text and PDF screenshot); Fortnow--Grochow, https://arxiv.org/abs/0907.4775 ; Atserias--Muller, https://arxiv.org/html/2503.24061v2, Theorems 11, 25, 27; Braverman, https://eccc.weizmann.ac.il/report/2009/011/ ; Boppana, https://doi.org/10.1016/S0020-0190(97)00131-2 ; related MCSP pseudorandomness work https://eccc.weizmann.ac.il/report/2019/018/ and CHOPRS https://eccc.weizmann.ac.il/report/2019/168/. Search of 2025--2026 work included ECCC TR26-114 on formula isomorphism, CCC 2026 monotone learning hardness, and the 2025 magnification paper. No exhaustive priority claim for the particular reachable-state or AC0-sketch applications. The classical complete-invariant, counting, sensitivity and limited-independence ingredients are not new. No formal proof assistant or numerical experiment was used, and this note does not independently audit earlier 2026 preprints.
+
+## Auditor revision (2026-12-15, second AI audit, run 254)
+
+Scope: whole file read line by line; Sections 2, 3, 4 and 6 audited step by step with tests (audits/scripts/audit_reachable_state_displacement_pass1.py; details in audits/AUDIT_HARDNESS_MAGNIFICATION_REACHABLE_STATE_DISPLACEMENT_CHATGPT.md). Not audited: Section 5 (quotations of Atserias-Muller and MMW not checked; no proof step uses it), Section 7. Imported and not read: Boppana's and Braverman's theorems (Section 6).
+
+Verdict: second AI audit: no gap found; Section 6 conditional on the two imported theorems. No GAP, no ERROR, six MINOR. No statement of the original text was changed.
+
+1. MINOR, Section 2, (1): "extendible" means that the restriction to I_v has a circuit of size <= s. With the failure state the equivalence fails (all restrictions without a small circuit share it).
+2. MINOR, Section 2, (2), reverse direction: the strategy is "lexicographically first circuit of size <= s agreeing with the table on I_v"; it is a function of the child states, each bit of the state of a succinct C is in P^(Sigma_2), and NP in P/poly gives PH in P/poly.
+3. MINOR, Section 4: explicit constant: E[number of distinct queries on zero] >= 2^r / 3.
+4. MINOR, Section 4, queries to F_phi: the exponent is the number of formula variables x, not the address length.
+5. MINOR, Section 6, (7): the probability is over X and J; limited independence is applied for each fixed J, the influence bound E_J Pr_U[f(U) != f(U xor 1_J)] <= (t/N) I(f) is an average over J (exact for every f, equality for a dictator); t/N <= 2 delta + 2/N.
+6. MINOR, Section 6: (5) is asymptotic in n for fixed d, K, epsilon (X must lie in E_s, and N^-3 must be small against delta).

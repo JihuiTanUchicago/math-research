@@ -119,3 +119,16 @@ Next bounded test: exploit the exact structure of the width-three Boolean OBDD i
 | General succinct DISJ refuter / P vs NP | OPEN |
 
 Rules A--G: new results are unconditional upper bounds and tools, not separation claims. The existing fixed-cap target still implies the intended separation. Simple CNF, affine and width-two promises are P/streaming controls; arbitrary short PH gates still defeat the original refuter target, and these upper bounds cannot be used as lower bounds. Distinguish raw streaming from given-description NP-hardness; no new circularity equivalence is asserted. Literature and screenshots checked as specified; recent 2025--26 general order-hardness results do not settle constant-width Boolean streaming. Explicit boundaries include zero polynomial, unknown versus known order, exact versus truncated ranks, nonuniform point versus uniform construction, rational arithmetic, and terminal time/space. No pure parameter optimization as primary goal, and no first-discovery claim. Prior work on low-order derivatives, ROABP rank and tensor reconstruction may already contain related statements; exhaustive priority verification is not completed.
+
+## Auditor revision (2026-12-15, second AI audit, run 254)
+
+Scope: whole file read line by line; Sections 2 to 6 audited step by step with tests exact over Q (audits/scripts/audit_obdd_streaming_jet_sketch_pass1.py; details in audits/AUDIT_HARDNESS_MAGNIFICATION_OBDD_STREAMING_JET_SKETCH_CHATGPT.md). Not audited: Section 1, the round-51 family behind the application of Theorem A, Sections 7 and 8. Imported and not read: Shpilka-Volkovich Theorem 5.9 and Proposition 2.4, Minahan-Volkovich Theorems 1 and 2.
+
+Verdict: second AI audit: no gap found. Theorems A, D, E, Lemma C and Section 6 are self-contained; Theorem B is conditional on the three imported statements as quoted in Section 1. No GAP, no ERROR, six MINOR. No statement of the original text was changed.
+
+1. MINOR, Step 2: the derivatives are products of variable-disjoint read-once formulas with coefficients in F_2; D + 1 <= n^2 h parameters suffice.
+2. MINOR, Step 3: "points a+u" means points equal to a outside at most 3 coordinates, with values of the interpolation set on those coordinates; all of them are precomputed, so adaptivity of the imported reconstruction within this family is harmless.
+3. MINOR, Lemma C: characteristic zero is not used; the lemma holds over every field.
+4. MINOR, Theorem D: the quantity read from the sketch is min(rank H_S(z), w+1); rank H_S(z) <= rank C_S holds at every point z.
+5. MINOR, Theorem E: A_i^b has size r_(i-1) x r_i; the variable added at step i is pi(i), which lies in neither I_(i-1,l) nor J_(i,h).
+6. MINOR, Section 6, Algorithm 2: T(k) <= 2 binom(k, floor(k/2)) T(ceil(k/2)) + poly(n), hence T(n) <= 4^n poly(n).
