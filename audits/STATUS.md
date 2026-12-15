@@ -5227,8 +5227,9 @@ that is not an auditor commit.
   (17 s; reusable: family(d) = matrix A and forms y_i of Theorem C, mobius, matchings, v3 = formula (1) by
   enumeration of bivectors for n = 3; n = 4 needs a smarter enumeration).
   Auditor revisions appended to both files. No entry in AUDIT.md / CHANGELOG.md (no GAP, ERROR or repair).
-  Setup note: add_repo not available; working copy started detached (git checkout main, fast-forward). The
-  research session pushed nothing since 2026-12-14 12:00 UTC. MASTER.md not reread in this run.
+  Setup note: add_repo not available; working copy started detached (git checkout main, fast-forward). All
+  53 commits visible in this shallow clone (since 2026-12-14 18:27 UTC) are auditor commits, so the research
+  session pushed nothing in that window (earlier dates not checked in this run). MASTER.md not reread in this run.
   Next (rows still "no", in table order): 26c-5 (only if rounds after 1805 exist); 26c-42 (as before); 31
   (ChatGPT notes without any audit, shortest first: same listing command as in run 252; 9 remain; next is
   HARDNESS_MAGNIFICATION_OBDD_DETERMINISTIC_BALANCED_MERGE (round 53, 136 lines; long proofs: take it alone
