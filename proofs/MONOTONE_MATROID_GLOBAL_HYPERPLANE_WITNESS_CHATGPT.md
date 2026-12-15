@@ -84,3 +84,13 @@ References checked:
 - Classical additive Weil bound (degree prime to characteristic) and standard trace reduction in characteristic 2; see https://www.math.toronto.edu/swastik/weil-decoding.pdf (search excerpt only, not analyzed as PDF), and https://doi.org/10.4230/LIPIcs.ICALP.2026.68 for additive-character bounds. The matrix construction is a standard BCH-type construction, no novelty claim for it.
 - Kardes, arXiv:2612.00464, Lemma 5.1, reused for the strip obstruction, current ECCC TR26-354 page verified. No stronger public theorem located in limited search.
 - Russo's product-measure derivative identity, elementary derivation above. No claim of exhaustive academic priority for the combined critical-edge construction or group-weight extension.
+
+## Auditor revision (2026-12-15, second AI audit, run 239)
+
+Scope: whole file read line by line; Sections 1 to 6 audited step by step and rederived by hand, with tests (audits/scripts/audit_matroid_global_hyperplane_witness_pass1.py). Not audited: Section 7, the reference list. Cited and not read by the auditor: Harsha-Srinivasan Corollary 13 (Section 3), Kardes Lemma 5.1 (strip sizes in Section 6). Verdict: second AI audit: no gap found, conditional on these two statements. No statement was changed; remarks only. Details: audits/AUDIT_MONOTONE_MATROID_GLOBAL_HYPERPLANE_WITNESS_CHATGPT.md.
+
+1. Section 1: the rows of even exponents are redundant, so k <= ell*ceil(t/2) and any 2*ceil(t/2) columns are independent; only "<= t" is used.
+2. Section 2: "ker(u)" is the hyperplane u^perp of the column space; "large r" means beta <= 1/6 and 2^k < exp(r/32).
+3. Section 4: one needs C log r >= C0 ln r + 1 (so that a group contains a sample of size m0); m0 <= t with C0 = 200 holds only for r above about 5 * 10^15 (m0 = 54 ln r suffices for the O(r^-2) needed). The pmf ratio is in fact <= 3; the value m = h_j belongs to the tail case.
+4. Section 5: the inequality used is 1 <= (2^(T+1) - 1) C1/r, i.e. T >= log_2(r/C1 + 1) - 1.
+5. Section 6: every critical edge is raised by exactly w + 2 of the strips (the w counted in the text and the two containing exactly one endpoint), so the bound is (w+2)/(r+w+1).
