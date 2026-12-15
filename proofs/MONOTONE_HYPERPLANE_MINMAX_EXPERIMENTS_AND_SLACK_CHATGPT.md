@@ -112,3 +112,14 @@ The theorem is an exact sufficient signed amortization rule, not a construction 
 ## 5. Next research decision and limitations
 
 Do not continue pursuing a universal all-gate joint concentration lemma in its strong common-maximum form; Section 3 disproves it even on a simple polynomial-size circuit of sharp dense gates. Retain the min-max lattice representation and weighted influence. Focus on the output-relevant certificate-slack quantity in (C), or directly on weighted output rank influence; explore whether gate/certificate structure forces a low-cost relevant cut, rather than simulating every gate to tiny rank error. A larger-r, multi-seed, rank-ratio-controlled adversarial search could help evaluate hypotheses but would not replace a proof. The current 64,000-chain run is reproducible and too small to settle asymptotic behavior. No actual counterexample to the full linear-rank witness, no new unrestricted NOT lower bound, no claim of Lean or independent human validation. B-prime is closed; B and the transfer to CLIQUE remain open.
+
+## Auditor revision (2026-12-15, second AI audit, run 248)
+
+Scope: whole file read line by line; Sections 1, 3, 4 audited step by step with exact tests (audits/scripts/audit_minmax_experiments_slack_pass1.py; details in audits/AUDIT_MONOTONE_HYPERPLANE_MINMAX_EXPERIMENTS_AND_SLACK_CHATGPT.md). Not audited: the data of Section 2 (the archive rank31_reproduction.zip is not in the repository, so the table cannot be reproduced; only its internal consistency was checked), the properties of the round-22/23 matrices, the round-25 fixed-added-coordinate theorem and inequality (4) of round 30 (both quoted correctly; neither source file has an audit). No statement of the original text was changed.
+
+Verdict: second AI audit: no gap found in Sections 1, 3, 4; (B) is conditional on the round-25 theorem; Section 2 is unverified data. No GAP, no ERROR, four MINOR.
+
+1. MINOR, Section 1 (local-support identity): the hypothesis used is that the columns of the support of g together with M_e are linearly independent; "t independent columns" must mean "every set of at most t columns is independent".
+2. MINOR, Section 2: the zero conditioned discrepancy of the threshold test at r = 24 relies on round(4.5) = 4 (round half to even); with threshold 5 it would not be forced to zero.
+3. MINOR, Section 3: the pointwise bound pi_h(j) >= c/r on the whole window needs (b-1)/h < 1/2 at h = 3r/8, that is sqrt(r) > 48 (r > 2304); the mass of the beta law in [1/4, 1/2] at that corner is 0.02 at r = 64, 0.47 at r = 2048, 0.998 at r = 8192. Estimate (A) itself holds with sqrt(r) d0(v_i | e = i) >= 4.4 already at r = 64 (exact computation at the extreme values of h).
+4. MINOR, Section 4: the slack inequalities are for replacements that are functions of the raw inputs only, the outer function G being evaluated on the replacement ranks; worth stating as a hypothesis.
