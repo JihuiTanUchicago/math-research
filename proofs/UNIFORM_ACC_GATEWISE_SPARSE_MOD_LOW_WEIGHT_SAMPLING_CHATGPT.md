@@ -147,3 +147,13 @@ These are finite algebra checks, not a test of asymptotic mask probabilities, th
 A target check: new global nonliteral MOD coverage, no full separation. B easy controls above. C locality precise. D explicit nonzero vs dense distinction, no circular shortcut. E recent literature and source theorem as above; no exhaustive priority certification. F counterexamples above. G new tensor-functional/matching mechanism rather than numerical optimization. H remain on owner-selected mainline.
 
 Next suggestion only: because demanding universal low-weight witnesses for all nonzero mixed-modulus circuits is tied to CDH, do not attempt that as a shortcut. Investigate genuinely density-sensitive hitting for dense-interaction bottom polynomials, starting with MOD_2 composed with MOD_3 of dense quadratic polynomials. Look for a signed approximation or distribution comparison that only needs to retain one accepting point, with a P-function counterexample test before further generalization. No frozen branch reopened, no changes to any other file or automation, no implication to P!=NP.
+
+## Auditor revision (2026-12-15, second AI audit, run 259)
+
+Scope: whole file read line by line; Sections 2 to 5 audited step by step and rederived by hand, Section 6 by reasoning; Lemma A, Lemma B, Theorem C, Theorem D step 3 with tests (audits/scripts/audit_uniform_acc_gatewise_sparse_low_weight_pass1.py). NOT audited: Santhanam Theorem 21 (not opened in this run), the literature statements of Sections 1 and 6, the author's tests of Section 7 (program not in the repository). Verdict: second AI audit: no gap found; Lemmas A, B and Theorems C, D are self-contained, the uniform consequence is conditional on the cited theorem. No statement was changed; remarks only. Details: audits/AUDIT_UNIFORM_ACC_GATEWISE_SPARSE_MOD_LOW_WEIGHT_SAMPLING_CHATGPT.md.
+
+1. Lemma A is attained for M = 2: AND_t is a combination of the 2^t sign characters over F_3.
+2. Section 4: the count gives R <= sum_j C(S, j) B^j <= (1 + S B)^D; the stated exponent D + 1 is valid and slightly loose.
+3. Theorem D: the density hypothesis is used only to obtain a nonempty restricted cube; the same proof gives a satisfying output of the stated point mass for every nonzero member of the class (consistent with Section 6: by Theorem C the class has no polynomial-size AND_t for t above a polylogarithm).
+4. Theorem D is asymptotic only: with all constants 1 the two conditions of steps 3 and 4 first hold at n = 2^100 (delta = 1, b = 2, D = log_2 n) and n = 2^345 (delta = 1/2, b = 3, D = (log_2 n)^2).
+5. Section 8, row 'Uniform lower bound for stated subclass': conditional on Santhanam Theorem 21 in this audit.
