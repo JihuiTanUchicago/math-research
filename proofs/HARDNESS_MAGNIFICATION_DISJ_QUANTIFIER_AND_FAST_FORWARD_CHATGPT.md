@@ -144,3 +144,16 @@ References:
 - OBDD ensemble occurrence-copy construction, 2025 search result https://openreview.net/pdf?id=b4CUhQewnM (Section 6.3 excerpt; full proof not audited).
 - Recent OBDD compilation: https://drops.dagstuhl.de/storage/00lipics/lipics-vol377-sat2026/html/LIPIcs.SAT.2026.13/LIPIcs.SAT.2026.13.html
 - Exact learning with oracles: Bshouty et al., https://doi.org/10.1145/180139.181067 ; search result for polynomial-time deterministic learning with equivalence queries and Sigma_3 oracle. No such equivalence oracle is supplied by the fixed one-pass input stream.
+
+
+## Auditor revision (2026-12-15, second AI audit, run 258)
+
+Scope: whole file read line by line; Sections 2 to 6 audited (audits/AUDIT_HARDNESS_MAGNIFICATION_DISJ_QUANTIFIER_AND_FAST_FORWARD_CHATGPT.md). With tests (audits/scripts/audit_disj_quantifier_fast_forward_pass1.py): Theorem C, Lemma 2, Lemma 3, the state computation of Theorem D (ii) -> (i), the diagram and decoding of Theorem E. By reasoning only: Lemma 1, Theorem A, Theorem B, Corollary B1, the uniform analogue, Theorem D (i) -> (ii) and the uniform reverse, Theorem E. Not audited: the literature statements of Sections 1 and 5 (no paper opened), Section 7.
+
+Verdict: second AI audit: no gap found. No GAP, no ERROR, five MINOR. Theorem A and Corollary B1 are conditional on the binary-merge solver of MMW / rounds 45 to 50 (a representative circuit of size <= s exists for every dyadic interval of a stream of circuit complexity <= s; this part was rederived, the cited papers were not read). No statement of the original text was changed.
+
+1. MINOR, Theorem B: the equivalence uses the round-50 definition in which a refuter family is only required to exist (round 50, Section 6: "No efficient generator is required"); with an efficiently generated refuter the converse direction would not follow.
+2. MINOR, Corollary B1: the conclusion is an infinitely-often bound, Q2SAT not in SIZE[2^(m^delta)] for one fixed delta > 0.
+3. MINOR, Lemma 2: an occurrence variable holds the value of the underlying variable (not of the literal); the clause test is merged into the transition on the last literal of the clause, so that the boundary layer has two states. With this reading both diagrams have width at most 3 (tested).
+4. MINOR, Lemma 3: the stream position of address a must be int(a) = sum a_j 2^j, the same convention as the "lexicographic order" of Section 1, and the diagram must read every variable on every path (layered, complete); B_j goes with the 0-successor (attached to the 1-successor the formula fails, tested).
+5. MINOR, Theorem E: the stream is the single M-bit table of the diagram; the number of remaining steps is 2^n - a - 1 with a < 2^(m+1), enough for n = C(m+1)^d.
