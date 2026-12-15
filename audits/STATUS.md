@@ -4875,7 +4875,7 @@ that is not an auditor commit.
   Second file (row 31ab): proofs/MONOTONE_SHARED_MATRIX_CODE_CONTRACTION_CHATGPT.md (ChatGPT round 18, 93 lines;
   Sections 2 to 6). No GAP; no ERROR; six MINOR. Conditional on Theorem 4.3 of arXiv 2512.19515 (not read) and
   R258. NOT audited: the last paragraph of Section 4 (Lambda_s >= (1 - o(1)) N), which rests on round 17
-  (MONOTONE_MATROID_NEGATION_TRADEOFF, 119 lines, no audit file). Script:
+  (MONOTONE_MATROID_NEGATION_TRADEOFF, 123 lines, no audit file). Script:
   audits/scripts/audit_shared_matrix_code_contraction_pass1.py (12 s; reusable pieces: rank / code_dist /
   dual_dist on columns as bitmasks, the quotient projection modulo span(S), the dual-rail function F).
   Auditor revisions appended to both files. Shared files not touched.
