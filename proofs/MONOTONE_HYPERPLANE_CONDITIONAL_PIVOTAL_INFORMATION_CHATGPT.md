@@ -128,3 +128,15 @@ They do not give a small-information invariant: data processing bounds the infor
 For small-treewidth circuits, the round-26 separator bound already gives the desired discrepancy scale; (6) recovers the earlier cofactor-count argument whenever the actual local S_V is determined by a finite outside cofactor index, since I<=H(S_V|X_V,p)<=ln K_V. This is consistency with existing results, not a claim of a new unrestricted lower bound. The requested narrow-probe approximation lemma remains OPEN, not refuted. No counterexample to full-class Toeplitz discrepancy was obtained, and no new unrestricted NOT budget. Task C not initiated.
 
 Literature: the KL variational bound and its information-theoretic use for adaptively selected statistics are standard, e.g. Russo and Zou, Controlling Bias in Adaptive Data Analysis Using Information Theory, AISTATS 2016, https://proceedings.mlr.press/v51/russo16.html ; Xu and Raginsky, Information-theoretic analysis of generalization capability of learning algorithms, NeurIPS 2017, https://arxiv.org/abs/1705.07809 (search records checked this round). We use elementary conditional relative entropy, entropy subadditivity, and Fano; no new general information-theory theorem is claimed. The exact size-bias cancellation, selected-coordinate charge and application to this particular hyperplane law, and the adaptive-query and edit-cost criteria are proved here. Academic priority not exhaustively checked. No independent Lean/human review or numerical experiment claimed.
+
+## Auditor revision (2026-12-15, second AI audit, run 250)
+
+Scope: whole file read line by line; Sections 1 to 5 and the set algebra of Section 6 audited step by step with exact tests (audits/scripts/audit_conditional_pivotal_information_pass1.py; details in audits/AUDIT_MONOTONE_HYPERPLANE_CONDITIONAL_PIVOTAL_INFORMATION_CHATGPT.md). Not audited: the existence and properties of the round-22/23 matrices (hypotheses here), the round-26 note, the phrases about the full conjecture and the B scale, the literature references. No statement of the note was changed.
+
+Verdict: second AI audit: no gap found. No GAP, no ERROR, five MINOR.
+
+1. MINOR, Section 1: the integral gives B <= 3 (the factor 1-p is at most 3/4 on [1/4,1/2]); B <= 4 is true, and (4), (10) hold as stated (they would hold with 24 in place of 32).
+2. MINOR, Section 3: explicit form of (9): d(g) <= [32 + (2 ln 2/lambda) sum_V E(L_V-t+|V|)_+]/[r(1-delta)], with 2 ln 2/lambda = 6.21.
+3. MINOR, Section 1: the property |H_u intersect O_v| >= r/16 is a consequence of the weight hypothesis, since |H_u intersect O_v| = (|O_v| - |O_u| + |O_(u+v)|)/2 >= (3r/8 - 5r/8 + 3r/8)/2.
+4. MINOR, Section 5: the exceptional event under R (S nonempty for the AND circuit) requires u = 0 and |X| = r-1 and has probability at most r 2^-(r-1); no lower bound on k is needed.
+5. MINOR, Section 6: K_V denotes a cofactor count there and the block charge in (3).
