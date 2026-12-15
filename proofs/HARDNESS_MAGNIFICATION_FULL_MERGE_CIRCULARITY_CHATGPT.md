@@ -128,3 +128,17 @@ CHOPRS: https://eccc.weizmann.ac.il/report/2019/168/ ; full version https://wrap
 CHMY: https://eccc.weizmann.ac.il/report/2020/103/revision/1/download/ , Thms 15,47 and Cor 17.
 Li, Oct 25: https://rstation.ai/problems/p_vs_np/papers/1 ; Nov 25 v4: https://rstation.ai/problems/p_vs_np/papers/2 .
 Recent literature search included arXiv/ECCC queries for MCSP magnification, locality, circuit merge and 2025--2026 work, Hirahara--Ilango FOCS 2025 conditional hardness and ECCC TR26-091 (conditional implicit MCSP hardness). Neither is an unconditional general circuit lower bound or establishes priority for this note. No identical statement of Theorem B was found in the limited search; the elementary counting/advice argument may well be known. No priority claim, complete literature survey, machine formalization, or independent full audit is made.
+
+
+## Auditor revision (2026-12-15, second AI audit, run 255)
+
+Scope: whole file read line by line; Sections 4, 5 and 6 audited step by step with tests (audits/scripts/audit_full_merge_circularity_pass1.py; details in audits/AUDIT_HARDNESS_MAGNIFICATION_FULL_MERGE_CIRCULARITY_CHATGPT.md). Not audited: Section 2 (table of literature statements: OPS, MMW, CHMY, Li; none was opened) and Section 3 (scope of CHOPRS); no proof of Sections 4 to 6 uses them, except the MMW parameters d and ell in one remark after Theorem B. Section 7 and the references not audited.
+
+Verdict: second AI audit: no gap found. No GAP, no ERROR, six MINOR. No statement of the original text was changed.
+
+1. MINOR, Theorem A, forward direction: the step "canonical outputs agree iff the functions agree" uses that the output of CAN depends only on n, s and the partial function defined by the instance (it is the first minimum-size circuit of that function); the two instances share n, s and the intervals.
+2. MINOR, Theorem B: h must be the k leading address bits for the block h = a to be the interval I_a (the text writes the address as (h,x,z) and the circuit as C_a(x,h,z)). Explicit constants: for the full binary basis the number of circuits of size <= s on k inputs is at most 2^(8 s log2(s+k+2)), and B = 16 gives q > 8 s log2(s+k+2) for every s >= 1 (with the slack s + 3: for s >= 6).
+3. MINOR, Theorem B: with constants free (as fixed in Section 1) substitution of constants never increases the size, so no slack is needed; confirmed exhaustively on a toy basis.
+4. MINOR, remark on the MMW regime: q <= d = s^2/(100 log2 s) is asymptotic; with B = 16 it starts at s = 1323337.
+5. MINOR, choice invariance lemma: "represents" refers to the partial function on the union of the leaves, by a circuit of size <= s on all n address variables; the contract of the solver includes a correct report of infeasibility (a solver matching only part of the children breaks the lemma).
+6. MINOR, union-of-reachable-states trap: an override at a pair (node, query) is a legitimate part of one strategy for all tables: the query determines the table on the interval of the node (each child representative agrees with the table there), so the overriding circuit is a valid answer for every table reaching the same query.
