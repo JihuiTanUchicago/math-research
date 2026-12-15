@@ -114,3 +114,16 @@ References:
 - Regularization of Low Error PCPs: https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ISAAC.2023.39
 - Goldberg--Juvekar--Kabanets: https://eccc.weizmann.ac.il/report/2026/091/
 - CCC 2026 monotone partial circuit minimization: https://drops.dagstuhl.de/storage/00lipics/lipics-vol383-ccc2026/html/LIPIcs.CCC.2026.40/LIPIcs.CCC.2026.40.html
+
+## Auditor revision (2026-12-15, second AI audit, run 251)
+
+Scope: whole file read line by line; Theorems I to IV audited step by step, with tests of the tag encoding, the arity bookkeeping, the Fourier bound and the masked dyadic merge (audits/scripts/audit_time_hierarchy_oracle_elimination_pass1.py; details in audits/AUDIT_HARDNESS_MAGNIFICATION_TIME_HIERARCHY_ORACLE_ELIMINATION_CHATGPT.md). Section 5 read as a sketch. Not audited: the literature of Section 1 (no paper opened), Section 7. No statement of the note was changed.
+
+Verdict: second AI audit: no gap found. Theorem IV is conditional on P = NP as stated. No GAP, no ERROR, six MINOR.
+
+1. MINOR, Theorem I: the threshold "sufficiently large M" depends on alpha, D, c and the gate-accounting constant.
+2. MINOR, Theorem II: if the wrapper stops the all-YES path at M_e, the unwrapped machine makes an invalid query in its real computation with A, so it is outside the excluded class; this case is covered but not written.
+3. MINOR, Theorem II: A is well defined and decidable when M_e is the least M satisfying the explicit conditions (M >= e, M > M_(e-1), fresh arity, arity inequalities, all-YES output different from L(1^M)); "sufficiently large" is to be read this way.
+4. MINOR, Theorem III: H_m is the indicator of the single string 1^m when 1^m is in L; the replaced answers cost at most eta/2.
+5. MINOR, Section 5: the PH membership is asserted, not proved (standard).
+6. MINOR, Theorem IV: the mask synthesis in the two-pass variant is Theorem IV with W = 1 and A empty, so the citation of MMW is not needed there.
