@@ -194,3 +194,13 @@ Goal 1 first: it reuses the most mature explicit algorithmic machinery and publi
 ## 5. Closure
 
 The exterior-border summary and the two R69 clarifications were committed separately. The Williams locality decision activates the atlas branch, not the alternative request for a novel MCSP magnification target. The user-authorized VP_F2 != VNP_F2 assumption remains available as a conditional premise in the preserved algebra work but is not needed for the locality argument or uniform sampler targets. There is no new P vs NP result, no universal impossibility theorem for the algorithms-to-lower-bounds program, and no change to MASTER, the separate R034 automation or other researchers' files.
+
+## Auditor revision (2026-12-16, second AI audit, run 261)
+
+Scope: whole file read; Sections 1 and 2.5 rederived, Links A to D checked by reasoning only (the cited papers of Williams, Murray and Williams, Carmosino et al., Santhanam were not opened, so quoted theorem numbers and exponents are unverified); the 33 commit anchors of Section 3 resolved through the GitHub API (all exist, titles match the round groups); the Section 3 table only spot-checked (R22, R31, R44, R58, R59). Verdict: second AI audit: no gap found. No statement was changed; remarks (details in audits/AUDIT_BARRIER_ATLAS_CHATGPT.md):
+
+1. Section 1: the expanded size is at most S (w + 2) 2^w with w the fan-in (the factor poly(S, n) in the display is not needed) and the depth at most triples; K > 1 is needed because of the polynomial factor, K > c because of the gates.
+2. Link A: its locality check is at the wrong scale for the chain (in Link D the gates have fan-in (log n)^c, about ell^(c/p) in terms of the ell SAT variables, not polylog(ell)); harmless, since Links B and C compile before any SAT call and the SAT instances are ordinary ACC circuits.
+3. Link B: the IKW statement with quasi-polynomial overhead is asserted, not derived (for c > 1 the class is not inside polynomial-size general circuits); the alternative through NQP inside NEXP is complete.
+4. Section 2.5 follows from the cited fixed (k, d, m) lower bound used as a black box: circuit evaluation is in P, so it has compiled circuits of one depth 3 d0 and modulus m0 and size 2^((log N)^K); hardwiring the compiled general circuit (size 2^((log n)^K)) of any NQP language gives depth 3 d0, modulus m0, size 2^((log n)^(K^2 + 1)), contradicting the black box with k = K^2 + 1. This removes the dependence on the link-by-link reconstruction.
+5. Section 3, last row: "LOCAL" means fan-in (log n)^c with c fixed only; the compilation gives nothing for fan-in n^eps (see the warning in Section 1).
