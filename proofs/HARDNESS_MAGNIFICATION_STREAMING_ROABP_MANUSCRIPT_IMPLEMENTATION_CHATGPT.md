@@ -305,3 +305,29 @@ function tests(implementation){
 
 console.log(JSON.stringify(tests(implementation),null,2));
 ```
+
+## Auditor revision (2026-12-18, second AI audit, run 262)
+
+Added by the recurring audit session (an AI of the Claude family; not an independent human review). Nothing
+above this section was changed. Verdict: second AI audit: no gap found; no GAP, no ERROR, six remarks. Details,
+tests and outputs: [audits/AUDIT_HARDNESS_MAGNIFICATION_STREAMING_ROABP_MANUSCRIPT_IMPLEMENTATION_CHATGPT.md](../audits/AUDIT_HARDNESS_MAGNIFICATION_STREAMING_ROABP_MANUSCRIPT_IMPLEMENTATION_CHATGPT.md).
+
+1. Lemma 1: "Handle A=0 by recursion" is not a separate case. The recorded identities come from dependencies
+   among reachable row vectors of A, and the induction is valid for every A; if the initial vector is zero,
+   the single identity "A = 0" is recorded at the empty prefix.
+2. Constants: the width recursion of Lemma 1 is W -> W(W+1) per level, and in Theorem 5 the identity tests
+   receive up to 2w^2 + 4w^6 summands with independent orders, so poly(n) in Theorems 4 and 5 is n^(O(w^6))
+   with a constant that is a tower in w. Correct for fixed w, as stated.
+3. Lemma 3: the search must backtrack over the middle cut (the text does; this is what the 4^k count pays
+   for). In the Section 7 example 2 of the 8 good balanced cuts lie on no width-3 order.
+4. A slightly stronger statement holds: on any input stream the algorithm either fails or outputs an exact
+   evaluator, because every output is certified by exact identities. Failure proves that the promise is
+   violated; success does not prove the promise (observed on 45 of 80 off-promise test functions).
+5. Test coverage: 37 of the 70 stream cases in the JSON are constant functions (21 zero, 16 one), so 33 cases
+   are nontrivial.
+6. Test coverage: the 10 planted zero sums [P0, P1, P0, P1] are removed by same-order merging; the only
+   cross-order identity in the tests above is the parity pair. The audit script adds 60 planted cross-order
+   identities with controls.
+
+The JSON block was reproduced byte for byte with node v22.23.5, and an independent Python implementation of
+Lemmas 1 to 3 and Theorems 4, 5 agrees with brute force on all tests (audits/scripts/audit_streaming_roabp_manuscript_pass1.py).
