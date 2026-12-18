@@ -71,3 +71,23 @@ class. A small supplied selector is a strong promise. The single
 selector in this family intentionally encodes two decompositions.
 A useful next test is to quantify when finding several conditionally
 useful selectors costs less than the savings they provide.
+
+## Auditor revision (2026-12-18, second AI audit, pass 2)
+
+No mathematical change. Two clarifications; details in
+`audits/AUDIT_CONDITIONED_CONTRACTION.md`, pass 2.
+
+1. Comparison paragraph. The sentence "the fixed-density bounds quoted in
+   the two ETH preprints have exponent \(O(n/\sqrt{\log n})\)" is supported
+   inside this repository for one preprint only:
+   `ETH_CONTRACTION_NOTE.md` derives \(O(s/\sqrt{\log s})\) with \(s=O(n)\)
+   when \(m=O(n)\) for the first, and records for the second only the
+   exponent \(O_k(n\log\log n/\sqrt{\log n})\), without a separate
+   fixed-density statement. The comparison made here is not affected: both
+   exponents are \(n^{1-o(1)}\), against \(O(\sqrt n)\) for the family of
+   this note. The preprints themselves were not opened by the auditor.
+2. Treewidth. The bound "at least \(q-1\)" is correct and not sharp: the
+   crosses form a bramble of order exactly \(q\), and the exact treewidth
+   (subset dynamic programming, \(q=2,3,4\), path-only row and column
+   formulas) is \(q\) for the grid and \(q+1\) for the primal graph with the
+   selector. Nothing in the note needs more than a bound growing with \(q\).

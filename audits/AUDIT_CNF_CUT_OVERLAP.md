@@ -31,3 +31,38 @@
 ### Verdict
 
 second AI audit: no gap found.
+
+## Pass 2, 2026-12-18 (second AI audit, run 270; new angle: tightness and rank against the number of terms)
+
+- Audited file revision: git blob 3890874f46 (unchanged since pass 1); repository HEAD f2c4c32. Proof file
+  not modified.
+- Scope: whole file, 67 lines, reread line by line; new program with no code from pass 1.
+- Auditor: a Claude session of the same model family as the author; not the independent human review.
+
+### Findings
+
+| Step | Check in this pass | Finding |
+|---|---|---|
+| Expansion over compatible sets, compatible = independent | independent sets enumerated by the branching described in the note (increasing order, pruning on conflict); the signed sum reproduces M entry by entry on 250 random cuts; the largest independent set equals the largest number of simultaneously false clauses (18d). | OK |
+| w >= ceil(m / 2^k) | tight: the 2^k clauses with all sign patterns on k variables have w = 1 (18c). The first-moment step needs no distinctness of clauses. | OK |
+| \|I\| >= 2^w, "exponentially many indexed terms" | OK as a statement about the indexed expansion. Control: in the example of 18c the matrix M is 0 while \|I\| = m + 1, and on random cuts the rational rank is strictly below \|I\| in 198 of 250 cases, which is what the note's sentence "combining equal terms or choosing different factors can change the cost" allows. | OK |
+| Example x_i or y_i | rank 2^m = \|I\| for m <= 4 (18e): here the indexed expansion is optimal. | OK |
+| Interface with COUNTING_CUT_LIFT.md | the two notes use different expansions (parity lift with coefficients (-2)^(\|S\|-1) there; product of 1 - a_i b_i with coefficients (-1)^\|S\| here). "Overlap" here is the number of simultaneously false crossing clauses; the overlap truncation of the other note applies to its own factorization and is not what is refuted. The Research consequence is worded for raw falsification terms only. | OK |
+
+No GAP, no ERROR, no MINOR.
+
+### Tests
+
+`python3 audits/scripts/audit_counting_notes_pass2.py`:
+
+    18c all 2^k sign patterns on k variables (k = 2, 3, 4): m = 2^k, w = 1 = m / 2^k, |I| = m + 1, M = 0: the first-moment bound is tight and |I| can exceed the rank by m + 1
+    18d 250 random cuts (width <= 4, m <= 7): expansion over independent sets = M, max independent set = w >= ceil(m/2^k), |I| >= 2^w, rational rank <= |I| (strict in 198)
+    18e clauses x_i or y_i, m = 1..4: rank 2^m = |I| (no conflicts)
+
+### Verdict
+
+second AI audit: no gap found (pass 2).
+
+### For a later pass
+
+Nothing specific; no registry row depends on this note.
