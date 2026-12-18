@@ -83,6 +83,9 @@ nonzero vectors. ∎
   \(\sigma_{\rm mod}(Q_{C_7})=2=\operatorname{mr}(C_7)/2>\lfloor\alpha/2\rfloor\).
   The complement of \(C_7\) is not 3-colourable. The same outcome for
   \(C_7\) plus one chord.
+  [Auditor note 2026-12-18: the chord is 0-3 (vertices at distance 3), as in
+  `r324b.py`; for a chord at distance 2 the outcome is different, see
+  "Auditor revision, pass 2" at the end.]
 - So the lower bound \(\lfloor\alpha/2\rfloor\) is not tight, and the data
   are consistent with \(\sigma_{\rm mod}(Q_G)=\operatorname{mr}(G)/2\).
 
@@ -130,3 +133,28 @@ No gap found in R031, the corollary, Lemma C or the conditional reduction
    \(\sigma_{\rm mod}=2\). Claim X remains open.
 
 Details: [audits/AUDIT_GRAPH_STRENGTH_MOD_IDEAL.md](../audits/AUDIT_GRAPH_STRENGTH_MOD_IDEAL.md).
+
+
+## Auditor revision, pass 2 (2026-12-18, second AI audit, recurring audit session)
+
+No gap found in R031, the corollary or Lemma C (rederived). One sentence of
+the section "Computations" made precise; no statement of a result changed.
+
+1. "The same outcome for \(C_7\) plus one chord" holds for the chord 0-3
+   (distance 3, the one run by `experiments/a-strength/r324b.py`):
+   \(\alpha=3\), \(\operatorname{mr}=4\), annihilator dimension 16, no
+   product, \(\sigma_{\rm mod}=2\) (reproduced). For a chord at distance 2
+   (0-2) it does not hold: the complement becomes 3-colourable (classes
+   \(\{0,1,2\},\{3,4\},\{5,6\}\)), \(\operatorname{mr}=2\) and
+   \(\sigma_{\rm mod}\le1\) (a product exists, found by exhaustive search).
+   Both cases agree with Lemma C and with Claim X.
+2. More instances supporting Claim X (exact search, both factors in the
+   annihilator, which is no restriction since squares of 2-forms vanish):
+   \(G\) = complement of the Moser spindle, and 15 further 7-vertex graphs
+   whose complement is \(K_4\)-free and not 3-colourable (Moser spindle plus
+   one or two edges, 5-wheel plus a vertex). In all 16:
+   \(\alpha=3\), \(\operatorname{mr}=4\), no product, so
+   \(\sigma_{\rm mod}=2=\operatorname{mr}/2\). Claim X remains open.
+
+Details and commands:
+[audits/AUDIT_GRAPH_STRENGTH_MOD_IDEAL.md](../audits/AUDIT_GRAPH_STRENGTH_MOD_IDEAL.md), Pass 2.
