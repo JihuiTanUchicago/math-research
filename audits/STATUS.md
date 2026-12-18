@@ -16,8 +16,8 @@ that is not an auditor commit.
 | 6 | FPT_STEP5_EXTENSION.md | done | 2026-11-30 | fdeed41 | no gap found; one remark added; time bound with the two-stage family conditional on item 8 ; short pass 2 on 2026-12-18 (run 264): no gap found | end-to-end toy implementation of steps 1 to 5 does not exist |
 | 7 | papers/fpt_theorem.tex against the notes (and pdflatex) | done | 2026-11-30 | 291a50f | no gap found; compiles (6 pages); one paragraph of notes appended; one-round lemma confirmed exhaustively at the prescribed field size for n <= 5, D <= 2 ; pass 2 on 2026-12-18 (run 265, blob b9d48f5665): no gap found, independent planted test of Lemmas 16 to 18 and of step 2 with a non-injective projection (324 of 324) | a true end-to-end toy run (greedy centers, enumeration) still does not exist; pieces: audit_fpt_step1_pass2.py, audit_fpt_paper_pass2.py |
 | 8 | FPT_STEP4_PROJECTION.md | done | 2026-11-30 | 0fa3486 | no gap found; three remarks (set R, formal roots, stage count and family size of the full iteration in P4) ; pass 2 on 2026-12-18 (run 265): no gap found, formal test in the regime N >= n + 1 (collisions in R), claim (ii) on all triples of R | nothing specific (second route, not used by the paper); step 5 bound (log n)^{O(t^4)} as before |
-| 9 | HALF_DIMENSION.md (R004) | done | 2026-11-30 | 3598be0 | no gap found; stale 'partial' title annotated; a linear-algebra consequence of H4 confirmed for r <= 3 | rederive H4 from scratch; non-Lagrangian configuration for r = 2, n = 10 untested; use of R004 inside R007 |
-| 10 | RANK_GAP_DECODING.md (R005) | done | 2026-11-30 | 375ae81 | no gap found; independent implementation recovers planted instances with t = 1 (n = 26) and t = 2 (n = 82) | instance with ranks just above R; original procedure unrecovered |
+| 9 | HALF_DIMENSION.md (R004) | done | 2026-11-30 | 3598be0 | no gap found; stale 'partial' title annotated; a linear-algebra consequence of H4 confirmed for r <= 3 ; pass 2 on 2026-12-18 (run 266, blob ace119e920): no gap found, all lemmas rederived; core of H4 tested on 65 000 subspaces U'' (n = 6); non-Lagrangian case r = 2 and R004 for t = 1 confirmed exactly on 22 pencils (n = 10 to 12) | use of R004 inside R007 (hardness items); R004 for t = 2 on an instance; registry row R004 proof column still has the round-311 sentence |
+| 10 | RANK_GAP_DECODING.md (R005) | done | 2026-11-30 | 375ae81 | no gap found; independent implementation recovers planted instances with t = 1 (n = 26) and t = 2 (n = 82) ; pass 2 on 2026-12-18 (run 266, blob 67f1c0df9a): no gap found, claims rederived; t = 1 instances with rank exactly R + 2 = 26 in n = 28, 30 decoded | instance with ranks just above R; original procedure unrecovered |
 | 11 | LOW_RANK_REPRESENTATIVE.md (R002, conditional) | done | 2026-11-30 | 9f1f1a7 | no gap found; (T) verified exhaustively over F2 for r <= 4, hence R002 free of citations for d <= 9; three remarks | cited theorem (Quinlan 2011) not read by the auditor; positive control and second implementation of the r = 4 search |
 | 12 | KERNEL_SUPPORT_RANK.md (R003) | done | 2026-11-30 | 8af9449 | no gap found; count 878,850 reproduced; free of citations for s <= 4; two remarks | final inequality tested only for s = 1; tightness claim has no proof |
 | 13 | ADDITIVITY_HIGH_RANK.md (R028) | done | 2026-11-30 | 44eaa4b | theorem: no gap found; Remark 2 false as written (counterexample Q' = P), corrected by adding U' cap B = 0; unstated fact in step 4 written out | rederive through R004; Remark 3 against R006 |
@@ -5391,3 +5391,17 @@ that is not an auditor commit.
   item 9 (HALF_DIMENSION.md, R004: rederive H4 from scratch; non-Lagrangian configuration r = 2, n = 10), then item 10.
   Still missing for R008: a true end-to-end toy run (greedy centers with scaled thresholds + enumeration); the pieces exist
   (audit_fpt_step1_pass2.py, audit_fpt_paper_pass2.py); reserve one whole run.
+- 2026-12-18, run 266 (start 07:21 UTC): re-audits, rule (b) (no research commit since run 265; rule (a) gives nothing).
+  Item 9 (HALF_DIMENSION.md, 175 lines) pass 2: whole file reread, H1 to H4 and the theorem rederived; new tests: the
+  logical core of H4 (ii) to (iv) without rank threshold on all r-dimensional U'' of the support (n = 6, 65 000
+  subspaces, r <= 3), and the non-Lagrangian configuration r = 2 via "c3 c4 = Q implies c3 Q = 0": kernel of c -> cQ is
+  exactly <c1, c2> on 22 high-rank pencils (n = 10 to 12). No finding; file not modified.
+  Item 10 (RANK_GAP_DECODING.md, 113 lines) pass 2: whole file reread, Claims 1 to 4 rederived; t = 1 instances with
+  rank exactly R + 2 (n = 28, 30) decoded by the pass-1 implementation. No finding; file not modified.
+  Scripts: audits/scripts/audit_half_dimension_pass2.py (7 s; reusable: `kernel` with combination tags, `partB` =
+  kernel of multiplication by a quartic on Lambda^2 V), audits/scripts/audit_rank_gap_decoding_pass2.py (2 s; loads the
+  pass-1 script by exec without its runs; `low_rank_form` = alternating form of prescribed rank).
+  No entry in AUDIT.md / CHANGELOG.md / THEOREM_REGISTRY.md. Setup note: add_repo not available; detached HEAD at
+  origin/main, checked out main and pulled. MASTER.md not reread (rules from the run log).
+  Next: rows still "no" as before (26c-5 only if rounds after 1805 exist; 26c-42 as before). Re-audits, rule (b):
+  item 11 (LOW_RANK_REPRESENTATIVE.md), then item 12 (KERNEL_SUPPORT_RANK.md). Still missing for R008: end-to-end toy run.

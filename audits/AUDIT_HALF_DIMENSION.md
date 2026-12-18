@@ -77,3 +77,68 @@ proof only.
 Second AI audit: no gap found. A later pass should: rederive H4 without
 reading it; test the non-Lagrangian configuration for r = 2, n = 10 (a
 search over c_3, c_4); check the use of R004 inside R007.
+
+## Pass 2, 2026-12-18 (second AI audit, run 266)
+
+- Audited file revision: blob ace119e920 (repository HEAD 055338b); the proof text
+  is unchanged since pass 1 (only the pass-1 auditor revision follows it).
+- Scope: whole file, lines 1 to 175, reread line by line. New angle: H1, H2,
+  H1', H3, H4 and the final theorem rederived on paper before comparing with
+  the text; two new tests (below). Not checked: the use of R004 inside R007
+  (belongs to the hardness items); proofs/high_rank_uniqueness.tex.
+
+### Rederivation (points where a referee would push)
+
+| Statement | Point checked | Finding |
+|---|---|---|
+| H1 | S_x = K_x^perp needs that the map S^* -> S, phi|_S -> T(phi), is well defined and bijective (kernel of T = annihilator of S because T is alternating) and that tau(T(phi), C) = phi(C); then T(phi) lies in K^perp iff phi kills K. The functionals C -> y(iota_x C) are all functionals vanishing on K_x because S/K_x embeds in V. | OK |
+| H2 | x = 0 is always bad (K_0 = S); it is inside the counted radicals. Count needs rank >= 4r + 2 (even ranks). | OK |
+| H3 | kernel of H = U^0 (H alternating, hence self-dual); dim H(U'^0) = dim(U + U') - dim U' = c; rank of E^* -> E -> E/U = rank of the dual map = dim T(U^0) = dim H'(U^0) = c'. | OK |
+| H1' | needs A_i, B_i in S (true: T is written with exactly r terms), so iota_x A_i, iota_x B_i lie in Lambda_x. | OK |
+| H4 | (ii) uses dim U'' = r and dim S = 2r; (iii) for good x both inequalities give dim K_x = r, and dim(K_x cap K_x') >= r forces equality of the two spaces; (iv) more than 2^(n-1) good elements span V^*, and iota_x C is linear in x. The rank hypothesis enters only through "(S_x + S_x') cap U'' = 0" and through the count of bad x. | OK |
+| Theorem | r <= 2t, so 8t >= 4r; H3 needs dim U' <= dim U = 2t. | OK |
+
+Remark (not a defect): the registry row R004 still carries, in its proof
+column, the round-311 sentence "the boundary case ... is open there"; its
+status column records the round-312 closure. Not edited (shared file, no
+gap).
+
+### Tests
+
+`python3 audits/scripts/audit_half_dimension_pass2.py` (seeded, 7 s):
+
+```
+A: n=6 d=6 r=1: 12 kernel elements, 36 subspaces U'' of dimension r: (a) and (b) never both; (a) only 0, (b) only 36, neither 0  [2s]
+A: n=6 d=6 r=2: 18 kernel elements, 630 subspaces U'' of dimension r: (a) and (b) never both; (a) only 0, (b) only 630, neither 0  [2s]
+A: n=6 d=6 r=3: 10 kernel elements, 13950 subspaces U'' of dimension r: (a) and (b) never both; (a) only 0, (b) only 13950, neither 0  [2s]
+A: n=6 d=8 r=2: 4 kernel elements, 140 subspaces U'' of dimension r: (a) and (b) never both; (a) only 0, (b) only 140, neither 0  [7s]
+A: n=6 d=8 r=3: 36 kernel elements, 50220 subspaces U'' of dimension r: (a) and (b) never both; (a) only 0, (b) only 50220, neither 0  [7s]
+B: n=10: 12 random pencils <c1, c2> with all nonzero ranks >= 10: kernel of c -> c*c1*c2 on Lambda^2 V has dimension exactly 2 in all; so c3 c4 = c1 c2 forces <c3, c4> = <c1, c2>  [7s]
+B: n=11: 6 random pencils <c1, c2> with all nonzero ranks >= 10: kernel of c -> c*c1*c2 on Lambda^2 V has dimension exactly 2 in all; so c3 c4 = c1 c2 forces <c3, c4> = <c1, c2>  [7s]
+B: n=12: 4 random pencils <c1, c2> with all nonzero ranks >= 10: kernel of c -> c*c1*c2 on Lambda^2 V has dimension exactly 2 in all; so c3 c4 = c1 c2 forces <c3, c4> = <c1, c2>  [7s]
+B control (ranks 4, n=8): kernel dimension 10 > 2; pairs (c3, c4) in the kernel with c3 c4 = Q and span != <c1, c2>: not enumerated
+ALL CHECKS PASSED  [7s]
+```
+
+Part A is the logical core of H4 (ii) to (iv) with the rank hypothesis
+removed: for every kernel element T of rank 2r and every r-dimensional
+subspace U'' of its support (Lagrangian or not, 65 000 subspaces in all),
+"(a) (S_x + S_x') meets U'' trivially for all good x, x'" and "(b) the good
+x span V^*" never hold together. The same run checks dim S_x = 2r - dim K_x,
+rank <= min(4r, 2 dim S_x) on S_x, and dim(K_x cap K_x') = 2r - dim(S_x +
+S_x') on sampled pairs. Limit: at n = 6 alternative (b) always held and (a)
+never did, so only one side of the dichotomy is exercised.
+
+Part B closes the item left open by pass 1 (non-Lagrangian configuration,
+r = 2): if c3 c4 = c1 c2 = Q then c3 Q = c4 Q = 0; for 22 random pencils
+<c1, c2> with all nonzero ranks >= 10 (n = 10, 11, 12) the kernel of
+c -> cQ on Lambda^2 V is exactly <c1, c2>, so c3 ^ c4 = c1 ^ c2. This is an
+exact confirmation, on these instances, of H4 for r = 2 with U'' = <c1, c2>
+non-degenerate and of R004 for t = 1. The control (ranks 4) has a kernel of
+dimension 10, as derived by hand beforehand (z0 z2 Q = 0).
+
+### Verdict
+
+Second AI audit: no gap found (pass 2). Proof file not modified. A later
+pass could: find instances where alternative (a) of Part A holds (needs
+larger n); R004 for t = 2 on an instance (n >= 18) is untested.

@@ -81,3 +81,56 @@ exercised. Limits: instances with rank n only; nothing tested for t >= 3
 Second AI audit: no gap found. A later pass should: compare with
 coordinate_inversion.tex if the original is recovered; test an instance
 whose ranks are just above R rather than maximal.
+
+## Pass 2, 2026-12-18 (second AI audit, run 266)
+
+- Audited file revision: blob 67f1c0df9a (repository HEAD 055338b); unchanged
+  since pass 1.
+- Scope: whole file, lines 1 to 113, reread line by line; Claims 1 to 4
+  rederived (thresholds 4t|P'|, 8t|P'| <= 16t^2 < R, 8t^2 + 4t and
+  R - (8t^2 + 4t); the congruence Omega^{-1} Omega Omega^{-T} = Omega^{-1},
+  alternating because congruence preserves zero diagonal; Claim 4 with
+  r <= t and H4 as audited today). New angle, asked for by pass 1: instances
+  with minimum rank just above R. Not checked: coordinate_inversion.tex
+  (fragment); t >= 2 near the threshold (would need rank 82 in n > 82 with
+  the 15 combinations controlled).
+
+No finding. No change to the proof file.
+
+### Test
+
+`python3 audits/scripts/audit_rank_gap_decoding_pass2.py` (seeded, 2 s; reuses
+the pass-1 implementation, which sees only Q; planted A, B = M N M^T of rank
+exactly 26 = R + 2 with independent random radicals):
+
+```
+t=1 n=28 R=24: planted U, minimum nonzero rank 26; |Q| = 9696 monomials  [0s]
+  step 1: basis pairs [(0, 1), (0, 2)] after examining 2 pairs
+  step 2: unique coordinate vector for all 378 pairs; threshold 12; largest accepted rank 8, smallest rejected rank 22  [0s]
+  step 4: products D_j D_k independent; unique solution G = [[0, 1], [1, 0]]  [0s]
+  step 5: recovered 1 products with sum exactly Q
+  hidden-data comparison: basis independent, coordinates true, <D> = U, recovered lift = planted lift
+  ranks of A, B, A + B: (26, 26, 28)
+t=1 n=30 R=24: planted U, minimum nonzero rank 26; |Q| = 13598 monomials  [0s]
+  step 1: basis pairs [(0, 2), (0, 4)] after examining 4 pairs
+  step 2: unique coordinate vector for all 435 pairs; threshold 12; largest accepted rank 8, smallest rejected rank 22  [0s]
+  step 4: products D_j D_k independent; unique solution G = [[0, 1], [1, 0]]  [0s]
+  step 5: recovered 1 products with sum exactly Q
+  hidden-data comparison: basis independent, coordinates true, <D> = U, recovered lift = planted lift
+  ranks of A, B, A + B: (26, 26, 28)
+t=1 n=30 R=24: planted U, minimum nonzero rank 26; |Q| = 13478 monomials  [0s]
+  step 1: basis pairs [(0, 1), (0, 2)] after examining 2 pairs
+  step 2: unique coordinate vector for all 435 pairs; threshold 12; largest accepted rank 8, smallest rejected rank 24  [0s]
+  step 4: products D_j D_k independent; unique solution G = [[0, 1], [1, 0]]  [0s]
+  step 5: recovered 1 products with sum exactly Q
+  hidden-data comparison: basis independent, coordinates true, <D> = U, recovered lift = planted lift
+  ranks of A, B, A + B: (26, 26, 28)
+ALL CHECKS PASSED
+```
+
+The gap of Claim 2 is still wide at the threshold: accepted ranks <= 8,
+rejected ranks >= 22 (the proof guarantees > 26 - 12 = 14).
+
+### Verdict
+
+Second AI audit: no gap found (pass 2).
