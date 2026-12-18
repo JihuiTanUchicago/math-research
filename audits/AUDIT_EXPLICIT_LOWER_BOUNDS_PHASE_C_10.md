@@ -129,3 +129,96 @@ arguments: no gap found. A later pass should reproduce the graph stage for
 the four-dimensional records with an independent program (C needed), and
 check with a planted instance that the final linear system accepts a true
 decomposition (positive control).
+
+## Pass 2, 2026-12-18 (second AI audit, run 280, checklist item 24c-10)
+
+Audited blob: b913ed3 (last commit touching the file: cfea476, the auditor
+revision of pass 1; no research commit since). Scope: the whole file reread
+(103 lines, including the auditor revision); this pass does the two things
+pass 1 left open: an independent reproduction of the graph stage for the
+four-dimensional projected spaces and of the 7616 final systems, and a
+positive control for the final solver.
+
+### Hand arguments (rederived for the dimension-four graph stage)
+
+- U4 -> Ubar is injective when dim Ubar = 4, so V_i (the U4 part of
+  B_i = a_i c + V_i, b = 0) is THE lift of D_i, and one may take U_i = V_i.
+  With B_i = D_i + c w_i and a_i = a_i' + eps_i c: V_i = D_i + c (w_i + a_i'),
+  so a_i' = v_i + w_i. OK.
+- H = sum h_ij U_i U_j = sum h_ij D_i D_j + c sum h_ij (v_i D_j + D_i v_j)
+  (c^2 = 0, squarefree commutative algebra); the two parts lie in
+  Lambda K' and c Lambda K', direct summands, so both vanish. h runs over
+  the 28 alternating 4 x 4 matrices of pfaffian 1. Changing R by an element
+  of D is a change of basis, absorbed by h. OK.
+- W = <e_p> + L with lambda(e_p) = 1: X + e_p iota(X) is killed by iota for
+  every X, so C0 = e_p c + C_L with C_L in Lambda^2 L. OK.
+- The final system is linear in C_L once (U4, a_i) are fixed; 2^3 choices
+  of eps. OK.
+
+### Test (new script, written from the text; graph.py, graph_cover.cpp,
+restore.py of the archive not read)
+
+    python3 audits/scripts/audit_lb_phase_c_10_pass2.py SURVIVORS      (13 s)
+
+The graph stage is run on ALL 30085 four-dimensional records, without the
+joint prefilter (a jointly compatible triple of the graph stage passes the
+prefilter a fortiori, so the last four numbers must agree with the
+archive). SURVIVORS = cover-survivors.txt, written by the archive program
+cover.cpp on the dump of audit_lb_phase_c_10.py (30107 records, 8709 pass:
+8707 of dimension four and the two of dimension three found in pass 1);
+it is used only to print the statistics restricted to the prefilter set.
+
+    orbits with dim D = 3 surviving LB32, c != 0: 105 pairs 4284
+    all four-dimensional records: {'spaces': 30085, '(space, h)': 44396, 'triples': 7960320, 'individually compatible': 67293, 'jointly compatible': 280, 'spaces with a jointly compatible triple': 36}
+       projected kernel dimensions: [(5, 5760), (6, 19708), (7, 12024), (8, 3872), (9, 672), (10, 1327), (11, 952), (12, 81)]  number of h per space: [(1, 19280), (2, 9308), (3, 148), (4, 1067), (6, 234), (8, 48)]
+    restricted to the 8707 records of SURVIVORS: {'spaces': 8707, '(space, h)': 12786, 'triples': 1362944, 'individually compatible': 47096, 'jointly compatible': 280}
+       projected kernel dimensions: [(5, 648), (6, 8520), (7, 2250), (8, 1186), (9, 61), (10, 72), (11, 49)]  number of h per space: [(1, 5292), (2, 3131), (3, 24), (4, 204), (6, 52), (8, 4)]
+    orbits with a jointly compatible triple: 6 [((3, 24), 54), ((9, 384), 27), ((11, 64), 108), ((15, 64), 54), ((15, 448), 18), ((63, 192), 9)] pairs 270
+    distinct (space, h) with a jointly compatible triple: 52
+    jointly compatible (space, h, triple): 280  graph lifts: 952  final systems: 7616  consistent: 0
+    planted positive controls of the final solver (all consistent): 120
+
+Comparison with the archive (results.txt):
+
+| quantity | archive | this pass |
+|---|---|---|
+| (space, h) records in the prefilter set | 12790 | 12786 + 4 (the dimension-three record (27, 128), pass 1) |
+| triples | 1371136 | 1362944 + 8192 |
+| individually compatible | 47096 | 47096 |
+| jointly compatible triples | 280 | 280 (also 280 over all 30085 records) |
+| (space, h) records carrying one | 52 | 52 (36 distinct spaces) |
+| orbits, pairs | 6, 270 | 6, 270 |
+| projected kernel dimension histogram | 5: 648, 6: 8520, 7: 2250, 8: 1186, 9: 61, 10: 72, 11: 53 | same, with 11: 49 + 4 |
+| number of h per record | 1: 5292, 2: 3131, 3: 24, 4: 205, 6: 52, 8: 4 | same, with 4: 204 + 1 |
+| graph lifts | 952 | 952 |
+| final systems, consistent | 7616, 0 | 7616, 0 |
+
+For every one of the 952 lifts the script asserts, in W coordinates:
+U_i in Lambda^2 L; B_i = D_i + c w_i; B_i + a_i' c = U_i; and
+sum h_ij U_i U_j = 0 (the kernel relation multiplied back). Positive
+control: for 120 (lift, eps) the targets T_i are replaced by
+a_i (e_p c + C*) + (random element of W.U4), C* random in Lambda^2 L; the
+same solver reports all 120 consistent, so the 7616 inconsistencies are not
+an artefact of the solver.
+
+Remark (not a finding): outside the prefilter set the graph stage sees
+31610 more (space, h) records (projected kernel dimension up to 12) and
+20197 more individually compatible triples, none jointly compatible, as it
+must be.
+
+### Not checked
+
+The prefilter set itself (8707) is the output of the archive program
+cover.cpp on the auditor's records, as in pass 1; it is no longer needed
+for the exclusion, since this pass runs the graph stage on all records.
+No planted control for the graph-stage kernel equation other than the
+assertion sum h_ij U_i U_j = 0 on the 952 real lifts. The interface
+results LB29 to LB31 are those of items 24c-9 (audited separately). The
+210 pairs with dim D = 2, b != 0 and (6,6) are open in the file itself
+(frozen by the owner).
+
+### Verdict
+
+second AI audit: no gap found (pass 2). The exclusion of the
+four-dimensional records no longer rests on the archived run only. File
+unchanged in this pass.
