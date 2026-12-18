@@ -75,3 +75,72 @@ nonzero elements of U killed by one of the 16 projections: {3: [(3, 7)]}
 - LB22 applied to planes NOT inside U (the "global" use) is untested.
 
 Verdict: second AI audit: no gap found.
+
+## Pass 2, 2026-12-18 (run 278, checklist item 24c-6, re-audit rule (b))
+
+Audited blob: 76738374f9 (file unchanged since the auditor revision of pass 1).
+Scope: the whole file (90 lines) reread line by line; LB22, the two
+symplectic cases of the exceptional plane, the Corollary (both the
+"extension by four directions" form and the rank bound 12) and LB24 with
+its consequence rederived by hand. New machine angles, chosen from the
+"not checked" list of pass 1. NOT redone: the enumeration of the 10,795
+planes and the 255 vectors of U (reproduced in pass 1). Not in scope: the
+SAT remarks of the last section; repository scripts phase_c6_*.py.
+
+### Findings
+
+- LB22: OK. Inputs checked again: gamma_2(AB) = 0 for quadrics A, B and
+  gamma_2 of a sum is the sum of pairwise products plus the gamma_2 of the
+  terms, so gamma_2(AB + DE + FG) = ABDE + ABFG + DEFG; A^2 = 0 for a
+  quadric over F_2. A symplectic basis of S for the inverse form of H puts
+  H in the form A^B + D^E + F^G (over F_2 the standard matrix is its own
+  inverse). Positive control now exists (T1): planted rank-six lifts of
+  quartics with gamma_2 = 0 at n = 12; Q A B C = 0 on all 216 basis triples,
+  S inside K_J and Q in mu(Lambda^2 K_J) on 100 random planes J of S per
+  family, with a routine written from the statement. Negative control
+  (T2): for generic rank-six lifts (gamma_2 != 0) the trilinear identity
+  fails (288 basis triples in 4 instances) and no plane passes; for planes
+  not inside S no test passes. So the K_J test can both accept and reject.
+  Limit of the control: in family 2 (form not divisible by a variable)
+  Q A B = 0 for every plane, so K_J is everything and the test is vacuous
+  there; the informative cases are the 69 planes of family 1 with
+  dim K_J in {24, 26, 32}.
+- LB23, orthogonal case of the exceptional plane: OK, and now confirmed
+  WITHOUT Theorem M (T3): in the 8 variables of Q'' the kernel of
+  F -> F Q'' on quadrics has dimension 16; for none of its 65,535 nonzero
+  elements F is Q'' in F.Lambda^2; hence Q'' is not a product of two
+  quadrics. (Control: a genuine product is found by the same test.)
+  The pairing-one case still rests on Theorem M (sigma(Q') = 3, LB05);
+  an exhaustive test of sigma(Q') >= 3 in 10 variables was not attempted.
+- Corollary: OK. Both directions of "Equivalently" hold (dim(S cap U) >= 2
+  iff U + S is an extension of U by at most four directions). Rank loss at
+  most 2 per kernel dimension: also sampled (T4, 2961 random alternating
+  matrices, loss in {0, 2}).
+- LB24 and its consequence: OK (nothing new; the auditor remark of pass 1
+  was reread and is correct: two distinct codewords agree in exactly one
+  coordinate).
+
+No GAP, no ERROR, no MINOR. Proof file not modified.
+
+### Tests
+
+`python3 audits/scripts/audit_lb_phase_c_06_pass2.py` (7 s). Output:
+
+```
+T3 dim ker(F -> F Q'') on quadrics: 16
+T3 quadrics F with F Q'' = 0 tested: 65535 ; Q'' in F.Lambda^2: 0 (0 means sigma(Q'') >= 2)
+T3 control (a product): dim kernel 22 ; product found by the same test: True
+T4 rank loss under a quotient by a line, histogram: {0: 2502, 2: 459} max 2
+T1/T2 family 1 {'inst': 4, 'g2zero': 4, 'tri_fail': 0, 'planes': 100, 'S_in_K': 100, 'Q_in': 100, 'outJ': 24, 'outJ_S_in_K': 0, 'outJ_Qin': 0} dim K_J histogram {24: 23, 26: 42, 32: 4, 66: 31}
+T1/T2 family 2 {'inst': 4, 'g2zero': 4, 'tri_fail': 0, 'planes': 100, 'S_in_K': 100, 'Q_in': 100, 'outJ': 24, 'outJ_S_in_K': 0, 'outJ_Qin': 0} dim K_J histogram {66: 100}
+T1/T2 family 3 {'inst': 4, 'g2zero': 0, 'tri_fail': 288, 'planes': 100, 'S_in_K': 0, 'Q_in': 0, 'outJ': 24, 'outJ_S_in_K': 0, 'outJ_Qin': 0} dim K_J histogram {2: 24, 4: 48, 6: 28}
+```
+
+### For a later pass
+
+- A planted form with gamma_2 = 0, strength three, NOT divisible by a
+  variable and with Q A B != 0 for some plane (none of the two families
+  has all three properties).
+- sigma(Q') >= 3 independently of Theorem M.
+
+Verdict: second AI audit: no gap found.

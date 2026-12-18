@@ -131,3 +131,65 @@ problem has huge intersections).
   and B -> D_a an isomorphism", checked by hand only.
 
 Verdict: second AI audit: no gap found.
+
+## Pass 2, 2026-12-18 (run 278, checklist item 24c-7, re-audit rule (b))
+
+Audited blob: a25c116ded (file unchanged since the auditor revision of pass 1).
+Scope: the whole file (60 lines) reread line by line; structural lemma,
+completeness paragraphs, the (rho, r) table and the rank-two case (h >= 3,
+h = 2, h = 1) rederived by hand. New machine angle: the one step of LB25
+that pass 1 had checked by hand only ("B inside P_a and B -> D_a is an
+isomorphism"), and the first paragraph of LB26 on actual lifts. NOT redone:
+the enumeration (5004 / 1788 / 9,550,572 / 384), the certificate, the 24
+permutations, the witness data (all reproduced in pass 1). Not in scope:
+the four-dimensional subspace counts of the "Upper bound" paragraph.
+
+### Findings
+
+- Structural lemma: OK (hand; exhaustive confirmation is in pass 1). U2
+  adds: for 400 random three-dimensional L that are not one line per
+  block, T_a is not in L.Lambda^2 W.
+- Completeness, "the image of B_{a,j} in Lambda^2(W/L_a) is exactly
+  d_{a,j}": OK, now by exact linear algebra without the reduction (U1).
+  For each a and each of the 343 spaces L_a with its block generators, the
+  complete affine solution space of T_a = l_0 B_0 + l_1 B_1 + l_2 B_2 over
+  (Lambda^2 W)^3 was computed (kernel dimension 44 in all 1029 cases); the
+  particular solution maps to (d_0, d_1, d_2) and every kernel solution
+  maps to 0 in Lambda^2(W/L_a); d_0, d_1, d_2 are independent. Hence every
+  B with T_a in L_a.B lies in P_a and maps onto D_a, which is what the
+  enumeration uses. The sentence "change the basis of the original three
+  linear factors and compensate" was tested on 300 random bases of
+  admissible L (U2): the transformed images are the d_j.
+- Completeness of the enumeration and executed computation: OK by hand as
+  in pass 1; not recomputed.
+- LB26, first paragraph: OK. Degree-one part of sum A_i B_i in the deleted
+  group is sum (A_i^1 B_i^0 + A_i^0 B_i^1) with A_i^1 in X (x) W. Tested on
+  lifts (U3): the rank-eight witness for all four groups, and 60 random
+  rank-six lifts of random quartics (all pass; with six unrelated quadrics
+  in place of the support none passes).
+- LB26, (rho, r) and rank-two case: OK (hand; h >= 3: a full pair disjoint
+  from a non-full monomial m is the only full pair dividing the product;
+  h = 2 with a variable outside the support of F: same; h = 1 as written).
+
+No GAP, no ERROR, no MINOR. Proof file not modified.
+
+### Tests
+
+`python3 audits/scripts/audit_lb_phase_c_07_pass2.py` (1 s). Output:
+
+```
+U1 (a, L_a) cases: 1029 ; solution-kernel dimensions: {44: 1029} ; cases violating "image of B_j is d_j": 0
+U2 random L not of the form one line per block: 400 ; T_a not in L.Lambda^2 W: 400
+U2 random bases of admissible L: 300 ; violations of the transformed statement: 0
+U3 rank-eight witness, degree-one cubics in W.im(beta) for groups x, y, z, w: [True, True, True, True]
+U3 random rank-six lifts: 60 ; all four groups pass: 60 ; control (unrelated six quadrics) passes: 0
+```
+
+### For a later pass
+
+- kappa = 4 or 5 remains open (research, not audit).
+- The enumeration itself has two implementations sharing the reduction;
+  with U1 the reduction is now machine-checked, so nothing specific is
+  left for LB25 >= 4 short of a human reading.
+
+Verdict: second AI audit: no gap found.
