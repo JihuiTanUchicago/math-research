@@ -73,3 +73,83 @@ T5 above.
 A machine check of reverse soundness on a reduced model (anchor already
 normalized, steps 4 and 5 only, small output space); the forcing step run
 end to end for m = 1 with R029 probes (dimension is moderate).
+
+## Pass 2, 2026-12-18 (run 272, second AI audit)
+
+- Audited blob: b6f1e4ea3e (pass 1 text plus the auditor note; no change by
+  the research session since pass 1). HEAD abd7315.
+- Scope: sections 1 to 5 reread line by line and rederived (Theorem 1 with
+  both arguments, Lemma 2, section 2, the forward and the five reverse steps
+  of Theorem 3, section 4 against the statement and section 7 of
+  R006_SHARP_FORCING.md, section 5). New angle (suggested by pass 1): the
+  ideal I_4(U) computed exactly on the real relative construction and a
+  reduced model of reverse steps 4 and 5. NOT done: reverse soundness on the
+  full construction (all s-tuples of quadratics); steps 1 and 2 by machine
+  (the anchor is replaced by a 4-dimensional stand-in in the script); the
+  forcing step with actual probes; an unsatisfiable formula (needs s >= 4,
+  50 local variables, not attempted in the time box).
+- Auditor: a Claude session of the same model family as the author.
+
+### Findings
+
+| Part | Check in this pass | Finding |
+|---|---|---|
+| Theorem 1, alternative argument | difference lift K in ker mu inside Lambda^2 B, rank 2r <= 4s; K^sharp(x ^ y) has rank <= 4r <= 8s < 2l and lies in B, hence is 0; decomposables span the dual, so K = 0 | OK |
+| Lemma 2 | H'_k in s_k ^ Z + S'_k ^ Z = S ^ Z, rank <= 2e | OK |
+| k and t | dim U <= 4s + 4s + 2s + 4l <= 42s; t = k + s <= 86m | OK |
+| Step 2 | the only generators of positive anchor degree are yZ, zZ | OK (I2) |
+| Step 3 | generators are homogeneous for (anchor degree, y degree, z degree); the component is U_0 tensor Lambda^2 Z | OK (I3, exact) |
+| Step 4 | anchor-free expansion recomputed; only the "never" entries and the two restricted entries are used, and they need the necessary direction of the criterion only | OK (I1, I4, exact) |
+| Step 5 | projection sends U into D; yz-coefficient in C_0 + D | OK (I5, R1, R2) |
+| Section 4 against R006 | R006 with s_R006 = 0, A_i = basis of U (independent), a = this file's s, r = k; sigma_U of R006 section 3 is the sigma_U of this file; budgets t - 1 >= k, t, t + 1 with probes for t + 1 | OK |
+
+No GAP, no ERROR. No change to the proof file.
+
+### Tests
+
+`python3 audits/scripts/audit_r007_pass2.py` (1 s, seeded):
+
+```
+[x1 v x2 v x3] dim U = 24, 30 variables, dim I_4(U) = 7767 of 27405
+  I1 criterion (support on pattern monomials): True; pattern monomials 12678, of which in the ideal 7590
+  I2 (3 anchor, 1 local not y,z) part of the ideal has dimension 0 (claim 0)
+  I3 (2 anchor, 2 local, no y,z) part: dim 72, U_0 (x) Lambda^2 Z' has dim 72, equal: True
+  I4 table of step 4, all 16 (block, output) pairs, exact membership as claimed: True
+  I5 (2 outputs, y, z) part of the ideal of D: dim 4, yz D has dim 4, equal: True
+  R1 exhaustive slice: 256 tuples, membership in the ideal iff sum u_i v'_i in C_0 + D: True; 7 tuples in the ideal (satisfying assignments of the clause: 7)
+  R2 sampled general tuples: 4000 trials, 1106 with E in the ideal, conclusions of steps 4, 5 hold in all of them: True
+[x1 v x1 v x2] dim U = 23, 30 variables, dim I_4(U) = 7509 of 27405
+  I1 criterion (support on pattern monomials): True; pattern monomials 12678, of which in the ideal 7074
+  I2 (3 anchor, 1 local not y,z) part of the ideal has dimension 0 (claim 0)
+  I3 (2 anchor, 2 local, no y,z) part: dim 66, U_0 (x) Lambda^2 Z' has dim 66, equal: True
+  I4 table of step 4, all 16 (block, output) pairs, exact membership as claimed: True
+  I5 (2 outputs, y, z) part of the ideal of D: dim 3, yz D has dim 3, equal: True
+  R1 exhaustive slice: 256 tuples, membership in the ideal iff sum u_i v'_i in C_0 + D: True; 3 tuples in the ideal (satisfying assignments of the clause: 3)
+  R2 sampled general tuples: 4000 trials, 1088 with E in the ideal, conclusions of steps 4, 5 hold in all of them: True
+ALL OK
+```
+
+What the script does: s = 2 (one clause, two formulas, one with a repeated
+literal so that D is not spanned by monomials), 24 local variables, y, z
+and a 4-dimensional stand-in for Z. I_4(U) is the span of all products of
+a basis element of U with a quadratic monomial, in echelon form; every
+membership statement is then exact. R1 and R2 test the anchor-free
+condition of step 4 with the factors already in the normal form reached
+after step 3. R2 is sampled around valid tuples (perturbation of at most
+three coefficients, guard coefficients and the scalars alpha_i, beta_i
+included), not exhaustive. Both formulas are satisfiable; the test checks
+that membership forces the conclusions of steps 4 and 5, not that an
+unsatisfiable formula has no solution.
+
+### Verdict
+
+second AI audit: no gap found (pass 2; conditional on the cited theorem
+through R006, unconditional with R029 at dimension O(m^2)).
+
+### For a later pass
+
+The same exact ideal computation on an unsatisfiable formula, for example
+(x) and (not x) with s = 4: split the ideal by non-output multidegree to
+keep the linear algebra small, and search the normal-form tuples by
+solving the bilinear system block by block. Steps 1 and 2 on a real anchor
+(l = 16) by machine. Forcing end to end for m = 1.
