@@ -91,7 +91,8 @@ Command: `python3 audits/scripts/audit_lb_phase_c_03_04.py` and
   distributions agree with the file in all three placements; the ten
   exceptions for P = {2,4} are the nine monomials and the all-ones
   matrix; the full kernel dimensions 176, 169, 177 quoted for the three
-  particular directions occur (176 exactly for the ten exceptions).
+  particular directions occur (176 for exactly ten directions; that these
+  are the ten exceptions was not checked).
   E not in S0 confirmed for all 511 E (rank of S0 + E is 34);
   pi(ker mu0) = 0 confirmed on the base kernel (dimension 169, 178, 169).
   The logical chain (lift rank >= block rank, parity, upper bound 5 from
