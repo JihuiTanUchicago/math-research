@@ -85,3 +85,136 @@ second AI audit: no gap found (one paragraph of notes appended).
    reimplementation by the auditor does not exist).
 2. The provenance paragraph should be updated by the owner if the status
    of the cross-reading changes; the auditor did not edit it.
+
+## Pass 2, 2026-12-18 (second AI audit, run 265)
+
+- Audited file revision: blob b9d48f5665 (unchanged since pass 1 apart from
+  the auditor paragraph of pass 1); repository HEAD 5668aec (shallow clone,
+  commit 291a50f of pass 1 is not reachable here).
+- Scope: whole file, lines 1 to 463, reread line by line; every statement
+  rechecked from its own text. New angle (item 1 of "For a later pass" of
+  pass 1): an independent planted implementation of Sections 4 and 6 and of
+  step 2 (a) to (c) of the algorithm, with a projection that is NOT
+  injective on V and a complement X of ker pi that is NOT a coordinate
+  subspace. No code was taken from experiments/a-strength/r318a.py, r318b.py.
+- Not done: Section 5 was reread and its inequalities recomputed by hand
+  (14 >= 3 log2 24, 38 <= 64 at n_j = 256, sum n_j <= 2 n_1) but not
+  retested (pass 1 and items 5, 8 cover it). Step 1 of the algorithm
+  (greedy centers) is not exercised: the planted skeleton is given, not
+  found. The enumeration over all tuples (e_j) is not run; the correct tuple
+  and one perturbed tuple are fed to step 2. The thresholds 8t, 12t play no
+  role in the test.
+
+### Findings by statement
+
+| Statement | Check in this pass | Finding |
+|---|---|---|
+| Lemmas 2, 3 | Reread; used implicitly by the script (contraction of products). | OK |
+| Prop. 4, Def. 5, Cor. 6 | Reread. The first pair is always kept as a center, also when c_p = 0; the case Q = 0 is then m = 0. Converse of Cor. 6 uses that the rank of an alternating tensor is even. | OK |
+| Lemmas 7 to 9, Prop. 10 | The proof of Prop. 10 was run as an algorithm (`gauge_reduce`): whenever J has a kernel vector, the move E'_j = E_j + y iota_{l_j} E_j keeps the residual and lowers the total rank. 129 such steps, of which 60 on instances built to have a kernel (F_2 = v a, E_1 = v w + ...). | OK |
+| Lemma 16 (graph lift) | rank e_j = rank E_j asserted on every good instance; the rebuilt Lambda^2(id + L_j)(e_j) equals E_j exactly (all bidegrees, including (0,2)). | OK |
+| Lemma 17 (extension equations) | b_k computed from Q_k, g_j^k, F_i^X exactly as in the text; the systems are solvable on every good instance. | OK |
+| Lemma 18 | J_X injective on every good instance. | OK |
+| Step 2 (a) to (c), completeness | With the tuple e_j = Lambda^2 pi (E_j) of a gauge-reduced planted solution and a good pi: 324 of 324 instances accept and rebuild the planted tuple. | OK |
+| Running time, Section 8 | Reread; nothing new. | OK |
+
+No GAP, no ERROR, no MINOR. The paper file is not modified in this pass.
+
+Reading note (no change needed). The script reports instances where pi is
+"not good" in the sense of the paper and step 2 still rebuilds the planted
+tuple. This is consistent: the paper asks injectivity on the sum of the
+S_j, while Lemmas 16 to 18 only use injectivity on each S_j and of
+Lambda^3 pi on im J (pass 1 already noted that the notes ask the weaker
+condition). An accept with the planted tuple forces rank e_j = rank E_j and
+J_X injective, hence the weaker condition; that this is the explanation is
+an inference, the script does not record the weaker condition separately.
+
+### Tests
+
+`pdflatex fpt_theorem.tex` twice, output directory outside the repository:
+no error, no undefined reference, the same two overfull boxes as in pass 1.
+
+`python3 audits/scripts/audit_fpt_paper_pass2.py` (21 s, fixed seed):
+
+```
+n=12 d=8 m=2 trials=150 forced_kernel=False bad_pi=False
+   control wrong e_1: b_k not in image                          115
+   good pi                                                      115
+   good pi: rebuilt = planted, (c) passes                       115
+   pi not good (random)                                         35
+   pi not good (random): accept, rebuilt = planted              24
+   pi not good (random): b_k not in image                       11
+n=12 d=7 m=3 trials=150 forced_kernel=False bad_pi=False
+   control wrong e_1: J_X not injective                         9
+   control wrong e_1: b_k not in image                          38
+   gauge_steps                                                  69
+   good pi                                                      47
+   good pi: rebuilt = planted, (c) passes                       47
+   pi not good (random)                                         103
+   pi not good (random): J_X not injective                      19
+   pi not good (random): accept, rebuilt = planted              59
+   pi not good (random): b_k not in image                       25
+n=13 d=6 m=2 trials=150 forced_kernel=False bad_pi=False
+   control wrong e_1: J_X not injective                         3
+   control wrong e_1: b_k not in image                          70
+   good pi                                                      74
+   good pi: rebuilt = planted, (c) passes                       74
+   pi not good (random)                                         76
+   pi not good (random): J_X not injective                      5
+   pi not good (random): accept, rebuilt = planted              42
+   pi not good (random): b_k not in image                       28
+   pi not good (random): fails (c)                              1
+n=12 d=8 m=2 trials=60 forced_kernel=True bad_pi=False
+   control wrong e_1: J_X not injective                         8
+   control wrong e_1: b_k not in image                          41
+   gauge_steps                                                  60
+   good pi                                                      51
+   good pi: rebuilt = planted, (c) passes                       51
+   pi not good (random)                                         9
+   pi not good (random): J_X not injective                      2
+   pi not good (random): accept, rebuilt = planted              6
+   pi not good (random): b_k not in image                       1
+n=12 d=8 m=2 trials=100 forced_kernel=False bad_pi=True
+   bad pi                                                       100
+   bad pi: b_k not in image                                     100
+n=12 d=5 m=2 trials=150 forced_kernel=False bad_pi=False
+   control wrong e_1: J_X not injective                         9
+   control wrong e_1: b_k not in image                          27
+   good pi                                                      37
+   good pi: rebuilt = planted, (c) passes                       37
+   pi not good (random)                                         113
+   pi not good (random): J_X not injective                      30
+   pi not good (random): accept, rebuilt = planted              37
+   pi not good (random): b_k not in image                       41
+   pi not good (random): fails (c)                              5
+all assertions passed
+```
+
+What the instances are: m = 2 or 3 random F_j (sums of three products),
+random errors E_j of rank 2 or 4, Q = sum M_jk F_j F_k, G_j = F_j + E_j;
+the solution is gauge-reduced until J is injective; pi has a random kernel
+O of dimension n - d and a random complement X, and the whole instance is
+rewritten in the basis (x_i, o_k) by an honest substitution. Negative
+controls: (1) a wrong candidate e_1 (one product of two vectors of X
+added): rejected in 320 of 320 cases, never accepted; (2) pi killing a
+nonzero vector of the sum of the S_j: 100 of 100 rejected at step (a).
+Expected from the mathematics before running: control (2) can never
+rebuild the planted tuple (rank e_j < rank E_j for some j); the script
+asserts this.
+
+Limitations: error ranks 2 and 4 only; m <= 3; random instances, not
+adversarial ones; the minimality used is "J injective", which is what
+Lemmas 16 to 18 use, not minimal total error rank itself.
+
+### Verdict
+
+second AI audit: no gap found (pass 2; paper not modified).
+
+### For a later pass
+
+1. A true end-to-end toy run (greedy centers with scaled thresholds, then
+   enumeration of skeletons, projections and tuples) still does not exist;
+   the pieces now exist separately (audit_fpt_step1_pass2.py for step 1,
+   this script for step 2 with `algorithm_step2`).
+2. The paper could state the weaker goodness condition (injective on each
+   S_j); this is an optimization, not a correction.
