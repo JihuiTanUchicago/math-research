@@ -123,3 +123,17 @@ No gap found. Two remarks, neither changes a statement:
 2. Use in R008: the bound \(\dim\operatorname{im}J\le24t^2\) already
    follows from \(\dim\bigoplus_jS_j^*\le24t^2\); Theorem G4 is not needed
    for the dimension budget, only in step 5 (Lemma X3).
+
+## Auditor revision (2026-12-18, second AI audit, pass 2)
+
+See [audits/AUDIT_FPT_STEP4_ALTERNATIVE.md](../audits/AUDIT_FPT_STEP4_ALTERNATIVE.md),
+Pass 2. No gap found; no statement changed. One remark:
+
+3. Number of rounds. A second round is performed only if
+   \(3\lceil\log_2(12n2^D)\rceil>256(D+1)\), which forces
+   \(\log_2n>80+84D\) (for \(D=0\): \(n\ge2^{82}\)). So for every instance
+   that can be written down the construction is: no round if
+   \(n\le256(D+1)\), and exactly one round otherwise, with target dimension
+   \(n_1\le256(D+1)\) and at most \((24n2^D)^3\) maps. The recursion
+   (A5 to A7) is needed only to make the statement \(m=O(D)\) uniform in
+   \(n\).
