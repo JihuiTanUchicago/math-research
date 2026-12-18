@@ -289,3 +289,19 @@ second order computations in dimensions 7 and 8 and the exact instances were NOT
  (b) Section 7, "Darboux basis of B": B is the inverse of the Gram matrix (b(h_j, h_k)); if a is the 8 x 8 matrix of the
      coordinates of l_1, m_1, ..., l_4, m_4 in the basis f, then a B a^T = J. So the forms are a Darboux basis of B read as an
      alternating form on K in the basis f (not of the Gram matrix). The instance builder uses this convention.
+
+## Auditor revision (2026-12-18, second AI audit, pass 3: sections 2, 3 as algorithms; rows (2,2,3), (3,4,0); section 7)
+
+No statement was changed. Record: audits/AUDIT_DIRECT_SUM_2C5.md (pass 3). Second AI audit: no gap found. Lemmas 3.2, 3.4
+and 3.5 were implemented from the statements by independent programs (audits/scripts/audit_2c5_p3_*.py) and give: row
+(2,2,3): 0 admissible on 21,336 pairs (K, u); row (3,4,0): first order as in 6.2, and every admissible (u, B) fails 3.5;
+section 7: on each of the 45 pairs the number of nondegenerate first-order solutions passing 3.4 equals the number of
+matrices of the list (total 1,196). The other rows of the table and the exact instances were NOT rerun. Two clarifications:
+ (a) Lemma 3.5. If C(u) = 0 the module (C(u), Ann(C(u))) * (linear forms) is everything and the condition of the lemma
+     holds for every (u, B): the lemma then excludes nothing. This does not occur in its only use: for the shape (3,4,0)
+     no first-order admissible (u, B) has C(u) = 0 (all 36,455 pairs checked; dim Ann_2(C(u)) is 1, 5 or 23).
+     The lemma holds verbatim in any basis of K and for any lift B (not only in a basis adapted to u).
+ (b) Section 6, row (3,4,0), and 6.2. Over the 36,455 pairs (5 representatives x 7,291) the number of first-order
+     admissible (u, B) is 610,868 = 180,788 (cover: 178,400 + 2,388) + 4 x 5 x 21,504. The number 266,804 = 180,788 +
+     4 x 21,504 counts, for each non-cover representative, only one of the five four-vertex killers of the other copy
+     (equivalent under the dihedral group of that copy). Both conventions cover every orbit; all 610,868 fail 3.5.

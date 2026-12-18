@@ -127,3 +127,91 @@ reproduced independently. The computer-assisted core (first and second order in 
 the exact instances) is NOT reproduced by this audit. A later pass should: reimplement Lemma 3.5 for
 one (3,4,0) pair and compare the list of admissible (u, B); rerun the 281 + 1,196 exact instances
 with an independent encoder; reimplement the first-order test for (2,2,3) (168 killers, cheap).
+
+## Pass 3, 2026-12-18 (run 269, second AI audit): sections 2 to 3 as algorithms, and three rows of the case table reproduced
+
+- Audited file revision: git blob 873b3b1837 (before the auditor note of this pass); repository HEAD 72814ca.
+- Angle (new): passes 1 and 2 checked the lemmas of section 3 by inserting the data of a known decomposition, and did
+  not reproduce any first or second order entry of the table in dimensions 7 and 8. This pass implements Lemma 3.2
+  (r = 7 and r = 8), Lemma 3.4 and Lemma 3.5 as EXISTENCE tests, from the statements only (own squarefree arithmetic, own
+  change of variables, own linear algebra; no code of experiments/a-strength is imported or was read for this purpose),
+  validates them on planted decompositions of two new kinds, and runs them on 2 C5.
+- Scope. Reread completely: the whole file (291 lines). Rederived by hand: Lemma 3.4, Lemma 3.5 in an arbitrary basis of
+  K (see finding 3.5 below), the arithmetic of the table rows (3,4,0), (2,2,3), (4,4,0). Recomputed: see "Reproduced".
+  NOT checked in this pass or any earlier one: first and second order for the rows (3,3,1), (3,5,0), (3,4,1), (3,3,2),
+  (2,3,3), (2,2,4); the first-order selection of the 45 pairs among the 344,035 pairs of row (4,4,0) (17,731 + 5,253
+  pairs, 45,237,184 classes); the 208,320 annihilator tests of 6.1; every exact-satisfiability verdict (281 + 1,196
+  instances) and the RUP proofs. The theorem s(2 C5) >= 5 still rests on these.
+- Auditor: a Claude session of the same model family as the author. Inputs taken from the author: only the names (index
+  numbers) of the nine four-form killers of section 7 and the number of matrices per pair in r275_list.json (the numbers
+  being compared), and the edge labelling x_i = edge (i, i+1) (verified against the cubic).
+
+### Findings
+
+| Statement | Check | Finding |
+|---|---|---|
+| Lemma 3.2, r = 8 and Lemma 3.4 | Implemented as: kernel of B -> P(B) on the 28 coordinates, all rank-8 elements, then for each B solvability of the linear system (SO) in the 36 x 12 coefficients of s. Planted decompositions (t = 4, r = 8, n = 20, (S) = the Pluecker relation among the six minors of a 2 x 4 matrix of random linear forms, plus one product with equal factors; the quadrics have parts of every K-degree): B = J passes in 40 of 40; with the right side of (SO) scrambled or with another matrix, 80 of 80 fail. | OK |
+| Lemma 3.2, r = 7 (basis-free form) | Implemented as: for each of the 127 directions u, the exact space of bivectors on K^*/<u> with P(B) in C(u) E_2 modulo (K) (linear algebra in the 93 unknowns (B, R)), searched for rank 6 (Pfaffian table, 13,888 nondegenerate matrices). Planted r = 7 decompositions: the planted direction is found in 24 of 24. The planted families are degenerate (97 to 127 admissible directions each), so this control only shows that the test can answer yes; random forced quadrics give 0 admissible directions in 6 of 6. | OK |
+| Lemma 3.5 | Rederived without adapting the basis: with Q: K^* -> E_2 the linear map of 2.3 and any lift B of the bivector, (S) is sum_{j<k} B_jk Q_j Q_k + Q(u) R = 0 in EVERY basis f of K (squares vanish), so the K-degree-1 part is sum_k (D_k + u_k R^(0)) Q_k^(1) + R^(1) C(u) and the statement holds verbatim for any basis and any lift. Implemented in that form (7 x 7 symmetric s, generators v C(u) and v N for a basis N of Ann_2(C(u)), independently for every l). Planted decompositions of two kinds pass in 30 of 30 (dim Ann_2(C(u)) = 1 or 23); scrambled tau fails in 30 of 30. | OK |
+| Lemma 3.5, degenerate case | If C(u) = 0 then Ann(C(u)) is all of E_2/(K), the module is all of E_3/(K) and the test of 3.5 holds for every (u, B): the lemma is true but excludes nothing. Not said in the text. In the only row where 3.5 is used, (3,4,0), no admissible (u, B) has C(u) = 0 (checked on all 36,455 pairs, see below; the dimension of Ann_2(C(u)) is 1, 5 or 23 there). | MINOR, clarified in the proof file |
+| Section 6, row (2,2,3) | Reproduced completely: K = <u_0, u_2> + <u'_0, u'_2> + graph of phi for the 168 isomorphisms phi of the essential spaces <x_3, u_3, u_4>, <x'_3, u'_3, u'_4> (each verified to be a killer; a gluing that is not such an isomorphism is not a killer); 168 x 127 = 21,336 pairs (K, u): no rank-6 B. The table says "0 admissible". | OK, reproduced |
+| Section 6, row (3,4,0) and 6.2, first order | Reproduced completely, for the 5 dihedral representatives of the three-form killers and all 7,291 four-form killers, all 127 directions. Cover representative: admissible (u, B) for 1,791 four-form killers, 180,788 in total = 178,400 + 2,388 (the author's numbers: 2,388 on the 851 killers with one admissible direction, 178,400 on 940 killers, among them the five four-vertex killers with 23,296 each). Each of the four non-cover representatives: admissible only for the five four-vertex killers, 21,504 each (112 directions x 192 B). | OK, reproduced |
+| Section 6, row (3,4,0), counts | The row says "36,455 pairs (5 reps x 7,291)" and "266,804 admissible (u, B)". Over the 36,455 pairs the number of admissible (u, B) is 180,788 + 4 x 5 x 21,504 = 610,868. The number 266,804 = 180,788 + 4 x 21,504 counts, for a non-cover representative, only ONE of the five four-vertex killers of the other copy (they are equivalent under the dihedral group of that copy, which acts independently), while for the cover all five are counted. No consequence: both ways cover every orbit. | MINOR, clarified in the proof file |
+| Section 6, row (3,4,0), second order | Reproduced completely with the independent implementation of Lemma 3.5: all 610,868 admissible (u, B) fail (180,788 for the cover, 107,520 for each other representative). The table says "all 266,804 fail (3.5)". | OK, reproduced |
+| Section 7, the 1,196 matrices | For each of the 45 pairs of section 7: ALL nondegenerate first-order solutions B were enumerated (3,072 for each of the 36 pairs without the four-vertex killer, 286,720 for each of the 8 pairs with one four-vertex killer; for the pair of two four-vertex killers, dim ker P = 24, by classes modulo {B : B C = 0}, which is legitimate by the note after Lemma 3.4) and Lemma 3.4 applied. The number of matrices passing equals the number of matrices of that pair in the author's list in all 45 pairs (8, 16, 24, 32, 48, 252; total 1,196). So on these 45 pairs: no first-order solution of rank 8 outside the list passes second order, and every listed one does (as a count). This also answers the question left by pass 1 (do the programs use the index convention of (SO)): an implementation written from the statement gives the same pass sets as sat/so8 here. | OK, reproduced |
+| Section 9, round 298 | "for 36 of the 45 pairs ALL rank-8 first-order solutions were enumerated (110,592 matrices)": 36 x 3,072 = 110,592, reproduced. | OK |
+| Sections 4, 5, 8 | Reread; nothing new against pass 2. | OK |
+
+No GAP and no ERROR. Two MINOR points, both clarified in the proof file (auditor revision of this date).
+
+### Tests
+
+Scripts in audits/scripts/ (pure Python 3; run from that directory). data.txt is the output of the pass 2 program
+(`gcc -O2 -o d audit_2c5_data.c && ./d data.txt`, 30 s).
+
+```
+python3 audit_2c5_p3_ctl8.py
+  planted decompositions (Pluecker type), Lemma 3.1, first order, (SO) with B = J: 40 of 40 pass
+  controls (scrambled tau; another matrix B): 80 of 80 fail (SO)
+python3 audit_2c5_p3_ctl7.py
+  planted direction admissible in 12 of 12; number of admissible u per instance: [97, 97, 97, 97, 127, 97, ...]
+  random forced quadrics: admissible u per instance: [0, 0, 0, 0, 0, 0]
+python3 audit_2c5_p3_so340.py control
+  controls: planted r = 7 decompositions pass first order and Lemma 3.5: 30 of 30 (dim Ann_2(C(u)): [1, 23])
+  controls: scrambled tau fails Lemma 3.5: 30 of 30
+python3 audit_2c5_p3_fo223.py                                                        (7 s)
+  controls: planted r = 7 decompositions: the planted direction u is admissible in 12 of 12; other admissible u in total: 1428
+  (2,2,3): 168 killers, 21336 pairs (K, u), admissible (u, B): 0
+  control for Lemma 4.1: gluing x_3+x'_3, u_3+u'_3, u_4+x'_1 is a killer: False
+python3 audit_2c5_p3_fo340.py data.txt REP      for REP = 0..4                        (130 to 160 s each)
+  rep 0 [64, 256, 512] | pairs: 7291 | pairs with admissible (u, B): 1791 | admissible (u, B) in total: 180788 | of these with C(u) = 0: 0 directions
+  rep 1 [16, 64, 256]  | pairs: 7291 | pairs with admissible (u, B): 5 | admissible (u, B) in total: 107520 | of these with C(u) = 0: 0 directions
+  rep 2 [64, 256, 528] | the same numbers     rep 3 [64, 256, 560] | the same numbers     rep 4 [64, 384, 512] | the same numbers
+  (rep 0, admissible per pair: 2 (640 pairs), 4 (200), 28 (11), 32 (780), 96 (110), 224 (15), 768 (30), 23296 (5))
+python3 audit_2c5_p3_so340.py data.txt REP audit_2c5_p3_fo340_repREP.json 99999      (35 to 65 s each)
+  rep 0 | pairs: 1791 | admissible (u, B) tested: 180788 | fail Lemma 3.5: 180788 | dim Ann_2(C(u)): [(1, 300), (5, 3001), (23, 40)]
+  rep 1, 2, 3 | pairs: 5 | tested: 107520 | fail Lemma 3.5: 107520 | dim Ann_2(C(u)): [(1, 400), (5, 140), (23, 20)]
+  rep 4       | pairs: 5 | tested: 107520 | fail Lemma 3.5: 107520 | dim Ann_2(C(u)): [(1, 360), (5, 180), (23, 20)]
+python3 audit_2c5_p3_so440.py "<the 44 pairs>" ../../experiments/a-strength/r275_list.json   (1 s or 60 to 80 s per pair)
+  36 pairs: dim ker P = 15 | rank-8 first-order solutions: 3072 | pass (SO) = author's list (8, 16 or 32) in every pair
+   8 pairs (x, 7260): dim ker P = 20 | rank-8 first-order solutions: 286720 | pass (SO) = author's list (24 or 48) in every pair
+python3 audit_2c5_p3_so440z.py                                                       (54 s)
+  dim ker P = 24 | dim Z = 6 | classes: 262144
+  classes passing (SO): 2401 | rank-8 matrices in them: 252 | author's list: 252
+```
+
+Limits of these tests. (1) Section 7 is compared by COUNT per pair, not matrix by matrix (the author's code for the
+matrices was not decoded). (2) The planted r = 7 families are degenerate at first order (see the table). (3) The killers
+of row (3,4,0) come from the auditor's own enumeration of pass 2 (7,291 four-form killers, 5 representatives), not from
+the author's files; the agreement of the totals 180,788 = 178,400 + 2,388 and 21,504 with the author's notes is the
+cross-check.
+
+### Verdict
+
+Second AI audit, pass 3: no gap found. Rows (2,2,3) and (3,4,0) of the case table and the second-order selection of the
+1,196 matrices of section 7 (on its 45 pairs) are now reproduced by independent programs. Still resting on the author's
+programs alone: rows (3,3,1), (3,5,0), (3,4,1), (3,3,2), (2,3,3), (2,2,4), the first-order selection of the 45 pairs of
+row (4,4,0), the annihilator tests of 6.1 and all exact-satisfiability verdicts. A later pass should take, in this
+order: the 281 + 1,196 exact instances with an independent encoder and a brute-force or DPLL check (the instances are
+reported to be refuted mostly by unit propagation); row (2,3,3) (80,304 killers, first order r = 8 with
+audit_2c5_p3_lib.py: about 1 hour, or a sample); row (3,3,1) on a sample of the 241,935 killers (0.04 s each).
