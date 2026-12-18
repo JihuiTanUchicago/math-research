@@ -88,3 +88,84 @@ Output (C_01 part):
   below 2p² would show how far p²/3 is from the truth.
 - The literature paragraph cites a preprint dated 2026-11-15 that the
   auditor did not open.
+
+## Pass 2, 2026-12-18 (run 275)
+
+- Audited blob: 3ecf044371ed4568f2f10afd01dabee74889e090 (the file with the
+  pass 1 auditor section; proof text unchanged since pass 1).
+- Scope: all 90 lines reread; LB08 to LB11 rederived by hand again. New
+  tests: the lift part of LB11 (left untested by pass 1), LB10 beyond p=7,
+  LB08 for m=18, 24. NOT in scope, as in pass 1: the "Phase B computational
+  follow-up" paragraph, check.py, mds_gamma.py, the literature paragraph
+  (the 2026 preprint and its repository were again not opened).
+- Verdict: **second AI audit: no gap found.** No GAP, no ERROR, no new
+  MINOR; the proof file is not modified.
+
+### Findings by statement
+
+- **LB08.** OK (same derivation as pass 1, redone: the three operators,
+  1+tr(M⁻¹), 1+tr(M), X=MᵀXM with eigenvalue products α^{2,3,4,5,6,8};
+  the monomial x_0x_3y_0y_4z_1z_3w_1w_5 has a unique splitting into terms of
+  A, B, C, D). Ranks for m=18, 24: (m², m², m²).
+- **LB09.** OK. Restriction x_a=0 (a≠0) leaves x_0Σ_b y_bz_bw_{2b}; b↦2b is a
+  bijection, so the p cubic monomials are disjoint and LB05 applies.
+- **LB10.** OK. Perfect matchings are the maps a↦b(a) with b, a+b, a+2b
+  bijective. Exact counts (C program): N = 0, 10, 28, 88, 4524, 140692 for
+  p = 3, 5, 7, 11, 13, 17; in every case N is even, the number containing a
+  fixed edge is exactly N/p and is even (0, 2, 4, 8, 348, 8276), and no
+  perfect matching is invariant under the involution. This is the content
+  of the proof (γ_p=0 and γ_{p−1}=0), now for three more primes.
+- **LB11.** OK. Theorem part as in pass 1. Lift part rederived: for a
+  basis of E adapted to the ten multidegree spaces, the only blocks of Λ²E
+  of multidegree (1,1,1,1) are E_12⊗E_34, E_13⊗E_24, E_14⊗E_23; their
+  components T_12, T_13, T_14 are G-invariant when H is, sum to Q_p, and each
+  flattening is a submatrix of the Gram matrix of H; so
+  p² ≤ r_12+r_13+r_14 ≤ 3 rank(H). Orbit tradeoff: the orbit sum of H has
+  d (odd) terms, each a lift of Q_p, so it is an invariant lift; 2td ≥ p²/3.
+  Test: random invariant lifts (one of the three monomial lifts plus orbit
+  sums of random kernel elements of μ; the kernel elements are two pairings
+  of one monomial, or a product with a common variable): every check of the
+  chain holds for p = 3, 5, 7. Remark (not a finding): on these samples the
+  block rank sum is never below p² (as proved) and rank(H) is never below
+  2p², far above the proved p²/3; the lift bound is weaker than LB09
+  (σ ≥ p) for p ≤ 5 and exceeds it only from p = 7 (9 > 7).
+  Note on controls: no control "non-invariant lift with block rank sum < p²"
+  exists at present; producing one would be a statement about unrestricted
+  balanced partition rank, which the file says is open. A first draft of the
+  script contained such a "control" that was not a lift of Q_p; it was
+  removed before commit.
+
+### Tests
+
+`python3 audits/scripts/audit_lb_phase_c_01_pass2.py` (0.5 s):
+
+```
+LB11 lift part, p = 3: 300 random invariant lifts, all checks pass; block rank sum min 9 max 27 (bound p^2 = 9); rank(H) min 18 max 56 (bound p^2/3 = 3.00)
+   checker control: non-invariant lifts detected 20 of 20
+LB11 lift part, p = 5: 120 random invariant lifts, all checks pass; block rank sum min 25 max 75 (bound p^2 = 25); rank(H) min 50 max 160 (bound p^2/3 = 8.33)
+   checker control: non-invariant lifts detected 20 of 20
+LB11 lift part, p = 7: 30 random invariant lifts, all checks pass; block rank sum min 49 max 147 (bound p^2 = 49); rank(H) min 98 max 302 (bound p^2/3 = 16.33)
+   checker control: non-invariant lifts detected 20 of 20
+LB08, m = 18: flattening ranks (324, 324, 324), m^2 = 324
+LB08, m = 24: flattening ranks (576, 576, 576), m^2 = 576
+ALL PASS
+```
+
+`gcc -O2 -o lb10 audits/scripts/audit_lb_phase_c_01_pass2.c && ./lb10`
+(18 s, almost all for p=17):
+
+```
+p =  3: N = 0 (even), containing a fixed edge: 0 = N/p yes (even), invariant under the involution: 0
+p =  5: N = 10 (even), containing a fixed edge: 2 = N/p yes (even), invariant under the involution: 0
+p =  7: N = 28 (even), containing a fixed edge: 4 = N/p yes (even), invariant under the involution: 0
+p = 11: N = 88 (even), containing a fixed edge: 8 = N/p yes (even), invariant under the involution: 0
+p = 13: N = 4524 (even), containing a fixed edge: 348 = N/p yes (even), invariant under the involution: 0
+p = 17: N = 140692 (even), containing a fixed edge: 8276 = N/p yes (even), invariant under the involution: 0
+```
+
+### For a later pass
+
+The random invariant lifts all have rank ≥ 2p²; they are sums of monomial
+type terms and do not explore low-rank invariant lifts (a search for an
+invariant lift of rank < 2p² would be research). h_γ(Q_11) is not computed
+by any auditor run. Literature paragraph still unopened.
