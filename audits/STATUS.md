@@ -12,8 +12,8 @@ that is not an auditor commit.
 | 2 | DIVIDED_POWER_BOUND.md (R010) | done | 2026-11-30 | aca1a31 | no gap found | agreement with classical divided powers, if ever quoted |
 | 3 | FPT_STEP1_CLUSTERING.md | done | 2026-11-30 | 43cf121 | no gap found; two clarifications | interface with step 3: bound 12t and the same centers |
 | 4 | FPT_STEP3_GAUGE.md | done | 2026-11-30 | f68ffae | no gap found; G4 also confirmed by exhaustive search for n <= 5 | rederive G4 from scratch; use in step 5 |
-| 5 | FPT_STEP4_ALTERNATIVE.md | done | 2026-11-30 | 8af9449 | no gap found; one remark added | running time with this family in step 5; letter D used in two senses across files |
-| 6 | FPT_STEP5_EXTENSION.md | done | 2026-11-30 | fdeed41 | no gap found; one remark added; time bound with the two-stage family conditional on item 8 | end-to-end toy implementation of steps 1 to 5 does not exist |
+| 5 | FPT_STEP4_ALTERNATIVE.md | done | 2026-11-30 | 8af9449 | no gap found; one remark added ; pass 2 on 2026-12-18 (run 264): no gap found, one remark (a second round needs log2 n > 80 + 84 D) | pass 1 items closed in pass 2; nothing specific left |
+| 6 | FPT_STEP5_EXTENSION.md | done | 2026-11-30 | fdeed41 | no gap found; one remark added; time bound with the two-stage family conditional on item 8 ; short pass 2 on 2026-12-18 (run 264): no gap found | end-to-end toy implementation of steps 1 to 5 does not exist |
 | 7 | papers/fpt_theorem.tex against the notes (and pdflatex) | done | 2026-11-30 | 291a50f | no gap found; compiles (6 pages); one paragraph of notes appended; one-round lemma confirmed exhaustively at the prescribed field size for n <= 5, D <= 2 | independent planted test of Lemma 17 with a non-injective projection; no end-to-end run exists |
 | 8 | FPT_STEP4_PROJECTION.md | done | 2026-11-30 | 0fa3486 | no gap found; three remarks (set R, formal roots, stage count and family size of the full iteration in P4) | formal test with N >= n + 1; step 5 bound (log n)^{O(t^4)} needs the estimate <= f(t) + n to be stated (item 20) |
 | 9 | HALF_DIMENSION.md (R004) | done | 2026-11-30 | 3598be0 | no gap found; stale 'partial' title annotated; a linear-algebra consequence of H4 confirmed for r <= 3 | rederive H4 from scratch; non-Lagrangian configuration for r = 2, n = 10 untested; use of R004 inside R007 |
@@ -5353,3 +5353,22 @@ that is not an auditor commit.
   Next (rows still "no", in table order): 26c-5 (only if rounds after 1805 exist; its remaining listed pieces: SLICE_STRENGTH_FQ
   from line 940 if not covered by later rows, check before starting); 26c-42 (as before). ITEM 29 IS DONE. Then re-audits:
   (a) files modified after their audited commit, (b) oldest audit with a new angle (item 5, FPT_STEP4_ALTERNATIVE, next).
+- 2026-12-18, run 264 (start 05:21 UTC): re-audits, rule (b) (no research commit since run 263; rule (a) gives nothing).
+  Item 5 (FPT_STEP4_ALTERNATIVE, 125 lines) pass 2 with a new angle: tests that never use P_T, two rounds actually
+  executed with explicit coordinates, negative controls. No GAP, no ERROR, one MINOR (remark 3 in the note: a second
+  round of the recursion is performed only when log2 n > 80 + 84 D, so in practice there is no round or exactly one).
+  Item 6 (FPT_STEP5_EXTENSION, 165 lines) SHORT pass 2: whole file reread, formula (1), X2, X3, soundness and
+  completeness rederived by hand; the only new test is the counting bound of Section 5 (exact counts of alternating
+  forms by rank). No finding; proof file not modified. Scripts: audits/scripts/audit_fpt_step4alt_pass2.py (1 min;
+  reusable: `GF` small binary fields, `round_images` = the three-point map in monomial coordinates, `wedge3_image`,
+  `good`), audits/scripts/audit_fpt_step5_pass2.py (10 s; closed formula for alternating matrices of given rank).
+  No entry in AUDIT.md / CHANGELOG.md / THEOREM_REGISTRY.md. Setup note: add_repo not available; detached HEAD at
+  origin/main, checked out main and reset to origin/main. MASTER.md not reread this run (rules taken from the run log).
+  Lesson (run 264): write the expected value of a negative control from the mathematics before running it (first
+  draft expected 20 of 20 failures where the truth is (7/8)^3).
+  Next: rows still "no" as before (26c-5 only if rounds after 1805 exist; 26c-42 as before). Re-audits, rule (b):
+  item 7 (papers/fpt_theorem.tex) next. Suggested angle that is still missing for R008 as a whole: an end-to-end toy
+  run of steps 1 to 5 (t = 1, small n, planted product, real greedy centers); reserve one whole run for it.
+  The file test of row 31 also lists non-ChatGPT files without an audits/AUDIT_<name>.md (REVIEW_*, STATUS_*,
+  SUBMISSION_* are records; INVARIANT_LOWER_BOUND, LEMMA_F_PROOF_CLAUDE, Q3_CASE_54, JOINT_MILESTONE_B,
+  papers/clique_threshold_depth2.tex are covered by audit files with other names: check the rows before starting one).

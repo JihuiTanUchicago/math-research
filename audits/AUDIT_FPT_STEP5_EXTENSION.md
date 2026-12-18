@@ -73,3 +73,54 @@ running time with the two-stage family depends on item 8.
 2. Item 8: P3/P4 of FPT_STEP4_PROJECTION.md.
 3. An end-to-end toy implementation (t = 1, tiny n) would be the first real
    test of steps 1 to 5 together; none exists.
+
+## Pass 2, 2026-12-18 (second AI audit, run 264, re-audit; SHORT pass, scope stated exactly)
+
+- Audited file revision: last commit touching the file f3af79d; statements unchanged since pass 1
+  (commit fdeed41).
+- Scope: whole file reread line by line (lines 1 to 165). Rederived by hand, before rereading the
+  proofs: formula (1), Lemma X2 (both identities), Lemma X3, soundness, completeness. Interfaces
+  rechecked: 'rank' is the matrix rank of the alternating form, equal to the dimension of the
+  support (step 1 residual problem, rank <= 12 t), so the supports have total dimension <= 24 t^2
+  and D = 48 t^2 is the budget used by FPT_STEP4_ALTERNATIVE.md and papers/fpt_theorem.tex; the
+  gauge map J of FPT_STEP3_GAUGE.md (line 28) is the one transported in X3.
+- New test: only the counting bound of Section 5. NOT done in this pass: no new test of X1 to X3
+  (pass 1's planted test stands), and still no end-to-end implementation of steps 1 to 5.
+
+### Findings
+
+| Statement | Check in this pass | Finding |
+|---|---|---|
+| Formula (1) | (u + Lu)(w + Lw), part of O-degree one: sum_k o_k (l^k(w) u + l^k(u) w) = sum_k o_k iota_{l^k}(uw); no signs in characteristic two. | OK |
+| X2 | (3,1) part of F_i F_j is F_i^X F_j^{(1,1)} + F_i^{(1,1)} F_j^X; M symmetric with zero diagonal turns the sum over i < j into the sum over all ordered pairs; o_k commutes with everything (squarefree commutative algebra). The (0,2) parts cannot contribute to bidegree (3,1) or (4,0). | OK |
+| X3 | pi(iota_{l pi} E_j) = iota_l(e_j) and Lambda^3 pi (F_i v) = F_i^X pi(v), so Lambda^3 pi J(lambda) = J_X(l); kernel zero by G4 and goodness. The unknown of the linear system is a tuple in the external direct sum of the T_j^*, as the lemma says. | OK |
+| Soundness | The final test is the full equation; alternating M of size m <= 2t has even rank <= 2t, its symplectic normal form gives at most t products. | OK |
+| Completeness | Uses: existence of a legal solution for some skeleton (step 1), injectivity of J for a minimal one (G4), universality of the family for the budget (step 4). Nothing else. | OK |
+| Section 5, count of forms | Exact: the number of alternating forms of rank <= rho on F_2^D never exceeds 2^{rho D + rho^2} (exhaustive D <= 6, closed formula D < 120); the bound is nearly tight in the exponent for rho = 2 (ratio 0.97), so the 2^{O(t^2 d)} = 2^{O(t^4)} count of tuples cannot be improved by counting more carefully. | OK |
+
+No GAP, no ERROR, no MINOR. Proof file not modified.
+
+### Test
+
+`python3 audits/scripts/audit_fpt_step5_pass2.py` (about 10 s):
+
+```
+D=1: counts by rank {0: 1} = closed formula: True
+D=2: counts by rank {0: 1, 2: 1} = closed formula: True
+D=3: counts by rank {0: 1, 2: 7} = closed formula: True
+D=4: counts by rank {0: 1, 2: 35, 4: 28} = closed formula: True
+D=5: counts by rank {0: 1, 2: 155, 4: 868} = closed formula: True
+D=6: counts by rank {0: 1, 2: 651, 4: 18228, 6: 13888} = closed formula: True
+bound 2^(rho D + rho^2): holds for D < 120, all rho; largest ratio log2(count) / (rho D + rho^2) = 0.973
+ALL CHECKS PASSED
+```
+
+### Verdict
+
+second AI audit: no gap found (pass 2, short).
+
+### For a later pass
+
+The one substantial thing missing for R008 is unchanged: an end-to-end toy run of steps 1 to 5
+(t = 1, small n, with a planted product and with the real greedy centers of step 1). It needs a
+full run of its own; take it as the angle of the next pass on item 3 or item 6.
