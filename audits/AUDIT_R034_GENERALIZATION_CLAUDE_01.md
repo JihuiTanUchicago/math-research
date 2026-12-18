@@ -1909,3 +1909,64 @@ x not in L_X in the support and singleton lemmas; x, y not in L in the
 |L| >= 3 conjecture). Re-audit angle for 107 to 116: R076 at k = p-1 (units
 were {K_0} at p = 7 although the lemma fails), and the family "exactly one of
 x, y in L" for |L| >= 3.
+
+## Pass 2 of sections 1 to 4 (lines 1 to 104), 2026-12-18 (second AI audit, run 280, checklist item 25b-1)
+
+Audited blob of the whole file: 8fc0674 (shallow clone; no research commit
+after 2026-12-15). Scope: sections 1 to 4 reread completely. This pass does
+what pass 1 left open (table rows 1 and 3 of section 4) and uses a new,
+independent program for the whole table.
+
+### By hand
+
+- Proposition (R035), both directions, rederived: g is an algebra
+  automorphism fixing the x_a, so the orbit sum of g^j(A) g^j(B) is
+  Tr(AB), and AB splits by x-degree into P'P, sum_a x_a (lambda_a P +
+  mu_a P'), sum_{a, a'} x_a x_a' lambda_a mu_a'; the diagonal vanishes
+  (x_a^2 = 0) and the off-diagonal pairs give N_aa'. The x-degree
+  components are independent because the x_a do not occur in W, which gives
+  the converse. S(P, P') is exactly {Tr(lambda P + mu P')}. OK.
+- dim I_2 = (9p - 3)/2: the group <g> of odd prime order p acts freely on
+  the 3p variables of W (the w-shift 2 is nonzero modulo p) and on the
+  C(3p, 2) pair monomials (an element of odd order cannot swap two
+  variables), so there are C(3p, 2)/p orbits and the orbit sums are a basis
+  of the invariants. OK.
+- Cost bound k p ceil(p/m) + (9p - 3)/2: the residual of ALL gadgets is
+  sum over a < a' of x_a x_a' N with N in I_2, hence at most dim I_2
+  products (xi_k)(E_k). OK under the hypothesis recorded in pass 1 (every
+  set of at most m rows, in a partition of the rows, must be coverable).
+- Sections 2 and 3 are explicitly "not a proof" (search evidence and a
+  reading); nothing is claimed.
+
+### Test: the table of section 4, all three rows, by an independent program
+
+    gcc -O2 -o sec4 audits/scripts/audit_r034_claude_sec4_pass2.c
+    ./sec4 1 2 ; ./sec4 2 2 ; ./sec4 1 6 ; ./sec4 3 3 ; ./sec4 2 4      (about 30 s each for the three table rows)
+
+    p 5, |P'| <= 1, |P| <= 6: pairs 3298571475, valid 810870, rows covered 0..5: 0 / 802870 / 7480 / 520 / 0 / 0
+    p 5, |P'| <= 3, |P| <= 3: pairs 3009586875, valid 2849085, rows covered 0..5: 1299530 / 1388355 / 151680 / 9520 / 0 / 0
+    p 5, |P'| <= 2, |P| <= 4: pairs 1465840500, valid 19621035, rows covered 0..5: 19031680 / 583355 / 5600 / 400 / 0 / 0
+    (1, 2): pairs 42750, valid 2880, rows covered 0..5: 0 / 2080 / 760 / 40 / 0 / 0
+    (2, 2): pairs 3249000, valid 69450, rows covered 0..5: 45360 / 22050 / 1920 / 120 / 0 / 0
+
+All three rows of the table are reproduced exactly (pairs, valid, the six
+histogram entries), and the two small cells agree with pass 1. The program
+was written from the text (orbit classes of cubic and quartic monomials by
+canonical bitmask, validity as a linear condition in P for fixed P',
+elimination in F_2^85); r351.c was not read. The author's program was also
+re-run for rows 1 and 3 (copy in a scratch directory: `python3 r351_gen.py 5`,
+`./r351 1 6` 30 s, `./r351 3 3` 41 s): same two lines as the table.
+
+Conventions confirmed by the counts (as recorded in pass 1): "pairs" are
+tuples; P' = orbit representative + at most |P'| - 1 further monomials
+added modulo 2 (so P' = 0 and P' without its representative occur), P a
+nonempty set. "No pair covers four rows" holds in all three ranges.
+
+### Not checked
+
+The searches of section 2 (random and SAT; reported as evidence only).
+
+### Verdict
+
+second AI audit: no gap found (pass 2 of sections 1 to 4). File unchanged
+in this pass.
