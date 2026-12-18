@@ -93,3 +93,13 @@ annihilator shortcut.
 The value d(1) itself (only d(1) >= 7 is known here); n_min(2) (the
 annihilator method does not extend to two products); the proof route of
 R009 is audited under the FPT items, not here.
+
+Correction to the wording of both passes (same run 274): the bound
+n_min(t) <= 4t + 4 uses only sigma(S_4) = floor(n/4), which follows from
+the FIRST statement of R011 (sigma(gamma_2(A)) = floor(rank A / 4), proof
+in proofs/BASIC_IDENTITIES.md Part B, checklist item 1: second AI audit,
+no gap found) together with S_4 = gamma_2(S_2) (each 4-set arises from
+three pairs of disjoint pairs) and rank S_2 = 2 floor(n/2). So it is not
+conditional on the unproved slice statements of R011; "conditional on
+R011" in pass 1 should be read as "depends on the first statement of
+R011".
