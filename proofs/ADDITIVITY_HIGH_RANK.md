@@ -82,6 +82,10 @@ Thresholds: \(\kappa(2t)=8(2t)^2=32t^2\) unconditionally, and
    \(t^{3/2}\). The general statement of R006 (with mixed terms
    \(A_iB_i\), residual objects and the radical) is NOT addressed: its
    definitions are missing from the archive.
+   [Auditor annotation 2026-12-18: stale. The definitions were recovered in
+   R006_SHARP_FORCING.md, Section 3, and the general statement is proved
+   with a quadratic threshold in PROBE_GADGET.md (R029). See "Auditor
+   revision, pass 2".]
 4. This does not touch the low-rank regime of the a-strength block (R022 to
    R027), where additivity remains open.
 
@@ -129,3 +133,18 @@ correction of a remark.
    variables. In the theorem itself \(U'=U_X\subseteq\Lambda^2X\) and
    \(\mathfrak B\subseteq\Lambda^2Y\), so the extra hypothesis holds and
    the theorem is unaffected.
+
+## Auditor revision, pass 2 (2026-12-18, second AI audit)
+
+Record: [audits/AUDIT_ADDITIVITY_HIGH_RANK.md](../audits/AUDIT_ADDITIVITY_HIGH_RANK.md),
+pass 2. No statement was changed; no gap found.
+
+1. Remark 3, last sentence, is stale and has been annotated: the residual
+   objects of R006 are defined in
+   [R006_SHARP_FORCING.md](R006_SHARP_FORCING.md), Section 3, and agree
+   with those of [PROBE_GADGET.md](PROBE_GADGET.md).
+2. Second proof. The unconditional statement also follows from R029 with
+   \(k=2s\), \(A_i=0\): item 2 there needs
+   \(R\ge8(\sigma(Q_X+P)+s)^2\), and
+   \(8(t_X+2s)^2\le32(t_X+s)^2\). So the hypothesis \(R\ge32t^2\) can be
+   weakened to \(R\ge8(t_X+2s)^2\).
