@@ -152,7 +152,9 @@ if __name__ == '__main__':
               59: (17, 'S2 Z3 S8 S10 Z12 Z15 Z22 Z28 Z29 S32 Z35 S39 S40 S43 Z48 Z53 S54 S55 S58'),
               68: (31, 'Z1 S4 Z5 Z9 S12 Z15 Z17 Z19 Z25 Z29 S35 Z36 Z37 Z41 Z45 Z47 Z55 S56 Z57 Z61 S64 Z65'),
               # found by the auditor (audit_r034_claude_sec14_pass2.c), not in the proof file:
-              80: (1, 'S53 Z13 Z33 Z7 Z1 Z39 Z25 Z15 Z29 Z11 Z3 Z37 Z23 Z17 Z31 Z9 Z76 S36 Z5 Z35 Z20 S64 Z28 Z12 Z21 Z19')}
+              80: (1, 'S53 Z13 Z33 Z7 Z1 Z39 Z25 Z15 Z29 Z11 Z3 Z37 Z23 Z17 Z31 Z9 Z76 S36 Z5 Z35 Z20 S64 Z28 Z12 Z21 Z19'),
+              122: (61, 'Z41 Z51 Z5 Z33 Z47 Z7 Z27 S86 Z25 Z111 Z43 Z9 S110 Z49 Z37 Z35 S96 Z83 Z105 S44 Z13 S90 Z29 Z119 Z45 Z55 S118 '
+                        'Z53 Z57 S30 Z91 S112 Z107 Z121 Z23 S42 Z63 Z103 S108 Z101')}
     for fn in sys.argv[1:]:    # tile lines of the C program: "lambda L N n ... gamma g spokes ..."
         for line in open(fn):
             if 'TILE' not in line: continue
@@ -169,15 +171,16 @@ if __name__ == '__main__':
         gam, sp = tiles3[N]; Ts, Vs = parse(sp); r = mechanism(p, 3, N, gam, Ts, Vs)
         print('   p %3d N %2d copies %d rows covered %d orbit products %d identity %s rank %d (pairs %d, classes %d)'
               % (p, N, len(r['copies']), len(r['rows']), len(r['prods']) * p, r['ok'], r['rank'], r['pairs'], r['classes']))
-    gam, sp = tiles3[80]; Ts, Vs = parse(sp)
-    # representatives of the spoke parameters in (-N/2, N/2] to shorten the range
-    red = lambda t: t - 80 if t > 40 else t
-    Ts2, Vs2 = [red(t) for t in Ts], [red(v) for v in Vs]
-    R = tile_rows(3, gam, Ts2, Vs2); assert len({r % 80 for r in R}) == 80
-    for p in (401, 499):
-        r = mechanism(p, 3, 80, gam, Ts2, Vs2)
-        print('   new tile N 80 (m 26), p %d: hi - lo = %d, copies %d rows covered %d orbit products per orbit %d identity %s rank %d'
-              % (p, r['hi'] - r['lo'], len(r['copies']), len(r['rows']), len(r['prods']), r['ok'], r['rank']))
+    for N, primes in ((80, (401, 499)), (122, (523, 647))):
+        gam, sp = tiles3[N]; Ts, Vs = parse(sp)
+        # representatives of the spoke parameters in (-N/2, N/2] to shorten the range
+        red = lambda t: t - N if t > N // 2 else t
+        Ts2, Vs2 = [red(t) for t in Ts], [red(v) for v in Vs]
+        R = tile_rows(3, gam, Ts2, Vs2); assert len({r % N for r in R}) == N
+        for p in primes:
+            r = mechanism(p, 3, N, gam, Ts2, Vs2)
+            print('   new tile N %d (m %d), p %d: hi - lo = %d, copies %d rows covered %d orbit products per orbit %d identity %s rank %d'
+                  % (N, r['m'], p, r['hi'] - r['lo'], len(r['copies']), len(r['rows']), len(r['prods']), r['ok'], r['rank']))
     print('3. literal decompositions (every product multiplied out, sum compared with Q_p)')
     for p, N in ((29, 5), (31, 5), (37, 8), (43, 8), (53, 8), (61, 8), (67, 11)):
         gam, sp = tiles3[N]; Ts, Vs = parse(sp)

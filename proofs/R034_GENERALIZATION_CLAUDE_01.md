@@ -4428,13 +4428,19 @@ audits/scripts/audit_r034_claude_sec12_14_pass2.py.
 2. (Section 14, tiles.) Exhaustive exact-cover search over all \(\gamma\), no solver: for \(\lambda=3\) tiles
    exist for \(N=5,8,11,17,20,32,44,59,68\) and for no other \(N\equiv2\pmod 3\), \(N\le68\); for
    \(\lambda=2\) exactly for \(N=5,8,11,20,35,44\) in the same range.
-3. (Section 14, addition by the auditor, not a correction.) The same search continued to \(N=113\) finds
-   exactly one more tile for \(\lambda=3\): \(N=80\), \(m=26\), \(\gamma=1\), S-parameters \(53,36,64\),
-   Z-parameters \(13,33,7,1,39,25,15,29,11,3,37,23,17,31,9,76,5,35,20,28,12,21,19\) (modulo 80). By
-   Proposition R044 this gives \(\sigma(Q_p^{(\lambda=3)})\le\frac{27}{80}p^2+O(p)\), and
-   \(\frac{27}{80}=0.3375<\frac{23}{68}\). The tile property was checked directly and the translated-copies
-   identity was expanded at \(p=401\) and \(p=499\). \(N=116\) to \(127\) were not decided. Registry rows
-   R044, R052 and the manuscript were not edited by the auditor; the explicit correction count of R052 for
-   this tile was not computed.
+3. (Section 14, addition by the auditor, not a correction.) The same search continued to \(N=125\) finds
+   exactly two more tiles for \(\lambda=3\):
+   \(N=80\), \(m=26\), \(\gamma=1\), S-parameters \(53,36,64\), Z-parameters
+   \(13,33,7,1,39,25,15,29,11,3,37,23,17,31,9,76,5,35,20,28,12,21,19\) (modulo 80);
+   \(N=122\), \(m=40\), \(\gamma=61\), S-parameters \(86,110,96,44,90,118,30,112,42,108\), Z-parameters
+   \(41,51,5,33,47,7,27,25,111,43,9,49,37,35,83,105,13,29,119,45,55,53,57,91,107,121,23,63,103,101\)
+   (modulo 122). By Proposition R044 they give
+   \(\sigma(Q_p^{(\lambda=3)})\le\frac{27}{80}p^2+O(p)\) and
+   \(\sigma(Q_p^{(\lambda=3)})\le\frac{41}{122}p^2+O(p)\); \(\frac{41}{122}=0.33607<\frac{27}{80}=0.3375<\frac{23}{68}=0.33824\).
+   The tile property was checked directly and the translated-copies identity was expanded at
+   \(p=401,499\) (\(N=80\)) and \(p=523,647\) (\(N=122\)). There is no tile for any other
+   \(N\equiv2\pmod3\), \(71\le N\le125\); \(N\ge128\) was not searched. Registry rows R044, R052 and the
+   manuscript were not edited by the auditor; the explicit correction count of R052 for these tiles was
+   not computed.
 
 Verdict for sections 12 to 14, second pass: second AI audit: no gap found.

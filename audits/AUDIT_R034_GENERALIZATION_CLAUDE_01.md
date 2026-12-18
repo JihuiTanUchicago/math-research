@@ -2183,18 +2183,25 @@ Section 14 (R044).
   44"): exactly these for N <= 68. OK.
 - By-product (not a defect; the text says the search "stopped at N = 68
   for time"). Continuing the same exhaustive search:
-  lambda = 3, 71 <= N <= 113: exactly one tile, N = 80 (m = 26):
-      gamma 1; S: 53, 36, 64; Z: 13, 33, 7, 1, 39, 25, 15, 29, 11, 3, 37,
+  lambda = 3, 71 <= N <= 125: exactly two tiles, N = 80 (m = 26) and N = 122 (m = 40):
+      N = 80: gamma 1; S: 53, 36, 64; Z: 13, 33, 7, 1, 39, 25, 15, 29, 11, 3, 37,
       23, 17, 31, 9, 76, 5, 35, 20, 28, 12, 21, 19   (parameters modulo 80)
-  It gives (1+m)/(2+3m) = 27/80 = 0.3375 < 23/68 = 0.33824, so by R044
-  sigma(Q_p^(lambda=3)) <= (27/80) p^2 + O(p). Checked: the 80 integers
-  are distinct modulo 80 (Python, independent of the C search); with the
-  parameters reduced to (-40, 40] the range is hi - lo = 261, and the
-  translated-copies identity was expanded at p = 401 (2 copies, 160
-  rows) and p = 499 (3 copies, 240 rows): x-free part 0, x-linear part
-  equal to the covered rows, rest of x-degree 2 (ranks 161, 217).
-  N = 116 to 127 for lambda = 3: NOT decided (the search for N = 116 did
-  not finish in the time of the run).
+      N = 122: gamma 61; S: 86, 110, 96, 44, 90, 118, 30, 112, 42, 108; Z: 41, 51, 5, 33, 47, 7,
+      27, 25, 111, 43, 9, 49, 37, 35, 83, 105, 13, 29, 119, 45, 55, 53, 57, 91, 107, 121, 23, 63,
+      103, 101   (parameters modulo 122)
+  They give (1+m)/(2+3m) = 27/80 = 0.3375 and 41/122 = 0.33607, both below
+  23/68 = 0.33824, so by R044
+      sigma(Q_p^(lambda=3)) <= (41/122) p^2 + O(p).
+  Checked: the N integers are distinct modulo N (Python, independent of
+  the C search); with the parameters reduced to (-N/2, N/2] the ranges
+  are hi - lo = 261 and 354, and the translated-copies identity was
+  expanded for N = 80 at p = 401 (2 copies, 160 rows), p = 499 (3 copies,
+  240 rows) and for N = 122 at p = 523 (2 copies, 244 rows), p = 647
+  (3 copies, 366 rows): x-free part 0, x-linear part equal to the covered
+  rows, rest of x-degree 2 (ranks 161, 217, 250, 343). No tile for the
+  other N = 2 mod 3 in 71 <= N <= 125 (N = 116 took 67 million nodes,
+  between 5 and 15 minutes with other jobs running). N = 128 onward: not
+  searched (the C program uses 128-bit masks, N <= 127).
   lambda = 2, 71 <= N <= 125: exactly one tile, N = 77 (m = 25, gamma 7;
   verified as a tile; of no use, LB34 has the coefficient 1/3).
   The registry row R044, R052 and the manuscript still say 23/68; the
@@ -2203,22 +2210,24 @@ Section 14 (R044).
 ### Tests
 
     gcc -O2 -o t14 audits/scripts/audit_r034_claude_sec14_pass2.c
-    ./t14 3 5 68 > l3a.txt ; ./t14 3 69 113 > l3.txt ; ./t14 2 5 125 > l2.txt
+    ./t14 3 5 68 > l3a.txt ; ./t14 3 69 127 > l3.txt ; ./t14 2 5 127 > l2.txt
     python3 audits/scripts/audit_r034_claude_sec12_14_pass2.py l3a.txt l3.txt l2.txt     (0.8 s)
 
 Run times of the C program: N <= 68: 0.1 s; lambda = 3, N = 69 to 113:
-about 40 s (N = 92: 4.6 million nodes, N = 104: 1.1 million);
-lambda = 2 to N = 125: about 40 s. Output (shortened):
+about 40 s (N = 92: 4.6 million nodes, N = 104: 1.1 million), N = 116:
+67 million nodes, between 5 and 15 minutes; lambda = 2 to N = 125: about 40 s. Output (shortened):
 
-    lambda 3: TILE for N = 5, 8, 11, 17, 20, 32, 44, 59, 68, 80; "no tile (all gamma)" for every other
-              N = 2 mod 3, 14 <= N <= 113 (nodes between 23 and 4636510)
+    lambda 3: TILE for N = 5, 8, 11, 17, 20, 32, 44, 59, 68, 80, 122; "no tile (all gamma)" for every other
+              N = 2 mod 3, 14 <= N <= 125 (nodes between 23 and 67403569)
     lambda 2: TILE for N = 5, 8, 11, 20, 35, 44, 77; no tile for every other N = 2 mod 3, 14 <= N <= 125
-    1. every TILE line of the C program: tile True (17 lines); the nine tiles of r375_l3.txt and N = 80: True
+    1. every TILE line of the C program: tile True (18 lines); the nine tiles of r375_l3.txt and N = 80, 122: True
     2. p  61 N  8 copies 3 rows covered 24 orbit products 549 identity True rank 15 (pairs 27, classes 15)
        p 101 N 11 copies 6 rows covered 66 orbit products 2424 identity True rank 53 (pairs 78, classes 53)
        p 197 N 20 copies 5 rows covered 100 orbit products 6895 identity True rank 71 (pairs 125, classes 71)
        new tile N 80 (m 26), p 401: hi - lo = 261, copies 2 rows covered 160 orbit products per orbit 54 identity True rank 161
        new tile N 80 (m 26), p 499: hi - lo = 261, copies 3 rows covered 240 orbit products per orbit 81 identity True rank 217
+       new tile N 122 (m 40), p 523: hi - lo = 354, copies 2 rows covered 244 orbit products per orbit 82 identity True rank 250
+       new tile N 122 (m 40), p 647: hi - lo = 354, copies 3 rows covered 366 orbit products per orbit 123 identity True rank 343
     3. p 29 tile N  5: copies 4, products 510 (corrections 17) <= bound of the proof 622: True; sum equals Q_p: True
        p 31 tile N  5: copies 4, products 606 (corrections 17) <= 727: True; True
        p 37 tile N  8: copies 0, products 1369 (corrections 0) <= 1534: True; True
@@ -2232,10 +2241,112 @@ lambda = 2 to N = 125: about 40 s. Output (shortened):
 
 Sections 12, 13: the tables and witnesses (pass 1). The claim "up to 40
 optimal packings" of r373.py. Section 14: tiles for lambda = 3 with
-N >= 116; whether the exact-cover search has a structural explanation
-(tiles are rare: ten values of N up to 113).
+N >= 128; whether the exact-cover search has a structural explanation
+(tiles are rare: eleven values of N up to 125).
 
 ### Verdict (sections 12 to 14, pass 2)
 
 second AI audit: no gap found. Both open items of pass 1 closed. One
-addition: a tile with N = 80 for lambda = 3 (coefficient 27/80).
+addition: tiles with N = 80 and N = 122 for lambda = 3 (coefficients
+27/80 and 41/122, the second is the best known: 0.33607 against 23/68).
+
+## Audit pass 2 of sections 15 to 27 (2026-12-18, run 282; item 25b-4)
+
+Audited file: proofs/R034_GENERALIZATION_CLAUDE_01.md, blob 8fc067437a
+before the auditor note of this run (sections 15 to 27, lines 569 to
+986, unchanged since pass 1 except for the pass 1 annotations). Scope of
+this pass, stated exactly: sections 15, 26, 27 re-read completely and
+rederived (the three hand arguments of the block); sections 16 to 25
+re-read once, NOT re-derived and not re-tested, except the p = 11 lines
+and the p = 7, lambda = 3 line of the table of section 24, which pass 1
+had left out. Angle: the lemmas of sections 26 and 27 as full statements
+(pass 1 had tested only the invariants), exhaustively in the linear form
+l, with a new implementation. No repository script was read in this pass.
+
+### Findings by statement
+
+- Section 15, proposition (rows <= monomials): OK (rederived: Tr(v m) is
+  0 or one orbit sum of size p; T_a is one orbit sum; the three row
+  formulas).
+- Section 26, lemma (line picture): OK. Rederived: (d_1, d_2) is
+  invariant and separates the p^2 classes; for m = z_j w_k and t = y_i
+  the point is (j - i, k - lam i), on d_2 - lam d_1 = k - lam j; each
+  phi_m is a bijection onto its line; L(m) meets the diagonal at row(m).
+  Machine: for every l in W (all 2^15 at p = 5; 4000 random at p = 7)
+  and 210 random sums P of one to four cross monomials, the classes of
+  Tr(l P), computed directly as least translates, are exactly those
+  predicted by the placed points and the stars: 5.2 million pairs
+  (P, l), no failure.
+- Section 26, consequence 2 (harmonic iff lambda in {-1, 2, 1/2}): OK.
+  Side remark: at p = 5, lambda = 3 = 1/2 is harmonic, and the test
+  below finds a single product with three rows there, as it should;
+  the two-row statement of section 25 is for p = 7, 11.
+- Section 27, invariants and star table: OK (six rows rederived; edge
+  counts p(p-1)/2 per type confirmed).
+- Section 27, "the classes [t m_0] for distinct t are distinct": OK for a
+  cross monomial m_0 (the variable of m_0 in the group not containing t
+  pins the translation); it would be FALSE for a same-group m_0 (for
+  m_0 = y_i y_{i+s}: t = y_{i+2s} and t' = y_{i-s} give the same class).
+  Section 25 fixes m_0 cross-type, so no issue; recorded because the
+  sentence does not repeat the hypothesis.
+- Section 27, the criterion in terms of edges and points: OK. Machine:
+  for every (P, m_0, l, a) the direct statement "Tr(l P) + T_a lies in
+  span(M_0)" (M_0 computed directly, 3p - 2 distinct classes) is
+  equivalent to "every surviving edge of the two types of m_0's kind
+  contains c(m_0), no edge survives in the other four types, and every
+  surviving point other than (a, a) lies on L(m_0)" (with (a, a)
+  toggled): 26.2 million cases, no failure.
+- Section 27, support bound: OK under the two exclusions already
+  recorded by pass 1 (item 5 of the run 22 revision: m_0 not in P, and
+  Tr(P m_0) = 0), which were rederived independently in this pass before
+  reading that item, and are now machine-confirmed: (i) for arbitrary P
+  the bound is false exactly in the situation "singly occupied line at
+  c(m_0), kind of m_0" (912 (P, l) cases found; for example p = 5,
+  lambda = 3, P = y_2 z_1 + y_3 w_4, m_0 = y_3 z_2, l = y_3); (ii) for
+  P with Tr(P m_0) = 0 and m_0 not in P this situation never occurs
+  (142 configurations) and the leaves of the star at a singly occupied
+  line value are contained in (other centres of the kind) + {c(m_0)},
+  hence |alpha| <= #centres + 1: 43 000 inclusions, no failure, the
+  bound is attained (slack 0). No new annotation is needed: the text of
+  item 5 of the run 22 revision is accurate.
+- Section 24, table: the lines not re-run by pass 1 are now reproduced
+  with the pass 1 enumeration (auditor's convention, written without the
+  author's code): p = 11, lambda = 2 and 3: 8 660 850 products, at most 3
+  diagonals overall, with junk <= 2 only (1,0): 330 and (1,2): 12 870,
+  at least 3 junk classes when 3 diagonals are hit; p = 7, lambda = 3:
+  898 338 products, (1,0): 210, (1,2): 4 914. All as stated.
+
+### Tests
+
+    S=audits/scripts/audit_r034_claude_sec26_27_pass2.py
+    python3 $S 5 2 60 1 ; python3 $S 5 3 60 2 ; python3 $S 5 4 30 3 ; python3 $S 7 3 30 4 ; python3 $S 7 2 30 5   (8 min in total)
+    python3 audits/scripts/audit_r034_claude_sec15_27.py diag24 11 2     (same for "11 3", "7 3"; about 3 min each)
+
+    p 5 lambda 2 : invariants constant on orbits and bijective; classes per type: 25 and 10
+      test 1 (line picture + stars == direct classes): (P, l) pairs 1966080 failures 0
+      test 2 (criterion == star-lemma conditions): (P, m0, l, a) cases 9830400 failures 0; rows covered per (P, m0): {1: 38, 2: 22}
+      test 3 (support bound, only for P with Tr(P m0) = 0 and m0 not in P: 40 of 60 configurations): leaf inclusions checked 20776 , inequalities 20776 , failures 0; least slack 0
+             invalid P with a singly occupied line at c(m0) of the kind of m0 (star absorbed, no bound): 136 (P, l) cases; valid P: 0
+    p 5 lambda 3 : test 1: 1966080, 0; test 2: 9830400, 0; rows {1: 39, 2: 20, 3: 1}; test 3: 41 of 60, 16552, 0, slack 0; absorbed 648; valid P: 0
+    p 5 lambda 4 : test 1: 983040, 0; test 2: 4915200, 0; rows {1: 17, 2: 13}; test 3: 20 of 30, 5712, 0, slack 0; absorbed 128; valid P: 0
+    p 7 lambda 3 : test 1: 120000, 0; test 2: 840000, 0; test 3: 21 of 30, 30 inclusions, 0 failures
+    p 7 lambda 2 : test 1: 120000, 0; test 2: 840000, 0; test 3: 20 of 30, 54 inclusions, 0 failures
+    diag24 (auditor convention): p 11 lambda 2 products 8660850 | max diagonals overall 3 | with junk <= 2: {(1, 0): 330, (1, 2): 12870} | min junk when 3 diagonals: 3
+    diag24 (auditor convention): p 11 lambda 3 products 8660850 | max diagonals overall 3 | with junk <= 2: {(1, 0): 330, (1, 2): 12870} | min junk when 3 diagonals: 3
+    diag24 (auditor convention): p 7 lambda 3 products 898338 | max diagonals overall 3 | with junk <= 2: {(1, 0): 210, (1, 2): 4914} | min junk when 3 diagonals: 3
+
+(The "rows covered" counts include l = 0 and, for a third of the
+configurations, P without the validity condition; at p = 7 the forms l
+are sampled, so the row counts there mean nothing and test 3 is nearly
+vacuous. The exhaustive statements are those at p = 5.)
+
+### Not checked in this pass
+
+Sections 16 to 23 and 25 (pass 1 only). The table of section 15 is still
+not reproduced independently (pass 1 re-ran one line with the author's
+r377.py). Every SAT run of sections 18 to 22 (no solver available).
+
+### Verdict (sections 15 to 27, pass 2)
+
+second AI audit: no gap found. The proof file was not edited for this
+item.
