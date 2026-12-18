@@ -90,3 +90,99 @@ restore it with git checkout before committing.
   and a field).
 - The Fourier-charge inequality of LB14 has no numerical test with
   non-invariant components.
+
+## Audit pass 2 (2026-12-18, run 276, second AI audit)
+
+- Audited file: proofs/EXPLICIT_LOWER_BOUNDS_PHASE_C_02.md, blob ddd67b7813,
+  last commit touching it 5e57c9d (unchanged since pass 1 apart from the
+  auditor revision of run 13). 90 lines, reread completely.
+- Scope: LB12, LB13, LB14 (both versions). New angles, taken from the
+  "for a later pass" list of pass 1: LB13 outside its hypothesis (Z/9, F_9,
+  other fourth columns); every inequality of LB14 on decompositions with
+  non-invariant components, including the Fourier-charge version over F_4.
+  Not in scope, as in pass 1: the randomized XOR8 search, the cited papers,
+  experiments/exterior-lb/phase_c2_check.py (not re-run, not read).
+
+### Findings by statement
+
+- LB12: OK. Rederived: gamma_2(F_c) = codeword monomial (three perfect
+  matchings of K_4), A = sum_{i<j} L_i L_j, gamma_2(A) = BD, hence
+  Q = BD + sum_{c<d} F_c F_d; the all-ones-off-diagonal matrix of odd size N
+  has kernel the all-ones line. The identity was executed for ten
+  orthogonal arrays (below), which also covers the sentence "the same
+  construction applies to any four-column orthogonal array of strength two
+  and index one with odd side".
+- LB13: OK. Every step rederived by hand: the (2,2) rectangle identity for
+  the types 13, 14, 23, 24 (no B, D contribution), the two (2,1,1) steps
+  with the stated parameter pairs and midpoint differences
+  (u-v)(1,-1)/2 and (0,(v-u)/4), the flattening argument (rank <= 2 against
+  rank N), f_c = f and g_c = g by pair projection, the relation
+  eta + lambda + f + g = 0, sufficiency by AB = AD = BD, and the rank count
+  (W = W_even + span(A) because N is odd; a nonzero bivector on
+  span(A, B, D) has rank two). No gap found.
+  MINOR (remark, no change to the statement): the hypotheses "p prime" and
+  "fourth form a + 2b" are used by the proof (transitivity of SL_2(F_p) on
+  nonzero vectors) but are not needed for the conclusion in the cases
+  tested: kernel dimension 2, the kernel of the theorem, injectivity on
+  Lambda^2 W and four lifts of rank N + 1 also hold for Z/9 with the same
+  four forms (where SL_2(Z/9) has two orbits on nonzero vectors, so the
+  printed proof does not apply as written), for F_9 with (a, b, a+b, a+wb),
+  and for p = 5, 7 with every admissible fourth form a + mb. This is an
+  observation on finitely many cases, not a proof; the statement of LB13 is
+  unchanged and remains restricted to odd primes.
+- LB14, binary version: OK. Chain rederived: r_i >= d_i^2/(d_i + 2 e_i)
+  (Caro-Wei on the graph of nonzero off-diagonal entries; an independent
+  set gives a diagonal, hence nonsingular, principal submatrix),
+  weighted Cauchy-Schwarz, monotonicity of D^2/R - D for D >= R/2,
+  sum e_i = 2Z because three binary entries with sum zero have 0 or 2
+  nonzero terms and every off-diagonal position of a flattening is an
+  off-code position. R <= 6t: each T_i is the off-diagonal block
+  (E_ab, E_cd) of the alternating matrix of the lift. Tested on 4000
+  decompositions at p = 3; 15 of them have R = 8 < N = 9, the range in
+  which the bound says Z >= 1 (this also confirms incidentally that
+  balanced rank-sum 8 occurs at p = 3, as the note reports).
+- LB14, Fourier-charge version: OK. Rederived: the Fourier transform of Q
+  is N times the indicator of the N charge-zero positions (N is odd, so
+  nonzero in characteristic two); row and column charges of each balanced
+  flattening are bijections onto G*; a column meets at most s_i rows; the
+  nonzero rows lie in the supports of r_i basis columns. Tested at p = 3
+  over F_4 on 9000 decompositions whose components are not invariant
+  (arbitrary charges): min of sum s_i r_i found is 9 = N (attained, the
+  bound is tight), never below; a nonzero charge never occurs in exactly
+  one component.
+
+### Tests
+
+    $ python3 audits/scripts/audit_lb_phase_c_02_pass2.py
+    note, p=3     q=3 N=9  dimS=11 kernel dim=2 (on Lambda^2 W: 0) kernel as in LB13: True lift ranks: [(10, 4)]
+    note, p=5     q=5 N=25 dimS=27 kernel dim=2 (on Lambda^2 W: 0) kernel as in LB13: True lift ranks: [(26, 4)]
+    p=5, a+3b     q=5 N=25 dimS=27 kernel dim=2 (on Lambda^2 W: 0) kernel as in LB13: True lift ranks: [(26, 4)]
+    p=5, a+4b     (same)
+    p=7, a+3b     q=7 N=49 dimS=51 kernel dim=2 (on Lambda^2 W: 0) kernel as in LB13: True lift ranks: [(50, 4)]
+    p=7, a+4b / a+5b / a+6b   (same)
+    F_9, a+wb     q=9 N=81 dimS=83 kernel dim=2 (on Lambda^2 W: 0) kernel as in LB13: True lift ranks: [(82, 4)]
+    Z/9, a+2b     q=9 N=81 dimS=83 kernel dim=2 (on Lambda^2 W: 0) kernel as in LB13: True lift ranks: [(82, 4)]
+    (under 2 s in total; the script asserts the orthogonal-array property
+    and the LB12 identity in every case)
+
+    $ python3 audits/scripts/audit_lb_phase_c_02_pass2_lb14.py
+    part 1 (binary, p = 3): {'trials': 4000, 'R<N': 15, 'minR': 8, 'tight_e': 0}
+    part 2 (Fourier, F_4, p = 3): 9000 decompositions checked, min of sum s_i r_i: random 9 ([1, 1, 0], [7, 2, 0]), greedy 9 (bound N = 9)
+      smallest values of sum s_i r_i seen in the random part: [(9, 5), (10, 5), (11, 13), (12, 22), (13, 16)]
+    (0.7 s)
+
+Limits of the tests: part 1 never reaches equality in the diagonal rank
+inequality with e_i > 0, and R < N occurs in 15 trials only, so the final
+bound on Z is exercised nontrivially only there. Part 2 is p = 3 only.
+
+### Verdict
+
+Second AI audit, pass 2: no gap found. Proof file not modified. One remark
+(LB13 conclusion observed beyond the prime case).
+
+### For a later pass
+
+- A proof of LB13 for Z/9 or for general odd side (the midpoint steps seem
+  to connect the two SL_2(Z/9)-orbits; not worked out), if the research
+  session ever wants the statement.
+- Fourier-charge inequality at p = 5 (needs F_16).
