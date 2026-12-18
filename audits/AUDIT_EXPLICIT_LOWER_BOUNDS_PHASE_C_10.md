@@ -132,8 +132,9 @@ decomposition (positive control).
 
 ## Pass 2, 2026-12-18 (second AI audit, run 280, checklist item 24c-10)
 
-Audited blob: b913ed3 (last commit touching the file: cfea476, the auditor
-revision of pass 1; no research commit since). Scope: the whole file reread
+Audited blob: b913ed3 (shallow clone, so the last commit touching the file cannot be
+named; the file ends with the auditor revision of pass 1 and no research
+commit exists after 2026-12-15). Scope: the whole file reread
 (103 lines, including the auditor revision); this pass does the two things
 pass 1 left open: an independent reproduction of the graph stage for the
 four-dimensional projected spaces and of the 7616 final systems, and a
