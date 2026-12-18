@@ -18,8 +18,8 @@ that is not an auditor commit.
 | 8 | FPT_STEP4_PROJECTION.md | done | 2026-11-30 | 0fa3486 | no gap found; three remarks (set R, formal roots, stage count and family size of the full iteration in P4) ; pass 2 on 2026-12-18 (run 265): no gap found, formal test in the regime N >= n + 1 (collisions in R), claim (ii) on all triples of R | nothing specific (second route, not used by the paper); step 5 bound (log n)^{O(t^4)} as before |
 | 9 | HALF_DIMENSION.md (R004) | done | 2026-11-30 | 3598be0 | no gap found; stale 'partial' title annotated; a linear-algebra consequence of H4 confirmed for r <= 3 ; pass 2 on 2026-12-18 (run 266, blob ace119e920): no gap found, all lemmas rederived; core of H4 tested on 65 000 subspaces U'' (n = 6); non-Lagrangian case r = 2 and R004 for t = 1 confirmed exactly on 22 pencils (n = 10 to 12) | use of R004 inside R007 (hardness items); R004 for t = 2 on an instance; registry row R004 proof column still has the round-311 sentence |
 | 10 | RANK_GAP_DECODING.md (R005) | done | 2026-11-30 | 375ae81 | no gap found; independent implementation recovers planted instances with t = 1 (n = 26) and t = 2 (n = 82) ; pass 2 on 2026-12-18 (run 266, blob 67f1c0df9a): no gap found, claims rederived; t = 1 instances with rank exactly R + 2 = 26 in n = 28, 30 decoded | instance with ranks just above R; original procedure unrecovered |
-| 11 | LOW_RANK_REPRESENTATIVE.md (R002, conditional) | done | 2026-11-30 | 9f1f1a7 | no gap found; (T) verified exhaustively over F2 for r <= 4, hence R002 free of citations for d <= 9; three remarks | cited theorem (Quinlan 2011) not read by the auditor; positive control and second implementation of the r = 4 search |
-| 12 | KERNEL_SUPPORT_RANK.md (R003) | done | 2026-11-30 | 8af9449 | no gap found; count 878,850 reproduced; free of citations for s <= 4; two remarks | final inequality tested only for s = 1; tightness claim has no proof |
+| 11 | LOW_RANK_REPRESENTATIVE.md (R002, conditional) | done | 2026-11-30; pass 2 2026-12-18 | 9f1f1a7; pass 2 blob a0b40787c1 | no gap found (both passes); (T) over F2 for r <= 4 confirmed by two independent exhaustive searches (7805 six-dimensional spaces, none of dimension 7, planted control found); R002 free of citations for d <= 9 | cited theorem (Quinlan 2011) still not read by any auditor run (fetch refused): needs a human; self-contained proof of (T) over F2 missing (partial reduction in the audit file) |
+| 12 | KERNEL_SUPPORT_RANK.md (R003) | done | 2026-11-30; pass 2 2026-12-18 | 8af9449; pass 2 blob 864c9e7d20 | no gap found (both passes); chain retested for s = 2 with new generators; rank E_k = 4s attained at s = 2 | final inequality tested only for s = 1; for s = 2 the largest support rank found is 8 against the bound 16 (find more or prove 8); tightness claim has no proof |
 | 13 | ADDITIVITY_HIGH_RANK.md (R028) | done | 2026-11-30 | 44eaa4b | theorem: no gap found; Remark 2 false as written (counterexample Q' = P), corrected by adding U' cap B = 0; unstated fact in step 4 written out | rederive through R004; Remark 3 against R006 |
 | 14 | PROBE_GADGET.md (R029) | done | 2026-11-30 | HEAD 0e11176 (shallow clone; blob in the audit file) | no gap found; ingredients tested; remark: threshold 8(t'+s+r_0)^2 suffices | compare definitions with R006_SHARP_FORCING.md; how R007 quotes R029 (item 22) |
 | 15 | DIRECT_SUM_2C5.md sections 2 to 3 | done | 2026-11-30 | HEAD 0e11176 (shallow clone; blob in the audit file) | no gap found (sections 1 to 3); two clarifications (choice of h'_5, h'_6 with b = 0; t < 4 by padding) | do the second-order scripts use the conventions of (SO) and of Lemma 3.5 exactly (item 16) |
@@ -5405,3 +5405,18 @@ that is not an auditor commit.
   origin/main, checked out main and pulled. MASTER.md not reread (rules from the run log).
   Next: rows still "no" as before (26c-5 only if rounds after 1805 exist; 26c-42 as before). Re-audits, rule (b):
   item 11 (LOW_RANK_REPRESENTATIVE.md), then item 12 (KERNEL_SUPPORT_RANK.md). Still missing for R008: end-to-end toy run.
+- 2026-12-18, run 267 (start 08:21 UTC): re-audits, rule (b) (no research commit since run 266; rule (a) gives nothing).
+  Item 11 (LOW_RANK_REPRESENTATIVE.md, 86 lines) pass 2: whole file reread, proof rederived; new angle = independent second
+  implementation of the exhaustive search for (T), r = 4 (other echelon convention, other membership test): 0 subspaces of
+  dimension 7, 7805 of dimension 6 by both implementations, planted control found. No finding; file not modified. The cited
+  papers could not be fetched (permission not answered in an unattended run): do not spend time on this again, it needs a human.
+  Item 12 (KERNEL_SUPPORT_RANK.md, 85 lines) pass 2: whole file reread, chain rederived from the explicit R001; s = 2 kernel
+  elements from the null space of mu at n = 5 and from an explicit family at n = 8. No finding; file not modified.
+  Scripts: audits/scripts/audit_T_affine_nonsingular_pass2.c (about 2 min per r = 4 run; third argument 1 = planted control),
+  audits/scripts/audit_kernel_support_rank_pass2.py (5 s; reusable: `contract`, `ev`, `symplectic` = decomposition of a form
+  into x ^ y terms, `brank`, normal form of an alternating tensor on a 4-dimensional U, family A2 = xy, B1 = xc+yd,
+  A1 = xa+yb+cd, B2 = ad+bc+xe+yf).
+  No entry in AUDIT.md / CHANGELOG.md / THEOREM_REGISTRY.md. Setup note: add_repo not available; detached HEAD at
+  origin/main, checked out main and pulled. MASTER.md not reread (rules from the run log).
+  Next: rows still "no" as before (26c-5 only if rounds after 1805 exist; 26c-42 as before). Re-audits, rule (b):
+  item 13 (ADDITIVITY_HIGH_RANK.md), then item 14 (PROBE_GADGET.md). Still missing for R008: end-to-end toy run.

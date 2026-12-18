@@ -48,3 +48,59 @@ free of citations for s <= 4 (remark added to the proof file).
 
 A non-vacuous test for s = 2 needs n >= 18 (structured kernel elements,
 not enumeration). The tightness claim has no proof in the repository.
+
+## Pass 2, 2026-12-18 (second AI audit, run 267)
+
+- Audited file revision: blob 864c9e7d20 (last commit touching the file:
+  89ec9e3, an auditor commit); repository HEAD 74f5682.
+- Scope: whole file reread line by line (85 lines). New angle: the proof
+  rederived from the explicit form of R001,
+  i_y i_x (AB) = A(x,y) B + B(x,y) A + (i_x A)(i_y B) + (i_y A)(i_x B),
+  so that L_k = E_k = sum_i (i_x A_i)(i_y B_i) + (i_y A_i)(i_x B_i) is a sum
+  of 2s products of two vectors, rank <= 4s; and s = 2 kernel elements from
+  two generators not used in pass 1. NOT done: a non-vacuous test of the
+  final inequality for s >= 2 (see below); the tightness claim.
+- Auditor: a Claude session of the same model family as the author.
+
+### Findings
+
+| Step | Check | Finding |
+|---|---|---|
+| Interface with R001 | Explicit identity tested for arbitrary x, y in V^* (not basis vectors), 600 random cases, n = 5 to 8; <x ^ y, A> = A(x,y) with the pairing of the note. | OK |
+| Interface with R002 | d = dim W = 2s, coset of W^perp in Lambda^2 V^*: exactly the statement of R002. Case phi restricted to W = 0: beta = 0, C = 0. | OK |
+| Decomposition | beta = sum of rank(beta)/2 terms x_k ^ y_k (computed by an explicit reduction), C = sum L_k. | OK |
+| L_k = E_k, rank <= 4s | Holds for every pair (x,y), not only for those of a minimal representative; tested for s = 2. The value 4s = 8 is attained at n = 8. | OK |
+| Conclusion | rank C <= 4s q', q' <= q(2s). | OK |
+
+No GAP, no ERROR, no MINOR. Proof file not modified.
+
+### Tests
+
+`python3 audits/scripts/audit_kernel_support_rank_pass2.py` (seeded, about 5 s):
+
+```
+(a) explicit R001 with arbitrary x, y in V^* and pairing <x^y, A> = A(x,y): 600 random cases ok
+(b) s=2, n=5: 12 random rank-4 kernel elements (from 22 random U), all 1024 forms each: 12288 cases, chain ok; max rank C = 4, max rank E_k = 4 (bounds 16 and 8 are vacuous at n=5: identities only)
+(c) s=2, n=8 family, 25 random bases: 1500 (T, beta) cases, chain ok; max rank over supports = 8, max rank E_k = 8 (bound 16 vacuous at n=8)
+```
+
+Family (c): A2 = xy, B1 = xc + yd, A1 = xa + yb + cd, B2 = ad + bc + xe + yf
+(then A1 B1 = A2 B2 = xy(ad + bc), the four bivectors are independent).
+
+Limits: the final inequality rank C <= 16 for s = 2 needs n >= 18 and a
+kernel element whose support contains bivectors of rank above 8 to be a
+real test. The auditor found none: every construction tried (the family
+above, direct sums of two s = 1 examples) has support rank at most 8. So
+for s = 2 the largest support rank known to the auditor is 8 against the
+bound 16; whether 16 can be approached is exactly the open tightness
+question, and the final inequality remains machine-tested for s = 1 only.
+
+### Verdict
+
+Second AI audit: no gap found. Dependent on (T) through R002 for s >= 5.
+
+### For a later pass
+
+Find rank-4 kernel elements with a support element of rank above 8 (or
+prove the bound 8 for s = 2): this would decide whether the constant
+4s q(2s) is of the right order already at s = 2.

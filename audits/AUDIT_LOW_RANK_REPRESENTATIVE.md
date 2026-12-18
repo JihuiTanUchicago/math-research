@@ -87,3 +87,72 @@ Read Quinlan (2011) or de Seguins Pazzis and confirm the statement for
 the field with two elements from the paper itself, or write a
 self-contained proof of (T) over F2. Positive control and second
 implementation for the r = 4 search.
+
+## Pass 2, 2026-12-18 (second AI audit, run 267)
+
+- Audited file revision: blob a0b40787c1 (last commit touching the file:
+  89ec9e3, an auditor commit; text identical to pass 1 plus the auditor
+  revision of pass 1); repository HEAD 74f5682.
+- Scope: whole file reread line by line (86 lines); the proof and remark 3
+  of the auditor revision rederived by hand. New angle, as asked by pass 1:
+  an independent second implementation of the exhaustive search for (T)
+  with r = 4, and positive controls. NOT done: the papers of Quinlan (2011)
+  and de Seguins Pazzis (arXiv:1102.2493) could again not be read (both
+  page fetches were refused in this unattended run); a self-contained
+  proof of (T) over F2 was attempted for a few minutes and abandoned (see
+  below). (T) for r >= 5 therefore still rests on the citation.
+- Auditor: a Claude session of the same model family as the author.
+
+### Findings
+
+| Step | Check | Finding |
+|---|---|---|
+| Proof of the theorem | Rederived: normal form, rank(beta + c_M) = 2 rank(I+M), codim L <= d, I+L nonsingular by minimality, (T). | OK |
+| Remark 3 of the pass-1 revision | rank(beta + c_M) = 2 rank(I_{r'} + M) + 2(r - r') for a perturbation of the top left r' x r' block; (T) needed only for size q(d)+1. | OK |
+| (T), r = 4, over F2 | Second implementation, different enumeration (bases reduced at lowest bits) and different membership test (no vector fixed by N): no subspace of dimension 7. | OK, agrees with pass 1 |
+| Positive control 1 | Number of 6-dimensional subspaces L of M_4(F2) with I+L nonsingular: 7805 by BOTH implementations. Also 1495 (r = 3, D = 2) and 273 (r = 3, D = 3) by both. | OK |
+| Positive control 2 | With the span of 7 fixed independent matrices added to S (86 new elements), the D = 7 search reports exactly 1 subspace. | OK |
+
+No GAP, no ERROR, no MINOR. Proof file not modified.
+
+### Partial result on a self-contained proof of (T) (not a proof)
+
+Linear form: L in M_r(K) with no N in L and v != 0 such that N v = v.
+For a functional phi put R = phi L (the "phi-rows") and
+C = {c in ker phi : c phi in L}. The elements of L with phi N = 0 induce a
+space of the same kind on ker phi, so by induction
+dim L <= dim R + dim C + (r-1)(r-2)/2, and phi is not in R (transpose
+argument), so dim R <= r - 1. What is missing is dim R + dim C <= r - 1 for
+a suitable phi; over F2 the usual scalar argument (replace N by N + t c phi)
+has only t = 0, 1 and does not give it. This is exactly the small-field
+difficulty the cited papers address. Left open here.
+
+### Tests
+
+`gcc -O2 -o t2 audits/scripts/audit_T_affine_nonsingular_pass2.c` and
+`gcc -O2 -o t1 audits/scripts/audit_T_affine_nonsingular.c`; runs of about
+1.5 to 2 minutes each for r = 4:
+
+```
+./t2 3 2   -> pass2 r=3 D=2 plant=0 |S|=168 subspaces_of_dim_D_found=1495   (./t1 3 2: 1495)
+./t2 3 3   -> pass2 r=3 D=3 plant=0 |S|=168 subspaces_of_dim_D_found=273    (pass 1: 273)
+./t2 3 4   -> pass2 r=3 D=4 plant=0 |S|=168 subspaces_of_dim_D_found=0
+./t1 4 6   -> r=4 D=6 |S|=20160 nodes=510325541 subspaces_of_dim_D_found=7805
+./t2 4 6   -> pass2 r=4 D=6 plant=0 |S|=20160 subspaces_of_dim_D_found=7805
+./t2 4 7   -> pass2 r=4 D=7 plant=0 |S|=20160 subspaces_of_dim_D_found=0
+              visited dim 0..7: 1, 20159, 20882185, 363299889, 1927645, 10035, 250, 0
+./t2 4 7 1 -> pass2 r=4 D=7 plant=1 |S|=20246 subspaces_of_dim_D_found=1
+```
+
+### Verdict
+
+Second AI audit: no gap found. (T) over F2 for r <= 4 now rests on two
+independent exhaustive searches that agree; R002 is free of citations for
+d <= 9 and depends on the cited theorem for d >= 10.
+
+### For a later pass
+
+The citation itself is still unread by any auditor run: a human should
+open Quinlan (2011), Theorem on spaces with no nonzero eigenvalue, and
+confirm "any field". r = 5 (D = 11 in a 25-dimensional space) is out of
+reach of this search without symmetry reduction.
