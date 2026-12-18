@@ -61,3 +61,76 @@ The same as for items 6 and 7: no end-to-end implementation of steps 1 to
 5 exists, and the parameter sizes make a faithful one infeasible; a
 "scaled" variant (thresholds replaced by parameters) could still test the
 interfaces.
+
+## Pass 2, 2026-12-18 (run 271, second AI audit)
+
+- Audited blobs: FPT_SUMMARY.md c8d4b38fd8 (unchanged since pass 1),
+  FPT_REFEREE_NOTES.md 79ea24e584 (pass 1 text plus the auditor note);
+  repository HEAD 0ceccc7.
+- Scope: both files reread completely. FPT_STEP1_CLUSTERING.md,
+  FPT_STEP3_GAUGE.md and FPT_STEP5_EXTENSION.md reread completely (they are
+  the source of the test below). FPT_STEP4_ALTERNATIVE.md and
+  FPT_STEP4_PROJECTION.md were NOT reread in this run.
+- New angle: the item left open by every earlier pass on R008, a scaled
+  end-to-end run of the chain, written from the statements only.
+
+### What the run does (audits/scripts/audit_fpt_end_to_end_scaled.py)
+
+Faithful to the notes: contractions c_p on all coordinate pairs; greedy
+centers with the true threshold 8t; error bound rho = 12t; the gauge move of
+G4 iterated until J is injective on the external sum of the S_j^*; then the
+algorithm of step 5 section 3 for one projection and one tuple (e_j): the
+(4,0) test, the systems J_X(l^k) = b_k for every outside index k with the
+uniqueness test, the rebuilding E_j = Lambda^2(id + L_j)(e_j), the final test.
+
+NOT faithful (stated so that nobody reads more into it):
+1. the skeleton is found with the planted decomposition (for t = 1 all six
+   ordered bases of U, for t = 2 the planted basis A_1, B_1, A_2, B_2); the
+   enumeration over all skeletons is not run;
+2. the projection is the coordinate projection of a random (hence generic)
+   instance onto the first D = sum rank E_j + margin coordinates, not a
+   member of either family of step 4; its goodness is tested directly;
+3. the enumeration of all tuples (e_j) of rank <= rho in Lambda^2 X is
+   replaced by the true tuple plus 20 perturbed tuples per case.
+So the run tests the interfaces step 1 -> step 2 -> step 3 -> step 5 on
+real centers and real residual problems, and nothing about step 4.
+
+### Output
+
+```
+gauge unit test: 400 random legal solutions (n=7), 33 needed moves, total rank drop 78; equation preserved, ranks never increased, J injective at the end
+n=32 t=1, seeds 0..3 (margin 6), 10 (margin 0), 11 (margin 2): centers=4 (bound 4), max rank E_p=4 (bound 4)
+   all 36 skeletons: rank E_j = [4, 4], 0 gauge moves needed, projection good, result 'accept',
+   rebuilt E_j equal to the planted E_j; perturbed tuples: 718 of 718 rejected at the (4,0) test
+n=60 t=2 seed=0 margin=6 (argument t2): centers=16 (bound 16), max rank E_p=8 (bound 8)
+   rank E_j = [8, 8, 8, 8], 0 moves, D=38, good, 'accept', rebuilt equal; 20 of 20 perturbed rejected
+time 3.5 s (t = 1), 7.1 s (t = 2)
+```
+
+Reading. (a) Proposition 1 holds with equality in both parameters at the
+true thresholds (2^{2t} centers, rank E_p = 4t). (b) On generic instances
+the solution E_j = u_j + G_j produced by Proposition 1 (3) already has J
+injective, so the gauge move is never needed there; it was exercised
+separately on 400 small random legal solutions (33 with a kernel), where the
+asserted invariants of G2, G3, G4 hold. (c) With J injective and a good
+projection the systems of step 5 are uniquely solvable for every k and X1
+rebuilds the solution exactly, also with margin 0 (D = sum rank E_j = 8).
+(d) The summary table and the nine referee points agree with what the code
+had to implement; point 2 (any alternating M), point 4 (external sum) and
+point 6 (the (3,1) part comes only from (2,0) x (1,1)) are the ones the code
+depends on.
+
+### Findings
+
+No GAP, no ERROR, no MINOR. Files not modified.
+
+### Verdict
+
+second AI audit: no gap found.
+
+### For a later pass
+
+A run with the real projection family (FPT_STEP4_ALTERNATIVE.md) in place of
+the coordinate projection; non-generic instances (dependent factors, low-rank
+factors, distinct L-values at distance <= 8t) pushed through the same
+pipeline; the enumeration of (e_j) remains infeasible at true parameters.

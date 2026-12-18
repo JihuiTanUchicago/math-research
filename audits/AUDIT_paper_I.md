@@ -55,3 +55,44 @@ record of claims, not a proof.
 
 papers/np_completeness.tex and papers/invariant_lower_bound.tex are not
 on the checklist yet (added as items 27 and 28).
+
+## Pass 2, 2026-12-18 (run 271, second AI audit)
+
+- Audited blob: papers/paper_I.tex 1dfeed891d (pass 1 text plus the auditor
+  comment after \end{document}); HEAD 0ceccc7. File reread completely (63
+  lines). The five included fragments were NOT reread in this run.
+- New angle: the algorithm of R019 executed exactly on the smallest case
+  where it is not trivial, d = n = 6, t = 1, together with R018 on all
+  2^15 quartics.
+
+### Test (audits/scripts/audit_paper_I_pass2.c, 0.9 s)
+
+All 2^30 ordered pairs (A, B) of elements of Lambda^2 F_2^6 were multiplied.
+Each Q in Lambda^4 F_2^6 is classified by the rank of its dual 2-form
+(complement of monomials) and by the dimension of the span of its triple
+contractions.
+
+```
+dual rank 0, dim of span of triple contractions 0: 1 forms, sigma <= 1 for 1, sigma >= 2 for 0
+dual rank 2, dim of span of triple contractions 4: 651 forms, sigma <= 1 for 651, sigma >= 2 for 0
+dual rank 4, dim of span of triple contractions 6: 18228 forms, sigma <= 1 for 18228, sigma >= 2 for 0
+dual rank 6, dim of span of triple contractions 6: 13888 forms, sigma <= 1 for 13888, sigma >= 2 for 0
+```
+
+Check by hand (independent of the enumeration): GL_6 acts on Lambda^4 as on
+dual 2-forms, so there are four orbits, with representatives 0, e1234,
+(e12 + e34) e56 and e1234 + e1256 + e3456 = (e12 + e34)(e34 + e56) (the
+square of e34 vanishes). Hence sigma <= 1 on all of Lambda^4 F_2^6, as the
+enumeration finds. R018: the intrinsic support has dimension 0, 4, 6, 6; the
+value 5 does not occur, as it must (every element of Lambda^4 of a 5-space is
+a single monomial in a suitable basis, so its support has dimension 4).
+
+### Findings
+
+R018, R019: OK. No GAP, no ERROR, no MINOR. File not modified.
+Not tested: R019 with n > d (the retraction step) beyond pass 1; t >= 2.
+
+### Verdict
+
+second AI audit: no gap found (R018, R019). The rest of the file is a record
+of claims, not a proof.
