@@ -68,3 +68,68 @@ second AI audit: no gap found (three remarks added).
    needed (injectivity on the K-span is proved), but the converse of (i)
    is false in general and must never be used.
 2. A formal test with N >= n + 1.
+
+## Pass 2, 2026-12-18 (second AI audit, run 265)
+
+- Audited file revision: blob 98ad4c34d8 (the text of pass 1 with its auditor
+  section); repository HEAD 5668aec.
+- Scope: whole file, lines 1 to 179, reread line by line; P0, P1, P2 and the
+  four parts of P3 rederived by hand from the statements; the arithmetic of
+  auditor remark 3 of pass 1 rechecked (Delta + 1 <= 4 N^2 (n+1)^3 because
+  4 N^2 (n+1)^3 - Delta = N^2 ((n+1)^2 (n+4) - n) >= 1; hence the ceiling is
+  below 3 + 2 log2 N + 3 log2 (n+1)). New angle: item 2 of "For a later
+  pass" of pass 1, the regime N >= n + 1 with collisions in R, by a formal
+  test; and claim (ii) on ALL triples of R.
+- Not done: no test over an actual field in this pass (pass 1 has one);
+  P4 beyond the arithmetic above; universal_projection.tex not opened.
+
+### Findings by statement
+
+| Statement | Check in this pass | Finding |
+|---|---|---|
+| P0, P1, P2 | Rederived: permanent = iterated contraction in characteristic 2; three conditional halvings; (7/8)^{D/3} <= 2^{-N-1}, both unions strictly below 1/2. | OK |
+| P3 (i) | Only "K-independent implies F_2-independent" is used, for vectors and for Lambda^3. | OK |
+| P3 (ii) | Checked for every triple i < j < l of R (not only the T_r) and every a < b < c, with collisions in R: the lowest exponent is l a + j b + i c. | OK |
+| P3 (iii) | With collisions in R the T_r remain N distinct 3-subsets of R (asserted). Lowest term of every entry, determinant nonzero, its lowest exponent equal to the predicted minimum, degree <= 3 N^2 B^2 n: 362 targets, N' up to 7. | OK |
+| P3 (iv) | Rows r = 1..k_j; lowest terms, nonzero determinant, degree <= k_j^2 n, sum <= N^2 n. | OK |
+| P4 and auditor remark 3 | Arithmetic rechecked by hand as above. | OK |
+
+No GAP, no ERROR, no MINOR. The proof file is not modified in this pass.
+
+Reading note: "B > n" is sufficient for the injectivity of omega, not
+necessary (omega is still injective for n = 5 with B = 2 or 3). The note
+does not claim necessity.
+
+### Tests
+
+`python3 audits/scripts/audit_fpt_step4_projection_pass2.py` (2 s, fixed seed):
+
+```
+n=3 N=4 B=4 |R|=10 (3N=12): (ii) on all 120 triples of R; 20 targets: (iii), (iv) as claimed; max degree 57 <= 2304
+n=3 N=6 B=4 |R|=16 (3N=18): (ii) on all 560 triples of R; 20 targets: (iii), (iv) as claimed; max degree 57 <= 5184
+n=4 N=5 B=5 |R|=13 (3N=15): (ii) on all 286 triples of R; 150 targets: (iii), (iv) as claimed; max degree 1124 <= 7500
+n=4 N=7 B=5 |R|=19 (3N=21): (ii) on all 969 triples of R; 100 targets: (iii), (iv) as claimed; max degree 1124 <= 14700
+n=5 N=6 B=6 |R|=16 (3N=18): (ii) on all 560 triples of R; 60 targets: (iii), (iv) as claimed; max degree 4283 <= 19440
+n=5 N=7 B=6 |R|=19 (3N=21): (ii) on all 969 triples of R; 12 targets: (iii), (iv) as claimed; max degree 5657 <= 26460
+control n=5 N=3 B=3 (omega injective: True): determinant of (iii) identically zero in 0 of 100 targets
+control n=5 N=3 B=2 (omega injective: True): determinant of (iii) identically zero in 0 of 100 targets
+control B=2 n=7, w = z1z2z7 + z1z3z5: lowest term alpha^{15 r} cancels for r = 1..5 (as expected)
+all assertions passed
+```
+
+Honest record of the controls: the first two "control" lines come from a
+first draft that expected the determinant to vanish for B <= n at n = 5;
+that expectation was wrong (omega is injective there) and the lines are
+kept as they are. The third control was derived from (ii) before running.
+
+Limitations: n <= 5 and N <= 7 for the determinant test; formal
+polynomials only.
+
+### Verdict
+
+second AI audit: no gap found (pass 2; proof file not modified).
+
+### For a later pass
+
+Nothing specific. This file is the second route (exponent
+2^{O(t^4 log t)}) and papers/fpt_theorem.tex does not use it.

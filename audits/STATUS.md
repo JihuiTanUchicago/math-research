@@ -15,7 +15,7 @@ that is not an auditor commit.
 | 5 | FPT_STEP4_ALTERNATIVE.md | done | 2026-11-30 | 8af9449 | no gap found; one remark added ; pass 2 on 2026-12-18 (run 264): no gap found, one remark (a second round needs log2 n > 80 + 84 D) | pass 1 items closed in pass 2; nothing specific left |
 | 6 | FPT_STEP5_EXTENSION.md | done | 2026-11-30 | fdeed41 | no gap found; one remark added; time bound with the two-stage family conditional on item 8 ; short pass 2 on 2026-12-18 (run 264): no gap found | end-to-end toy implementation of steps 1 to 5 does not exist |
 | 7 | papers/fpt_theorem.tex against the notes (and pdflatex) | done | 2026-11-30 | 291a50f | no gap found; compiles (6 pages); one paragraph of notes appended; one-round lemma confirmed exhaustively at the prescribed field size for n <= 5, D <= 2 ; pass 2 on 2026-12-18 (run 265, blob b9d48f5665): no gap found, independent planted test of Lemmas 16 to 18 and of step 2 with a non-injective projection (324 of 324) | a true end-to-end toy run (greedy centers, enumeration) still does not exist; pieces: audit_fpt_step1_pass2.py, audit_fpt_paper_pass2.py |
-| 8 | FPT_STEP4_PROJECTION.md | done | 2026-11-30 | 0fa3486 | no gap found; three remarks (set R, formal roots, stage count and family size of the full iteration in P4) | formal test with N >= n + 1; step 5 bound (log n)^{O(t^4)} needs the estimate <= f(t) + n to be stated (item 20) |
+| 8 | FPT_STEP4_PROJECTION.md | done | 2026-11-30 | 0fa3486 | no gap found; three remarks (set R, formal roots, stage count and family size of the full iteration in P4) ; pass 2 on 2026-12-18 (run 265): no gap found, formal test in the regime N >= n + 1 (collisions in R), claim (ii) on all triples of R | nothing specific (second route, not used by the paper); step 5 bound (log n)^{O(t^4)} as before |
 | 9 | HALF_DIMENSION.md (R004) | done | 2026-11-30 | 3598be0 | no gap found; stale 'partial' title annotated; a linear-algebra consequence of H4 confirmed for r <= 3 | rederive H4 from scratch; non-Lagrangian configuration for r = 2, n = 10 untested; use of R004 inside R007 |
 | 10 | RANK_GAP_DECODING.md (R005) | done | 2026-11-30 | 375ae81 | no gap found; independent implementation recovers planted instances with t = 1 (n = 26) and t = 2 (n = 82) | instance with ranks just above R; original procedure unrecovered |
 | 11 | LOW_RANK_REPRESENTATIVE.md (R002, conditional) | done | 2026-11-30 | 9f1f1a7 | no gap found; (T) verified exhaustively over F2 for r <= 4, hence R002 free of citations for d <= 9; three remarks | cited theorem (Quinlan 2011) not read by the auditor; positive control and second implementation of the r = 4 search |
@@ -5372,3 +5372,22 @@ that is not an auditor commit.
   The file test of row 31 also lists non-ChatGPT files without an audits/AUDIT_<name>.md (REVIEW_*, STATUS_*,
   SUBMISSION_* are records; INVARIANT_LOWER_BOUND, LEMMA_F_PROOF_CLAUDE, Q3_CASE_54, JOINT_MILESTONE_B,
   papers/clique_threshold_depth2.tex are covered by audit files with other names: check the rows before starting one).
+- 2026-12-18, run 265 (start 06:21 UTC): re-audits, rule (b) (no research commit since run 264; rule (a) gives nothing).
+  Item 7 (papers/fpt_theorem.tex, 463 lines) pass 2: whole file reread; new angle = independent planted implementation of
+  Sections 4, 6 and of step 2 (a) to (c) with a NON-injective projection and a non-coordinate complement X; the proof of
+  Prop. 10 run as an algorithm (129 gauge steps); 324 of 324 good instances rebuild the planted tuple; controls (wrong e_1:
+  320 of 320 rejected; pi killing a support vector: 100 of 100 rejected). No finding; paper not modified; compiles.
+  Item 8 (FPT_STEP4_PROJECTION.md, 179 lines) pass 2: whole file reread, P0 to P3 rederived; formal test in the regime
+  N >= n + 1 with collisions in R (362 targets, N' up to 7), claim (ii) on all triples of R. No finding; file not modified.
+  Scripts: audits/scripts/audit_fpt_paper_pass2.py (21 s; reusable: `algorithm_step2` = steps (a) to (c) in adapted
+  coordinates, `gauge_reduce`, `adapted_basis` + `inv_images` + `apply_map` for an honest change of basis, `Jcols`),
+  audits/scripts/audit_fpt_step4_projection_pass2.py (2 s; F2[alpha] as Python ints, `clmul`, `det` by permutations).
+  No entry in AUDIT.md / CHANGELOG.md / THEOREM_REGISTRY.md. Setup note: add_repo not available; detached HEAD at
+  origin/main, checked out main at origin/main. MASTER.md status rules reread by grep only. Shallow clone (50 commits):
+  old audited hashes are not reachable, compare blobs instead.
+  Lesson (run 265, same as 264, repeated because it happened again): a negative control "B <= n breaks omega" was written
+  without computing omega first; it did not fail (B > n is sufficient, not necessary). Derive the control by hand first.
+  Next: rows still "no" as before (26c-5 only if rounds after 1805 exist; 26c-42 as before). Re-audits, rule (b):
+  item 9 (HALF_DIMENSION.md, R004: rederive H4 from scratch; non-Lagrangian configuration r = 2, n = 10), then item 10.
+  Still missing for R008: a true end-to-end toy run (greedy centers with scaled thresholds + enumeration); the pieces exist
+  (audit_fpt_step1_pass2.py, audit_fpt_paper_pass2.py); reserve one whole run.
