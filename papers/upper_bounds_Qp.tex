@@ -230,8 +230,9 @@ $m_0$, cancel in pairs. Write $r_i=d(m_i)$; $r_0$ is covered since $\ell(m_0)$ i
 \emph{$|P|=2$, equal types $A$ of $m_1,m_2$.} Edges with $t$ in the group missing from $A$
 join $yzw$-classes by a fixed translation $\ell(m_1)\to\ell(m_2)$; all other edges join
 classes with a repeated group, and the only grounded $yzw$-classes are $\ell(m_0)$. If
+% Auditor revision (second AI audit, run 263, 2026-12-18; see audits/AUDIT_upper_bounds_Qp_tex.md): the next bracket was added.
 $m_0$ also has type $A$, either both $m_i$ share a variable with $m_0$ (three distinct
-parallel lines, nothing reaches $\ell(m_0)$) or $[m_1m_0]=[m_2m_0]$, which forces
+parallel lines [auditor: or $\ell(m_1)=\ell(m_2)\ne\ell(m_0)$, when $m_2$ is a translate of $m_1$; same conclusion], nothing reaches $\ell(m_0)$) or $[m_1m_0]=[m_2m_0]$, which forces
 $m_{1,2}=g^{\pm c}m_0$ and all lines equal: one row. If $m_0$ has another type, the
 quartic profiles force both $m_i$ to share the variable $s_0$ of $m_0$ in the common
 group, and then $\ell(m_1)\to\ell(m_2)$ maps $\ell(m_1)\cap\ell(m_0)$ to $\ell(m_2)\cap\ell(m_0)$; a
@@ -343,6 +344,8 @@ $w_2\in\Gamma_W$; cancellation for $\sum_{t\in T}E_t$ means $T(w_2)\Gamma_W(w_1)
 $T\in\{\emptyset,\Gamma_W\}$ if $\Gamma_W\ne\emptyset$, and likewise with $\Delta_W$. \emph{Groups $U$, $V$.} If $\Gamma_W\ne\emptyset$,
 each $E_t$, $t\in U\setminus\{u_0\}$, contains private classes $\{t,u_0,w\}$ and is useless, and
 $E_{u_0}$ is grounded; symmetrically for $\Delta_W$ and $V$.
+% Auditor revision (second AI audit, run 263, 2026-12-18; see audits/AUDIT_upper_bounds_Qp_tex.md): the next bracket was added. The sentence above is false when Gamma_W is all of W: P = u_0 (sum of all w) + v_0 w_1 has E_{g u_0} + E_{g^{-1} u_0} = [g u_0, v_0, w_1] + [g^{-1} u_0, v_0, w_1].
+[Auditor: the classes $\{t,u_0,w\}$ are private only if $\Gamma_W\ne W$, since $[g^{-f}u_0,u_0,w]=[g^fu_0,u_0,g^fw]$. For $\Gamma_W=W$ or $\Delta_W=W$ symmetric combinations survive; they never give a unit vector off the grounded positions, and only $d(m_0)$ is covered. Proof: proofs/R034\_GENERALIZATION\_CLAUDE\_01.md, auditor revision of sections 62 to 66. The statement of the theorem is unchanged.]
 
 If $\Gamma_W=\Delta_W=\emptyset$, only $t\in W$ carries $yzw$-classes; on each line $L$ of $P$ the
 generators are the shifts of a nonzero $\sigma_L\in\F_2[x]/(x^p-1)$, and a unit vector forces
@@ -376,7 +379,8 @@ $s,x,y$ in the three groups $S,X,Y$. One normal form is $P=\sigma(x+y)+sl+\varep
 $\sigma=g^ds$ ($d\ne0$) and a single further variable $l\in X\cup Y$; let $e,c$ be the index shifts of
 $g^d$ in $X$ and $Y$.
 \begin{theorem}\label{thm:mixed}
-For this $P'$ and $P$ (with $l\in X$; the case $l\in Y$ is symmetric), the $yzw$-part of the
+% Auditor revision (second AI audit, run 263, 2026-12-18; see audits/AUDIT_upper_bounds_Qp_tex.md): the next bracket was added. For l = x (equivalently l = y, since P and P + P' give the same product) the span has the second unit [sigma x y] for both values of epsilon; the row bounds remain true.
+For this $P'$ and $P$ (with $l\in X$; the case $l\in Y$ is symmetric) [auditor: and $l\notin\{x,y\}$; for $l\in\{x,y\}$ the units are $K_0$ and $[\sigma xy]$ for both $\varepsilon$, and at most one row is covered], the $yzw$-part of the
 span has the unit vector $K_0=[sxy]$, and a second unit vector only if $\varepsilon=0$ and
 $l\in\{g^dx,\,g^{-2d}x\}$. Both are rows only if $l=g^{-2d}x$ and $\lambda\in\{2,1/2,-1\}$. Hence the
 product covers at most $1$ row for non-harmonic $\lambda$ and at most $2$ for harmonic $\lambda$.
@@ -397,7 +401,8 @@ The predicted span was compared with the computed one in all configurations for
 $p\in\{7,11,13\}$ ($\lambda=2$ and $3$ for $p\le11$, $\lambda=2$ for $p=13$).
 
 \paragraph{Two further monomials $sl$.} For $P=\sigma(x+y)+sL+\varepsilon xy$ with larger $L$ the same
-decoupling applies. Two facts hold for every $L$. \emph{Support lemma:} if $\varepsilon=0$ and $|L_X|\ge2$ (or
+decoupling applies. Two facts hold for every $L$. % Auditor revision (second AI audit, run 263, 2026-12-18; see audits/AUDIT_upper_bounds_Qp_tex.md): the next bracket was added (finding of run 31 on section 101 of the notes, counterexample L_X = {x, x-e}; not retested in run 263).
+\emph{Support lemma} [auditor: for $x\notin L_X$; throughout this paragraph and in Theorem~\ref{thm:mixed2}, $x,y\notin L$]\emph{:} if $\varepsilon=0$ and $|L_X|\ge2$ (or
 $L_X=\{l\}\ne\{x-e\}$), every $X$-group combination with vanishing $X^2S$ part has its $\Tr(tP)$-coefficients
 supported on $\{x\}\cup\big((\{x-e\}\cup L_X)\cap(\{x+e\}\cup(L_X+e))\big)$; the pair $\{u,l\}$, $u\notin\{x,x-e\}\cup L_X$,
 occurs in one generator only. \emph{$S$-group lemma:} if $\varepsilon=1$ and $L=\{g^kx,g^ky\}$, the $S^2X$ and $S^2Y$
@@ -408,7 +413,8 @@ $K_Y=\{k:g^ky\in L\}$, the coefficient of $\Tr(g^ks\,P)$ vanishes for $k\in K_X\
 coefficients are supported on $\{0,d\}\cup-(K_X\cap K_Y)$ (compare the two expressions for the $\Tr(tP')$-coefficients
 given by the pairs through $s$ in the $S^2X$ and $S^2Y$ equations).
 \begin{theorem}\label{thm:mixed2}
-If $|L|=2$ and $p\ge7$, the $yzw$-span has the unit $K_0$ and a second unit exactly in four families:
+% Auditor revision (second AI audit, run 263, 2026-12-18; see audits/AUDIT_upper_bounds_Qp_tex.md): the next bracket was added. L = {x, y} gives the second unit [sigma x y] for both epsilon, outside the four families.
+If $|L|=2$ [auditor: $L\cap\{x,y\}=\emptyset$; if $L=\{x,y\}$ there is the second unit $[\sigma xy]$ and at most one row, if $L$ contains exactly one of $x,y$ only $K_0$] and $p\ge7$, the $yzw$-span has the unit $K_0$ and a second unit exactly in four families:
 $\varepsilon=0$ and $L=\{g^{-d}a,g^{-2d}a\}$ ($a\in\{x,y\}$), with the unit of Theorem~\ref{thm:mixed}; $\varepsilon=1$ and
 $L=\{g^dx,g^dy\}$ or $L=\{g^{-d/2}x,g^{-d/2}y\}$, with the unit $[g^ds\,xy]$, resp. $[g^{d/2}s\,xy]$. Hence the product covers at
 most $1$ row for non-harmonic $\lambda$ and at most $2$ for harmonic $\lambda$.
@@ -462,4 +468,27 @@ $2$ (Theorem~\ref{thm:two}). For $P'=s(x+y)$ with $s,x,y$ in three groups, every
 is, up to translates of $P'$, of the form $\sigma(x+y)+sL+\varepsilon xy$, and the cases $L=\varepsilon=0$
 and $\sigma=0$ give at most $1$ and $2$ rows; the mixed case is open (computations: at most
 $1$).
+% Auditor revision (second AI audit, run 263, 2026-12-18; see audits/AUDIT_upper_bounds_Qp_tex.md): the next bracket was added.
+[Auditor: the last clause is stale and false for harmonic $\lambda$. The mixed case with $|L|\le2$ is Theorems~\ref{thm:mixed}, \ref{thm:mixed2}, and two rows occur there for harmonic $\lambda$ (e.g.\ $p=7$, $\lambda=2$, $\varepsilon=0$, $l=g^{-2d}x$: $84$ of the $10584$ configurations). Open: the mixed case with $|L|\ge3$.]
 \end{document}
+% Auditor revision (2026-12-18, second AI audit, run 263; a Claude session of the same family as the author, not an
+% independent human review). Full report: audits/AUDIT_upper_bounds_Qp_tex.md; script
+% audits/scripts/audit_upper_bounds_Qp_tex_pass1.py. Original text was not deleted; six brackets '[Auditor: ...]' or
+% '[auditor: ...]' were added, each preceded by a comment line.
+% 1. Theorem A (thm:A), Proposition 2, Theorems B, C: no gap found. Theorem A and Theorem B built literally from the
+%    text and expanded for all primes 7 <= p <= 31 (Theorem B also p = 43); totals equal the formulas, except that the
+%    formula of Theorem B is not attained at p = 7, 11, 23 (32, 63, 268 against 33, 64, 270), as the text says.
+% 2. Theorem C is not self-contained in this manuscript: the spokes are not defined here ('A = x_0 z_0 + y_0 z_gamma +
+%    ...'), so its block list can only be checked against sections 11, 14, 37 of proofs/R034_GENERALIZATION_CLAUDE_01.md
+%    (checklist rows 25b-2, 25b-3, 25b-7). The constant 320 is far from sharp: the displayed formula gives
+%    (23/68) p^2 + 152 p for every prime p > 228.
+% 3. Proof of thm:mono, 'Groups U, V': one false sentence (Gamma_W = W), gap in the case 'both nonempty' with a full
+%    W-set; repaired in the notes (auditor revision of sections 62 to 66); statement unchanged.
+% 4. thm:mixed, thm:mixed2 and the support lemma: the unit clauses are false as worded when l, resp. L, meets {x, y};
+%    hypotheses added. The row bounds are true without the hypotheses (all configurations, p = 5, 7, 11 resp. p = 7).
+% 5. Proof of thm:two: the sentence 'The validity condition leaves P = P' or ...' is stated without proof; the proof
+%    is Step 1 of section 60 of the notes together with its auditor revision (one case was missing there).
+% 6. Table 1, lambda = 3: audits/witnesses/ holds decompositions with 346, 518, 656 products at p = 29, 37, 41
+%    (table: 347, 519, 658). The SAT optimality statements of Section 3 were not reproduced (no solver).
+% 7. T_c denotes two different quadrics (the row cubic T_a of Section 1 and sum_b y_b w_{2b+c} in Section 2).
+% 8. papers/upper_bounds_Qp.pdf was NOT rebuilt by the auditor; the source compiles with pdflatex.
