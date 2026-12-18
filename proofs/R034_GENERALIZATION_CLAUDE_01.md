@@ -4416,3 +4416,25 @@ configurations \(=3528/14\), never two rows with \(x,y\notin L\)); section 112 r
 configurations \(=1764/14\), never two rows). Not re-run: \(p=11\) data of 111, 112; `r455.py` (\(|L|=4\));
 \(p=13\) samples of section 115.
 
+
+## Auditor revision (2026-12-18, second AI audit, run 282): sections 12 to 14, second pass
+
+No statement was changed. Full record: audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md,
+"Audit pass 2 of sections 12 to 14"; scripts audits/scripts/audit_r034_claude_sec14_pass2.c,
+audits/scripts/audit_r034_claude_sec12_14_pass2.py.
+
+1. (Section 14, remark (ii).) The correction ranks 15, 53, 71 of the three r376 checks were reproduced by
+   an independent implementation with the same tiles and integer representatives (3, 6, 5 copies).
+2. (Section 14, tiles.) Exhaustive exact-cover search over all \(\gamma\), no solver: for \(\lambda=3\) tiles
+   exist for \(N=5,8,11,17,20,32,44,59,68\) and for no other \(N\equiv2\pmod 3\), \(N\le68\); for
+   \(\lambda=2\) exactly for \(N=5,8,11,20,35,44\) in the same range.
+3. (Section 14, addition by the auditor, not a correction.) The same search continued to \(N=113\) finds
+   exactly one more tile for \(\lambda=3\): \(N=80\), \(m=26\), \(\gamma=1\), S-parameters \(53,36,64\),
+   Z-parameters \(13,33,7,1,39,25,15,29,11,3,37,23,17,31,9,76,5,35,20,28,12,21,19\) (modulo 80). By
+   Proposition R044 this gives \(\sigma(Q_p^{(\lambda=3)})\le\frac{27}{80}p^2+O(p)\), and
+   \(\frac{27}{80}=0.3375<\frac{23}{68}\). The tile property was checked directly and the translated-copies
+   identity was expanded at \(p=401\) and \(p=499\). \(N=116\) to \(127\) were not decided. Registry rows
+   R044, R052 and the manuscript were not edited by the auditor; the explicit correction count of R052 for
+   this tile was not computed.
+
+Verdict for sections 12 to 14, second pass: second AI audit: no gap found.

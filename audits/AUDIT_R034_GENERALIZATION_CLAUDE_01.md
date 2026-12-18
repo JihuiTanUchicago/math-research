@@ -2121,3 +2121,121 @@ figure and r370_results.txt. Cited results LB38, LB41, R039, R037.
 
 second AI audit: no gap found. One addition (Proposition A: hand proof of
 a data line of section 6, for all p >= 7), recorded here only.
+
+## Audit pass 2 of sections 12 to 14 (2026-12-18, run 282; item 25b-3): R042, R043, R044
+
+Audited file: proofs/R034_GENERALIZATION_CLAUDE_01.md, blob 8fc067437a
+(last commit touching the file: a4366ca, an auditor commit; sections 12
+to 14, lines 436 to 567, unchanged since pass 1). Scope: sections 12, 13,
+14 read again completely, sections 9 to 11 as the interface. Angle of
+this pass: the two items left open by pass 1 (the correction ranks 15,
+53, 71 of the r376 checks; non-existence of tiles for N = 47 to 65), the
+bound in the proof of R044 tested literally, and everything with a new
+implementation (the pass 1 script was not imported). r376.py (42 lines)
+was read this time, only to learn the author's integer representatives
+and number of copies; r374.py, r375.py were not read; r375_l3.txt,
+r375_l2.txt, r376_results.txt were used as data.
+
+### Findings by statement
+
+Section 12 (R042). Step (2) re-derived: the residual of x-degree two is
+sum over pairs a < a' of x_a x_a' N_aa' with N_aa' a sum of orbit sums
+of pure pair monomials; a (pairs) x (classes) matrix of rank r over F_2
+is a sum of r rank-one matrices u v^T, giving r products (quadric in x)
+* (invariant pure quadric). The number of classes is 3 (p-1)/2 + 3p =
+(9p-3)/2 (types yy, zz, ww: (p-1)/2 each; yz, yw, zw: p each), which is
+the "safe count". OK. The table and the witnesses were not re-done in
+this pass (pass 1 multiplied out all stored witnesses).
+
+Section 13 (R043). Nothing new in this pass (hand check of the
+translated hub repeated: OK).
+
+Section 14 (R044).
+- Proposition, proof re-read step by step: OK. Additional point checked:
+  in a tile no parameter is 0 modulo N (the triple would contain the
+  residue 0 three times), and the three elements of a triple are
+  distinct modulo N, so the tile condition is an exact cover of
+  Z_N minus {0, gamma} by triples t{lam-1, lam, lam+1}, v{lam, 1-lam,
+  -lam}; it depends only on the residues of t, v modulo N, while the
+  constant C depends on the integer representatives (pass 1, remark 2).
+- The bound in the proof, (1+m) p J + (p - J N) p + (9p-3)/2 with
+  p - J N <= N + hi - lo, tested LITERALLY (every product of the
+  decomposition multiplied out, corrections taken as one product per
+  orbit class, sum compared with Q_p) for the tiles N = 5, 8, 11 at
+  p = 29, 31, 37 (J = 0: no copy fits, trivial decomposition), 43, 53,
+  61, 67: the sum equals Q_p and the number of products is below the
+  bound in every instance. At p = 61, N = 8 the total 2821 is the
+  author's figure in r376_results.txt.
+- Correction ranks of the three checks (remark (ii): "15, 53, 71"):
+  REPRODUCED with the author's tiles and representatives (N = 8, gamma 4,
+  Z5 Z7 at p = 61: 3 copies, 24 rows, rank 15; N = 11, gamma 8, Z3 Z5 S7
+  at p = 101: 6 copies, 66 rows, rank 53; N = 20, gamma 7, Z1 S4 Z5 S11
+  Z13 Z17 at p = 197: 5 copies, 100 rows, rank 71); the identity (x-free
+  part 0, x-linear part = covered rows, rest of x-degree 2) holds in the
+  three instances. In all three the rank equals the number of orbit
+  classes that occur. This closes the pass 1 item.
+- Tiles, exhaustive (exact cover by depth-first search, all gamma, no
+  solver, 0.1 s for N <= 68). lambda = 3: tiles exist for
+  N = 5, 8, 11, 17, 20, 32, 44, 59, 68 and for NO other N = 2 mod 3 below
+  68; in particular none for N = 47, 50, 53, 56, 62, 65 (pass 1 item,
+  closed; agrees with "max triples < m" in r375_l3.txt, which came from
+  a MaxSAT solver). lambda = 2 (remark (iii): "N = 5, 8, 11, 20, 35,
+  44"): exactly these for N <= 68. OK.
+- By-product (not a defect; the text says the search "stopped at N = 68
+  for time"). Continuing the same exhaustive search:
+  lambda = 3, 71 <= N <= 113: exactly one tile, N = 80 (m = 26):
+      gamma 1; S: 53, 36, 64; Z: 13, 33, 7, 1, 39, 25, 15, 29, 11, 3, 37,
+      23, 17, 31, 9, 76, 5, 35, 20, 28, 12, 21, 19   (parameters modulo 80)
+  It gives (1+m)/(2+3m) = 27/80 = 0.3375 < 23/68 = 0.33824, so by R044
+  sigma(Q_p^(lambda=3)) <= (27/80) p^2 + O(p). Checked: the 80 integers
+  are distinct modulo 80 (Python, independent of the C search); with the
+  parameters reduced to (-40, 40] the range is hi - lo = 261, and the
+  translated-copies identity was expanded at p = 401 (2 copies, 160
+  rows) and p = 499 (3 copies, 240 rows): x-free part 0, x-linear part
+  equal to the covered rows, rest of x-degree 2 (ranks 161, 217).
+  N = 116 to 127 for lambda = 3: NOT decided (the search for N = 116 did
+  not finish in the time of the run).
+  lambda = 2, 71 <= N <= 125: exactly one tile, N = 77 (m = 25, gamma 7;
+  verified as a tile; of no use, LB34 has the coefficient 1/3).
+  The registry row R044, R052 and the manuscript still say 23/68; the
+  auditor did not edit them (a note is appended to the proof file).
+
+### Tests
+
+    gcc -O2 -o t14 audits/scripts/audit_r034_claude_sec14_pass2.c
+    ./t14 3 5 68 > l3a.txt ; ./t14 3 69 113 > l3.txt ; ./t14 2 5 125 > l2.txt
+    python3 audits/scripts/audit_r034_claude_sec12_14_pass2.py l3a.txt l3.txt l2.txt     (0.8 s)
+
+Run times of the C program: N <= 68: 0.1 s; lambda = 3, N = 69 to 113:
+about 40 s (N = 92: 4.6 million nodes, N = 104: 1.1 million);
+lambda = 2 to N = 125: about 40 s. Output (shortened):
+
+    lambda 3: TILE for N = 5, 8, 11, 17, 20, 32, 44, 59, 68, 80; "no tile (all gamma)" for every other
+              N = 2 mod 3, 14 <= N <= 113 (nodes between 23 and 4636510)
+    lambda 2: TILE for N = 5, 8, 11, 20, 35, 44, 77; no tile for every other N = 2 mod 3, 14 <= N <= 125
+    1. every TILE line of the C program: tile True (17 lines); the nine tiles of r375_l3.txt and N = 80: True
+    2. p  61 N  8 copies 3 rows covered 24 orbit products 549 identity True rank 15 (pairs 27, classes 15)
+       p 101 N 11 copies 6 rows covered 66 orbit products 2424 identity True rank 53 (pairs 78, classes 53)
+       p 197 N 20 copies 5 rows covered 100 orbit products 6895 identity True rank 71 (pairs 125, classes 71)
+       new tile N 80 (m 26), p 401: hi - lo = 261, copies 2 rows covered 160 orbit products per orbit 54 identity True rank 161
+       new tile N 80 (m 26), p 499: hi - lo = 261, copies 3 rows covered 240 orbit products per orbit 81 identity True rank 217
+    3. p 29 tile N  5: copies 4, products 510 (corrections 17) <= bound of the proof 622: True; sum equals Q_p: True
+       p 31 tile N  5: copies 4, products 606 (corrections 17) <= 727: True; True
+       p 37 tile N  8: copies 0, products 1369 (corrections 0) <= 1534: True; True
+       p 43 tile N  8: copies 1, products 1643 (corrections 9) <= 1826: True; True
+       p 53 tile N  8: copies 2, products 2292 (corrections 13) <= 2516: True; True
+       p 61 tile N  8: copies 3, products 2821 (corrections 15) <= 3079: True; True
+       p 67 tile N 11: copies 3, products 3107 (corrections 25) <= 3382: True; True
+       control (one hub addition removed): x-linear part has 9 classes instead of 8
+
+### Not checked in this pass
+
+Sections 12, 13: the tables and witnesses (pass 1). The claim "up to 40
+optimal packings" of r373.py. Section 14: tiles for lambda = 3 with
+N >= 116; whether the exact-cover search has a structural explanation
+(tiles are rare: ten values of N up to 113).
+
+### Verdict (sections 12 to 14, pass 2)
+
+second AI audit: no gap found. Both open items of pass 1 closed. One
+addition: a tile with N = 80 for lambda = 3 (coefficient 27/80).
