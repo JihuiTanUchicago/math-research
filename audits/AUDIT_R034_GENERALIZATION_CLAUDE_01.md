@@ -1970,3 +1970,154 @@ The searches of section 2 (random and SAT; reported as evidence only).
 
 second AI audit: no gap found (pass 2 of sections 1 to 4). File unchanged
 in this pass.
+
+## Pass 2 of sections 5 to 11 (lines 106 to 434), 2026-12-18 (run 281)
+
+- Audited blob: 8fc067437a (shallow clone; the file is unchanged since the
+  last auditor commit). Proof file NOT modified in this pass.
+- Scope: sections 5 to 11 reread line by line. New angles, chosen from the
+  "not checked" list of pass 1: (a) the p = 7 and p = 11 data line of
+  section 6 "(1,2) is impossible" (author: SAT solver), now by exhaustive
+  search without a solver AND by a hand proof valid for all p >= 7;
+  (b) the hypothesis of Proposition R041 (section 11) tested exhaustively
+  instead of on random instances, including the direction "hypothesis
+  fails"; (c) the enumeration claim of section 9 ("solutions exactly for
+  c = e = -3b/2"), which pass 1 did not touch; (d) section 10 by a second
+  implementation, including the form of the x-degree-two remainder.
+  Programs written from the text. Disclosure: the first 35 lines of the
+  author's r365.py were displayed while looking for its result file (its
+  enumeration ranges were seen: g, c in Z_p, b, e nonzero); my enumeration
+  uses the full ranges and my own code. r353.py, r366 to r370 not read.
+
+### Findings
+
+Section 5. OK (reread; nothing to add to pass 1 and its remarks 2, 3).
+
+Section 6, Proposition (linear lower bound). OK, rederived without the
+text: a solution gives e_{i+j} = a_ij + b_ij; the slice structure gives
+sum dim U_i + sum dim V_j rank-one terms; restriction to I x J keeps only
+the terms of i in I and j in J; the restricted tensor has a third
+flattening of rank |I + J| = 2m - 1 when 2m - 1 <= p; double counting
+with weight pm.
+
+Section 6, data line "p = 7: (1,2) UNSAT; p = 11: (1,2) UNSAT"
+(r353_results.txt). CONFIRMED, and in fact it has a short hand proof,
+which was not in the repository:
+
+  Proposition A (auditor). Let p >= 7 (any integer, prime or not), K any
+  field. There are no nonzero u_0, ..., u_{p-1} in K^p and subspaces
+  V_0, V_1 of dimension at most 2 with e_{i+j} in <u_i> + V_j for all
+  i in Z_p and j in {0, 1}. In particular the two-class problem has no
+  solution with dim U_i <= 1, dim V_j <= 2 for p >= 7. More generally
+  dimensions (1, n) are impossible when p > 4n.
+
+  Proof. Put S = V_0 + V_1, dim S <= 4. Let X be the set of i with
+  e_i in V_0 or e_{i+1} in V_1, and B the set of k with e_k in V_0 or
+  e_k in V_1. Since V_0 and V_1 contain at most 2 basis vectors each,
+  |X| <= 4, and B is empty iff X is empty. For i outside X:
+  e_i = alpha u_i + v, e_{i+1} = alpha' u_i + v' with v in V_0, v' in V_1
+  and alpha, alpha' nonzero (else e_i in V_0 or e_{i+1} in V_1), hence
+  alpha' e_i - alpha e_{i+1} in S. So S contains a vector supported
+  exactly on {i, i+1} for every i outside X, and e_k for every k in B.
+  These vectors are the edge vectors of a graph on Z_p plus a root r:
+  edges {i, i+1} for i outside X, edges {r, k} for k in B (an edge vector
+  with support {i, i+1} and nonzero entries; e_k is the edge {r, k} after
+  adding one coordinate, which does not change ranks of this family: the
+  family is independent iff the edge set is a forest, by the usual
+  leaf-removal argument, valid for arbitrary nonzero entries). If X is
+  empty the cycle gives rank at least p - 1 >= 6 > 4. If X is nonempty
+  the cycle edges form |X| paths (forest, p - |X| edges), and each path
+  that contains an element of B can be joined to r by one more
+  independent edge. So 4 >= dim S >= p - |X| + (number of paths meeting
+  B). For p >= 9 this is false. For p = 7 or 8: |X| >= 3, so B is
+  nonempty, so at least one path meets B, so |X| = 4 (p = 7 only) and
+  exactly one path meets B. |X| = 4 forces V_0 = <e_s, e_t>,
+  V_1 = <e_s', e_t'> with X = {s, t, s'-1, t'-1}; the edges {s, s+1} and
+  {t, t+1} are removed, so s and t are the last vertices of two DIFFERENT
+  paths, both meeting B: contradiction. For dimensions (1, n) the same
+  count gives 2n >= p - |X| >= p - 2n (X nonempty) or 2n >= p - 1.  QED
+
+  The proof uses only the two lines j = 0, 1, in agreement with the
+  machine search below (no compatible pair (V_0, V_1) exists at p = 7).
+  At p = 5 the count allows X empty with dim S = 4 = p - 1, and a (1,2)
+  solution exists (section 6, pass 1). The other data of the line
+  ((2,3) SAT at p = 7; UNKNOWN entries) remain not reproduced.
+
+Section 6, heuristic and "character twists". Not a theorem; unchanged.
+
+Section 9, enumeration claim ("solutions exactly for c = e = -3b/2").
+OK. Over the full ranges g, b, c, e in Z_p (lambda = 3; p = 7, 11, 13)
+the tuples covering at least five rows are exactly those with
+c = e = -3b/2, b nonzero, and for each b exactly p - 4 values of g; no
+tuple covers six rows. The count p - 4 is what section 10 predicts
+(gamma is any row outside 0, lambda - 1, lambda, lambda + 1, scaled by
+the multiplier taking -4/3 to b). The gadget of section 9 (b = -4/3,
+c = e = 2, g = 1) is in the list with rows 0 to 4.
+
+Section 10. OK. Second implementation, full expansion: 875 triples
+(lambda, p, gamma), 2 <= lambda <= 11, p <= 61 (all gamma for p <= 23);
+no term without x, x-linear part equal to the five rows, and the rest has
+x-degree exactly two with a g-invariant coefficient at every pair
+x_a x_a' (always exactly 5 pairs). Controls with gamma equal to one of
+0, lambda - 1, lambda, lambda + 1 fail, as they must (a row counted
+twice).
+
+Section 11, Proposition R041. OK, and the hypothesis is sharp in the
+following tested sense. Reading "pairwise distinct" as "the 2 + 3m rows
+are distinct" (this also excludes a Z-triple with lambda v = (1 - lambda) v,
+which happens when 2 lambda = 1 mod p, for example lambda = 4, p = 7):
+for ALL gamma and ALL sets V, T at p = 5, 7 (lambda = 2 to 5), and all
+sets with at most 3 spokes at p = 11 (lambda = 2, 3, 4) and 2 spokes at
+p = 13 (lambda = 4), the identity holds whenever the rows are distinct
+(2384 configurations, 0 failures). When rows collide the identity with R
+taken as a set holds only in a minority of cases (for example 492 of
+28630 at lambda = 3, p = 7): the hypothesis cannot be dropped, and the
+statement does not claim those cases. Why the hypothesis suffices
+(rederived): products are only A_i B_i with the same i; a hub addition
+has its x index among the rows of its own spoke, so two spokes with
+distinct rows have distinct hub additions, and none equals x_0 z_0; the
+additions multiply only y_0 w_0 (cancelling the spoke leftover) and
+x_gamma w_gamma (x-degree two).
+
+### Tests
+
+    gcc -O2 -o s6 audits/scripts/audit_r034_claude_sec6_pass2.c
+    ./s6 5 ; ./s6 7                                   (0.03 s)
+    python3 audits/scripts/audit_r034_claude_sec8_11_pass2.py     (5 min 17 s; part 3 is the slow part)
+
+    solution: V_j = (3,20) (5,24) (6,9) (10,17) (12,18) ; u_i = 2 1 16 8 4
+    p = 5, dims (1,2): 2-dim subspaces 155; nodes per depth: 38 255 52 1 1; complete assignments (stopped at the first): 1
+    p = 7, dims (1,2): 2-dim subspaces 2667; nodes per depth: 2667 0 0 0 0 0 0; complete assignments: 0
+    1. R041, exhaustive over gamma and all subsets V, T of nonzero parameters
+       lambda 2 p  5 (at most  8 spokes): rows distinct:     12 configurations, identity holds in     12; rows not distinct:    1268, identity (with R as a set) holds in 56; most rows covered 5
+       lambda 3 p  5 (at most  8 spokes): rows distinct:      8, holds in      8; not distinct:    1272, holds in 76
+       lambda 2 p  7 (at most 12 spokes): rows distinct:     42, holds in     42; not distinct:   28630, holds in 444
+       lambda 3 p  7 (at most 12 spokes): rows distinct:     42, holds in     42; not distinct:   28630, holds in 492
+       lambda 4 p  7 (at most 12 spokes): rows distinct:     24, holds in     24; not distinct:   28648, holds in 576
+       lambda 5 p  7 (at most 12 spokes): rows distinct:     42, holds in     42; not distinct:   28630, holds in 444
+       lambda 3 p 11 (at most  3 spokes): rows distinct:    380, holds in    380; not distinct:   14481, holds in 670; most rows covered 11
+       lambda 2 p 11 (at most  3 spokes): rows distinct:    380, holds in    380; not distinct:   14481, holds in 670; most rows covered 11
+       lambda 4 p 11 (at most  3 spokes): rows distinct:    470, holds in    470; not distinct:   14391, holds in 540; most rows covered 11
+       lambda 4 p 13 (at most  2 spokes): rows distinct:    984, holds in    984; not distinct:    2929, holds in 120; most rows covered 8
+    2. triples (lambda, p, gamma): 875 failures: 0 ; number of pairs x_a x_a' in the remainder (set of values): [5]
+       controls (gamma in {0, lambda-1, lambda, lambda+1}, p = 13, lambda = 3) accepted: 0
+    3. p = 7: histogram of covered rows {1: 25, 2: 498, 3: 1284, 4: 576, 5: 18}; tuples with >= 5 rows: 18, of which c = e = -3b/2: 18; g per b: 3
+       p = 11: histogram {1: 81, 2: 2430, 3: 8580, 4: 3480, 5: 70}; tuples with >= 5 rows: 70, of which c = e = -3b/2: 70; g per b: 7
+       p = 13: histogram {1: 121, 2: 4308, 3: 17616, 4: 6408, 5: 108}; tuples with >= 5 rows: 108, of which c = e = -3b/2: 108; g per b: 9
+
+(Lines of part 1 and 3 abbreviated here; the script prints them in full.
+The p = 5 solution is the one found in pass 1. In the C program a vector
+of F_2^p is an integer, bit k = e_k. The exhaustive search is over F_2;
+Proposition A is over any field.)
+
+### Not checked
+
+Section 6: (2,3) SAT at p = 7 and the UNKNOWN entries; the three-class
+data at p = 3 (pass 1 did p = 5). Section 8 (random search, evidence
+only). Section 11: the 550 third products of r368.py, the 85 % greedy
+figure and r370_results.txt. Cited results LB38, LB41, R039, R037.
+
+### Verdict (sections 5 to 11, pass 2)
+
+second AI audit: no gap found. One addition (Proposition A: hand proof of
+a data line of section 6, for all p >= 7), recorded here only.
