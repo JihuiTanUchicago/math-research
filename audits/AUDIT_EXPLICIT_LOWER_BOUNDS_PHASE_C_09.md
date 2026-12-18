@@ -90,3 +90,64 @@ pass should: test the completeness of the block family for n = 6 (2^30
 pairs, needs C), or check LB29 without the classification on random
 pencils of minimum rank >= 4 in dimension 9; machine test LB30 on random
 lifts.
+
+## Pass 2: 2026-12-18, run 279 (second AI audit)
+
+Audited file: blob 2d03068564; the text of LB29 to LB31 is unchanged since pass 1. Scope: the whole file (84 lines)
+reread completely; every hand step rederived (list below); two of the three items pass 1 left open done (LB29
+without the classification on pencils outside the block family; machine test of LB30). Not done: completeness of
+the block family for n = 6; the cited papers are still unread by any auditor run. The finite data of pass 1
+(215 / 176 / 160781, 7914, rank 81) were not recomputed.
+
+### Hand steps rederived
+
+- LB29, case F = uv: the four graded equations (the uv-part is e D0 + d E0 + ak + bc); the three subcases with
+  bounds 2 + 4 + 2, 2 + 2 + 4 and 8. In the first subcase the components of D0 c + E0 a = 0 along a basis of a
+  complement of L0 are c_j D0 + a_j E0 = 0, which needs D0, E0 in Lambda^2 L0 (zero-product lemma) and their
+  independence. OK.
+- LB29, exceptional pencil: bidegree (2,2) lives in Lambda^2 X (x) Lambda^2 Y, so F, D independent give
+  G_YY = E_YY = 0; bidegree (3,1) gives F g_j = D e_j; rank-four F gives g_j = phi(e_j); support <= 4 + 4. OK.
+- LB30: for D = {i, j}, U = {k}: P_i P_j = gamma_2(Q + P_k) = gamma_2(Q) + Q P_k; for (d, s, u) = (1, 2, 0):
+  P_i s_j s_k = Q s_j s_k. Consequences for rank six (dimensions 15 - 1 and 20 - 6, im mu_4 = Q3 im mu_2). OK.
+- LB31: x_i-coefficient of AC is a_i C0 only (A has no part of x-degree 0); contraction; P.(W U_4) = 0. OK.
+
+### New tests
+
+    python3 audits/scripts/audit_lb_phase_c_09_pass2.py        (1 min)
+
+Part A, LB29 without the classification. Pencils that are not produced from the block family: all 3906 ordered
+independent pairs of alternating forms on a coordinate 4-space of F_2^9, 700 random pairs of sums of at most
+three decomposables on coordinate k-spaces for each k = 5..9, 400 random pairs of rank at most 4 in nine
+coordinates. For each pencil the complete solution space of FG + DE = 0 modulo the three trivial solutions
+(dimension histogram printed; 0 to 33), enumerated when it has at most 2^6 elements, otherwise 64 random
+elements. Checked on every independent quadruple: support <= 8, an element of rank <= 4; on one in 37, the
+vanishing of the four triple products (LB30 with Q = 0, t = 2).
+
+    A: all pairs on a 4-space: pencils 3906, quads 249974, maxsup 8, min rank {2: 228476, 4: 21498}, support {5: 69, 6: 6925, 7: 91355, 8: 151625}
+    A: random, support in 5 coords: quads 43534, maxsup 8, min rank {2: 34202, 4: 9332}
+    A: random, support in 6 coords: quads 43805, maxsup 8, min rank {2: 30056, 4: 13749}
+    A: random, support in 7 coords: quads 39056, maxsup 8, min rank {2: 34440, 4: 4616}
+    A: random, support in 8 coords: quads 29754, maxsup 8, min rank {2: 28880, 4: 874}
+    A: random, support in 9 coords: quads 25986, maxsup 8, min rank {2: 25906, 4: 80}
+    A: random rank <= 4 pairs in 9 coords: quads 23739, maxsup 8, min rank {2: 23399, 4: 340}
+
+455,848 independent quadruples, no violation; support 8 is attained in every family; 50,489 quadruples have no
+element of rank 2 in their span (the case of the proof that rests on the classification). Triple products
+tested on 12,317 quadruples, all zero. Limits, stated plainly: these are samples (64 elements of solution
+spaces of dimension up to 33), and random pencils of high rank have no nontrivial relation, so the sample is
+concentrated on pencils of small rank; this is evidence for LB29 independent of the classification, not a
+replacement for it.
+
+Part B, LB30 with Q != 0. The displayed identity of the proof, as an exact identity of elements, for every
+shape (D, S_1, U) with j > t on random symplectic bases of sparse quadrics in 12 variables (gamma_l(Q) from the
+definition by a layer recursion):
+
+    B: LB30 identity: shapes checked 636 with nonzero product 363 (t = 3: 12 lifts, t = 4: 4 lifts, n = 12)
+
+### Verdict
+
+second AI audit: no gap found (pass 2). No change to the proof file. LB29 remains conditional on the cited
+congruence classification of pairs of alternating forms over F_2 in dimension 9 (brute force only for n = 4, 5;
+sources unread by any auditor run: this needs a human with access to Scharlau or to arXiv:1406.3163). A later
+pass should: block family completeness for n = 6 in C (orbit count by Burnside or orbit enumeration of 2^30
+pairs), or a classification-free proof of LB29 case 2.

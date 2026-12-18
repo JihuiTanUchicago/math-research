@@ -92,3 +92,63 @@ on LB05, LB24, LB26; two same-family implementations now agree on every
 count. A later pass should: plant a positive control for the Step 3
 membership test inside the C program; check the 36 surviving records
 against common-records.txt if that file is ever archived.
+
+## Pass 2: 2026-12-18, run 279 (second AI audit)
+
+Audited file: blob b168bcd6e8; the text of LB27 and LB28 is
+unchanged since pass 1 (only the auditor revision of pass 1 follows it). Scope: the whole file (72 lines) reread
+completely; logic rederived; the two items pass 1 left open done. Not read: the author programs of
+experiments/exterior-lb/phase_c8. Heavy enumeration of pass 1 rerun as part of the extended program (71 s).
+
+### Logic, rederived
+
+- LB27. A, B in ker beta become x0 a, x0 b when x1 = x2 = 0, so the image x0 T_0 would be CD + FG. Checked without
+  quoting Theorem M: writing the four factors by x0-degree gives C'D' = F'G' and
+  T_0 = cD' + dC' + fG' + gF'; every product of three of these four terms contains C'D'G' = F'G'G' = 0 or a
+  similar square, so gamma_3(T_0) = 0, while gamma_3(T_0) is the top monomial. OK. Rank formula 2 rho - 6: OK.
+- LB28 set-up, slice identity, F0 G0 = 0, independence of F0, G0 (pure lift of rank 2): OK. dim L(c) = 2 for odd
+  c from LB24 (a dependence between a(c), b(c) is an element of S killed by the slice projection): OK.
+- Step 2. gamma_2 is linear on span(F0, G0) with values in Lambda^4 of a space of dimension at most 4; an
+  element with gamma_2 = 0 has rank 2. In W/L with dim M' = 2: m (u's' + v't') has pure part 0 and u'-, v'-parts
+  m's', m't' with m' the W'-component of m; the test "some nonzero m' kills P and R" is necessary. dim M' = 1,
+  0: OK (no zero image occurs, reproduced again).
+- Step 3. G0 runs through M.W modulo uv; the class 0 is excluded by independence; the membership test does not
+  depend on the representative. The membership routine of the pass 1 program reduces by lowest set bits of an
+  incrementally reduced list; this is a correct membership test (the matrix of the list in its pivot columns is
+  unitriangular), and it is now also confirmed by controls and by a second formulation (below).
+
+### New tests
+
+    gcc -O2 -o audit_c08p2 audits/scripts/audit_lb_phase_c_08_pass2.c && ./audit_c08p2 > out.txt      (71 s)
+
+    (Step 1 histograms, 106812, 36 / 72 as in pass 1)
+    four odd-weight constraints: ordered maps 3624250608
+    planted controls: 100800 of 100800 pass; planted + one monomial: 8360 of 100800 pass; dim of W'F0'+W'G0': 5:90 9:9157 10:91553
+    G0 classes before and after the seven successive tests: 1179576 7488 36 36 0 0 0 0
+    pattern 0000: 36
+
+1. The count 3624250608 (not used by the proof, not reproduced in pass 1) is reproduced by two direct XOR
+   convolutions (set0 * set1 against set2 * set3), without Walsh-Hadamard transforms.
+2. Positive control for the Step 3 routine: for every surviving (map, M), every slice and 200 random classes G0,
+   the planted cubic l F0' + m G0' passes (100800 of 100800); the same cubic plus one monomial passes in 8.3 per
+   cent of the cases (the span has dimension 5, 9 or 10 in a 35-dimensional space, so this is the expected order
+   of magnitude for cosets of small weight; shown to prove that the test is not vacuous).
+
+    python3 audits/scripts/audit_lb_phase_c_08_pass2.py out.txt        (1.4 s)
+
+    records 7782 agree with the C verdict on all seven slices: 7782
+    patterns (bit k = slice k passes): {'0000000': 282, '1000000': 7344, '0100000': 3, '0010000': 4, '1110000': 36, '0000100': 2, '1000100': 36, '0000010': 1, '1000010': 36, '0001010': 1, '0000001': 1, '1001001': 36}
+
+3. Second formulation of Step 3, with no quotient: T(c) in W F0 + W G0 + L(c) Lambda^2 W inside Lambda^3 W
+   (84 coordinates), decided in Python by sets of monomials for all 7488 classes that pass slice 100, the 36
+   classes that pass the three coordinate slices and a sparse sample of the rest (7782 records, seven slices
+   each): all 54474 verdicts equal those of the C program. In particular the 36 classes fail on slice 111 in
+   both formulations.
+
+Not done: the whole of Step 3 (1179576 classes) in the second formulation (only the records above); the 36
+surviving records were not compared with common-records.txt of the author (not read).
+
+### Verdict
+
+second AI audit: no gap found (pass 2). No change to the proof file. A later pass should: nothing specific; LB28
+stays a finite computation resting on LB05, LB24, LB26, now with two formulations of its last step.
