@@ -56,3 +56,29 @@ zero strength, general lower bound, R009 upper bound, exact asymptotics
 open) whose formula cells did not survive the paste. Only the entries
 re-derived above are recorded. The original lower bound claimed in that
 table is unknown to this session.
+
+## Auditor note (2026-12-18, second AI audit, recurring audit session, pass 2)
+
+No statement above is changed. Two additions to the item "trivial lower
+bound", both for \(t=1\):
+
+1. \(n_{\min}(1)\le8\) does not need R011. Let
+   \(Q=x_1x_2x_3x_4+x_5x_6x_7x_8\). If \(Q=AB\) then \(AQ=A^2B=0\) and
+   \(BQ=0\) (squares of 2-forms vanish in characteristic 2). For a
+   monomial \(x_ix_j\) inside one block, \(x_ix_j\cdot Q\) is a single
+   sextic monomial, and these twelve monomials are distinct; a mixed
+   monomial (one variable in each block) kills \(Q\). So \(A\) and \(B\)
+   are sums of mixed monomials, and \(AB\) has bidegree \((2,2)\) in the
+   two blocks, whereas \(Q\) has bidegrees \((4,0)\) and \((0,4)\):
+   contradiction. Hence \(\sigma(Q)=2\).
+2. The bound \(4t+4\) is not sharp: \(n_{\min}(1)=7\) exactly, hence
+   \(d(1)\ge7\). Exact computation
+   (`audits/scripts/audit_item23_pass2b_nmin.c`): for \(n\le6\) every
+   quartic is a single product (all \(2^{30}\) pairs \((A,B)\) enumerated
+   for \(n=6\)); for \(n=7\), 127 of 300 random quartics are not a single
+   product, and one witness was re-decided over all \(2^{21}\) forms
+   \(A\) without any shortcut. The same program gives
+   \(\sigma(e_4)\le1\) for \(n=4,\dots,7\) and \(\sigma(e_4)>1\) for
+   \(n=8\), in agreement with R011 at these sizes.
+
+Details: [audits/AUDIT_R009_DEFINITION.md](../audits/AUDIT_R009_DEFINITION.md).
