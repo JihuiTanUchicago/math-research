@@ -163,3 +163,11 @@ conditional on R220 (not audited by the audit session). Nothing above was change
    families in ten box formats up to 5 x 5 x 5; the even-cube criterion exhaustively over F_2, F_3, F_4, F_5; all 5949
    intersecting supports in [3]^3 have Q <= 1 over F_2 (complete search, no SAT); the Cauchy-Binet identity on random
    instances over F_2 and F_4 for orders 3 and 4; all 790272 tensors of the orbit of <3> over F_2 have P = 1.
+
+## Auditor note (2026-12-19, audit run 300, pass 2)
+
+Second AI audit, pass 2 (audits/AUDIT_TERM_RANK_F2_CLAUDE.md): no gap found in R224, R225, R226, R227. Nothing
+above was changed. The characteristic-2 Cauchy-Binet lemma was verified as an identity of polynomials over F_2
+(independent indeterminates for all entries) in formats up to q = 3 in 4 x 4 x 4 with maps in all three legs,
+q = 4 in 5 x 4 x 4 for each single leg, and orders 4 and 5 at q = 2 (audits/scripts/audit_term_rank_pass2.py).
+The literature statements of Remark (4) are still not verified by the audit session.

@@ -121,3 +121,62 @@ wording remarks (the sharpening parenthesis, the reason for nu(G) <= Q(T_G), "or
 "Auditor revision" section of the proof file; no statement was changed. Status stays PENDING AUDIT. R226 is short,
 new and the basis of a paper draft: it is the result of this file most worth a human expert's reading (the proof is
 ten lines; the open question for a human is novelty, see Remark (4), not correctness).
+
+## Pass 2, 2026-12-19 (audit run 300)
+
+Audited file: blob 4c79b3e91a (the file with the auditor revision of run 39; no research change since pass 1).
+165 lines re-read completely. Angle of this pass: the Cauchy-Binet lemma, which carries R226 and R227, checked as
+a polynomial identity instead of on random instances; R226 tested on planted sparse tensors beyond 3 x 3 x 3.
+NOT done: the SAT data of rounds 952, 954, 955, 957 (pysat absent); the author's review files not read. Literature
+(Remark (4), Amanov-Yeliussizov arXiv:2107.08864): a web fetch of the arXiv page was attempted in this run and
+was not permitted in the unattended session, so the citations (Theorem 1.2, Proposition 3.6, Remark 3.4) remain
+UNVERIFIED.
+
+### Findings
+
+- Lemma A, R224, R225: re-read step by step, OK; nothing to add to pass 1.
+- Cauchy-Binet lemma. Re-derived. First factor: for a non-injective phi the transposition of a repeated pair
+  (i, i'), composed with both sigma and tau, permutes the factors of the product, so the terms cancel in pairs in
+  characteristic 2; the choice of the pair depends on phi only, so the map is an involution on the pairs
+  (sigma, tau). Other factors: the sum over sigma is a permanent with columns B[:, psi(i)], zero in characteristic 2
+  when psi is not injective. OK. The proof uses only commutativity and 2 = 0, so the identity is one of
+  polynomials over F_2; this is what the new test checks.
+- R226, Remark (3), R227 (order d, consequences, pq and border version): re-read, OK. The remarks 1 to 4 of the
+  auditor revision of pass 1 stand.
+
+### Tests
+
+audits/scripts/audit_term_rank_pass2.py (standard library).
+
+    python3 audit_term_rank_pass2.py sym
+    sym: q = 2 format 3x3x3 maps in legs [0, 1, 2]: polynomial identity holds (864 monomials)
+    sym: q = 2 format 4x2x2 [0], 2x4x2 [1], 2x2x4 [2]: holds (48 monomials each)
+    sym: q = 3 format 4x3x3 [0], 3x4x3 [1], 3x3x4 [2]: holds (864 monomials each)
+    sym: q = 3 format 5x3x3 maps in legs [0]: polynomial identity holds (2160 monomials)
+    sym: q = 2 format 3x2x2x2 [0], 2x2x3x2 [2]: holds (48); 3x3x2x2 [0, 1]: holds (288); 2x2x2x2x3 [4]: holds (96)
+    sym: q = 4 format 5x4x4 [0], 4x5x4 [1], 4x4x5 [2]: holds (69120 monomials each)
+    sym: q = 3 format 4x4x3 maps in legs [0, 1]: polynomial identity holds (20736 monomials)
+    sym: q = 3 format 4x4x4 maps in legs [0, 1, 2]: polynomial identity holds (497664 monomials)
+
+All entries of the maps and of the tensor are independent indeterminates; both sides are expanded as polynomials
+with coefficients in F_2 and compared exactly. In these formats the lemma therefore holds over every commutative
+ring of characteristic 2 (every field of characteristic 2 in particular), for orders 3, 4 and 5; pass 1 had only
+random numerical instances over F_2 and F_4.
+
+    python3 audit_term_rank_pass2.py planted 300 4000
+    planted: q = 2 box 3^3 instances 4000, mean support 6.3 cells, nu >= q in all; smallest nu - q seen 0
+    planted: q = 3 box 4^3 instances 4000, mean support 8.6 cells, nu >= q in all; smallest nu - q seen 0
+    planted: q = 3 box 5^3 instances 4000, mean support 10.5 cells, nu >= q in all; smallest nu - q seen 0
+    planted: q = 4 box 5^3 instances 4000, mean support 10.2 cells, nu >= q in all; smallest nu - q seen 0
+    planted: q = 4 box 6^3 instances 4000, mean support 12.0 cells, nu >= q in all; smallest nu - q seen 0
+    planted: q = 5 box 6^3 instances 4000, mean support 11.4 cells, nu >= q in all; smallest nu - q seen 0
+
+Tensors over F_2 with Q >= q by construction (<q> on [q]^3 plus random cells with an index outside [q], then up
+to six random elementary operations in the legs); nu(supp) is computed by exact search. The supports are sparse
+and nu = q occurs, so the test is not vacuous; it is a sample, not a proof, and the instances stay close to <q>.
+
+### Verdict
+
+Second AI audit, pass 2: no gap found in R224, R225 (conditional on R220, audited in row 26c-14: no gap found),
+R226, R227. No new finding. Open for a human: novelty of R226 against the literature (citations still unverified).
+Status stays PENDING AUDIT.
