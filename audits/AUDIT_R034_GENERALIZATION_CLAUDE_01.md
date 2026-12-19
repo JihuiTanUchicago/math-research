@@ -3967,3 +3967,152 @@ not stated in the file (its p = 13 run reports the maximum only).
 ### Verdict (section 98, pass 2)
 
 second AI audit: no gap found.
+
+## Audit pass 2 of sections 99 to 106 (2026-12-19, run 293; item 25b-17): R068, R069, R070, R071
+
+Second AI audit (same model family as the author; not an independent
+human review). Audited blob: 7c1050848b (sections 99 to 106 unchanged
+since pass 1, apart from the two inline auditor notes of run 31).
+Scope: statements and proofs of R068 (101), the proved paragraph of 102,
+R069 (103), R070 (105), R071 (106), the run 31 auditor revision for
+these sections, and the counts of sections 99, 100 that follow from
+R071 (number of two-unit configurations, two unit rows at lambda = 2).
+NOT in scope and not re-run: the author programs r447, r447x, r448,
+r449 to r452b; the p = 13 exhaustive table of section 102 (replaced
+here by sampling at p = 13, 17); sections 99, 104 manuscript remarks.
+Angle: pass 1 compared spans group by group and tested units by a
+membership test (p <= 7 exhaustive, two slices at p = 11). This pass
+(i) rederives every proof by hand, including all nine "no chain" types
+of the (1,1) case, which the file leaves to r452.py; (ii) tests R071
+with the run 31 hypotheses as ONE exact statement about the unit set of
+the joint yzw-span, for every 2-subset L of X u Y, exhaustively at
+p = 5, 7 (four lambda), p = 11 (two lambda), sampled with planted family
+members at p = 13, 17; (iii) tests R068 and R070 on the exact solution
+space of one group, with new code.
+
+### Findings by lemma
+
+**R068 (section 101).** Rederived for x not in L_X. Step 1 (u outside
+{x, x-e} u L_X, partner l_j != x-e): the pair {u, l_j} contains neither
+x nor x-e, so only gamma_u {u, l_j} and gamma_{l_j} {l_j, u} can produce
+it, the latter only if u in L_X. Step 2 (t in {x-e} u L_X, t != x,
+u = t-e outside {x, x-e} u L_X): the pair {u, x-e} comes from
+gamma_t {t-e, x-e}, from gamma_u {u, x-e} (if x-e in L_X; gamma_u = 0 by
+step 1) and from gamma_{x-e} {x-e, u} (needs u in L_X, excluded). OK.
+The run 31 form (L_X - x in place of L_X when x in L_X) follows from
+P -> P + P'. OK. Tested on the exact X-group solution space, all L_X
+with |L_X| <= 3 (x allowed), all x, d, six group assignments, random
+L_Y: exhaustive p = 5, 7, 11; sampled p = 13, 17. The two exceptional
+cases (L_X - x empty: support off x is exactly {x+e}; L_X - x = {x-e}:
+gamma off x is a multiple of the constant vector) also hold in all.
+Data (not a statement of the file): the closing sentence of section 101
+bounds the dimension of the X-group solution space by |L_X| + 3; in all
+kernels computed it is at most 3 (at most 2 for |L_X| = 3, x not in
+L_X, p >= 7). The bound |L_X| + 3 is therefore far from sharp; a proof
+of "at most 3" would simplify the type analysis of section 104.
+
+**Section 102, proved paragraph.** (x-e).P with L_X = {x-e, x-2e}: the
+two X^2 S pairs are both {x-2e, x-e}; output [sigma, x-e, y] =
+(x-2e, y-c). OK. The remark of run 31 on singletons (pairs through x)
+stands.
+
+**R069 (section 103).** Pairs and the common equation rederived
+([t s g^k x] -> {t-k, -k} after applying g^{-k}). delta_d: {d-k, -k}
+must contain 0, so k = d. delta_t, t != 0, d: {t, d} = {t-k, -k} forces
+t = -k, d = -2k (t = t-k is impossible). Rows: only the S-variable
+moves. OK.
+
+**R070 (section 105).** (a) and (b) rederived; in (a) the case k = -d
+(alpha_d = gamma_0 + gamma_{-d}) is covered by the sum formula. In (b)
+the match t = d - u is legal (t != 0 because u != d). OK.
+MINOR (sharpening, proved; recorded in the auditor note of run 293 in
+the proof file): the identity of (b), gamma_u = [-u in K_X]
+gamma_{d-u}, applied to u and to d - u (also outside {0, d}) gives:
+in the uncoupled case a point u outside {0, d} of the support needs
+BOTH -u and u - d in K_X cap K_Y (or u = d/2 with -d/2 in K_X cap K_Y).
+So the support is inside
+{0, d} u {u : -u in K_X cap K_Y and u - d in K_X cap K_Y}.
+Tested: all K_X, K_Y of size <= 3 (p = 5, 7), <= 2 (p = 11, 13), all d,
+six assignments; (a), (b), (b') hold in all; the set of (b) is attained
+only in 48 kernels at p = 5 and never at p = 7, 11, 13; the set of (b')
+is attained in a small part of the kernels only (36 of 24300 at p = 7):
+usually d is absent from the support, sometimes a pair u, d - u.
+
+**R071 (section 106).** eps = 1: the X- and Y-group outputs K_0, W
+rederived (W is the same vector from both groups); a D_t with t != 0
+differs from K_0 in both coordinates, the non-D part of W shares one
+coordinate with K_0, so W is in no unit; delta_d needs every pair
+{d-k, -k} through 0 (the pairs for distinct k are distinct: equality
+would give 2d = 0) and equal alpha_{-d} from the two equations, so
+K_X = K_Y = {d}; delta_t needs t = d/2 and K_X, K_Y in
+{{-d/2}, {-d/2, d/2}} with equal alpha, so both {-d/2} when |L| = 2
+(neither can be empty, since {t, d} occurs in both equations). OK.
+eps = 0, (2,0): W, Z, Q rederived; Z and W excluded as in the file;
+a single gamma_t, t not in {x, x+e}, has the pairs {t-e, x-e}, {t, l}
+(l in L_X - t), none through x, so their number must be even: t in
+L_X, and then t = x-e, l_2 = x-2e. OK.
+eps = 0, (1,1): W, V_X, U_X, C_X rederived; C_X = C_Y = W when both are
+chains. The nine "no chain" types, done by hand here (the file refers
+to r452.py): generic/generic <K_0, W>, weight of W is 3; x+e/generic:
+W, V_X disjoint, weights 3, 3; x-2e/generic: W, U_X disjoint, weights
+3, 2; x+e/y+c: V_X = V_Y, disjoint from W; x-2e/y-2c: U_X = U_Y,
+disjoint from W; x+e/y-2c: W, V_X, U_Y pairwise disjoint (8 points);
+the three mirror types by symmetry. None contains K_0; so the only unit
+is K_0 in all nine. OK. The subcase "exactly one chain" is the run 31
+repair; reread: OK.
+MINOR (not an error; recorded in the auditor note): the proof lists
+V_X, V_Y, U_X, U_Y as if independent; V_X = V_Y when l = x+e, m = y+c
+and U_X = U_Y when l = x-2e, m = y-2c. The dimension of the yzw-span in
+the (1,1), eps = 0 case is therefore
+2 + [l special] + [m special] - [same kind] - [both chains],
+special = g^d a, g^{-2d} a or g^{-d} a of the own a; confirmed in every
+configuration below. No effect on the units.
+
+### Tests
+
+    cd audits/scripts
+    python3 audit_r034_claude_sec99_106_pass2.py U2 p lam [n]
+    python3 audit_r034_claude_sec99_106_pass2.py K8 p lam [n]
+    python3 audit_r034_claude_sec99_106_pass2.py K0 p lam [n]
+
+U2 asserts, for every 2-subset L of X u Y, both eps, all x, y, d, six
+group assignments: unit set of the joint yzw-span = predicted set
+(x, y not in L: K_0 plus the unit of the four families; L = {x, y}: K_0
+and [sigma x y]; exactly one of x, y in L: K_0), dimension = predicted
+in the (1,1), eps = 0 case, two unit rows only in the eps = 0 families
+and there exactly when the displaced point is on the diagonal.
+
+    U2: p 5 lambda 2: 54000 configurations; ... two units in the four families: 2400; configurations with 2 rows: 80   (lambda 3, 4: same)
+    U2: p 7 lambda 2: 321048 configurations; ... four families: 7056; 2 rows: 168   (lambda 4, 6: same; lambda 3: 0 rows)
+    U2: p 11 lambda 2: 3354120 configurations; ... four families: 29040; 2 rows: 440
+    U2: p 11 lambda 3: 3354120 configurations; ... four families: 29040; 2 rows: 0
+    U2: p 13 lambda 7: 918000 configurations (sampled + planted); ... 2 rows: 315    (7 = 1/2)
+    U2: p 17 lambda 9: 244800 configurations (sampled + planted); ... 2 rows: 50     (9 = 1/2)
+
+7056 = 6 * 4 (p-1) p^2 and 168 at p = 7 agree with the table of section
+99; 29040 = 6 * 4840 at p = 11 agrees with it per assignment. The entry
+"110" (p = 11, lambda = 2, one permutation) is not comparable with the
+total 440 over six assignments without knowing the permutation; not
+checked. The theorem also holds at p = 5 (stated for p >= 7).
+
+    K8: p 5 lambda 2: 3120 kernels, R068 (run 31 form) and the two exceptional cases hold in all   (lambda 3: same)
+    K8: p 7 lambda 2: 16128 kernels ...   (lambda 3: same)
+    K8: p 11 lambda 2: 153120 kernels ... (exhaustive; lambda 3: same)
+    K8: p 13 lambda 5: 180000 kernels (sampled) ...
+    K8: p 17 lambda 3: 120000 kernels (sampled) ...
+      largest dimension of the X-group solution space by |L_X - x|: {0: 3, 1: 3, 2: 3, 3: 2}   (p >= 7; {.., 3: 3} at p = 5)
+    K0: p 5 lambda 2: 10752 S-group kernels; R070 (a) in all, (b) in all uncoupled
+    K0: p 7 lambda 2: 63468 ...   (lambda 3: same)
+    K0: p 11 lambda 2: 188100 ...
+    K0: p 13 lambda 5: 449280 ...
+
+### Verdict (sections 99 to 106, pass 2)
+
+second AI audit: no gap found. Two MINOR remarks (sharpened support set
+for R070 (b); coincidences V_X = V_Y, U_X = U_Y and the dimension
+formula in R071), both recorded in the proof file as an auditor note;
+no statement changed. The hypotheses added in run 31 (x not in L_X for
+R068; L != {x, y} for the unit clause of R071) stay as annotated.
+A later pass should look at: the p = 13 exhaustive data of section 102
+(only sampled here); a proof that the X-group solution space has
+dimension at most 3; the manuscript statement thm:mixed2 (item 29).

@@ -4797,3 +4797,34 @@ assignments at \(p=5,7\), \(\lambda=2,3\); sampled with forced coupling at \(p=1
 holds in every configuration; when every \(c\) is coupled and \(L_Y\setminus\{y\}\ne g^{-C}y\), the set of \(t\) with \(\beta_t\ne0\)
 in some solution had at most \(|C|+|L_Y|+1\) elements in every configuration (not proved); when some \(c\) is
 uncoupled, the support lies in the set of the Lemma for every uncoupled \(c\) (as proved).
+
+## Auditor note (2026-12-19, audit run 293): second pass of sections 99 to 106 (R068 to R071)
+
+Second AI audit (same model family as the author; not an independent human review). No statement of
+the file was changed. Record: audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md (run 293); script
+audits/scripts/audit_r034_claude_sec99_106_pass2.py.
+
+All proofs of sections 101, 102 (proved paragraph), 103, 105, 106 were rederived, the nine "no chain"
+types of the \((1,1)\) case of R071 by hand, and R071 (with the hypotheses of the run 31 notes) was tested
+as one exact statement on the joint \(yzw\)-span for every 2-subset \(L\) of \(X\cup Y\) (exhaustive at
+\(p=5,7,11\); sampled at \(p=13,17\)): no gap found. Two additions.
+
+*1. R070 (b), sharper support (proved).* In the uncoupled case (\(-d\notin K_X\cup K_Y\)) the proof of (b) shows
+\(\gamma_u=[-u\in K_X]\gamma_{d-u}=[-u\in K_Y]\gamma_{d-u}\) for every \(u\notin\{0,d\}\). Since \(d-u\notin\{0,d\}\) as well, the same identity
+at \(d-u\) reads \(\gamma_{d-u}=[u-d\in K_X]\gamma_u=[u-d\in K_Y]\gamma_u\). Hence
+\[\operatorname{supp}\gamma\ \subseteq\ \{0,d\}\cup\{u:\ -u\in K_X\cap K_Y\ \text{and}\ u-d\in K_X\cap K_Y\},\]
+and \(\gamma_u=\gamma_{d-u}\) on the second set (for \(u=d/2\) the condition is \(-d/2\in K_X\cap K_Y\), the family of R069). In the
+kernels computed (all \(K_X,K_Y\) of size at most 3 at \(p=5,7\), at most 2 at \(p=11,13\)) the set of R070 (b) is
+attained only at \(p=5\); the set above is also attained in few kernels only (usually \(d\) is absent from the support,
+sometimes a pair \(u,d-u\)); it is an inclusion, not a description of the support.
+
+*2. R071, case \(\varepsilon=0\), type \((1,1)\): two coincidences.* The generators listed in the proof are not always
+distinct: \(V_X=V_Y\) when \(l=x+e\), \(m=y+c\) (both are \((x,y-c)+(x+e,y+c)+(x-e,y)\)), and \(U_X=U_Y\) when \(l=x-2e\),
+\(m=y-2c\) (both are \((x-2e,y-c)+(x-e,y-2c)\)); with \(C_X=C_Y=W\) for two chains this gives
+\[\dim(yzw\text{-span})=2+[l\ \text{special}]+[m\ \text{special}]-[\text{same kind}]-[\text{both chains}],\]
+special meaning \(g^{d}a\), \(g^{-2d}a\) or \(g^{-d}a\) of the own \(a\in\{x,y\}\) (confirmed in every configuration). The unit
+analysis is not affected: in each of the nine types the listed vectors other than \(K_0\) have pairwise
+disjoint supports of size at least 2, none containing \(K_0\).
+
+*Data.* The dimension of the \(X\)-group solution space of section 101 (bounded there by \(|L_X|+3\)) was at most 3
+in every kernel computed (\(|L_X|\le3\), \(p\le17\)); not proved.
