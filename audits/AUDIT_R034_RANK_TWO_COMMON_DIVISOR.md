@@ -65,3 +65,77 @@ random covers are weak evidence for the part of LB46 that forces coordinate cove
 
 Second AI audit: no gap found. A later pass could run all 20160 bases for the 50 configurations at p = 5 (C or a
 factored elimination), and non-coordinate covers systematically.
+
+## Pass 2: 2026-12-19, run 304
+
+- Audited blob: d5ce489335 (unchanged since pass 1; last commit touching the file: 447149e). No change to the
+  proof file.
+- Angle of this pass: (1) the proof rederived step by step; (2) the section "Exact intersection" tested where
+  pass 1 did not look: pairs of common coordinate transversals meeting in t >= 2 coordinates, every nonzero u of
+  the intersection (coordinate or not), and ALL 20160 matchings of the two bases (item left by pass 1).
+- Script: audits/scripts/audit_lb45_lb46_pass2.c (new, mode B).
+
+### Rederivation (all OK)
+
+1. dim K = 2p - (p + 1) = p - 1, K isotropic; symplectic basis (k_i, f_i), (e, f); projected lift
+   beta(e) beta(f) = C D, so <C, D> is the plane of the hypothesis and F_1, ..., F_{p-1}, C, D is a basis of the
+   pure projection. Coefficient of x_r alone: sum_i l_ri F_i + alpha_r D + beta_r C = sum_i l_ri F_i + u G_r.
+   The pure equation is C D = u c u d = 0, automatically.
+2. A_r = span(l_ri, u) covers T_r, so dim A_r >= p by Theorem M; p generators, so they are a basis (in
+   particular u is not in span(l_ri)), and the equality lemma gives one line per r-block.
+3. T_r = sum_i z_i H_i = sum_j v_j (sum_i m_ji H_i) = sum_j v_j d_j, and the degree-one component in A_r gives
+   sum_i m_ji H_i = d_j mod A_r; m invertible, so every F_i and G_r is in span(d_j) mod A_r.
+4. Modulo A_r the other row is sum_i (l_r'i mod A_r)(F_i mod A_r): multidegree (2, 1) only, against (1, 1, 1);
+   distinct supports for p >= 5 (translate argument, which is symmetric in the rows: the supports of row-0
+   triples in row-1 blocks are the translates of {0, -delta, -delta / lambda}). So A_r is coordinate and contains
+   exactly one coordinate of every triple of both rows.
+5. Exact intersection. F_i mod A_0 is a combination of the row-0 pairs d_j^0 (canonical: the generator of
+   Lambda^2(W_j / line), here the product of the two coordinates of triple j outside A_0). Modulo A_0 + A_1 these
+   become monomials or zero; the same from row 1; a monomial cannot come from both rows, so F_i = 0. Then
+   d_j^r = m_{j,last} G_r mod A_0 + A_1 for all j: at most one pair of each row survives. The pair of row-0
+   triple j survives iff A_1 contains none of its two coordinates, that is (A_1 contains exactly one coordinate of
+   the triple) iff A_1 and A_0 choose the same coordinate. Survivors = |A_0 cap A_1| = t, so t <= 1; u is in the
+   intersection, so t = 1 and u is that coordinate.
+
+Remark (not a defect): the argument never uses that the matching between (l_0i) and (l_1i) is special; it holds
+for every pair of bases. The test below therefore runs over all of GL4.
+
+### Test (new): the system T_r = sum_i l_ri F_i + u G_r on all configurations with t >= 1, p = 5
+
+For every ordered pair (A_0, A_1) of common coordinate transversals with t = |A_0 cap A_1| >= 1, every nonzero
+vector u of the intersection (2^t - 1 of them), l_0i = the coordinates of A_0 outside one coordinate of u, and
+(l_1i) = every basis of the corresponding complement in A_1 (all of GL4): unknowns F_1..F_4, G_0, G_1 in
+Lambda^2 F2^15 (630 unknowns), 910 equations. LB46 predicts "not solvable" for t >= 2; LB47 predicts "not
+solvable" for t = 1 as well.
+
+    $ gcc -O2 -DN=15 -o lb46_int audits/scripts/audit_lb45_lb46_pass2.c
+    $ ./lb46_int 2 -1
+    control: one row twice (y cover, u = y_4): solvable (expected)
+    mode B p=5 lam=2: common coordinate transversals 13; per (pair, u): ALL 20160 elements of GL4
+      t=1: ordered pairs 50, systems 1008000, solvable 0 (of which u not a coordinate: systems 0, solvable 0)
+      t=2: ordered pairs 40, systems 2419200, solvable 0 (of which u not a coordinate: systems 806400, solvable 0)
+      t=3: ordered pairs 30, systems 4233600, solvable 0 (of which u not a coordinate: systems 2419200, solvable 0)
+      t=5: ordered pairs 13, systems 8124480, solvable 0 (of which u not a coordinate: systems 6814080, solvable 0)
+    $ ./lb46_int 3 -1
+    control: one row twice (y cover, u = y_4): solvable (expected)
+    mode B p=5 lam=3: common coordinate transversals 13; per (pair, u): ALL 20160 elements of GL4
+      t=1: ordered pairs 50, systems 1008000, solvable 0 (of which u not a coordinate: systems 0, solvable 0)
+      t=2: ordered pairs 40, systems 2419200, solvable 0 (of which u not a coordinate: systems 806400, solvable 0)
+      t=3: ordered pairs 30, systems 4233600, solvable 0 (of which u not a coordinate: systems 2419200, solvable 0)
+      t=5: ordered pairs 13, systems 8124480, solvable 0 (of which u not a coordinate: systems 6814080, solvable 0)
+    (about 10 minutes each on one core; 15 785 280 systems per parameter)
+
+Scope: exhaustive over the configurations that the section "Both covers are common coordinate transversals"
+leaves (coordinate covers), for lambda = 2 and 3 at p = 5 (both harmonic, see the note). Non-coordinate covers are excluded by step 4,
+whose key fact (T_r' = 0 mod A_r only for coordinate common transversals) was enumerated over all 7^p covers in
+pass 1 (p = 5, 7). Nothing at p = 7 for the full system (24^2 pairs x |GL6| is out of reach).
+
+Note on parameters: at p = 5 every lambda in {2, 3, 4} is harmonic ({2, -1, 1/2} = {2, 4, 3}); LB46 does not use
+nonharmonicity, so this is a legitimate test of the lemma, but it says nothing specific about the nonharmonic
+target p = 7, lambda = 3.
+
+### Verdict
+
+Second AI audit: no gap found (pass 2). No new finding.
+For a later pass: nothing specific at p = 5; at p = 7 a sample of the same system (N = 21, GL6 sampled) is
+possible with the same program after generalizing mode B to N = 21.
