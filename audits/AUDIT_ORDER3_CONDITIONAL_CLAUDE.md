@@ -53,3 +53,50 @@ F104 as recorded, the "1090 supports" data, C642. These files are later in the q
 Second AI audit: no gap found in the conditional theorem R201 (status stays conditional on (H_F), which is open
 over every field, already for the 104-cell instance). A later pass should audit R198 to R200 before any use of the
 section "What is proved towards (H_F)".
+
+## Pass 2: 2026-12-19, run 296
+
+Audited: blob 8898853702 (HEAD 41bb464) before the second auditor note, the whole file (73 lines, including the run 35
+revision) reread line by line. Angle of this pass: exact subrank computations for the slice-deletion inequality
+(pass 1 only tested the algebraic step), and the section "Smallest open instance" for other formulas. The theorem
+is still CONDITIONAL on (H_F); nothing in this pass supports (H_F). NOT checked: C642 and the "1090 supports" data;
+F102 to F104 as recorded; Derksen, Makam, Zuiddam (non-additivity of subrank: agrees with what I know, not opened).
+R198, R199 (row 26c-7c) and R200 (row 26c-7b) were audited in run 38: no gap found there (pass 1 only).
+
+### Findings
+
+- Theorem R201, proof reread: (a) satisfiable gives Q_F >= t by the induced matching, over every field; (b) (H_F);
+  polynomial size; NP membership for a fixed finite field. OK. Note (not a finding): for infinite F only hardness is
+  claimed, correctly.
+- Slice-deletion inequality. The proof of the run 35 revision reread: with a = A e_v, a_j != 0, L kills a and fixes
+  e_i (i != j); (L, pi, pi) <q> = sum_{i != j} e_i^{(x)3} since the term i = j is killed by pi. OK. New test with exact
+  Q over F_2 (complete search over all restrictions of 3 x 3 x 3 tensors): 200 tensors, every slice, S = the part of T
+  in the slice and S = a random tensor in the slice: 3600 pairs, abs(Q(T) - Q(T - S)) <= 1 in all, equality
+  Q(T) = Q(T - S) + 1 in 334. OK.
+- "Smallest open instance". MINOR (wording): "The smallest unsatisfiable formula ... has 8 clauses (all sign patterns
+  on three variables)" reads as if that formula were the only one. Every clause on three distinct variables excludes
+  exactly 1/8 of the assignments, so 8 clauses are necessary, but other 8-clause unsatisfiable formulas exist, e.g.
+  the four clauses (x1 or +-x2 or +-x3) with the four clauses (not x1 or +-x4 or +-x5). For every 8-clause formula
+  sum k_x = 24, so T_phi has 104 cells and t = 48. nu_ind = 47 was computed exactly for three such formulas (two
+  splits on x1, one two-level split) and again for the 8 sign patterns (part E). The statement of the file is true
+  for the formula it names; annotated in the proof file.
+- "What is proved towards (H_F)", first bullet: only Q <= sr <= size of a slice cover is used (trivial direction);
+  the cover of size t + m was exhibited in pass 1. OK.
+
+### Tests
+
+    python3 audits/scripts/audit_order3_border_cond_pass2.py      (10 s)
+    E  split on x1, (x2,x3) and (x4,x5): t = 48, nu_ind = 47
+    E  split on x1, (x2,x3) and (x2,x4): t = 48, nu_ind = 47
+    E  two-level split: t = 48, nu_ind = 47
+    E  control: 8 sign patterns on 3 variables: t = 48, nu_ind = 47
+    gcc -O2 -o audit_slice_deletion_pass2 audits/scripts/audit_slice_deletion_pass2.c && ./audit_slice_deletion_pass2   (75 s)
+    controls: Q(<3>) = 3, Q(W) = 1, Q(e000) = 1
+    tensors: 200 (Q = 0, 1, 2, 3: 1, 2, 185, 12)
+    slice modifications tested: 3600, abs(Q(T) - Q(T - S)) <= 1 in all; Q(T) = Q(T - S) + 1 in 334
+
+### Verdict
+
+Second AI audit, pass 2: no gap found in the conditional theorem R201; one MINOR wording note (the smallest
+unsatisfiable formula is not unique), annotated. (H_F) stays open over every field; this is the single missing
+inequality and it needs a human expert or new mathematics, not more audit.

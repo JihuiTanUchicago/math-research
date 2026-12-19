@@ -71,3 +71,13 @@ conditional on (H_F). Nothing above was changed. Remarks:
 3. nu_ind = 47 for the 104-cell instance: confirmed in both directions (no induced matching of size 48: run 33; one of
    size 47: audits/scripts/audit_border_order3.py, part E). The cover by t + m slices is exhibited by the same script.
 4. R198, R199, R200 and F102 to F104 were not audited in this pass.
+
+## Auditor revision (2026-12-19, audit run 296, pass 2)
+
+Second AI audit, pass 2 (audits/AUDIT_ORDER3_CONDITIONAL_CLAUDE.md): no gap found. Nothing above was changed.
+MINOR (wording), section "Smallest open instance": read "A smallest unsatisfiable formula". Eight clauses are
+necessary (each clause excludes 1/8 of the assignments), but the 8 sign patterns on three variables are not the only
+such formula: for example (x1 or +-x2 or +-x3) together with (not x1 or +-x4 or +-x5). Every 8-clause formula gives
+104 cells and t = 48; nu_ind = 47 was computed exactly for three other such formulas
+(audits/scripts/audit_order3_border_cond_pass2.py, part E). The slice-deletion inequality was also tested with exact
+subrank over F_2 (audits/scripts/audit_slice_deletion_pass2.c).

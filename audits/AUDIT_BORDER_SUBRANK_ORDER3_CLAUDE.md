@@ -56,3 +56,53 @@ Second AI audit: no gap found (S1 over C, and over every algebraically closed fi
 over every field for Q and every algebraically closed field for border Q). Two annotations (pointer to R121(a);
 "private index in a fixed coordinate"). A later pass could: verify the cited values (border Q(<2,2,2>) = 3,
 GR(W) = 2) from the sources; decide border Q(T_G) for C_5.
+
+## Pass 2: 2026-12-19, run 296
+
+Audited: blob 74bd3e4c4f (HEAD 41bb464), the whole file (66 lines, including the run 35 revision) reread line by line.
+Angle of this pass: the two cited values that pass 1 left unverified (GR(W) = 2, border Q(<2,2,2>) = 3) and a second,
+independent route to border Q(W) = 1. NOT checked: the theorem border Q <= GR (Kopparty, Moshkovitz, Zuiddam) and
+BCS97 Prop. 15.30 (combinatorial degeneration implies degeneration) are used as cited; 100/99 for vertex cover on
+cubic graphs and Strassen's value 3 / 2^(2/3) agree with what I know of the literature but were not opened in this
+run; R100, R103, R107, R119 are audited in their own rows. Round 934 (i), (ii) were reread only (pass 1 proof stands).
+
+### Findings
+
+- Round 933, border Q(W) = 1, second route (no hyperdeterminant). The orbit of a tensor in the closure of another
+  orbit, when the two orbits differ, has strictly smaller dimension. The orbit dimension is the rank of the tangent
+  map of gl_2^3 (12 generators E_ab per leg) at the tensor: exact rank over Q is 8 at <2> and 7 at W (part A). So <2>
+  is not in the orbit closure of W. OK, agrees with the file ("the orbit of W is not dense").
+- "GR(T_triangle) = 2" (cited in pass 1), now proved by hand: W(x, y, z) = z_0 (x_1 y_0 + x_0 y_1) + z_1 x_0 y_0, so
+  the zero set {x_0 y_0 = 0, x_1 y_0 + x_0 y_1 = 0} in C^4 is the union of the planes {x = 0}, {y = 0},
+  {x_0 = y_0 = 0}: dimension 2, codimension 2. Point count over F_q: 3q^2 - 2q for q = 2, 3, 5 (part B). OK.
+- "Known", second line, border Q(<2,2,2>) = 3 > 2 = nu_ind (cited in pass 1).
+  Upper bound: GR(<2,2,2>) = 3, proved by hand: {(x, y) in M_2 x M_2 : xy = 0} has strata rank x = 0 (dimension 4),
+  rank x = 1 (3 + 2 = 5), rank x = 2 (4): dimension 5 of 8. Point count q^5 + 3q^4 - 2q^3 - 2q^2 + q, q = 2, 3, 5
+  (part B). With the cited theorem border Q <= GR this gives border Q <= 3.
+  Lower bound, now explicit: cells ((i,j), (j,k), (k,i)) numbered (2i+j, 2j+k, 2k+i); weights
+  a = (-1, -1, -1, 1), b = (-1, 0, 0, -1), c = (2, 3, 2, 1) are zero on the three cells (0,0,0), (1,3,2), (2,1,3)
+  (pairwise distinct in every coordinate) and positive (1, 1, 1, 1, 4) on the other five cells: a combinatorial
+  degeneration of the support to a matching of size 3, so border Q(<2,2,2>) >= 3 over every field (part C; no
+  matching of size 4 with weights in [-2, 2], consistent with GR = 3). OK: the value 3 no longer rests on a citation
+  for the lower bound.
+- Round 933, last paragraph / pass 1 question "border Q(T_G) for C_5". Remark (not a claim of the file): in the given
+  basis a set of cells pairwise distinct in all coordinates is a set of pairwise disjoint edges (part D: triangle, C_5,
+  K_4 minus an edge, all subsets), so a combinatorial degeneration of supp T_G never gives more than nu(G); a lower
+  bound above nu(G) would need a change of basis. border Q(T_{C_5}) in {2, 3} is still undecided. Not research of this
+  session; recorded so that nobody repeats the weight search.
+- Round 934 (iii): "on degree-two tight supports border subrank exceeds nu_ind (<2,2,2>)": now supported by the
+  explicit degeneration above. OK.
+
+### Tests
+
+    python3 audits/scripts/audit_order3_border_cond_pass2.py      (10 s, standard library)
+    A  orbit dimension: <2>: 8  W: 7
+    B  q = 2, 3, 5: W zero set 8, 21, 65 = 3q^2-2q; <2,2,2> zero set 58, 417, 4705 = q^5+3q^4-2q^3-2q^2+q
+    C  supp <2,2,2> -> matching of size 3 (weights above); size 4: none in [-2, 2]; control: supp W -> size 2: none in [-3, 3]
+    D  triangle, C_5, K_4 minus an edge: diagonal sets of cells = sets of disjoint edges (largest 1, 2, 2)
+
+### Verdict
+
+Second AI audit, pass 2: no gap found, no finding. Proof file not changed. Still resting on citations: border
+Q <= GR (KMZ) and BCS97 Prop. 15.30. A later pass could decide border Q(T_{C_5}) (needs a non-monomial degeneration
+or an upper bound below GR; this is research, not audit).
