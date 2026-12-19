@@ -3646,3 +3646,161 @@ p = 5, 7, 11 (712 with a covered row).
 ### Verdict (sections 69 to 73, pass 2)
 
 second AI audit: no gap found. R064 unchanged.
+
+
+## Audit pass 2 of sections 74 to 80 (2026-12-19, run 291; item 25b-14): lemmas of 74, 75, 77, R065, R066
+
+Audited state: the proof file after the auditor note of run 291 (commit
+26367bd; sections 74 to 80, lines 2504 to 2670, are unchanged since
+pass 1 apart from the auditor notes of run 29). Scope: the lemmas of
+sections 74, 75, 77, R065 and the case eps = 0, L_X, L_Y nonempty of
+R066 rederived by hand; R066 for eps = 1 and for one empty part, and the
+run 29 repair (exactly one of sx, sy in P), were READ and tested, not
+rederived. Sections 76, 78, 80 (map, data) read only. New script with no
+code in common with the pass 1 scripts; the author's r431.py to r434.py
+were not run.
+
+### Hand check
+
+- Section 74, Lemma (eps = 1): the classes of profile Y^2 X come only
+  from x y (no other monomial of the normal form or of P' has an X- and
+  a Y-variable), one class {t, y, x} per t in Y minus y, all with the
+  same single X-variable x: E_t is unusable. The remaining Y^2 S classes
+  ({t, s, y} in E'_t, {y, s, l} in E_y, l in L_Y) contain s itself, so
+  they are equal only as sets: E_y is used iff every E'_l, l in L_Y, is.
+  OK. (This is the "private class" point flagged in run 27: the unsafe
+  pattern, a varying S-variable, sits only in the dropped E_t.)
+- Section 75, Lemma: for t != y0 the pair {t-c, y0-c} of E_t equals the
+  pair of E'_t' only for t = y0 + c, and a pair of E_t', c' only for
+  t' = 2 y0 - t, c' = c + y0 - t (the two pairs of one E_t are distinct
+  since t != y0). Hence t - y0 in c - C_0 for every c in C. OK;
+  |T| <= |C| + 1 follows.
+- Section 77, Lemma and R065: the relation "support at 2 y0 - t = support
+  at t shifted by y0 - t" and the four possible supports: a nonzero
+  shift maps a nonempty support to a support only if it is invariant
+  (size p, excluded by |C| <= p - 2 for both C and C_0) or {0} -> C with
+  |C| = 1. OK. The S-group generators have no yzw-class (every monomial
+  of P and P' contains an S-variable), the X-group is symmetric and gives
+  the same two vectors, the three groups have disjoint non-yzw profiles:
+  the complete yzw-span is <K_0, E_y0>. The classes [s_c x y] are
+  pairwise distinct and differ from K_0 (x is fixed). OK.
+- Section 79, eps = 0, both parts nonempty: the edge-by-edge conditions
+  were rederived (edges {u, y}, {u, l}, {l, y}, {l, l'}); free
+  parameters alpha_y, beta_y = alpha_l, beta on L_Y; vectors K_0, Y_1,
+  Y_2 with disjoint supports; the X-group gives the same Y_1, Y_2. OK.
+
+### Findings
+
+None (no GAP, no ERROR, no MINOR). R065 and R066 unchanged.
+
+### Tests
+
+    python3 audits/scripts/audit_r034_claude_sec74_80_pass2.py G p lam [n]
+    python3 audits/scripts/audit_r034_claude_sec74_80_pass2.py H p lam k
+
+G: R065 as an equality of spaces (span of ALL generators intersected
+with the yzw-classes = <K_0, E_y0>, rows inside {K_0}) for all six
+group assignments, all positions of x, y, all C (p = 5, 7) or 3 random
+C per size (p = 11, 13). H: R066 with all L of size <= k, x, y allowed
+in L, eps = 0, 1: rows <= 2, and span = <K_0, Y_1, Y_2> when eps = 0,
+x, y not in L, both parts nonempty. p = 5: every L (complete).
+
+    G: p 7 lambda 3: 18522 configurations; R065 holds as an equality of spaces in all with 2 <= |C| <= p-2
+          ('2<=|C|<=p-2', 'rows', 0) 14112
+          ('2<=|C|<=p-2', 'rows', 1) 2352
+          ('|C|=1', 'dim', 3, 'rows', 0) 1260
+          ('|C|=1', 'dim', 3, 'rows', 1) 504
+          ('|C|=p-1', 'dim', 5, 'rows', 0) 252
+          ('|C|=p-1', 'dim', 5, 'rows', 1) 42
+    G: p 7 lambda 2: 18522 configurations; R065 holds as an equality of spaces in all with 2 <= |C| <= p-2
+          ('2<=|C|<=p-2', 'rows', 0) 14112
+          ('2<=|C|<=p-2', 'rows', 1) 2352
+          ('|C|=1', 'dim', 3, 'rows', 0) 1260
+          ('|C|=1', 'dim', 3, 'rows', 1) 504
+          ('|C|=p-1', 'dim', 5, 'rows', 0) 252
+          ('|C|=p-1', 'dim', 5, 'rows', 1) 42
+    G: p 11 lambda 3: 20328 configurations; R065 holds as an equality of spaces in all with 2 <= |C| <= p-2
+          ('2<=|C|<=p-2', 'rows', 0) 15840
+          ('2<=|C|<=p-2', 'rows', 1) 1584
+          ('|C|=1', 'dim', 3, 'rows', 0) 1781
+          ('|C|=1', 'dim', 3, 'rows', 1) 397
+          ('|C|=p-1', 'dim', 7, 'rows', 0) 660
+          ('|C|=p-1', 'dim', 7, 'rows', 1) 66
+    G: p 13 lambda 4: 34476 configurations; R065 holds as an equality of spaces in all with 2 <= |C| <= p-2
+          ('2<=|C|<=p-2', 'rows', 0) 28080
+          ('2<=|C|<=p-2', 'rows', 1) 2340
+          ('|C|=1', 'dim', 3, 'rows', 0) 2575
+          ('|C|=1', 'dim', 3, 'rows', 1) 467
+          ('|C|=p-1', 'dim', 8, 'rows', 0) 936
+          ('|C|=p-1', 'dim', 8, 'rows', 1) 78
+    H: p 5 lambda 2: 307050 configurations with |L| <= 10; rows <= 2 in all; span = <K0, Y1, Y2> whenever eps = 0, x, y not in L, both parts nonempty
+          (0, 'x or y in L', 0) 90120
+          (0, 'x or y in L', 1) 24480
+          (0, 'x or y in L', 2) 600
+          (0, 'x, y not in L', 0) 29280
+          (0, 'x, y not in L', 1) 8610
+          (0, 'x, y not in L', 2) 360
+          (1, 'x or y in L', 0) 91200
+          (1, 'x or y in L', 1) 24000
+          (1, 'x, y not in L', 0) 30240
+          (1, 'x, y not in L', 1) 8160
+    H: p 5 lambda 3: 307050 configurations with |L| <= 10; rows <= 2 in all; span = <K0, Y1, Y2> whenever eps = 0, x, y not in L, both parts nonempty
+          (0, 'x or y in L', 0) 90120
+          (0, 'x or y in L', 1) 24480
+          (0, 'x or y in L', 2) 600
+          (0, 'x, y not in L', 0) 29280
+          (0, 'x, y not in L', 1) 8610
+          (0, 'x, y not in L', 2) 360
+          (1, 'x or y in L', 0) 91200
+          (1, 'x or y in L', 1) 24000
+          (1, 'x, y not in L', 0) 30240
+          (1, 'x, y not in L', 1) 8160
+    H: p 7 lambda 3: 276066 configurations with |L| <= 3; rows <= 2 in all; span = <K0, Y1, Y2> whenever eps = 0, x, y not in L, both parts nonempty
+          (0, 'x or y in L', 0) 38556
+          (0, 'x or y in L', 1) 10710
+          (0, 'x or y in L', 2) 1008
+          (0, 'x, y not in L', 0) 70812
+          (0, 'x, y not in L', 1) 16044
+          (0, 'x, y not in L', 2) 756
+          (1, 'x or y in L', 0) 41328
+          (1, 'x or y in L', 1) 8946
+          (1, 'x, y not in L', 0) 74340
+          (1, 'x, y not in L', 1) 13566
+    H: p 7 lambda 2: 276066 configurations with |L| <= 3; rows <= 2 in all; span = <K0, Y1, Y2> whenever eps = 0, x, y not in L, both parts nonempty
+          (0, 'x or y in L', 0) 38556
+          (0, 'x or y in L', 1) 10710
+          (0, 'x or y in L', 2) 1008
+          (0, 'x, y not in L', 0) 70812
+          (0, 'x, y not in L', 1) 16044
+          (0, 'x, y not in L', 2) 756
+          (1, 'x or y in L', 0) 41328
+          (1, 'x or y in L', 1) 8946
+          (1, 'x, y not in L', 0) 74340
+          (1, 'x, y not in L', 1) 13566
+    H: p 11 lambda 2: 368082 configurations with |L| <= 2; rows <= 2 in all; span = <K0, Y1, Y2> whenever eps = 0, x, y not in L, both parts nonempty
+          (0, 'x or y in L', 0) 24420
+          (0, 'x or y in L', 1) 5478
+          (0, 'x or y in L', 2) 1320
+          (0, 'x, y not in L', 0) 119460
+          (0, 'x, y not in L', 1) 31020
+          (0, 'x, y not in L', 2) 1980
+          (1, 'x or y in L', 0) 25080
+          (1, 'x or y in L', 1) 6138
+          (1, 'x, y not in L', 0) 136620
+          (1, 'x, y not in L', 1) 16566
+    G: p 11 lambda 6: 20328 configurations; R065 holds as an equality of spaces in all with 2 <= |C| <= p-2
+          ('2<=|C|<=p-2', 'rows', 0) 15840
+          ('2<=|C|<=p-2', 'rows', 1) 1584
+          ('|C|=1', 'dim', 3, 'rows', 0) 1790
+          ('|C|=1', 'dim', 3, 'rows', 1) 388
+          ('|C|=p-1', 'dim', 7, 'rows', 0) 660
+          ('|C|=p-1', 'dim', 7, 'rows', 1) 66
+
+The histograms of G at p = 5 and p = 7 coincide with those of the
+pass 1 script (1200 / 300, 360 / 240, 120 / 30; 14112 / 2352), obtained
+there with different code. As in pass 1: for eps = 1 two rows never
+occur, and for |C| = 1 at most one row is seen (R058 allows 2).
+
+### Verdict (sections 74 to 80, pass 2)
+
+second AI audit: no gap found.
