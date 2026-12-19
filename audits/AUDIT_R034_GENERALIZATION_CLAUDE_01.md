@@ -3014,3 +3014,110 @@ The manuscript paragraphs named in sections 44, 48 (item 29 and its rows). p >= 
 second AI audit: no gap found (R058 re-read, not rederived; R057 / (C1) / (C2) data extended to
 p = 23, 29, 31, 37; section 46 data reproduced and the hill climbing of sections 46, 47 replaced
 by exhaustive enumerations in the ranges stated above).
+
+## Audit pass 2 of sections 53 to 60 (2026-12-19, run 288; item 25b-10): R059 = R057 for all primes
+
+Audited file: proofs/R034_GENERALIZATION_CLAUDE_01.md, blob 2c99e7bdde (before the auditor note of
+this run), lines 1971 to 2179, with the 2026-12-04 Auditor revision for sections 53 to 60. Read
+completely again. Angle of this pass: (1) every hand statement that the Theorem of section 60 uses
+was rederived on paper from the definitions before looking at the proof text or at pass 1 (Lemma Z,
+weak Lemma E, Step 1 with all four partner classes, Steps 2 and 3 with every generator written
+out); (2) the pass 1 leftover "p >= 19"; (3) a new program that does not test only the row counts
+but asserts the exact yzw-part of the span claimed in Steps 2 and 3, on every configuration.
+
+Scope, honestly: R058 (both pairs sharing) and the case P = P' (section 50) are used by the Theorem
+but belong to item 25b-9; they enter here only through the machine counts. The data scripts r417
+to r423 were not read or run. The data paragraph of section 61 is covered by the exact test of
+Steps 2, 3 (exhaustive instead of a random sample).
+
+### Findings by statement
+
+- Section 53 (partner classes): OK. Tr(P P') = 0 is sig(c) = sig(d); the signature has 0, 1 or 2
+  points according to SS / S0, 0S / 00, so equal signatures are exactly classes 1 to 4.
+- Lemma Z: OK. The two pairs may have two different types; the argument is per pair and still works
+  (edges of a pair of equal type join two yzw-classes or two non-yzw classes; its weight-one
+  generators have a repeated group).
+- Lemma M: OK (rederived; not used by the Theorem). Two lines of the same type are equal or disjoint,
+  which gives the stated components (matched pairs, or a whole line through a p-cycle).
+- Lemma E: OK in the weak form type(c) = type(d), which is all that the Theorem uses (pass 1 remark
+  stands). Rederived: class 1 forces type A for SS and for self-cancelling monomials (a monomial of
+  another type leaves a singleton group in both quartics, so the translation is trivial and a = b);
+  class 2 has a common partner, so a nontrivial translation needs the profile (2,2,0); in classes 3
+  and 4 the profiles of the two quartics determine the types.
+- Section 60, Step 1: OK with the pass 1 repair. Rederived independently; I arrive at the same
+  missing case (class 3, type(c) = SA, type(d) = SB, common profile S^2AB) and the same way out
+  (c_s = a_s and d_s = b_s, then g^f exchanges a_s, b_s, so 2f = 0). Class 2: the common partner b
+  gives a fixed singleton unless c has type SB; class 4: the direct matching reduces to class 2
+  twice, the crossed matching needs type(c) = SB, type(d) = SA from [ca] = [db] and then [cb], [da]
+  have profiles S^2B^2, S^2A^2. Self-cancelling: the profiles of ma and mb differ for every type of m.
+- Section 60, Step 2 (family (A)): OK. With u = g^{f0} u': N(t) = N'(t') only for t = g^{f0} beta,
+  t' = g^{-f0} beta; h = [g^{f0}beta u' alpha] + [g^{-f0}beta u alpha],
+  h' = [g^{f0}alpha u' beta] + [g^{-f0}alpha u beta]. Reading note: that the points of h' differ from
+  g1, g2 and from the points of h is not a "single variable" argument for the pairs that do not
+  share u or u' (yzw-classes have one variable in every group); there the two required exponents
+  are f0 and -f0, and p is odd. The parity argument of the text does not need the supports of h, h'
+  to be disjoint, so nothing depends on this.
+- Section 60, Step 3 (family (B)): OK. All twelve kinds of generator written out; the peeling order
+  X (X^2Z, then X^2Y), Y (Y^2Z, then Y^2X with the single coincidence at t = a_2), Z is valid;
+  survivors K = E'_{a_1} = E_{b_Y} = E_{b_Z} and Q = E_{a_2} + E'_{b_Y} = E'_{b_Z}.
+- Theorem (R059): OK given R058 and section 50. The case division is exhaustive and the symmetry
+  between P and P' holds for the validity condition and for the generator set.
+- Remark (not in the text): Steps 1 to 3 and Lemmas Z, E, M use only that p is odd and
+  lambda not in {0, 1}. At p = 3, lambda = 2 every assertion of the program holds as well (858
+  configurations, at most 2 rows), so the restriction p >= 5 of R059 can only come from R058 or from
+  the surrounding setting; not investigated.
+
+No GAP, no ERROR, no new MINOR. One reading note (Step 2, above).
+
+### Program
+
+    python3 audits/scripts/audit_r034_claude_sec53_60_pass2.py p lam [elim]
+
+Written from the statements; no code shared with pass 1, with the run 287 C program or with the
+author's scripts. Every generator has weight at most 2, so the span is described exactly by a graph
+with a ground vertex; with 'elim' the row count is compared with literal F2 elimination on every
+configuration. Asserted on every valid configuration and in both roles (P' or P as the disjoint
+pair): at most 2 rows; Lemma Z; Lemma E in the strong form; Lemma M; Step 1 (a disjoint pair of
+different types has only the partners P = P', (A), (B)); Step 2 (the yzw-classes in grounded
+components are exactly g1, g2, and the components without ground that carry at least two
+yzw-classes are exactly supp h and supp h', with h, h' computed from the formulas above); Step 3
+(the yzw-classes in grounded components are exactly K, Q, and no component without ground carries
+two yzw-classes); covered rows = rows among g1, g2 (resp. K, Q), at most one; two rows occur only
+when both pairs share.
+
+### Tests run
+
+All runs end with "0 violations" (an assertion failure would stop the program).
+
+      p   lambda        configurations   rows 0 / 1 / 2            wall
+      3   2 (elim)             858       468 / 378 / 12            < 1 s
+      5   2, 3, 4 (elim)      3726       2772 / 930 / 24           < 1 s
+      7   2, 3, 5 (elim)      9774       8064 / 1674 / 36          1 s
+     11   2 (elim), 3        36018       32220 / 3738 / 60         4 s
+     13   2, 3               58518       53388 / 5058 / 72         6 s
+     17   3                 128034       119664 / 8274 / 96        15 s
+     19   2, 3              177354       167076 / 10170 / 108      26 s
+     23   2, 3              310878       296208 / 14538 / 132      54 s
+     29   3                 615654       592956 / 22530 / 168      140 s
+     31   3                 749718       723960 / 25578 / 180      179 s
+
+The configuration totals for p = 23, 29, 31 equal those of the run 287 C program (mode B), and the
+p = 11 breakdown equals the pass 1 output (8760 equal/equal; 12960 + 1560 mixed; 1320, 1320, 2640
+for Step 1), three programs with no common code. Breakdown at p = 31, lambda = 3: equal/equal types
+185580 (0 rows); mixed 334080 + 11880 (one row); disjoint pair of equal type 14400 (0 rows); Step 1:
+P = P' 11160, family (A) 11160, family (B) 22320, which are 12p(p-1), 12p(p-1), 24p(p-1) (asserted
+by the program for every p; both roles counted). One-row configurations: P = P' 720, (A) 720, (B)
+1440, that is 24(p-1), 24(p-1), 48(p-1) in every run (observation, not proved here, not in the text).
+The histograms do not depend on lambda (2 against 3 at p = 11, 13, 19, 23; 2, 3, 4 at p = 5; 2, 3, 5 at p = 7).
+The run p = 37 was started and stopped unfinished at the end of the time box.
+
+### Not checked
+
+R058 and section 50 (item 25b-9, pass 2 in run 287). r417.py to r423.py. The manuscript Theorem 8
+(papers/upper_bounds_Qp.tex, item 29, run 263). p > 31. Whether R059 needs p >= 5 (remark above).
+
+### Verdict (sections 53 to 60, pass 2)
+
+second AI audit: no gap found (the gap of pass 1 in Step 1, class 3, was found again independently
+and its repair confirmed; Steps 2, 3 confirmed as exact statements about the span on every
+configuration for all primes 5 <= p <= 31, and at p = 3).

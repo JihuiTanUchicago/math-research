@@ -4552,3 +4552,26 @@ of \(m_0\)):
    persists for \(k=7,8\) and all \(\lambda\), while general valid \(P\) keeps 2 (resp. 3) rows up to \(|P|=8\).
 
 second AI audit: no gap found.
+
+## Auditor note (2026-12-19, audit run 288): second pass of sections 53 to 60 (R059)
+
+No statement of sections 53 to 60 is changed. Lemma Z, Lemma E (weak form), Lemma M, Step 1 (with the
+case added on 2026-12-04), Steps 2 and 3 were rederived from the definitions; details in
+audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md, pass 2 of sections 53 to 60. Supplements:
+
+1. Step 2, explicit vectors: with \(u=g^{f_0}u'\), \(h=[g^{f_0}\beta\,u'\alpha]+[g^{-f_0}\beta\,u\alpha]\) and
+   \(h'=[g^{f_0}\alpha\,u'\beta]+[g^{-f_0}\alpha\,u\beta]\). That the points of \(h'\) differ from \(g_1,g_2\) and from
+   the points of \(h\) uses, for the pairs without a common \(S\)-variable, that the two required exponents are
+   \(f_0\) and \(-f_0\) and that \(p\) is odd (not a single-variable argument). The parity argument of the text
+   does not depend on it.
+2. Program audits/scripts/audit_r034_claude_sec53_60_pass2.py asserts on every valid configuration, in both
+   roles: Lemmas Z, E, M; Step 1; in family (A) the \(yzw\)-part of the span is exactly
+   \(\langle g_1,g_2,h,h'\rangle\); in family (B) exactly \(\langle K,Q\rangle\); at most 2 rows, 2 only when both pairs
+   share. No violation for \(p=5,7,11,13,17,19,23,29,31\) (\(\lambda=2\) and/or 3; all \(\lambda\) at \(p=5\)). The
+   number of configurations with a disjoint pair of different types is \(12p(p-1)\) for \(P=P'\), \(12p(p-1)\) for
+   (A), \(24p(p-1)\) for (B) (three representatives of the first monomial, both roles); of these
+   \(24(p-1)\), \(24(p-1)\), \(48(p-1)\) cover one row (observed).
+3. Steps 1 to 3 and Lemmas Z, E, M use only \(p\) odd and \(\lambda\notin\{0,1\}\); the program finds no violation at
+   \(p=3\), \(\lambda=2\) either.
+
+second AI audit: no gap found.
