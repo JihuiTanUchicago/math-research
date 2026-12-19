@@ -4767,3 +4767,33 @@ The row count for this one-type normal form is not proved here (data: at most 2 
 \(2\le|P|\le4\) modulo \(P\mapsto P+P'\), \(p=5,7\), and \(|P|\le3\) at \(p=11\)).
 
 second AI audit: no gap found.
+
+## Auditor note (2026-12-19, audit run 292): second pass of sections 81, 82
+
+Second AI audit (same model family as the author; not an independent human review). No statement of
+the file was changed. Record: audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md (run 292); script
+audits/scripts/audit_r034_claude_sec81_82_pass2.py.
+
+The equation of section 81 and the Lemma of section 82 were rederived (the four matches of \(B_c(t)\) are
+complete) and the Lemma was tested as a statement about the whole solution space: no gap found. One
+addition, on the sentence of section 82 "the support need not be finite a priori" (fully coupled case):
+it is in fact not bounded independently of \(p\) in one explicit family, and only there in the data.
+
+*Proposition (auditor).* Setting of section 81 (\(\varepsilon=0\), \(p\ge5\)). There is a combination with vanishing \(Y^2S\) part
+and \(\beta_t=1\) for every \(t\in Y\) if and only if \(L_Y\setminus\{y\}\) equals \(g^{-C}y=\{y_0-c:\ c\in C\}\) or its complement in
+\(Y\setminus\{y\}\). (In the first case every \(c\) is coupled; in the second none is.)
+
+*Proof.* For a monomial \(m=uv\), \(u\in S\), \(v\in Y\), let \(N(m)=\sum_{t\in Y\setminus\{v\}}[t\,u\,v]\), the \(Y^2S\) part of \(\sum_{t\in Y}t\cdot m\). Since
+\(\sum_{t\in Y}t\) is invariant, \(N(g^jm)=N(m)\); and \(N(sv)\) is, in the normalized pairs, the star \(\sum_{t\ne v}\{t,v\}\) at \(v\). The
+monomials of \(P\) with a \(Y\)-variable are \(g^cs\cdot y=g^c(s\cdot g^{-c}y)\), \(c\in C\), and \(s\,l\), \(l\in L_Y\). So the \(Y^2S\) part of
+\(\sum_{t\in Y}t\cdot P\) is the sum of the stars at the points of \(D=(y_0-C)\,\triangle\,L_Y\), that is the set of pairs \(\{u,v\}\) with
+exactly one element in \(D\). The generators \(t\cdot P'\) only supply pairs through \(y_0\), each of them freely. Hence
+a solution with \(\beta\equiv1\) exists iff no pair inside \(Y\setminus\{y\}\) is cut by \(D\), i.e. iff \(D\setminus\{y\}\) is empty or all of
+\(Y\setminus\{y\}\). \(\square\)
+
+For \(|C|=|L|=1\) the first case is \(l=g^{-d}y\): the constant solution \(\kappa\) of the fourth bullet of section 98
+(there in the \(X\)-group). Data (same script; all \(C\), all \(L_Y\) with \(y\) allowed, all \(y_0\), all group
+assignments at \(p=5,7\), \(\lambda=2,3\); sampled with forced coupling at \(p=11,13,17\)): the criterion above
+holds in every configuration; when every \(c\) is coupled and \(L_Y\setminus\{y\}\ne g^{-C}y\), the set of \(t\) with \(\beta_t\ne0\)
+in some solution had at most \(|C|+|L_Y|+1\) elements in every configuration (not proved); when some \(c\) is
+uncoupled, the support lies in the set of the Lemma for every uncoupled \(c\) (as proved).

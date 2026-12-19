@@ -3804,3 +3804,77 @@ occur, and for |C| = 1 at most one row is seen (R058 allows 2).
 ### Verdict (sections 74 to 80, pass 2)
 
 second AI audit: no gap found.
+
+## Audit pass 2 of sections 81, 82 (2026-12-19, run 292; item 25b-15): equation of the mixed form, finite-support lemma
+
+Second AI audit (same model family as the author; not an independent
+human review). Audited blob of the proof file: 65f01f86ad (HEAD e23f74e;
+no research commit since pass 2 of sections 74 to 80).
+Scope: section 81 (the list of matches of the edge B_c(t), the
+displayed equation, the "finite set" sentence), section 82 (Lemma and
+the paragraph on the fully coupled case). The data sentences of
+section 81 (r435.py, "at most 1 row") were NOT re-run; they carry the
+ERROR annotation of run 29 (false for harmonic lambda) and no statement
+depends on them. Angle of this pass: pass 1 verified the displayed
+equation on kernel bases for random (C, L); this pass computes, for
+EVERY (C, L_Y) at p = 5, 7, the exact set of t carrying a nonzero beta
+somewhere in the solution space and compares it with the Lemma, and it
+settles what happens in the case the Lemma excludes.
+
+### Findings
+
+1. Matches of B_c(t), t = y_0 + d, d != 0 (section 81): OK. Rederived
+   without the text: {t-c, y_0-c} = {t'-c', y_0-c'} with (t', c') !=
+   (t, c) forces c' = c-d, t' = y_0-d; = {t', y_0} forces d = c,
+   t' = y_0-c; = {t', l} gives the two D-terms. No two edges of the
+   same generator coincide except B_c(t) = D_{t-c}(t) for d = -c (the
+   fourth term is then beta_t itself, as pass 1 noted). The equation
+   follows.
+2. Lemma of section 82: OK (one line from the equation: with the third
+   term absent, beta_t = 1 needs one of the other three terms). Tested
+   as an inclusion of the exact support in the set of the Lemma for
+   every uncoupled c: no violation. The inclusion is an equality (with
+   the intersection over the uncoupled c) in a minority of the
+   configurations only; the Lemma claims no more.
+3. Fully coupled case (text: "the support need not be finite a
+   priori"): new. The support is all of Y exactly in one family,
+   L_Y \ {y} = g^{-C} y, where beta = all ones is a solution
+   (Proposition with proof in the "Auditor note (run 292)" of the proof
+   file; it also gives the uncoupled twin L_Y \ {y} = complement, where
+   the set of the Lemma is all of Y, consistently). Otherwise the
+   support had at most |C| + |L_Y| + 1 elements in every fully coupled
+   configuration computed (DATA, not proved). For |C| = |L| = 1 the
+   family is l = g^{-d} y, the constant solution kappa of section 98.
+   No MINOR, GAP or ERROR.
+
+### Tests
+
+    cd audits/scripts
+    python3 audit_r034_claude_sec81_82_pass2.py S 5 2      (also S 5 3)
+    S: p 5 lambda 2: 14400 configurations (all C, all L_Y, all y_0, all group assignments)
+          ('fully coupled', 'L_Y larger: no all-ones solution, |supp| <= |C| + |L_Y| + 1') 3000
+          ('fully coupled', 'L_Y minus y = g^{-C} y: beta = all ones is a solution, supp = Y') 900
+          ('some c uncoupled', 'L_Y minus y = complement of g^{-C} y: beta = all ones is a solution') 900
+          ('some c uncoupled', 'supp = intersection of the sets') 1260
+          ('some c uncoupled', 'supp strictly smaller') 9240
+    python3 audit_r034_claude_sec81_82_pass2.py S 7 2      (S 7 3: same counts)
+    S: p 7 lambda 2: 338688 configurations (all C, all L_Y, all y_0, all group assignments)
+          ('fully coupled', 'L_Y larger: no all-ones solution, |supp| <= |C| + |L_Y| + 1') 50568
+          ('fully coupled', 'L_Y minus y = g^{-C} y: beta = all ones is a solution, supp = Y') 5292
+          ('some c uncoupled', 'L_Y minus y = complement of g^{-C} y: beta = all ones is a solution') 5292
+          ('some c uncoupled', 'supp = intersection of the sets') 11004
+          ('some c uncoupled', 'supp strictly smaller') 271824
+    python3 audit_r034_claude_sec81_82_pass2.py S 11 3 400   (sampled, half with forced coupling)
+          fully coupled 7493 (bounded) + 5836 (all-ones family); uncoupled 13071
+    python3 audit_r034_claude_sec81_82_pass2.py S 13 2 300   6754 + 4963; 11683
+    python3 audit_r034_claude_sec81_82_pass2.py S 17 4 150   4624 + 3026; 7650
+
+(The line "complement" counts configurations that are also counted in
+one of the two lines below it.) The script asserts in every
+configuration: the Lemma for every uncoupled c; the all-ones criterion
+in both directions; independence of the Y-group solution space from
+L_X (a random L_X is added and the result compared).
+
+### Verdict (sections 81, 82, pass 2)
+
+second AI audit: no gap found.
