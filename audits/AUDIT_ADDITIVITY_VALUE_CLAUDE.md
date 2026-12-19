@@ -31,3 +31,26 @@ None (nothing to test).
 
 Second AI audit: no gap found (the file contains no proof; its three factual statements are correct as quoted).
 Nothing was changed in the file.
+
+## Pass 2, 2026-12-19 (audit run 300)
+
+Audited file: blob de31d0ece6 (the file with the auditor revision of run 39; no research change since pass 1).
+27 lines of the note re-read; angle of this pass: the parameters and citations the note relies on, read against
+the registry and FAILED_APPROACHES.md.
+
+- "t = Theta(m)" for the instances of R007 and R082. For R007 this is the registry statement t <= 86 m. For R082
+  the size of t depends on the anchor (R080); the audit of LOWER_BOUND_PROGRAM_CLAUDE_01.md (slice 26c-18c) notes
+  that with the disjoint-block anchor of R086 / R087 the budget is quadratic in m. Whether t is linear for R082
+  itself was NOT checked in this pass. MINOR: the conclusion of G2 does not depend on it (under additivity the
+  ratio (t + 1) / t is unchanged by direct sums whatever the size of t).
+- F028 (FAILED_APPROACHES.md, round 476) says what the note quotes (a linear form can touch all s blocks; passing
+  to per-block subspaces costs codimension up to s). It also names "additivity of S_{2,2} on disjoint sums" as one
+  of two possible ways out, while the note argues that additivity does not enter because R007 / R082 are not
+  direct sums. The two texts are consistent: F028 concerns a hypothetical block-free or blockwise reformulation,
+  the note the instances as they are. OK.
+- R084, R085: registry rows agree with the quotation; both were audited in slice 26c-18c (no gap found, R085 is a
+  reduction to an open statement).
+- No test (nothing to test). Opinions and probabilities are not auditable.
+
+Verdict: second AI audit, pass 2: no gap found (strategy note without lemmas). One MINOR remark, recorded here
+only; the proof file was not changed.
