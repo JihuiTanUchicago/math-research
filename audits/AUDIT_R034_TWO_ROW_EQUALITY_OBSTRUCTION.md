@@ -55,3 +55,40 @@ Output (abridged): "pairs p=5 k=2: rho=9 lift rank=8 identity OK (gamma_p has 1 
 ### For a later pass
 
 Trace the upper bound p + 1 of the nonharmonic two-row form to its source and re-verify the witness.
+
+## Pass 2: 2026-12-19, run 305
+
+- Audited blob: 9243516f0d (the file with the auditor revision of pass 1; no research commit since).
+- Scope: the whole file, read again line by line; the item left by pass 1 (source of the upper bound p + 1).
+- Script: audits/scripts/audit_equality_obstruction_pass2.py (modes gadget, identity; 2 s).
+
+### Findings
+
+1. Source of the upper bound p + 1 (item of pass 1, now closed). It is Section 2 of
+   proofs/R034_GENERALIZATION_03.md: A_b = y_b z_{r+b} + x_{r+1} w_{r+1+lam b}, B_b = y_b z_{r+1+b} +
+   z_{r+b} w_{r+1+lam b} + x_r w_{r+lam b}. By hand: y_b z_{r+b} times the first two terms of B_b is zero
+   (repeated variable), times the third gives the monomial of row r; x_{r+1} w_{r+1+lam b} times the first term
+   of B_b gives the monomial of row r + 1, times the second is zero, times the third gives
+   x_r x_{r+1} w_{r+lam b} w_{r+1+lam b}. So sum_b A_b B_b = x_r T_r + x_{r+1} T_{r+1} + x_r x_{r+1} J and the
+   (p + 1)-st product is (x_r x_{r+1}) J. The same formulas with r + 1 replaced by r + s give p + 1 products
+   for ANY two distinct rows r, r + s and any lam (machine: all lam in 2..p-1, all r, all s != 0, p = 3, 5,
+   7, 9, 11, 13; 3486 cases). The lower bound p of the interval follows from the substitution x_{r+s} = 0 and
+   Theorem M. So the Status sentence "[p, p + 1]" is supported for every pair of distinct rows.
+2. Equality identity, new family. Pass 1 tested decompositions whose pure products vanish or are duplicated.
+   Here the P_i are nonzero and cancel in groups of two ((ab)(cd) + (ac)(bd), general linear forms) or three
+   ((F1 + F2) G + F1 G + F2 G), mixed with products having P = 0, with random linear parts; 2 to 5 products.
+   The displayed form equals gamma_q(T) computed from the monomials in all 238 cases (nonzero in 191).
+3. Pair construction, pure dimension p + 2k, rank 4k, bound dim U >= p, LB39 slice: read again, no change
+   from pass 1 (findings 3 to 6 there).
+
+### Tests
+
+    $ python3 audits/scripts/audit_equality_obstruction_pass2.py gadget identity
+    gadget p=3: identity with p + 1 products holds for all lam in 2..p-1, all r, all s != 0
+    ... (same line for p = 5, 7, 9, 11, 13)
+    gadget: 3486 cases, all equal
+    identity: 238 random decompositions (2 to 5 products, 9 to 12 variables): displayed form equals gamma_q(T) in all; gamma_q(T) nonzero in 191; some P_i nonzero in 216
+
+### Verdict
+
+Second AI audit: no gap found, no new finding. Proof file not changed. A later pass: nothing specific.
