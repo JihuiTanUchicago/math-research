@@ -4116,3 +4116,113 @@ R068; L != {x, y} for the unit clause of R071) stay as annotated.
 A later pass should look at: the p = 13 exhaustive data of section 102
 (only sampled here); a proof that the X-group solution space has
 dimension at most 3; the manuscript statement thm:mixed2 (item 29).
+
+## Audit pass 2 of sections 107 to 116 (2026-12-19, run 293; item 25b-18): data of 108, 109, 111, 112; R072 to R076
+
+Second AI audit (same model family as the author; not an independent
+human review). Audited blob: e7b05fd1c0 (sections 107 to 116 unchanged
+since pass 1, apart from the two inline auditor notes of run 32).
+Scope: the proved paragraph of section 109, R072 (110), R073 (113),
+R074 (114), R075 and the conditional proposition (115), the lemma and
+R076 (116), the run 32 auditor revision, and the data tables of
+sections 108 (|L| = 3, p = 7) and 112 (|sigma| = 2, |L| = 2, p = 7).
+NOT in scope and not re-run: the author programs r453 to r462; the
+|L| = 4 data of section 109 (r455.py); the p = 11 tables of sections
+111, 112 as exhaustive runs (sampled here); R072 was reread but not
+re-tested (pass 1 tested it exhaustively for |L_X| <= 3).
+Angle: pass 1 tested the lemmas group by group at p = 7 (11 for some).
+This pass (i) rederives the proofs by hand, (ii) tests R074 / R076 as
+exact unit-set statements on the joint span for ALL C with
+2 <= |C| <= p-2 at p = 5, 7 and sampled C at p = 11, 13, (iii) turns the
+data of section 108 into an exact unit-set prediction tested for every
+3-subset L (x, y allowed), which also covers the family "exactly one of
+x, y in L" left open by pass 1, (iv) treats the case |C| = p-1 excluded
+from R076.
+
+### Findings
+
+**Section 109, proved paragraph; R072.** Reread; nothing to add to
+pass 1 (hypothesis x not in L_X as annotated). OK.
+
+**R073 (a), R075, lemma of 116.** Star argument rederived: star i has
+centre y - c_i and leaves B - c_i; an edge from the centre y - c_i to a
+non-centre lies in star i only; {y, y - c_i} lies in the star of y and
+in star i (iff c_i in B'); {y - c_i, y - c_j} in star i iff
+c_i - c_j in B', in star j iff c_j - c_i in B'. Lemma: tau in T is some
+c_i - c_j with i != j (otherwise c_i - tau = 0 for all i, impossible for
+k >= 2), so B' = -B'; with C - tau and C + tau inside C u {0} the forward
+and backward walks from c in C stay in C until they hit 0, and together
+cover the cycle: k = p-1. OK.
+
+**R074 (114).** eps = 0: the only points in rows y - c_1 != y - c_2 are
+the translates of Gamma (X-group) and of {x} (B); a unit forces
+Gamma = b{x}; then alpha = b 1_L off x and the X-output is bB (+ K_0 if
+x in L, pass 1). OK. eps = 1, |L| = 1: the S^2 Y equation kills gamma
+outside {0, d_1, d_2} and gives gamma_{d_1} = gamma_{d_2}; alpha is
+common to the S^2 X and S^2 Y equations, so the S^2 X equation reduces
+to gamma_{d_1} ({d_1 - k, -k} + {d_2 - k, -k}) = 0, two distinct pairs.
+OK.
+
+**R076 (116).** Follows from the lemma and the row count with k >= 2
+rows. OK. Nothing in the proof restricts |L| (L = X is allowed).
+
+**Addition 1 (proved; auditor note of run 293, item 1): the case
+k = p-1.** R076 excludes k = p-1 because the lemma fails there. The
+conclusion still holds for every nonempty proper L in X (eps = 0,
+p >= 5): with P + P' = N (x + y) + s L, N the sum of all S-variables,
+every generator output is a full line in the direction of g plus points
+of L-columns, and a count of points per row (the Y-group solutions are
+beta symmetric about y) leaves only K_0. Proof in the proof file;
+tested for ALL nonempty L at p = 5, 7 and sampled L at p = 11 (mode
+R7). For L = the whole group the proof does not apply; the data give
+the single unit K_0 there too.
+
+**Addition 2 (data).** Section 108 as an exact statement: for
+|sigma| = 1, |L| = 3, x, y not in L, the unit set is {K_0}, plus
+[sigma x y] exactly for eps = 0 and L = {g^-d a, g^-2d a, g^-2d b}:
+no mismatch in any configuration, also at p = 5. For x, y both in L the
+unit set is that of R067 for the third element (as predicted by
+P -> P + P'). For exactly one of x, y in L (not covered by the author's
+data; pass 1: rows <= 1 on one slice): rows <= 1 in all configurations,
+and there is exactly one two-unit family,
+  eps = 0, L = {a, g^d x, g^d y}, a in {x, y}  (one class under L -> L + {x, y}),
+with second unit [sigma x y] (an S-move of K_0, never a second row);
+(p-1) p^2 members per assignment and per a. Not proved.
+
+No GAP, no ERROR. The hypothesis notes of run 32 stay as annotated.
+
+### Tests
+
+    cd audits/scripts
+    python3 audit_r034_claude_sec107_116_pass2.py U3|R6|R7|S2 p lam [n]
+
+    U3: p 5 lambda 2: 144000 configurations; rows <= 1 whenever x, y are not both in L; mismatches of the predicted unit set: 0   (lambda 3, 4: same)
+    U3: p 7 lambda 2: 1284192 configurations; ... mismatches: 0      (lambda 3: same)
+        ('x, y not in L', units 1): 384552 + 388080; family of section 108 (units 2): 3528   [776160 and 3528 as in the table of section 108]
+        two units, one of x, y in L: L = {x, g^d x, g^d y}: 1764; L = {y, g^d x, g^d y}: 1764   (eps 0, second unit [sigma x y])
+    U3: p 11 lambda 2: 2424000 configurations (sampled + planted); ... mismatches: 0
+    U3: p 13 lambda 7: 909000 configurations (sampled + planted); ... mismatches: 0
+    R6: p 5 lambda 2: 58500 configurations; for |C| <= p-2: unit set {K_0} in all, other-group solution space supported on the base variable in all   (lambda 3, 4: same)
+    R6: p 7 lambda 2: 1000188 configurations; ...  (lambda 3: same)   |C| = p-1: units = {K_0} in 16464 of 16464, other-group support all 7 variables
+    R6: p 11 lambda 2: 42840 configurations (sampled); ...
+    R6: p 13 lambda 3: 34811 configurations (sampled); ...
+    R7: p 5 lambda 2: 9300 configurations; sigma = S - s, eps = 0: unit set {K_0} for every nonempty proper L   (lambda 3: same; L = whole group: 1 unit, K_0, in 300 of 300)
+    R7: p 7 lambda 2: 74676 configurations; ...   (lambda 3: same; whole group: 588 of 588)
+    R7: p 11 lambda 2: 59532 configurations (sampled L); ...
+    S2: p 7 lambda 2: 582120 configurations; max unit rows 1; two-unit configurations 1764   (lambda 3: same; all with eps = 1 and L in two groups)
+    S2: p 11 lambda 2: 456000 configurations (sampled); max unit rows 1; two-unit configurations 247
+
+R6 covers L inside one group with 1 <= |L| <= 2 (x, y allowed), eps = 0,
+and eps = 1 for |C| = 2, |L| = 1. S2 reproduces the p = 7, |L| = 2 row of
+the table of section 112 (582 120 configurations, 1 764 with two
+units); new information: all two-unit configurations have eps = 1 and
+L split between the two groups.
+
+### Verdict (sections 107 to 116, pass 2)
+
+second AI audit: no gap found. One proved addition (k = p-1), one data
+addition (the family with exactly one of x, y in L). A later pass
+should look at: a proof for the new family and for "rows <= 1" when
+exactly one of x, y is in L; |L| = 4 data of section 109 (never
+re-run); k = p-1 with L the whole group (data only); OPEN_PROBLEMS.md
+wording of the conjecture (hypothesis x, y not in L).

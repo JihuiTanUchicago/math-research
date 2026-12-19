@@ -4828,3 +4828,52 @@ disjoint supports of size at least 2, none containing \(K_0\).
 
 *Data.* The dimension of the \(X\)-group solution space of section 101 (bounded there by \(|L_X|+3\)) was at most 3
 in every kernel computed (\(|L_X|\le3\), \(p\le17\)); not proved.
+
+## Auditor note (2026-12-19, audit run 293): second pass of sections 107 to 116 (R072 to R076)
+
+Second AI audit (same model family as the author; not an independent human review). No statement of
+the file was changed. Record: audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md (run 293); script
+audits/scripts/audit_r034_claude_sec107_116_pass2.py.
+
+The proofs of sections 109 (first paragraph), 110, 113 to 116 were rederived, and R074, R076 were tested
+as exact statements on the joint \(yzw\)-span (all \(C\) with \(2\le|C|\le p-2\) at \(p=5,7\); sampled at \(p=11,13\)): no gap
+found. Two additions.
+
+*1. The excluded case \(k=p-1\) of R076 (proved).*
+
+**Proposition (auditor).** Let \(p\ge5\), \(P'=s(x+y)\), \(P=\sum_{u\in S\setminus\{s\}}u\,(x+y)+sL\) with \(L\) a nonempty proper subset of \(X\)
+(or of \(Y\)), \(\varepsilon=0\). Then \(K_0\) is the only \(yzw\) unit vector of the span.
+
+*Proof.* Replace \(P\) by \(Q=P+P'=N(x+y)+sL\), \(N=\sum_{u\in S}u\) (same span together with \(P'\)). Let \(e',c'\ne0\) be the \(X\)-, \(Y\)-shifts of
+\(g\) and \((u,v)=[s\,u\,v]\). Since \([g^js\,u\,v]=(u-je',v-jc')\), the \(yzw\)-part of \(N\,u\,v\) is the *line*
+\(\ell(u,v)=\{(u,v)+j(e',c')\}\): \(p\) points, one in every row (value of the \(Y\)-coordinate) and one in every column.
+For \(t\in Y\setminus\{y\}\) the \(Y^2S\) part of \(N\,y\,t\) is the set \(O_\delta\) of the \(p\) translates of the pair \(\{y,t\}\), \(\delta=\pm(t-y)\); the \(O_\delta\) are
+pairwise disjoint, and \(O_\delta\) contains two pairs through \(y\) and \(p-2\) others.
+\(S\)-group: no \(yzw\) output. \(Y\)-group: \(t\cdot Q=\ell(x,t)+\sum_{l\in L}(l,t)+O_{t-y}\), \(t\cdot P'=(x,t)+\{t,y\}\). The pairs of \(O_\delta\) not through \(y\) force
+\(\beta_{y+\delta}=\beta_{y-\delta}\), and then \(\alpha_t=0\) for \(t\ne y\). So the \(Y\)-group contributes \(K_0\), \(F_0=\ell(x,y)+\sum_l(l,y)\) and, for every \(\delta\ne0\) up to
+sign, \(F_\delta=\ell(x,y+\delta)+\ell(x,y-\delta)+\sum_l[(l,y+\delta)+(l,y-\delta)]\). \(X\)-group: the \(yzw\)-output of \(t\cdot Q\) is \(\ell(t,y)\), that of \(t\cdot P'\) is \((t,y)\).
+Take any combination; let \(\mathcal L\) be the set of lines with odd multiplicity, \(m=|\mathcal L|\), and \(D\) the set of rows \(y\pm\delta\) with
+\(F_\delta\) present. A row \(v\ne y\) contains exactly the \(m\) line points (distinct columns) and, if \(v\in D\), the points of
+the columns \(L\) (mod 2). Suppose the combination has at most one point.
+(i) \(m=0\): then \(D=\emptyset\) (two rows with \(|L|\ge1\) points otherwise).
+(ii) \(m=1\): a row outside \(D\) has one point, and the number of such rows \(\ne y\) is even, so \(D\) is everything; a row
+\(v\) is then empty only if \(L\) is the single column of the line in row \(v\), which happens for at most one \(v\); the
+other \(p-2\ge3\) rows are nonempty. Impossible.
+(iii) \(m\ge2\): rows outside \(D\) have \(m\ge2\) points, so \(D\) is everything, and in at least \(p-2\ge3\) rows the columns of
+\(\mathcal L\) equal \(L\). The columns of \(\mathcal L\) in row \(v\) are \(T+(v-y)e'/c'\) (\(T\) the columns in row \(y\)); two such rows give
+\(L=L+\kappa\), \(\kappa\ne0\), so \(L=\emptyset\) or \(L=X\). Excluded.
+So \(m=0\), \(D=\emptyset\). The lines present are \(\ell(x,y)\) (from \(bF_0\)) and \(\ell(t,y)\), \(t\in\Gamma=\operatorname{supp}\gamma\), pairwise distinct; hence \(\Gamma=b\{x\}\).
+The \(X^2S\) pairs of \(x\cdot Q\) are \(\{x,l\}\), \(l\in L\setminus\{x\}\), so \(\alpha=b\,\mathbf 1_{L\setminus\{x\}}\) off \(x\), and the \(X\)-part is
+\(b\big(\ell(x,y)+\sum_{l\in L\setminus\{x\}}(l,y)\big)+a'K_0\). Adding \(bF_0\) leaves a multiple of \(K_0\). \(\square\)
+
+With R076 this gives: for \(2\le k\le p-1\) distinct \(\sigma_i\), \(\varepsilon=0\) and \(L\) inside one group (proper if \(k=p-1\)), the only unit
+is \(K_0\). Machine check: all nonempty \(L\) in one group, all \(x,y\), all group assignments at \(p=5,7\) (\(\lambda=2,3\)), sampled
+\(L\) at \(p=11\). For \(L\) the whole group (not covered by the proof) the computed unit set is also \(\{K_0\}\).
+
+*2. \(|\sigma|=1\), \(|L|=3\) with \(x\) or \(y\) in \(L\) (data; complements section 108 and the run 32 note).* For every 3-subset \(L\) of
+\(X\cup Y\), exhaustively at \(p=5,7\) and sampled at \(p=11,13\): if \(x,y\notin L\) the unit set is \(\{K_0\}\), plus \([\sigma xy]\) exactly in the
+two \(\varepsilon=0\) families of section 108 (also at \(p=5\)); if \(x,y\in L\) it is the unit set of R067 for the third element;
+if exactly one of \(x,y\) is in \(L\) there is at most one unit row, and a second unit exactly for
+\[\varepsilon=0,\qquad L=\{a,\ g^{d}x,\ g^{d}y\},\quad a\in\{x,y\},\]
+namely \([\sigma xy]\) (an \(S\)-move of \(K_0\), never a second row); \((p-1)p^2\) configurations per group assignment and per \(a\).
+This family is not in the author's data (which have \(x,y\notin L\)); no proof is given here.
