@@ -150,3 +150,25 @@ second AI audit: no gap found. Remarks (details and tests: audits/AUDIT_MMN_N4_C
    c_i e_i = sum_j c_j beta(M(x_i, z_j)) = 0).
 5. Not checked by the auditor: the search data of rounds 885 (c) to 888 (author's scripts need pysat) and the rank 7
    observation of round 887 for the specific matching of the script.
+
+## Auditor note (run 297, 2026-12-19, second AI audit, pass 2, checklist item 26c-5a)
+
+Nothing above was changed. Verdict of pass 2: second AI audit: no gap found. Details and tests:
+audits/AUDIT_MMN_N4_CLAUDE.md (pass 2), audits/scripts/audit_mmn_n4_pass2.py.
+1. A third proof of R215 (round 883), shorter than the two above, with no group theory and no Cauchy-Binet.
+   After Dieudonne (applied over F, remark 1 of pass 1) V = {[Phi' 0]}, and R(Phi) = X^T diag(Phi', ..., Phi') Z'
+   = diag(t_1, ..., t_r) on V with r = n(n-1). For every Phi, rank R(Phi) <= rank diag(Phi', ..., Phi')
+   = n rank(Phi'). Take Phi' = a b^T (a in F^n, b in F^(n-1)): at most n of the values t_k(a b^T) are nonzero,
+   and r = n(n-1) > n for n >= 3, so the product t_1(a b^T) ... t_r(a b^T) vanishes for all (a, b). Over an
+   infinite field (extend scalars after Dieudonne; a restriction stays a restriction) the product is then the
+   zero polynomial in (a, b), so one bilinear form t_k(a b^T) is identically zero; rank-one matrices span
+   M_{n x (n-1)}, so t_k = 0, a contradiction. This is the "rank drop" of round 884 (1) used at rank one.
+2. Round 887, first sentence (not reproduced in pass 1): confirmed for the matching IM4 of r886_anneal.py. The 9
+   diagonal products are 9 distinct unit matrices and the off-diagonal products are exactly the 7 other unit
+   matrices, so the off-diagonal span has rank 7 = 16 - 9 and a 10th pair cannot be added.
+3. Round 892, quoted values: n(n-1) - floor((n-1)^2/4) = 5, 10, 16 equals the codimension of {(X, Y) : XY = 0}
+   for the format <n-1, n, n> (dimension max_r r(e+h-r) + (h-r) l, computed by the auditor; over F_2 the point
+   count for <2,3,3> is 2192 = 1 + 21 * 64 + 42 * 8). That this codimension (geometric rank) bounds Q is the
+   cited theorem of Kopparty-Moshkovitz-Zuiddam, still not read by the auditor. "4 <= Q(<3,3,2>)": the support
+   of <3,3,2> has induced matching number exactly 4 (complete search).
+4. Still not checked: search logs of rounds 885 (c), 886, 887 (SAT part), 888 (pysat not available).

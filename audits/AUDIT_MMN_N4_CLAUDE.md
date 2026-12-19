@@ -49,3 +49,42 @@ Second AI audit: no gap found (R215 and the hand statements of rounds 881 to 885
 the proof file. R211 itself (the paper's proof of Q(<n,n,n>) <= n^2 - n) was read for the setup but is audited
 under item 29 (papers/subrank_complexity.tex), not here. Citations (Dieudonne, de Seguins Pazzis, KMZ Theorem 6.1)
 not read by the auditor.
+
+## Pass 2, 2026-12-19 (run 297, checklist item 26c-5a)
+
+Audited blob: e6f25acdf6 (file with the pass 1 revision; last research commit touching it: 4d00cbb; repository
+HEAD 1ea8f96). Scope: the whole file (152 lines) reread line by line. Angle: rederive R215 without reading its
+proof; check the items left open by pass 1 (round 887 observation, the values quoted in round 892).
+
+### Findings
+
+- Rounds 881, 882, 884, 885 (a): reread, OK as in pass 1 (nothing new).
+- Round 883, R215: OK. Rederived by a different and shorter route (note 1 of the "Auditor note (run 297)" in the
+  proof file): rank R(Phi) <= n rank(Phi'), so on rank-one Phi' = a b^T at most n < r of the t_k are nonzero; the
+  product of the bilinear forms t_k(a b^T) vanishes identically over an infinite field, so some t_k = 0. Needs
+  only r = n(n-1) > n (n >= 3), Dieudonne over F first, then scalar extension. Tested (T4).
+- Corollary and the direct proof of round 892 (B, C bijective for r = n(n-1), slices in the n^2-dimensional
+  factor are Y^T (x) I_{n-1} of rank (n-1) rank Y != 1): rederived, OK.
+- Round 887, first sentence: OK, reproduced (T1): for the matching IM4 the off-diagonal products are exactly the
+  7 unit matrices not used by the 9 diagonal products. (Statement about this specific matching only, as written.)
+- Round 892, quoted bound Q(<n-1,n,n>) <= n(n-1) - floor((n-1)^2/4): the number equals the geometric rank
+  computed directly as codim {XY = 0} (T2), symmetric in the three formats; Q <= GR is the cited KMZ theorem
+  (NOT read). "4 <= Q(<3,3,2>)": nu_ind(supp <3,3,2>) = 4 exactly (T3), so the support method gives 4.
+- NOT checked: logs of rounds 885 (c), 886, 887 (SAT runs), 888; the reviewer's F_2 SAT statement of round 892;
+  citations (Dieudonne, KMZ).
+
+### Tests
+
+    python3 audits/scripts/audit_mmn_n4_pass2.py      (1 s)
+    T1 IM4: cells of supp<4,4,4>: True  distinct values: True  induced: True
+       diagonal products: 9 distinct unit matrices; off-diagonal products span the unit matrices of 7 entries; disjoint: True  union is all 16 entries: True
+    T2 codim{XY = 0} for <n-1,n,n>, n = 3, 4, 5: [5, 10, 16]  formula: [5, 10, 16]  all orders of the three formats agree: True  <n,n,n>: [3, 7, 12, 19]
+       |{(X,Y): XY = 0}| over F_2 for <2,3,3>: 2192  formula: 2192  (q^10 = 1024: dimension 10, codimension 5)
+    T3 nu_ind(supp<3,3,2>) = 4
+    T4 n = 3, r = 6: rank R at rank-one Phi' (max of 10) = 3 (<= n = 3 < r); at generic Phi': 6
+    T4 n = 4, r = 12: rank R at rank-one Phi' (max of 10) = 4 (<= n = 4 < r); at generic Phi': 12
+
+### Verdict
+
+Second AI audit: no gap found (pass 2). One addition (third proof of R215) and two confirmations appended to the
+proof file as "Auditor note (run 297)". No GAP, no ERROR.

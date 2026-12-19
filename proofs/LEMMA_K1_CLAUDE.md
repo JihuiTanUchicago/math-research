@@ -138,3 +138,16 @@ used later, stands). Details and tests: audits/AUDIT_LEMMA_K1_CLAUDE.md, audits/
 5. Not reproduced: the data of rounds 851 and 853 (the author's scripts need pysat/numpy). An exhaustive test of K1
    at d = 3 over F_2 with three values per coordinate (audits/scripts/audit_lemma_k1.c) is vacuous: all 4014
    supports have nu_ind >= 2. K1 remains untested by the auditor beyond that.
+
+## Auditor note (run 297, 2026-12-19, second AI audit, pass 2, checklist item 26c-5b)
+
+Nothing above was changed. Verdict of pass 2: second AI audit: no gap found (R207, R208 (2), the weak-PIM
+bookkeeping, the converse of round 853, all rederived; the correction of R208 (1) from pass 1 stands). Details:
+audits/AUDIT_LEMMA_K1_CLAUDE.md (pass 2).
+New in pass 2 (closes remark 5 of pass 1): an exact test of K1 at d = 4 over F_2, independent of the author's
+scripts (audits/scripts/audit_lemma_k1_pass2_gen.py, audit_lemma_k1_pass2.c). 2500 distinct random tight
+degree-two supports with 4 groups, second and third coordinates in {0..3}, and nu_ind = 2: for every one of them
+Q(T_Z) < 3 over F_2 (complete search over all B, C in M_{3x4}(F_2) of rank 3, then A by linear algebra), as K1
+predicts; 2386 of them have all three flattening ranks >= 3, so Q <= 2 is not forced by a flattening. Controls:
+200 supports with nu_ind = 3 all have Q >= 3. Limits of the test: F_2 only, at most 4 values per coordinate,
+d = 4 only; K1 stays an open statement of this file (no proof here), and this is evidence, not a proof.
