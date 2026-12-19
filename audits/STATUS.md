@@ -5886,6 +5886,7 @@ that is not an auditor commit.
   proved). Table of section 112, p = 7, |L| = 2 reproduced (582 120 configurations, 1 764 with two units).
   Script: audits/scripts/audit_r034_claude_sec107_116_pass2.py (modes U3, R6, R7, S2).
   No entry in AUDIT.md / CHANGELOG.md / THEOREM_REGISTRY.md (no GAP, no ERROR, no repair).
-  Next: rows still "no" as before (26c-5, 26c-42: umbrella rows). Re-audits, rule (b): the next R034_GENERALIZATION_CLAUDE_01.md
-  row after 25b-18 (sections 117 onward) whose pass 2 is not yet done; angle: joint exact unit-set statements with
-  the Model / yzw_span / units / group_kernel helpers of the pass 2 scripts.
+  Next: rows still "no" as before (26c-5, 26c-42: umbrella rows). Re-audits, rule (b): with 25b-18 the pass 2 of
+  R034_GENERALIZATION_CLAUDE_01.md is complete (row 25b-19 is empty: no section after 116). The next run must pick,
+  among the rows without a pass 2, the one with the oldest audit date (check the rows after 25b-19 in table order
+  first), and say in the run log which row it chose.
