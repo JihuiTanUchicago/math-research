@@ -2910,3 +2910,107 @@ the new script (pass 1 covered them). p >= 19 only by the hand proofs.
 
 second AI audit: no gap found. The "symbolic proof (not done)" of section
 40 is supplied (Propositions C, D).
+
+## Audit pass 2 of sections 44 to 52 (2026-12-19, run 287; item 25b-9): R057 data, sections 46, 47, R058
+
+Audited file: proofs/R034_GENERALIZATION_CLAUDE_01.md, blob e0198ca7d5 (before the auditor note of this
+run), lines 1719 to 1969. Read completely again. Angle of this pass: the three leftovers of pass 1
+(p >= 23; the |P| >= 4 data of section 46; the hill climbing of sections 46, 47), with a new C
+program that shares no code with pass 1 (audits/scripts/audit_r034_claude_sec44_52.py) or with the
+author's r405 to r416.
+
+Scope, honestly: the hand proof of R058 (section 52) was re-read step by step and I found nothing
+new, but it was NOT rederived from scratch in this pass; pass 1 redid it sub-case by sub-case. What
+is new here is machine evidence only. The hill climbing itself (r409.py, r410.py) was not run; it is
+replaced by exhaustive enumerations in smaller ranges (below), which are stronger where they apply
+and silent outside (|P'| = 3; |P| = 4 with |P'| = 2; p >= 13 for the larger sizes).
+
+### Program
+
+    gcc -O2 -o a44 audits/scripts/audit_r034_claude_sec44_52_pass2.c
+    a44 B p lam [check]     P' = m0 + m0', P = m1 + m2, all valid configurations (R057)
+    a44 A p lam kmax        P' = m0, EVERY valid P with |P| <= kmax (sections 46, 47; R062, R063)
+    a44 C p lam             P' = m0 + m0', EVERY valid P with |P| = 3 (section 47)
+
+Conventions: three representatives of m0 (y0z0, y0w0, z0w0), so every count is half of the text's
+(r405.py, r408.py use six); P is an unordered set; m0 is not allowed in P in mode A. Mode B uses the
+component criterion with two edge families (section 44); 'check' compares it with F2 elimination on
+the generators Tr(t P'), Tr(t P) for every configuration. Modes A and C use elimination only.
+
+### Findings
+
+- Section 44, R057 for larger primes (pass 1 leftover "p >= 23"): OK. Mode B, lambda = 2 and 3:
+
+      p    configurations   two-row     more than two   grounded components with >= 2 rows
+      23       310878       132 = 6(p-1)      0               0
+      29       615654       168 = 6(p-1)      0               0
+      31       749718       180 = 6(p-1)      0               0      (lambda = 3 only)
+      37      1265454       216 = 6(p-1)      0               0
+
+  615654 and 749718 are half of the text's 1 231 308 and 1 499 436, and equal the values predicted
+  in pass 1 from the cubic through p = 5 to 13. Histograms are identical for lambda = 2 and 3 at
+  each p ("no harmonic effect"). At p = 13 the output equals the pass 1 output line by line (58518;
+  both share 47376 / 4194 / 72; a pair does not share 6012 / 864). 'check' at p = 5 (lambda 2) and
+  p = 7 (lambda 3): 0 disagreements with elimination. p = 41 is beyond the table sizes of the
+  program.
+- Section 45, (C1) and (C2): the last column above is (C1) on ALL configurations for p = 23 to 37
+  (the text has p = 13, 17, 19); (C2) is the row "one pair shares / no pair shares: at most one
+  row", also confirmed in all eight runs (for example p = 37: 0 rows 25380 + 30240, 1 row
+  864 + 1728, none with 2). Both are theorems by sections 52 and 60; this is a consistency test.
+- Section 46, r408.py (pass 1 leftover): OK, every number reproduced. Mode A, subfamily "all
+  monomials of P share a variable with m0":
+  p = 11, lambda = 3, k = 4: 335790 configurations (text 671 580 = 2 x), max 2 rows (120 two-row);
+  p = 7, lambda = 3, k = 5: 197340, max 2 (36 two-row); k = 6: 690690 (text 1 381 380 = 2 x),
+  max 1; p = 7, lambda = 2, k = 5: max 2. Extension: at p = 7 the maximum is 1 for k = 6, 7, 8 and
+  every lambda = 2, ..., 6 (4 686 825 configurations at k = 8).
+- Section 46, r409.py (hill climbing over general valid P, |P| <= 6; pass 1 leftover): replaced by
+  an exhaustive enumeration. Mode A, all valid P (sharing monomials and cancelling pairs):
+  p = 7, |P| <= 8, every lambda: max 2 rows for lambda = 3, 5, max 3 for the harmonic lambda =
+  2, 4, 6 (|P| = 8: 6 894 420 configurations each); p = 11, |P| <= 5: lambda = 3 max 2, lambda = 2
+  max 3 (2 725 464 configurations at |P| = 5); p = 13, lambda = 3, |P| <= 4: max 2 (712 995).
+  This agrees with the text and is at the same time an exhaustive test of R062 / R063 (sections
+  64, 67: at most 3 rows for every P, at most 2 unless lambda is harmonic) in these ranges.
+  Internal controls: |P| = 1: 12(p-1) two-row; |P| = 2 all-sharing: 18(p-1) two-row for lambda = 3
+  and 18(p-1) - 4(p-1), 2(p-1) three-row for lambda = 2; |P| = 3 all-sharing, lambda = 3:
+  24(p-1): these are the counts proved in run 286 (Propositions C, D), obtained there with a
+  different program. The number of cancelling pairs is 3(p-1)/2, as it must be ([m m0] = [m' m0]
+  with m0 = y0z0 forces {m, m'} = {y_j z_j, y_-j z_-j}).
+- Section 47, r410.py (hill climbing with general P', |P'| <= 3, |P| <= 4; pass 1 leftover):
+  partly replaced. Mode C (|P'| = 2, |P| = 3, every valid P, elimination):
+
+      p = 7:  44166 configurations; lambda = 3, 5: rows 0 / 1 / 2 = 37998 / 5952 / 216;
+              lambda = 2, 4, 6: 38022 / 5928 / 192 and 24 with three rows
+      p = 11: 256266; lambda = 3: 237090 / 18816 / 360; lambda = 2: 237130 / 18776 / 320, 40 with 3
+      p = 13: 493146; lambda = 3: 463644 / 29070 / 432
+      p = 5:  12114; 9412 / 2558 / 128 / 16 for lambda = 2, 3, 4 (all three are harmonic at p = 5)
+
+  So "no product with more than 3 rows, or more than 2 for non-harmonic lambda" holds
+  exhaustively for |P'| = 2, |P| = 3 at these p. Observation (not in the text, not proved here):
+  the three-row count is 4(p-1) and the two-row count is 36(p-1) (non-harmonic), 32(p-1)
+  (harmonic), in all runs. Not covered: |P'| = 3, and |P'| = 2 with |P| = 4.
+- Section 47 "no mixing", sections 48 to 51 data: not repeated (pass 1 reproduced them; remark 3
+  of the 2026-12-04 Auditor revision explains why "no mixing" is automatic).
+- Section 52 (R058): re-read; OK as annotated in pass 1. Machine side: (C1) above for p up to 37.
+
+No GAP, no ERROR, no MINOR. One reading note: in section 46 "k = 6 at p = 7: one row only" is a
+statement about the all-sharing family only; with cancelling pairs allowed two rows (three for
+harmonic lambda) persist for every |P| <= 8 at p = 7.
+
+### Tests run (wall time)
+
+    a44 B 5 2 check; a44 B 7 3 check; a44 B 13 3                     (< 0.2 s each)
+    a44 B p lam for (p, lam) = (23,2) (23,3) (29,2) (29,3) (31,3) (37,2) (37,3)   (2 s to 13 s each)
+    a44 A 7 lam 8 for lam = 2..6 (about 10 s in all); a44 A 11 2 5; a44 A 11 3 5 (1.4 s each);
+    a44 A 11 3 4; a44 A 13 3 4; a44 A 5 2 3
+    a44 C 5 lam (2, 3, 4); a44 C 7 lam (2..6); a44 C 11 2; a44 C 11 3 (1.1 s); a44 C 13 3
+
+### Not checked
+
+r405.py to r416.py and the hill climbing programs were not run or read. |P'| = 3 (section 47).
+The manuscript paragraphs named in sections 44, 48 (item 29 and its rows). p >= 41.
+
+### Verdict (sections 44 to 52, pass 2)
+
+second AI audit: no gap found (R058 re-read, not rederived; R057 / (C1) / (C2) data extended to
+p = 23, 29, 31, 37; section 46 data reproduced and the hill climbing of sections 46, 47 replaced
+by exhaustive enumerations in the ranges stated above).

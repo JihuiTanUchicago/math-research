@@ -4532,3 +4532,23 @@ script `audits/scripts/audit_r034_claude_sec40_43_pass2.py`):
    by R056).
 
 Verdict for sections 40 to 43, second pass: second AI audit: no gap found.
+
+## Auditor note (2026-12-19, audit run 287): second pass of sections 44 to 52
+
+No statement of sections 44 to 52 is changed. Exhaustive data that supplement the hill climbing of
+sections 46 and 47 (program audits/scripts/audit_r034_claude_sec44_52_pass2.c, details in
+audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md, pass 2 of sections 44 to 52; three representatives
+of \(m_0\)):
+
+1. \(P'=m_0\), every valid \(P\) (sharing monomials and cancelling pairs), by \(\mathbb F_2\) elimination:
+   \(p=7\), \(|P|\le 8\), all \(\lambda\): at most 2 rows for \(\lambda=3,5\), at most 3 for \(\lambda=2,4,6\);
+   \(p=11\), \(|P|\le5\) (\(\lambda=2\): 3, \(\lambda=3\): 2); \(p=13\), \(\lambda=3\), \(|P|\le4\): 2. Consistent
+   with R062, R063.
+2. \(|P'|=2\), \(|P|=3\), every valid \(P\): at most 2 rows for non-harmonic \(\lambda\) (\(p=7,11,13\)), at
+   most 3 for harmonic \(\lambda\) (\(p=5,7,11\)); observed counts \(36(p-1)\) two-row (non-harmonic),
+   \(32(p-1)\) two-row and \(4(p-1)\) three-row (harmonic), three representatives of \(m_0\).
+3. R057, (C1), (C2) confirmed on all configurations at \(p=23,29,31,37\) (\(\lambda=2,3\); \(p=31\): \(\lambda=3\)).
+4. Reading note for section 46: "\(k=6\) at \(p=7\): one row only" concerns the all-sharing family; it
+   persists for \(k=7,8\) and all \(\lambda\), while general valid \(P\) keeps 2 (resp. 3) rows up to \(|P|=8\).
+
+second AI audit: no gap found.
