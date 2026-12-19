@@ -57,3 +57,55 @@ check_shears re-run for p = 3, 5: output identical to the first four lines of re
 
 Run the Z3 model if a solver becomes available (or port it to a CNF with Tseitin XORs); a SAT answer would
 settle the two-row value at p = 7, lambda = 3.
+
+## Pass 2: 2026-12-19, run 305
+
+- Audited blob: 555266fda6 (the file with the auditor revision of pass 1; no research commit since); ce9ff852a3 after the
+  note of this pass.
+- Scope: the whole file, read again line by line. The archived check.py was not re-read. The Z3 model was not
+  run (no solver in this environment: no z3 module, no SAT binary).
+- Angle of this pass: is the block structure canonical? The file says that permuting blocks or changing bases
+  inside blocks preserves the obstruction, but does not say that T has no other automorphisms. If it had, a
+  lift could be "blockwise" for another block system and the refuted conjecture would be ambiguous.
+- Script: audits/scripts/audit_lb42_pass2.py (modes contraction, height, stabilizer; 110 s).
+
+### Findings
+
+1. Both block-1 products equal x u_1 v_1 w_1; rho = p + j; pi_1 of the corrected factor is outside P when
+   ell != 0. Rederived, OK (as findings 2 to 4 of pass 1).
+2. MINOR (clarification, added to the proof file as an auditor note): automorphisms. Claim: for p >= 2 the
+   linear automorphisms of xT on span(x) + W are exactly the products of a shear w -> w + c(w) x and a map
+   of W that permutes the blocks and acts by any invertible map inside each block. Proof. (a) A linear form
+   l with l (xT) = 0 is a multiple of x: write l = c x + w; then x w T = 0, so w T = 0 in Lambda^4 W, and for
+   p >= 2 this forces w = 0 (if w has a nonzero component in W_1, the part of w T in W_1 (x) Lambda^3 W_2 is
+   nonzero). So an automorphism g fixes x and induces g' on W = V / x with g'(T) = T, since
+   x (g'(T) - T) = 0 implies g'(T) = T in Lambda^3 W. (b) For a functional phi on W, phi contracted into T is
+   the sum over blocks of phi|W_i contracted into u_i v_i w_i, a sum of decomposable bivectors on independent
+   planes, of rank 2 #{i : phi|W_i != 0}. So the functionals with contraction of rank 2 are those supported
+   on one block; they span the subspaces W_i^* of W^*, whose annihilators give back the W_i. Hence g' permutes
+   the blocks. (c) Inside a block every invertible map has determinant 1 over F2. (d) Shears fix xT because
+   x x = 0, and they do not change P. Consequence: the notion "supported on the spaces span(x) + W_i" and the
+   necessary condition "all pi_i preserve P" are invariant under the whole automorphism group, so the
+   counterexample refutes the conjecture also when automorphisms of the form are allowed on top of symplectic
+   changes of the factor basis.
+   Machine: the rank formula for every functional at p = 2, 3, 4; the stabilizer of T in GL_6(F2) at p = 2
+   counted by backtracking: 56448 = 168^2 x 2 elements, all block-preserving or block-swapping.
+3. Sentence "the divided-power height is two" (two-row form, p = 7, lambda = 3): confirmed, gamma_2 has 28
+   monomials (x_0 x_1 times the 7 x 4 disjoint pairs of triples) and gamma_3 = 0 (three monomials repeat an x).
+   The sentences on LB22, LB37 and on "LB30 begins at ten factors" remain unchecked; nothing uses them.
+4. Two-row decision model: still not run. The value of the two-row form at p = 7, lambda = 3 stays in [7, 8]
+   (upper bound traced in audits/AUDIT_R034_TWO_ROW_EQUALITY_OBSTRUCTION.md, pass 2).
+
+### Tests
+
+    $ python3 audits/scripts/audit_lb42_pass2.py contraction height stabilizer
+    contraction p=2: rank = 2 * (blocks hit) for all 63 functionals: True ; functionals by blocks hit: {1: 14, 2: 49}
+    contraction p=3: rank = 2 * (blocks hit) for all 511 functionals: True ; functionals by blocks hit: {1: 21, 2: 147, 3: 343}
+    contraction p=4: rank = 2 * (blocks hit) for all 4095 functionals: True ; functionals by blocks hit: {1: 28, 2: 294, 3: 1372, 4: 2401}
+    height p=7 lam=3 two-row form on 23 variables: gamma_2 has 28 monomials, gamma_3 has 0
+    stabilizer p=2: |Stab_GL6(T)| = 56448 (predicted 168^2 * 2 = 56448); block-preserving or block-swapping: 56448; search nodes 1888257
+
+### Verdict
+
+Second AI audit: no gap found; one clarification (the automorphism group of xT), no statement changed.
+A later pass: the Z3 model, if a solver ever becomes available.

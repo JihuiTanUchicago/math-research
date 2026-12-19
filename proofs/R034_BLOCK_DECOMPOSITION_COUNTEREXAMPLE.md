@@ -96,3 +96,14 @@ audits/AUDIT_R034_BLOCK_DECOMPOSITION_COUNTEREXAMPLE.md.
 3. The Z3 model of the two-row form was read but not run (no solver in the audit environment). Its recorded
    outcome is UNKNOWN, so nothing depends on it. The remarks on LB22, LB37 and LB30 only explain why no redundant
    constraint was added; they were not checked and are not used.
+
+## Auditor revision (2026-12-19, second AI audit, run 305)
+
+No statement changed. Second AI audit, pass 2: no gap found. One clarification of the sentence "Permuting blocks
+or changing bases inside blocks preserves the obstruction": for p >= 2 these maps, together with the shears
+w -> w + c(w) x, are ALL linear automorphisms of xT, so the obstruction does not depend on any choice.
+Reason: x is the only linear form dividing xT, so an automorphism fixes x and induces an automorphism of T on
+W; for a functional phi on W the contraction of phi into T has rank 2 times the number of blocks on which phi
+is not zero, so the functionals supported on one block, hence the blocks W_i, are determined by T up to
+order; inside a block any invertible map preserves u_i v_i w_i over F2. Shears do not change P (P is defined after
+deleting x). Details and tests: audits/AUDIT_R034_BLOCK_DECOMPOSITION_COUNTEREXAMPLE.md, pass 2.
