@@ -76,3 +76,45 @@ the 17 cases p = 5 (lambda 2..4), p = 7 (2..6), p = 11 (2..10).
 
 Second AI audit: no gap found. No change to the proof file. A later pass could reproduce the 16^3 search and the
 x-line projection claim.
+
+## Pass 2: 2026-12-19, run 301
+
+- Audited blob: 0495634fe8 (unchanged since pass 1; HEAD a19c31e). The proof file was not changed.
+- Scope: the whole file (55 lines) re-read. Angle: the two items pass 1 left unreproduced (the 16^3 search of
+  Section 2; the x-line projection sentence of Section 3). LB35, the gadget identities, the height table and LB37
+  were not re-tested (pass 1 tests stand).
+- Script: audits/scripts/audit_r034_gen_02_03_pass2.py, mode s16.
+
+### Findings
+
+1. Section 2, 16^3 search (lambda = 2, t = 1, rows -1, 0, 1). REPRODUCED. Model as read from the file: seed
+   A = F + sum_a x_a alpha_a, B = G + sum_a x_a beta_a without pure x terms; for each row the pairs (alpha_a, beta_a)
+   with Tr(G alpha_a + F beta_a) = T_a form a coset of the 4-dimensional kernel (16 elements; image rank 6p - 4
+   confirmed); the residual is sum_{a < a'} x_a x_a' Tr(alpha_a beta_a' + alpha_a' beta_a), and the number of
+   corrections of the form (element of Lambda^2 X)(quadric in y, z, w) is the dimension of the span of its three
+   coefficients. Over all 4096 choices:
+
+       p =  5: rank 2 for 16 choices, rank 3 for 4080; minimum 2
+       p =  7: rank 3 for all 4096; minimum 3
+       p = 11: rank 3 for all 4096; minimum 3
+       p = 13: rank 3 for all 4096; minimum 3
+
+   This is the file's "2 at p = 5, 3 at p = 7, 11, 13". Reading note: "Lambda^2 W" in the file must mean quadrics
+   in all y, z, w variables (the corrections Y_h of the gadget are of type y w); with that reading the restriction
+   to Lambda^2 X times Lambda^2 W is automatic for a seed without pure x terms, and the scope sentence of the file
+   (no claim for other factorizations or seeds) is accurate.
+2. Section 3, "the full x-line projection maximum cubic height is p for every k". OK by reasoning: a projection of
+   the x variables to a line gives x times a cubic in the 3p variables y, z, w, and gamma_j of a cubic has degree
+   3j, so the height is at most p; a coordinate slice gives T_a, p pairwise disjoint monomials, with gamma_p(T_a)
+   their product, nonzero. So the maximum is exactly p and the sentence "this family of tests cannot improve p" is
+   correct. No computation needed.
+3. Everything else: re-read, no new finding.
+
+### Tests
+
+    python3 audits/scripts/audit_r034_gen_02_03_pass2.py support     (2000 seeds, 0 violations; see the audit of file 02)
+    python3 audits/scripts/audit_r034_gen_02_03_pass2.py s16         (table above)
+
+### Verdict
+
+Second AI audit: no gap found. Both items left by pass 1 are closed.

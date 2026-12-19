@@ -34,3 +34,29 @@ Auditor: second AI session (same model family as the author; not an independent 
 ### Verdict
 
 Second AI audit: no gap found. No change to the proof file.
+
+## Pass 2: 2026-12-19, run 301
+
+- Audited blob: 10a224f51e (unchanged since pass 1; HEAD a19c31e). The proof file was not changed.
+- Scope: the whole file (16 lines) re-read. Angle: the derivation of the row condition and the general support
+  condition, which pass 1 only read, rederived and tested on arbitrary pure seeds.
+- Script: audits/scripts/audit_r034_gen_02_03_pass2.py, mode support.
+
+### Findings
+
+1. Row condition (line 3). OK, rederived: with seed factors A = F + sum_a x_a alpha_a + (pure x), B = G + sum_a
+   x_a beta_a + (pure x), tau fixing x, the x-degree-one part of Tr(AB) is sum_a x_a Tr(G alpha_a + F beta_a); pure x
+   quadrics and corrections of x-degree >= 2 do not reach it; each row has its own pair (alpha_a, beta_a). The
+   x-degree-zero part Tr(FG) must vanish: here FG = 0 (y_0 and z_1 repeat). OK.
+2. Support condition (line 12). OK. Labels recomputed for general lambda: y_i z_j serves row j - i, y_i w_j row
+   j - lambda i, z_i w_j row (j - lambda i)/(1 - lambda) (for lambda = 2: 2i - j, the file's "w - 2z = -a"); all are
+   invariant under tau_b. For the seed of the file the labels are 1 (y_0 z_1), 2 (y_0 z_2), 0 (z_1 w_2): exactly
+   the admissible rows [0, 1, 2], so here the necessary condition is also sufficient.
+   Test: 2000 random pure seeds (p = 5, 7; lambda = 2, 3, 5; a quarter planted from the template of file 03 with
+   noise): 1024 seeds have an admissible row (1228 rows in all); no admissible row lacks its label.
+3. Block bound (line 14): as in pass 1, no new finding.
+4. Still not run: experiments/exterior-lb/r034_generalization/fixed_pure_seed.py.
+
+### Verdict
+
+Second AI audit: no gap found.
