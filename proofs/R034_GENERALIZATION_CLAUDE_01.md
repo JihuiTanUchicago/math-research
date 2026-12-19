@@ -4444,3 +4444,27 @@ audits/scripts/audit_r034_claude_sec12_14_pass2.py.
    not computed.
 
 Verdict for sections 12 to 14, second pass: second AI audit: no gap found.
+
+## Auditor revision (2026-12-19, second AI audit, run 284): sections 33, 34, second pass
+
+No statement was changed. Remarks (details and commands in
+audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md, pass 2 of sections 33, 34):
+
+1. Both theorems of sections 33, 34 were re-proved by a computation with
+   formal indices that does not depend on \(p\)
+   (`audits/scripts/audit_r034_claude_sec33_34_pass2.py`); they hold for
+   every odd \(n\) prime to 3 (\(n\ge7\), resp. \(n\ge11\)), primality is
+   not used.
+2. The construction of section 34 also works at \(p=5\) (\(k=1\),
+   \(r_*=3\); the changes of "triple 3" and of the two-row triple are
+   applied to the same product; corrections
+   \((x_0x_2+x_3x_4+x_0x_3)T_2\) and \((x_1x_2+x_0x_4)R_{12}\)): full
+   expansion equals \(Q_5\), 12 products. The hypothesis \(p\ge11\) of
+   section 34 is sufficient, not necessary.
+3. "Three is UNSAT at \(p=7\)" (section 32) was confirmed without a
+   solver, by exhaustive enumeration with every row allowed to move; the
+   same holds at \(p=13\) and \(p=11\) (at most three changed
+   coefficients never lower the rank). "Six or fewer UNSAT at \(p=11\)"
+   (section 33) is still not reproduced beyond three.
+
+Verdict for sections 33, 34, second pass: second AI audit: no gap found.

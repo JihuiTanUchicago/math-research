@@ -2466,3 +2466,168 @@ solver times. None of them supports a registry bound.
 
 Sections 28 to 32, pass 2: second AI audit: no gap found. No GAP, no
 ERROR, no repair; the proof file was not edited in this pass.
+
+
+## Audit pass 2 of sections 33, 34 (2026-12-19, run 284; item 25b-6): R050
+
+Audited text: proofs/R034_GENERALIZATION_CLAUDE_01.md lines 1216 to 1348
+(blob 3e456433cd of the file at HEAD c3359d1; the last commits touching
+the file are auditor commits; sections 33, 34 are unchanged since pass 1,
+run 23). Both sections re-read completely, together with the owner's
+`experiments/exterior-lb/r034_generalization/construct.py` (the two-row
+triple and the monomial row are not displayed in section 33 and were
+taken from `construct.py`: `triple(p, 3k, three=False)` is the displayed
+triple without the term \(x_{r+2}w_{r+2b+2}\) of \(A\) and with the single
+correction \((x_rx_{r+1})R_{01}(r)\)).
+
+Angles of this pass (different from pass 1, which redid the proofs term by
+term and expanded the constructions for n <= 100):
+
+1. a machine proof that does not depend on p;
+2. direct expansion on a larger range, with an implementation written
+   from the text;
+3. the pass 1 leftover (the cardinality claims "three is UNSAT at p = 7"
+   of section 32 and "six or fewer UNSAT at p = 11" of section 33),
+   attacked by exhaustive enumeration without a SAT solver.
+
+### 1. Proof independent of p
+
+Let \(\mathcal E\) be the exterior algebra over \(\mathbb F_2\) on
+variables \(x_L\) (\(L\) a label), \(y_h,z_h\) (\(h\in\frac12\mathbb Z\))
+and \(w_c\) (\(c\in\mathbb Z\)), and \(\tau\) the automorphism
+\(y_h\mapsto y_{h+1/2}\), \(z_h\mapsto z_{h+1/2}\), \(w_c\mapsto w_{c+1}\).
+For odd \(n\), reduction of the indices modulo \(n\) (with
+\(\frac12\mapsto2^{-1}\)) is an algebra homomorphism onto the algebra of
+\(Q_n\) (squares stay zero), it carries \(\tau^2\) to the code translation
+\(g\), and \(\sum_{b\in\mathbb Z/n}g^b=\sum_{s\in\mathbb Z/n}\tau^s\)
+because \(n\) is odd. So the orbit sum of the reduction of a monomial
+depends only on its class modulo \(\tau\), and an identity between
+\(\tau\)-classes gives the identity of orbit sums for every odd \(n\) for
+which the labels are distinct rows. The indices \(3k\equiv-1\)
+(\(n\equiv1\)) and \(r_*\equiv-2\) (\(n\equiv2\)) occur in \(y,z,w\)
+indices only modulo \(n\) and are replaced by \(-1\), \(-2\). A monomial
+without \(y,z,w\) variable would have orbit sum \(n\) times itself; the
+script asserts that none occurs.
+
+Identities checked between classes (all true):
+
+- LB34 triple at \(r\): orbit products plus the three corrections = rows
+  \(r,r+1,r+2\); two-row triple: orbit products plus
+  \((x_rx_{r+1})R_{01}(r)\) = rows \(r,r+1\); monomial row (checked at
+  \(r=0\), general \(r\) by the symmetry \(x_a\mapsto x_{a+r}\),
+  \(z_c\mapsto z_{c+r}\), \(w_c\mapsto w_{c+r}\) of \(Q\)).
+- \(n\equiv1\): change of triple 0 is \(x_0x_1T_1\), change of the
+  monomial row is \(x_0x_1T_{-1}\), total \(x_0x_1R_{01}(0)\).
+- \(n\equiv2\): change of triple 0 is
+  \(x_0x_1R_{01}(0)+x_0x_2T_4+x_0\,\mathrm{row}_0\); change of triple 3
+  is \(x_3x_4T_4\); change of the two-row triple is
+  \(x_0x_{n-2}T_2+x_0x_{n-1}R_{12}+x_0\,\mathrm{row}_0\); and
+  \(\Delta\) = (LB34 corrections \(x_0x_1R_{01}(0)\),
+  \((x_0x_2+x_3x_4)R_{02}(0)\)) + (displayed corrections
+  \((x_0x_2+x_3x_4+x_0x_{n-2})T_2\), \(x_0x_{n-1}R_{12}\)).
+
+Labels used: \(0,1,2,n-1\) for \(n\equiv1\) (distinct for \(n\ge7\));
+\(0,\dots,5,n-2,n-1\) for \(n\equiv2\) (distinct for \(n\ge11\)). Hence
+both theorems hold for every odd \(n\) prime to 3 in the stated ranges,
+given LB34; primality is not used (pass 1 had observed this numerically).
+
+Count of corrections, rechecked against `construct.py`: LB34 merged list
+is \(R_{01}(0),R_{01}(3),\dots,R_{01}(3k),R_{12}\) (\(k+2\) quadrics) in
+both residue classes (for \(n\equiv2\) the last one is the correction of
+the two-row triple, \(R_{01}(3k)=R_{02}(3k-3)\)); the list "LB34's
+corrections" in the proof of section 34, with \(j=k-1\) giving
+\(x_{3k}x_{3k+1}R_{01}(3k)\), is this list. OK.
+
+### 2. Direct expansion
+
+Every odd \(n\) prime to 3, \(7\le n\le160\) (51 values, 16 of them
+composite): the decomposition built from the displayed formulas with
+exactly the displayed corrections expands to \(Q_n\) and has
+\((k+1)n+k+1\) products. No failure.
+
+By-product (MINOR, remark only): the construction of section 34 also
+works at \(n=5\) (\(k=1\), \(r_*=3\): the changes "triple 3" and
+"two-row triple" fall on the same product; the list of corrections is
+\((x_0x_2+x_3x_4+x_0x_3)T_2\) and \((x_1x_2+x_0x_4)R_{12}\)): the
+expansion equals \(Q_5\) with 12 products. So the hypothesis
+\(p\ge11\) is sufficient but \(p=5\) is not an exception of the closed
+form, and \(\sigma(Q_5)\le12\) needs no stored witness. (Not covered by
+the p-independent proof of part 1, whose labels 3 and \(n-2\) coincide
+at \(n=5\); checked by expansion only.) Noted in the proof file.
+
+### 3. Cardinality claims, without a solver
+
+Model exactly as in the header of `r393.py` (joint kernel
+\(K=\{(l_i,m_i)_i:\sum_i\operatorname{Tr}(l_iP_i+m_iP'_i)=0\}\), rank of
+the flattening of \(N_{aa'}\)), pure parts of LB34, EVERY row allowed to
+move (the SAT runs of section 32 allowed two or three rows, so this is a
+stronger statement). A configuration with at most \(D\) changed
+coefficients is a set of rows, each with a nonzero element of \(K\), of
+total weight at most \(D\); all of them are enumerated (up to the
+simultaneous translation of all rows, a symmetry) and the rank of the
+\(\binom p2\times\frac{9p-3}2\) matrix is computed.
+
+| p | LB34 rank | elements of K of weight 1 / 2 / 3 | configurations, D = 3 | rank <= k + 1 |
+|---|---|---|---|---|
+| 7 | 4 | 27 / 359 / 3142 | 562 800 | none |
+| 11 | 5 | 8 / 48 / 217 | 169 257 | none |
+| 13 | 6 | 49 / 1200 / 19602 | 17 689 542 | none |
+
+Positive controls: the LB34 rank is \(k+2\); the closed forms of
+sections 33 (four coefficients, p = 7, 13) and 34 (eight coefficients,
+p = 11) consist of elements of \(K\) and give rank \(k+1\).
+
+Result: "three is UNSAT at p = 7" (section 32) CONFIRMED, for all rows
+and also at p = 13; so four changed coefficients is the minimum at
+p = 7, 13. At p = 11 only "three or fewer impossible" is established;
+"six or fewer UNSAT" (and whether seven is possible) stays unreproduced.
+It looks within reach of a C program: \(K\) at p = 11 has only 8, 48,
+217 elements of weight 1, 2, 3, the elements of weight 4 to 6 can be
+found by meeting in the middle on the 264 coordinates, and the count of
+configurations is dominated by six rows of weight 1
+(about \(88^6/720/11\approx6\cdot10^7\)).
+
+### Tests
+
+    python3 audits/scripts/audit_r034_claude_sec33_34_pass2.py 160     (2 s)
+
+    formal: LB34 triple = rows r, r+1, r+2 : True
+    formal: LB34 two-row triple = rows r, r+1 : True
+    formal, n = 1 mod 3: change of triple 0 is x0 x1 T_1 : True
+    formal, n = 1 mod 3: change of the monomial row is x0 x1 T_{-1} : True
+    formal, n = 1 mod 3: total change = x0 x1 R01(0) : True
+    formal: monomial row : True
+    formal, n = 2 mod 3: change of triple 0 = x0x1 R01(0) + x0x2 T_4 + x0 row_0 : True
+    formal, n = 2 mod 3: change of triple 3 = x3 x4 T_4 : True
+    formal, n = 2 mod 3: change of the two-row triple = x0 x_{n-2} T_2 + x0 x_{n-1} R12 + x0 row_0 : True
+    formal, n = 2 mod 3: Delta = (LB34 corrections) + (displayed corrections) : True
+    formal part all true: True
+    n = 1 mod 3, expansion equals Q_n with (k+1)n + k + 1 products: [7, 13, 19, 25, ..., 151, 157]   (26 values)
+    n = 2 mod 3, expansion equals Q_n with (k+1)n + k + 1 products: [11, 17, 23, 29, ..., 149, 155]  (25 values)
+    failures: []
+    n = 5 (outside the hypothesis p >= 7 / p >= 11): (True, 12, 12)
+
+    python3 audits/scripts/audit_r034_claude_sec32_delta_pass2.py 7 3     (3 s)
+    python3 audits/scripts/audit_r034_claude_sec32_delta_pass2.py 11 3    (2 s)
+    python3 audits/scripts/audit_r034_claude_sec32_delta_pass2.py 13 3    (4 minutes)
+
+    p 7 bases 3 coordinates 126 invariant quadric classes seen 30 LB34 rank 4 (k + 2 = 4 )
+    positive control: closed form changes 4 coefficients, all row changes in K, rank 3
+    elements of K of weight 1, 2, 3: 27 359 3142
+    configurations tested (up to simultaneous translation, some counted twice): 562800
+    configurations with rank <= 3 : 0
+    p 11 ... LB34 rank 5; positive control: 8 coefficients, rank 4; K: 8 48 217; 169257 tested; rank <= 4 : 0
+    p 13 ... LB34 rank 6; positive control: 4 coefficients, rank 5; K: 49 1200 19602; 17689542 tested; rank <= 5 : 0
+
+### Not checked
+
+"Six or fewer UNSAT" at p = 11 beyond D = 3; r394.py and its logs; the
+lambda = 3 witness of section 33 (verified in pass 1, not again). The
+enumeration of part 3 has no independent second implementation; its
+checks are the positive controls and the dimension 30 / 48 / 57 of the
+invariant quadrics, equal to (9p - 3)/2.
+
+### Verdict
+
+Sections 33, 34, pass 2: second AI audit: no gap found. No GAP, no
+ERROR, no repair; one remark (n = 5) appended to the proof file.
