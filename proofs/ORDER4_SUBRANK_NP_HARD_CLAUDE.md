@@ -136,3 +136,23 @@ while Det(eps^d <q> + O(eps^{d+1})) = eps^{dq} (1 + O(eps)) != 0 because Det is 
 Det(<q>) = 1. So the border subrank defined by degenerations is at most m(T) over every field.
 
 Not re-checked in this audit: the constants quoted in Theorem C (2) against the cited papers.
+
+## Auditor revision (2026-12-19, second AI audit, pass 2, run 294)
+
+No statement was changed. Second AI audit, pass 2: no gap found; record and tests in
+audits/AUDIT_ORDER4_SUBRANK_NP_HARD_CLAUDE.md (script audits/scripts/audit_order4_subrank_pass2.py).
+
+Auditor note on Theorem C (2), one MINOR clarification. In "order k+1 within Omega(k / ln k)" and "within
+k / (12 + eps) for k >= k_0(eps)", k is a FIXED constant: the tensor T_H is given by all its n_1 ... n_k m entries
+(Section 3), which is polynomial in the size of H only for fixed k. For each fixed k the reduction H -> T_H is
+polynomial and the transfer is exact. A statement with k growing with the input would need the sparse (support list)
+encoding, as in R210; it is not claimed here.
+
+Constants checked against the sources in this pass (through a web reader, not by a human): Hazan-Safra-Schwartz
+(ECCC TR03-020), Theorem 1: "NP-hard to approximate k-DM to within O(k / ln k)"; Theorem 2: 4-DM, 5-DM, 6-DM within
+54/53 - eps, 30/29 - eps, 23/22 - eps. Lee-Svensson-Thiery (arXiv 2409.17831), Theorem 1.1: unless NP is contained in
+BPP, for every eps > 0 and k >= k_0(eps), no polynomial-time algorithm approximates k-Dimensional Matching within
+k / (12 + eps). Both are stated for k-dimensional matching, as the proof needs. NOT checked: the constants 95/94
+(3-DM) and 48/47 (4-DM) attributed to Chlebik-Chlebikova (TCS 2006); the paper was not opened. If only the checked
+sources are used, the order-5 constant is 54/53 (as in the registry row R119) instead of 48/47, and order 4 is
+APX-hard with the constant of the cited source.

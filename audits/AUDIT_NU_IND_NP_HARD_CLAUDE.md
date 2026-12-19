@@ -81,3 +81,70 @@ A later pass should look at: more unsatisfiable instances (needs a
 faster exact search, in C); the interface with R201 / C642 (which
 definition of induced matching and of tight is used there); the wording
 "NP-hard order-3 subrank" in the registry row R136 is conditional on C642.
+
+## Pass 2, 2026-12-19 (run 294; checklist row 26b)
+
+Audited blob c0126472d8 (the file with the run 33 auditor revision; 163
+lines). Scope: the whole file reread line by line; the upper bound and the
+equality case rederived; the two points left by pass 1 (more
+unsatisfiable instances; interface with R201). Angle different from
+pass 1: nu_ind is computed EXACTLY by an algorithm that does not use the
+counting argument of Section 3 (enumeration of the clause cells in S and,
+for each other clause, of one attachment outside S; then an exact dynamic
+programme on each cycle; 4^m leaves), validated against a search by the
+definition on explicit supports.
+NOT in scope / not done: the author scripts r831_labels.py, r644_sat.py
+(not read or run); C642 and (H_F) (conjectural, not part of this file).
+The algorithm relies on Lemma 0 (tested against the definition, A2) and
+on the description of the cell graph; it was compared with a search by
+the definition only for formulas with 1 or 2 clauses (A1).
+
+Findings by statement
+
+- Lemma 0: OK (with the run 33 remark). 9000 random sets, both outcomes.
+- Construction, Lemma 1: OK. Rechecked: d >= 3 between consecutive
+  attachments also when both ends of the path are attachments of the same
+  kind; k_x = 1 gives a closed path of 4 edges with two different
+  prescribed colours at the attachment. The backtracking colouring of the
+  script never fails (74 formulas).
+- Lemma 2: OK. Labels implemented exactly as written (g = e_{p-1},
+  h = e_p; the proof allows either choice): zero sums and injectivity in
+  each coordinate on 74 formulas; no dependent edge enters another
+  dependent formula.
+- Theorem, satisfiable direction: OK.
+- Theorem, upper bound: OK. Rederived. Points checked as a referee:
+  (i) for s_x = 1 the single run is an arc of 4 k_x - 1 vertices and
+  "pairwise cycle distance >= 3" implies arc distance >= 3; (ii) a clause
+  cell in S makes each of its three attachments need an outside cycle
+  neighbour, and these attachments belong to different clauses' sets, so
+  3 m_S <= sum 2 d_x counts each attachment once; (iii) the final line
+  uses m_S <= (2/3) sum d_x.
+- Equality case: OK.
+- NP-completeness sentence: OK.
+- Interface with R201 (proofs/ORDER3_CONDITIONAL_CLAUDE.md lines 8 to 13
+  and registry row R201): same t(phi) = sum 2 k_x, same statement; the
+  value "nu_ind = 47" quoted there for the 8-clause formula (t = 48) is
+  reproduced exactly (test B).
+
+Tests: audits/scripts/audit_nu_ind_pass2.py (110 s)
+
+    $ python3 audits/scripts/audit_nu_ind_pass2.py
+    A1: 14 formulas with 1 or 2 clauses: support linear of degree 2, Lemma 2 labels, nu_ind by the definition = value of the algorithm = t  [0s]
+    A2: 60 formulas (2 to 9 clauses): linear, degree 2, Lemma 2 labels as written; Lemma 0 = definition on 9000 random sets (1898 induced, 7102 not)  [1s]
+    B: 8-clause formula: nu_ind = 47, t = 48  [2s]
+    B: 15 unsatisfiable formulas, all with nu_ind < t; (family, t - nu_ind): {('10 clauses (two splits)', 1): 4, ('8 clauses, 3 variables', 1): 1, ('9 clauses (one split)', 1): 10}; controls with one clause deleted: 11 satisfiable, value t  [104s]
+    C: 60 random formulas (3 to 8 clauses): nu_ind <= t, equality iff satisfiable; satisfiable/unsatisfiable counts {True: 60}  [110s]
+    all tests passed
+
+Observation (data, not a claim of the file): on all 15 unsatisfiable
+formulas nu_ind = t - 1 exactly. Limits: the unsatisfiable formulas are
+all descendants of the 8-clause formula by clause splitting (4 or 5
+variables, at most 10 clauses); the 60 random formulas of test C were all
+satisfiable, so C tests only "nu_ind = t for satisfiable" and "never
+above t".
+
+Verdict: second AI audit: no gap found (pass 2). Proof file not changed.
+
+A later pass should look at: unsatisfiable formulas of another origin
+(random with many clauses needs a faster implementation: 4^m leaves);
+nothing else specific.
