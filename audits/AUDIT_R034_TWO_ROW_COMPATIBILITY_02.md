@@ -84,3 +84,54 @@ Auditor: second AI session (same model family as the author; not an independent 
 Second AI audit: no gap found (LB40, LB41). One MINOR: the two-row isotropy sentence is written out in an auditor
 note at the end of the proof file. Later pass: the statement "rho = p,...,2p all occur" for two rows is not claimed;
 nothing else specific.
+
+## Pass 2: 2026-12-19, run 302
+
+- Audited blob: af76330f2d (the file with the auditor revision of run 46; unchanged since; HEAD 0940aae).
+- Scope: the whole file re-read line by line. New angle: the equality lemma and the "L0 != L1" paragraph rederived
+  without the text; LB41's local step tested by complete enumeration of one local product; the status paragraph
+  (relabelling of LB39 for lambda = 1/2) verified by multiplication.
+- Script: audits/scripts/audit_two_row_compat_pass2.py (standard library, 2 s).
+
+### Findings
+
+1. Opening corrections. OK: {2, -1, 1/2} is {2, 4, 3} mod 5 and {2, 6, 4} mod 7, so lambda = 3 is harmonic at
+   p = 5 and not at p = 7; the literal formula of LB39 needs 2h = 1 and lambda h = 1, that is lambda = 2.
+2. LB40, projected rank 2 rho - 2p. OK; the linear-algebra fact (push-forward of a nondegenerate alternating
+   bivector along the quotient by an isotropic K of dimension k has rank 2p - 2k) confirmed on 1200 random
+   instances over F2 (part B).
+3. LB40, equality lemma. OK, rederived: T in L Lambda^2 W iff T vanishes on A = Ann(L), dim A = 2p; A lies in
+   the sum of the r active blocks; B_a has rank 2r and radical sum of the lines span(a_i) there, so an isotropic
+   subspace has dimension at most r + (3r - r)/2 = 2r; hence r = p and A contains every a_i; generic a span A;
+   A is the direct sum of the A cap W_i*, each of dimension exactly 2; L is a sum of one line per block. No new
+   test (pass 1 was exhaustive for p = 2, 3).
+4. LB40, L0 != L1. OK, rederived: with L spanned by variables v_1..v_p, one in each triple of both rows, and
+   l_i = sum_j M_ij v_j, the part of L-degree one of T_0 = sum l_i C_i gives sum_i M_ij (C_i mod L) = d_j, so
+   span(C_i mod L) = span(d_j) (p independent monomials); the same for row 1 with d'_j; the two monomial sets are
+   disjoint because two rows share no pair. Contradiction as stated.
+5. LB41, local step. OK, complete enumeration (part A): with alpha, alpha', beta, beta' arbitrary linear forms in
+   u, a, b, c, d and one extra variable e there are 32 x 32 solutions of the two coefficient conditions and four
+   choices of (s, t); in all 4096 products alpha, beta + b, alpha' + c, beta' lie in span(u, a, d), the coefficient
+   of bc in the x0 x1 part is 1, and every monomial of that part is a pair inside {u,a,b}, inside {u,c,d} or in
+   {a,b} x {c,d}. (More extra variables cannot change this: the proof's argument is variable by variable.)
+6. LB41, global step. OK, re-read: the row-0 triple and the centre determine the product (triples are used once),
+   so the pair bc of a product can only be cancelled by a cross pair or a code pair of another product, which the
+   uniqueness statement excludes for nonharmonic lambda (enumerated in pass 1 for p <= 17).
+7. Status paragraph. OK and extended (part C): for lambda = 1/2 the relabelling "swap z, w; y index times 2" of
+   the LB39 products multiplies to rows 0, 1 of the code with p products for p = 5, 7, 11, 13; for lambda = -1 a
+   relabelling of the same kind exists (found by search, multiplied back) for the same primes.
+8. Not checked: check.py, local_pair.py (corroboration only), as in pass 1.
+
+### Tests
+
+    $ python3 audits/scripts/audit_two_row_compat_pass2.py
+    A. LB41 local product: solutions (al,be): 32, (al',be'): 32; products checked: 4096; outside span(u,a,d): 0; bc coefficient 0: 0; x0x1 part with a forbidden monomial: 0
+    B. push-forward rank = 2p - 2k: 1200 random tests, failures: 0
+    C. p=5 lambda=1/2 (=3): relabelled LB39 gives the two-row form with 5 products: (('y', 'w', 'z'), (2, 1, 1), 0)
+    C. p=5 lambda=-1 (=4): relabelled LB39 gives the two-row form with 5 products: (('z', 'w', 'y'), (3, 2, 4), 0)
+    (same for p = 7, 11, 13; scalings (2,1,1) and (p-2, 2, p-1))
+
+### Verdict
+
+Second AI audit: no gap found (pass 2; LB40, LB41). No change to the proof file. An end-to-end search of the
+local subclass of LB41 at p = 7, lambda = 3 (all matchings of triples) was not done.
