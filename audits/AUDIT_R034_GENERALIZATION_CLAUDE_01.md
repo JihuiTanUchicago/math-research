@@ -2350,3 +2350,119 @@ r377.py). Every SAT run of sections 18 to 22 (no solver available).
 
 second AI audit: no gap found. The proof file was not edited for this
 item.
+
+## Audit pass 2 of sections 28 to 32 (2026-12-19, run 283; item 25b-5): R045 to R049
+
+Audited text: proofs/R034_GENERALIZATION_CLAUDE_01.md lines 988 to 1214
+(blob 3e45643 of the file at HEAD ee51091; the last commits touching the
+file are auditor commits; sections 28 to 32 are unchanged since pass 1,
+run 23, apart from the pass 1 annotations). Re-read completely.
+
+Angle of this pass (pass 1 leftover): the negative (UNSAT) lines of
+sections 30 and 31, which pass 1 could not reproduce for lack of a SAT
+solver. Decided here by exhaustive search and by linear algebra, with no
+solver. Positive statements (witnesses) were verified in pass 1 and are
+not redone.
+
+### Model (rederived, no gap)
+
+With LB34's pure parts fixed, row \(a\) has the vector
+\(v_a=b_a+\sum_tc_{a,t}\kappa_t\in W^{2k}\), \(b_a\) = LB34's linear parts
+of \(x_a\), \(\kappa_t\) a basis of \(K\). The coefficient of
+\(x_ax_{a'}\) in the orbit sum is \(N_{aa'}=\beta(v_a,v_{a'})\) with
+\(\beta(u,v)=\sum_i\operatorname{Tr}(u_{i,A}v_{i,B}+v_{i,A}u_{i,B})\),
+symmetric, zero on the diagonal, values in the invariant pure quadrics
+(21 orbit classes at \(p=5\), 30 at \(p=7\), 48 at \(p=11\), 57 at
+\(p=13\)). The least number of corrections \(\xi\cdot E\) is the rank
+of the family \((N_{aa'})_{a<a'}\) (pass 1, item 1). The tables of
+\(\beta\) on \(\{b_a\}\cup\{\kappa_t\}\) were built by
+`audits/scripts/audit_r034_claude_sec30_pass2.py` (own LB34, nothing
+imported from experiments/a-strength) and validated against the direct
+expansion of the orbit sum: LB34 point rank 3, 4, 5, 6 at
+\(p=5,7,11,13\), and 300 random kernel changes per prime with table rank
+equal to the direct flattening rank in 300 of 300 cases.
+\(\dim K=12,37,37,83\) as in section 28 (with the pass 1 value 83).
+
+### Finding 1: "lambda = 2, p = 5, r = 1: UNSAT" (section 30). CONFIRMED exhaustively.
+
+Rank \(\le1\) means: all ten \(N_{aa'}\) lie in one line \(\{0,E\}\).
+`audits/scripts/audit_r034_claude_sec30_pass2.c` enumerates all
+\(2^{24}\) choices \((c_0,c_1)\); once \(E=N_{01}\ne0\) is known, the
+admissible \(c_a\) of each later row are the solutions of a linear
+system (\(N_{ja}\bmod E=0\), \(j<a\)), all of which are tried; while all
+\(N\) so far vanish the next row is enumerated in full.
+
+```
+$ python3 audits/scripts/audit_r034_claude_sec30_pass2.py 5 > tables.h
+p 5 k 2 dim W^{2k} 60 classes of pure quadrics 21 dim K 12
+LB34 point: rank from tables 3 | direct flattening rank 3
+300 random kernel changes: table rank == direct flattening rank in 300 | rank histogram [(5, 1), (6, 3), (7, 10), (8, 34), (9, 79), (10, 173)]
+$ gcc -O2 -I. -o sec30 audits/scripts/audit_r034_claude_sec30_pass2.c
+$ ./sec30 selftest
+selftest depth 1 (solvable by construction): 1999 systems, mismatches 0, total solutions 7503
+selftest: 1999 systems, mismatches 0, nonempty 0, total solutions 0
+$ ./sec30 planted 1        (also seeds 2, 3: planted solution found each time)
+planted E=739524 c = 966 2153 2163 3153 3327
+SOLUTION E=739524 c = 966 2153 2163 3153 3327
+$ ./sec30                  (7.6 s)
+nodes by depth: 1 4096 16777216 30296 0 0
+linear systems solved: 16805192
+solutions with all N_{aa'} in one line (rank <= 1): 0
+```
+
+So no choice of linear parts gives rank \(\le1\): with LB34's pure parts
+at \(p=5\), \(10+2=12\) is optimal inside the class (two orbits plus
+corrections of the shape \(\xi\cdot E\); scope as in the pass 1
+annotation of section 30). The search dies at row 3: 30 296 triples
+\((c_0,c_1,c_2)\) are consistent, none extends. The solver was checked
+against brute force over all 4096 \(c\) (no mismatch) and the whole
+search against three planted rank-one instances.
+
+### Finding 2: "p = 7: no single row" (section 31). CONFIRMED.
+
+If only row \(a\) moves, the \(N_{bb'}\) with \(b,b'\ne a\) are fixed;
+let \(F\) be their span. LB34's rank is 4, target 3. For rows 2, 4, 6,
+\(\dim F=4\) already. For rows 0, 1, 3, 5, \(\dim F=3\), so every
+\(N_{ab}(c_a)\) (affine in \(c_a\)) must lie in \(F\): one linear system
+in 37 unknowns, which has no solution in each of the four cases. The
+same computation gives "no single row" at \(p=11\) (target 4) and
+\(p=13\) (target 5); at \(p=5\) (target 2) rows 0, 2, 3, 4 are
+impossible and row 1 is not decided by this argument (fixed rank 1).
+
+### Finding 3: "p = 7: among the 21 pairs exactly {0,1} and {3,5} work" (section 31). PARTLY confirmed.
+
+Same idea for a pair \(S\): when the fixed part has rank exactly 3, both
+rows must send their \(N_{ab}\), \(b\notin S\), into \(F\) (two linear
+systems) and \(N_{aa'}\in F\) is then checked over the two affine
+solution spaces completely.
+
+```
+$ python3 audits/scripts/audit_r034_claude_sec30_pass2.py 7 2>&1 >/dev/null | grep ^pair
+pair (0, 1) : WORKS (rank <= 3 reachable) (solution spaces of dimension 10, 10, searched completely)
+pair (3, 5) : WORKS (rank <= 3 reachable) (solution spaces of dimension 11, 11, searched completely)
+impossible: (0,2) (0,6) (1,2) (1,6) (3,4) (3,6) (4,5) (5,6) (linear system of one row has no solution); (2,6) (4,6) (fixed rank 4)
+NOT DECIDED here (fixed rank 1 or 2 < 3): (0,3) (0,4) (0,5) (1,3) (1,4) (1,5) (2,3) (2,4) (2,5)
+```
+
+(the last two lines are a summary of the 19 remaining output lines). So
+the two working pairs are confirmed, ten pairs are confirmed impossible,
+and nine pairs remain unreproduced (the author's statement says they are
+UNSAT; nothing found here contradicts it).
+
+A necessary condition (fixed part of rank at most the target) was also
+run on all pairs and triples: \(p=11\): 29 of 55 pairs and 137 of 165
+triples pass; \(\{0,3,9\}\) passes. It is too weak to decide "all 55
+pairs UNSAT" at \(p=11\).
+
+### Not reproduced in this pass
+
+"48 is optimal at \(p=11\)" (\(r=3\) UNSAT, 11 rows of 37 kernel bits),
+"24 is optimal at \(p=7\), \(\lambda=3\)" (\(r=2\) UNSAT), the nine
+undecided pairs at \(p=7\), the pair and triple statements at \(p=11\),
+"three monomials is UNSAT at \(p=7\)" (section 32), all UNKNOWN lines and
+solver times. None of them supports a registry bound.
+
+### Verdict
+
+Sections 28 to 32, pass 2: second AI audit: no gap found. No GAP, no
+ERROR, no repair; the proof file was not edited in this pass.
