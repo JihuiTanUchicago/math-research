@@ -84,3 +84,7 @@ papers/partition_rank_hardness.tex), on which it rests. Details and tests in aud
 3. Not reproduced: the experiments of rounds 949 to 951 (SAT with time limits; the file itself calls them
    inconclusive), sr_F2(<5> - S) = 5, the bound g(T_conf) <= 13, and the literature statement on the asymptotic
    subrank of W (2^{h(1/3)} = 1.8899; only the arithmetic was checked).
+
+Auditor note (2026-12-19, second AI audit, run 306, pass 2): no gap found; no statement changed. Two items of
+the list above are now reproduced: sr_F2(<5> - S) = 5 (exhaustive over subspace triples) and R220 outside
+characteristic 2 (proof executed over F_3, F_5). See audits/AUDIT_SUBRANK_GAIN_CLAUDE.md, Pass 2.
