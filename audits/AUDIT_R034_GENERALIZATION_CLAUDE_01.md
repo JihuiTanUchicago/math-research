@@ -3272,3 +3272,130 @@ second AI audit: no gap found (beyond the gap repaired in run 26, whose
 repair was rederived and confirmed). Two reading notes (m0 itself in P;
 counts of section 66 per six representatives) and one sharper form of
 R060.
+
+## Audit pass 2 of sections 66 (data), 67, 68 (2026-12-19, run 290; item 25b-12): R063
+
+Audited state: blob 66b3cbb89a (HEAD f5e4769), which contains the pass 1
+remarks (Auditor revision of run 27). Scope: section 67 REDERIVED from
+the definitions before reading its proof (angle of this pass: work in
+coordinates where g is a translation on every group, and determine the
+exact set of covered rows rather than a bound), then compared line by
+line with the text; section 68 and the data paragraph of section 66 read
+and compared with the exact result. r426.py, r427.py and their result
+files: not read, not run (section 66 data were reproduced in run 289).
+
+### Rederivation
+
+Case Gamma nonempty, Delta empty; u_k = g^k u0, v_k = g^k v0,
+w_k = g^k w_0; yzw class [u0, v_x, w_y] = (x, y); V^2 U class
+[u0, v_i, v_j] = {i, j}, grounded iff 0 in {i, j}; l(m0) is the column
+x = 0; the rows are an affine line D of slope mu not in {0, 1, infinity}.
+P = (A, B, C) with A = alpha-indices, B = beta-indices, C = Gamma_W.
+
+    E_{w_c}: yzw part  sum_{a in A} (a, c) + sum_{b in B} (-b, c - b)
+    E_{v_x}: yzw part  sum_{c in C} (x, c)
+             V^2 U     sum_{a in A, a != x} {x, a} + [x != 0] sum_{b in B} {x - b, -b}
+
+Result (Proposition in the Auditor note of run 290 at the end of the
+proof file, with complete proof):
+
+1. |Gamma_W| >= 2: only d(m0) is covered. Reason: with eps = 0 the vector
+   is T x C; with eps = 1 the column x != 0 is [x in S] C + [x in -B] (C + x),
+   which is never a single point (C + x != C for a proper subset, and
+   |C xor (C + x)| is even).
+2. Gamma_W = {w_c}: besides d(m0) exactly the points of D of the forms
+   (a) (x, c) with A inside {x, 2x}, B inside {x, -x}, (2x in A) iff
+   (-x in B); (b) (-b, c - b) with B = {b}, A inside {b}.
+3. Three rows iff B = {b}, A inside {b}, and (b, c), (-b, c - b) on D;
+   this forces mu = 1/2; 2(p - 1) such products per assignment with
+   slope 1/2.
+
+### Comparison with the text, by step
+
+- Reduction to |Gamma_W| in {1, 2}: OK (as pass 1). With item 1 above it
+  is not needed: every |Gamma_W| >= 2 gives one row.
+- |Gamma_W| = 2 of section 67: OK, and not sharp. In the notation of the
+  text, O is empty iff B is empty (for b = +-(c_2 - c_1) one of the two
+  points of the beta-term is still off both gamma-lines, since 2d != 0),
+  and then S_1 = S_2 = A, so Z_1 = Z_2 = 0 modulo grounded classes: the
+  configuration "r_1 on l_1, r_2 on l_2" and the off row never occur. The
+  final appeal to "a UV line meets the diagonal once" is correct but
+  vacuous. No error.
+- |Gamma_W| = 1 of section 67: OK. "A third row needs a row off l_1,
+  hence eps = 1 and |B| = 1": agrees with (b). "A_V inside {g^e v0}":
+  agrees. "A row on l_1 at position d (with eps = 0) uses T = {d}": for
+  B = {b} a row on l_1 with eps = 1 is impossible, as the text says
+  (S must be empty). "grounded iff d = g^e v0; otherwise cancels neither
+  the alpha-term (3e = 0) nor anything else": this is (a) with
+  x in {b, -b}; x = -b needs -2b in A inside {b}. Agrees.
+  MINOR (reading, not a gap): rows on l_1 also arise with eps = 1 when
+  B is empty (A = {x}, T empty: the row is E_{w_c} itself); the text does
+  not need this case because it only counts.
+- The harmonic condition: enters only through the slope of D (mu = 1/2);
+  for (U, V, W) = (y, z, w), mu = 1/lambda, so lambda = 2, as in the
+  run 27 computation. The six slopes printed by the program are 1/2
+  exactly for the pairs listed in pass 1 (lambda = 2: yz, zy; 1/2: yw,
+  wy; -1: zw, wz at the roles of (u0, v0) used there; see outputs).
+- Theorem R063: follows. p >= 5 used only at 3b != 0.
+- Section 68: "|Gamma| = 2: always 1 row in these samples" is now a
+  proved statement; "3 rows ... all with |Gamma| = 1 and exactly one
+  monomial (u, v0), as the proof predicts": agrees with (3). The remark
+  on lambda = -1 at p = 11: with m0 of type yz and a gamma-monomial the
+  slope is 1/lambda, so lambda = 10 cannot give three rows at all in that
+  assignment (not a sampling effect); harmless.
+- Data paragraph of section 66: "always with a single gamma or delta":
+  now proved. Counts: see run 289 (per six representatives).
+
+Classification: no GAP, no ERROR. One sharpening proved and appended to
+the proof file (Auditor note of run 290). Pass 1 leftovers closed:
+"|Gamma_W| = 2 gives one row" is proved; p >= 13 is covered by the exact
+test below in the sparse regime where rows occur.
+
+### Tests
+
+    python3 audits/scripts/audit_r034_claude_sec67_68_pass2.py MODE p lam [arg]
+
+New program (own class table, literal span of all 3p generators and the
+grounds); the SET of covered rows is compared with the Proposition, six
+ordered choices of the groups of (u0, v0). Rows 1 / 2 / 3 by |C|:
+
+    X 3 2     672 products       |C|=1: 192 / 72 / 24        mismatches 0
+    X 5 l     47616 (l = 2,3,4)  |C|=1: 7456 / 208 / 16      mismatches 0
+    X 7 2|4|6 3121152            |C|=1: 171696 / 312 / 24    mismatches 0
+    X 7 3|5   3121152            |C|=1: 171672 / 360 / 0     mismatches 0
+    S 11 2 3  2973696            |C|=1: 2043856 / 520 / 40   mismatches 0
+    S 11 3 3  2973696            |C|=1: 2043816 / 600 / 0    mismatches 0
+    S 11 6 2, S 11 10 2  301056  |C|=1: 206416 / 520 / 40    mismatches 0
+    S 13 2 2, S 13 7 2   674028  |C|=1: 486126 / 624 / 48    mismatches 0
+    S 17 9 2  2477508            |C|=1: 1913542 / 832 / 64   mismatches 0
+    R 19 10 20000  120000        |C|=1: 43009 / 2697 / 57    mismatches 0
+    R 23 2 10000   60000         |C|=1: 21610 / 1316 / 28    mismatches 0
+    R 23 5 10000   60000         |C|=1: 21582 / 1372 / 0     mismatches 0
+    R 29 15 4000   24000         |C|=1: 8598 / 534 / 9       mismatches 0
+    R 31 16 3000   18000         |C|=1: 6399 / 358 / 8       mismatches 0
+
+In every run: |C| = 2 and |C| >= 3 give one row only (for instance
+516096 and 2433024 products at p = 7; 30896 and 43341 at p = 19). The
+three-row counts are 4(p - 1) = 2(p - 1) for each of the two assignments
+with slope 1/2 (24, 40, 48, 64 at p = 7, 11, 13, 17), as item 3 says;
+p = 7 agrees with pass 1 (28612 / 60 / 0 per non-harmonic assignment and
+28624 / 36 / 12 per harmonic one; six times the first is 171672 / 360 / 0,
+four times the first plus twice the second is 171696 / 312 / 24).
+Time: 40 s per X 7 run, about 4 minutes for the rest on two cores.
+
+Limits: for p >= 11 not all (A, B) are visited (sparse exhaustive and
+random only); dense (A, B) give one row by the Proposition and are
+sampled in mode R. The Proposition's proof is short and by hand; a human
+can check it in ten minutes.
+
+### Verdict
+
+second AI audit: no gap found (R063 and sections 66 data, 67, 68);
+exact description of the covered rows added.
+
+### For a later pass
+
+Nothing specific in these sections. The same coordinates (g a
+translation on each group, D an affine line of slope mu) would give exact
+row sets for R061(a) and for the binomial P' of sections 69 to 73; not
+done.

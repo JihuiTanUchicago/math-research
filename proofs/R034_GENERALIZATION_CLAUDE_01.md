@@ -4598,3 +4598,74 @@ audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md, pass 2 of sections 62 to 66. Supp
    criterion (tested as a dimension count); three rows only for \(\lambda=2\) and a single \(\gamma\) or \(\delta\).
 
 second AI audit: no gap found.
+
+## Auditor note (2026-12-19, audit run 290): second pass of sections 66 (data), 67, 68 (R063)
+
+No statement of these sections is changed. R063 was rederived from the definitions before reading the proof;
+record: audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md, pass 2 of sections 66 to 68. The rederivation gives the
+exact set of covered rows in the case \(\Gamma\ne\emptyset=\Delta\), which contains R063 and the bounds of section 64 and of
+the Lemma of section 66, and settles the observation of the first pass (item 5 of the Auditor revision of
+run 27).
+
+Coordinates. \(g\) acts simply transitively on each group; put \(u_k=g^ku_0\), \(v_k=g^kv_0\), \(w_k=g^kw_0\) for a
+base point \(w_0\in W\). Every \(yzw\) class has a unique representative \([u_0,v_x,w_y]\); call it \((x,y)\in\mathbb Z_p^2\)
+(\([u_a,v_b,w_c]=(b-a,c-a)\)). Lines of type \(UV\) are the columns \(x=\) const, lines of type \(UW\) the lines
+\(y=\) const, lines of type \(VW\) the lines \(y-x=\) const; \(\ell(m_0)\) is the column \(x=0\). The rows form an affine
+line \(D\) of slope \(\mu\notin\{0,1,\infty\}\) (\(\mu=1/\lambda\) for \((U,V,W)=(y,z,w)\)). A class \(\{u,v,v'\}\) of profile \(V^2U\)
+has a unique representative \([u_0,v_i,v_j]\); call it \(\{i,j\}\); the grounded ones are the \(\{0,t\}\).
+Write \(P=\sum_{a\in A}(u_0,v_a)+\sum_{b\in B}(u_b,v_0)+\sum_{c\in C}(u_0,w_c)\) with \(A,B\subseteq\mathbb Z_p\setminus\{0\}\), \(C=\Gamma_W\ne\emptyset\). Then
+
+- \(E_{w_c}\) has \(yzw\)-part \(\sum_{a\in A}(a,c)+\sum_{b\in B}(-b,c-b)\);
+- \(E_{v_x}\) has \(yzw\)-part \(\sum_{c\in C}(x,c)\) and \(V^2U\)-part \(\sum_{a\in A\setminus\{x\}}\{x,a\}+[x\ne0]\sum_{b\in B}\{x-b,-b\}\);
+- the \(U\)-group and \(E_{v_0}\) contribute grounded classes only, and the \(W\)-group enters through
+  \(\varepsilon Y_W\), \(Y_W=\sum_{c\in C}E_{w_c}\) (sections 63, 64, Auditor revision of run 27, item 1).
+
+So a row off \(\ell(m_0)\) is covered iff for some \(\varepsilon\in\{0,1\}\) and \(T\subseteq\mathbb Z_p\setminus\{0\}\): (V) the \(V^2U\)-part of
+\(\sum_{x\in T}E_{v_x}\) has no class \(\{i,j\}\) with \(i,j\ne0\), and (R) the vector
+\[(\varepsilon A\,\triangle\,T)\times C\;+\;\varepsilon\sum_{b\in B}\{-b\}\times(C-b)\]
+is that row.
+
+**Proposition (auditor; case \(\Gamma\ne\emptyset=\Delta\), any odd prime \(p\), any \(\lambda\notin\{0,1\}\)).**
+(1) If \(|\Gamma_W|\ge2\), the only covered row is \(d(m_0)\).
+(2) If \(\Gamma_W=\{w_c\}\), the covered rows are \(d(m_0)\) and exactly the points of \(D\) of the following two
+forms: (a) \((x,c)\), \(x\ne0\), with \(A\subseteq\{x,2x\}\), \(B\subseteq\{x,-x\}\) and \(2x\in A\iff-x\in B\); (b) \((-b,c-b)\) when
+\(B=\{b\}\) and \(A\subseteq\{b\}\).
+(3) Hence three rows occur iff \(B=\{b\}\), \(A\subseteq\{b\}\) and both \((b,c)\) and \((-b,c-b)\) lie on \(D\) (if \(p\ge5\));
+this forces \(\mu=1/2\), i.e. \(\lambda\) harmonic in the two assignments of the groups where the slope is \(1/2\),
+and gives exactly \(2(p-1)\) three-row products for each such assignment (the 20 at \(p=11\), 12 at \(p=7\) of
+the run 27 revision). The case \(\Gamma=\emptyset\ne\Delta\) is the same with \(U\) and \(V\) exchanged.
+
+*Proof.* Let \(S=\varepsilon A\triangle T\) and \(B'=-B\); in the column \(x\ne0\) the vector (R) is
+\([x\in S]\,C+\varepsilon[x\in B']\,(C+x)\).
+
+(1) If \(\varepsilon=0\), (R) is \(T\times C\), a single point only if \(|C|=1\). Let \(\varepsilon=1\). If \(C=\mathbb Z_p\), every column
+of (R) is empty or full. If \(2\le|C|<p\), then \(C+x\ne C\) for \(x\ne0\) (\(p\) prime), so the column \(x\) is nonzero
+for every \(x\in S\cup B'\); a single point needs \(S\cup B'=\{x^*\}\), and the column is \(C\), \(C+x^*\) or
+\(C\triangle(C+x^*)\), of sizes \(|C|\), \(|C|\), and an even number. None is 1.
+
+(2) \(C=\{c\}\). For \(\varepsilon=0\): \(T=\{x\}\), the row is \((x,c)\), and (V) reads: the classes \(\{x,a\}\),
+\(a\in A\setminus\{x\}\) (none grounded, pairwise distinct) and \(\{x-b,-b\}\), \(b\in B\) (pairwise distinct since \(2x\ne0\);
+grounded iff \(b=x\)) cancel. \(\{x,a\}=\{x-b,-b\}\) iff \(b=-x\), \(a=2x\). This is (a). For \(\varepsilon=1\): the points
+\((x,c)\), \(x\in S\), and \((-b,c-b)\), \(b\in B\), are pairwise distinct, so \(|S|+|B|=1\). If \(B=\emptyset\), \(T=A\triangle\{x\}\)
+and the coefficient of \(\{i,j\}\) in (V) is \([i=x]A(j)+[j=x]A(i)\), so \(A\subseteq\{x\}\), a case of (a). If
+\(B=\{b\}\), \(S=\emptyset\): \(T=A\), the row is \((-b,c-b)\), the \(\alpha\)-classes cancel in pairs and the classes
+\(\{x-b,-b\}\), \(x\in A\), are distinct and grounded iff \(x=b\): this is (b).
+
+(3) \(D\) meets the line \(y=c\) once, so (a) gives at most one row and (b) at most one. With \(B=\{b\}\),
+\(A\subseteq\{b\}\), (a) holds for \(x=b\), and for \(x=-b\) only if \(-2b\in A\), i.e. \(3b=0\). The two points on \(D\):
+\(c=\mu b+\nu\), \(c-b=-\mu b+\nu\), so \(2\mu=1\). \(\square\)
+
+Consequences. (i) For one orbit product with monomial \(P'\), three rows occur only with a single \(\gamma\) and no
+\(\delta\) (or a single \(\delta\) and no \(\gamma\)), exactly one \(\beta=(g^eu_0,v_0)\) (resp. \(\alpha\)), and at most one further monomial, necessarily
+\((u_0,g^ev_0)\); the "at most 2" of section 67 for \(|\Gamma_W|=2\) and of the Lemma of section 66 for \(|\Gamma_W|\ge3\) is in fact
+"exactly 1" (this is what `r427.py` and all auditor runs saw). (ii) The harmonic condition enters only through
+the slope of \(D\) in step (3); parts (1), (2) do not depend on \(\lambda\). (iii) For \(p=3\) part (3) changes (then
+\(-2b=b\)); R063 assumes \(p\ge5\).
+
+Test (audits/scripts/audit_r034_claude_sec67_68_pass2.py, literal span of all generators and grounds, six
+ordered choices of the groups of \(u_0,v_0\); the SET of covered rows is compared with the Proposition):
+every \((A,B,C)\) at \(p=3\), \(p=5\) (all \(\lambda\)) and \(p=7\) (all \(\lambda\); 3 121 152 products each); all
+\(|A|,|B|\le3\) at \(p=11\) (\(\lambda=2,3\)), \(\le2\) at \(p=11\) (\(\lambda=6,10\)), \(p=13\) (\(\lambda=2,7\)), \(p=17\) (\(\lambda=9\)), with
+every \(|C|=1\) and sampled larger \(C\); random products at \(p=19,23,29,31\). No mismatch.
+
+second AI audit: no gap found.
