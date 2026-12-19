@@ -82,6 +82,8 @@ scaling and order, C from the linear off-diagonal conditions, solution space enu
 The contradiction is local: the clause cell z, placed alone in a leg-1 slice, together with one cycle (cycle 1) whose
 two leg-1 edges cover it and whose attachment cell c5 meets z in leg 2, already cannot be full in leg 1. Only one
 cycle is used. For an instance with m clauses the slice cover number is (sum of cycle halves) + m, while the target is
+[Auditor, run 299: the preceding sentence is false in general, see item 2 of the Auditor note (run 299) below; the
+cover number is between (sum of cycle halves) + ceil(m/2) and (sum of cycle halves) + m.]
 (sum of cycle halves); R199 only rules out Q = cover. The next step is a deficiency version of R199 (Q = cover - k),
 or an inductive use: delete clause cells one at a time (each deletion costs at most one) and show at each step that
 the local obstruction forbids the +1.
@@ -96,3 +98,37 @@ with no gap. Nothing above was changed. Remarks:
    (audits/scripts/audit_clause_gadget_x.c): no restriction of X to <3>; with c5 removed, or with one cell added,
    restrictions exist (positive controls).
 3. The listing of the 13 cells agrees with r644_sat.py; nu_ind = 6 and minimum slice cover 7 by brute force.
+
+## Auditor note (2026-12-19, audit run 299, pass 2)
+
+Second AI audit, pass 2 (audits/AUDIT_CLAUSE_GADGET_CLAUDE.md): no gap found in the proof of R200; one false sentence
+in the closing section (not used by R200), annotated in place. Nothing else above was changed.
+1. A second proof of Step 3 (auditor, independent of the row argument). As in Step 3, A and B are invertible and
+   B (Y C^T) is diagonal for every Y in S, with the three diagonal matrices E_11, E_22, E_33 attained; so
+   Y -> Y C^T is a linear bijection from S onto B^{-1} D (D = diagonal matrices), and the diagonal entries
+   d_1, d_2, d_3 are three linearly independent linear forms in the coordinates (alpha, beta, gamma) of Y. The rank
+   of B^{-1} diag(d) is the number of nonzero d_i, and as polynomials
+
+       det(B^{-1}) d_1 d_2 d_3 = det M(alpha, beta, gamma) = alpha gamma (beta p + gamma q),
+       p = det[s'; r'; t'],  q = det[s'; v'; t'],
+
+   where M has the rows alpha s' + beta t', beta r' + gamma v', gamma t' (expand: the third row removes beta t' from
+   the first and gamma is a factor). By unique factorisation the d_i are, up to scalars and order, alpha, gamma and
+   beta p + gamma q; their independence forces p != 0. At (alpha, beta, gamma) = (0, 1, 0) exactly one d_i is
+   nonzero, so M(0, 1, 0) has rank one. But M(0, 1, 0) has the rows t', r', 0, and p != 0 makes r', t' linearly
+   independent: rank two. Contradiction; hence Q(X) <= 2 over every field.
+   Test (audits/scripts/audit_clause_gadget_pass2.py): the determinant identity on random inputs, and an exact
+   decision of "X restricts to <3>" over F_q for q = 2, 3, 4, 5, 7, 8, 9, 11, 13, 16 (all classes of C under GL_3,
+   all points of P(S)): none; the controls of pass 1 (X without c5; X plus one cell) admit restrictions for every q.
+   This closes the item "GF(4) not tested" of pass 1.
+2. Closing section, "For an instance with m clauses the slice cover number is (sum of cycle halves) + m": false in
+   general. The minimum slice cover of a degree-two support is n - mu (n cells, mu the matching number of the cell
+   graph), and when one variable occurs positively in one clause and negatively in another, the two attachments are
+   at odd distance on its cycle, both clause cells can be matched to them and the rest of the cycle still has a
+   perfect matching. Counterexample: phi = (x1 or x2 or x3) and (not x1 or x4 or x5): 26 cells, sum of cycle halves
+   12, m = 2, minimum slice cover 13, not 14 (audits/scripts/audit_clause_gadget_pass2_cover.py; 118 of 200 random
+   small formulas differ). Always (sum of cycle halves) + ceil(m/2) <= cover <= (sum of cycle halves) + m, since
+   mu <= n/2 and n = 2 (sum of cycle halves) + m. The one-clause gadget (cover 7) and the conclusion of the section
+   (R199 only rules out Q = cover; a deficiency version is needed) are not affected, but the deficiency to be handled
+   is cover - t, which can be smaller than m.
+3. Still not tested by computer: Q(T) <= 6 for the 13-cell tensor itself (7 x 8 x 9, out of reach of a complete search).

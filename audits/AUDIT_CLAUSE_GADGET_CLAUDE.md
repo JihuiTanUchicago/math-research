@@ -56,3 +56,78 @@ obstruction, as the closing section says.
 
 Second AI audit: no gap found (given R199, audited in the same run with no gap). One wording remark on Step 2.
 Status stays PENDING AUDIT.
+
+## Pass 2: 2026-12-19, run 299
+
+Audited: blob c582dd6496 at HEAD 690f1f2 (the file as left by run 38; shallow clone, the last commit on the file
+is not visible). Scope: the whole file (98 lines) read again line by line; statement and proof of R199 in
+proofs/COVER_RIGIDITY_CLAUDE.md read for the interface of Step 1. Angle of this pass: Step 3 rederived by a
+different argument, tested over non-prime fields (item left by pass 1), and the closing section checked as
+mathematics (pass 1 only checked that it was consistent with the proof). NOT reproduced: r572_subrank.py,
+r818_x5.py. NOT tested: Q(T) <= 6 for the 13-cell tensor itself (7 x 8 x 9; a complete search is out of reach).
+
+### Findings
+
+- Step 1, interface with R199. R199 takes any decomposition T = T_1 + ... + T_q into parts supported in one slice
+  each and Q(T) >= q, and concludes Q(T^(l)) = |I_l| for the sum of the parts of leg l. Here q = 7, |I_1| = 6
+  (parts in the leg-1 slices e2, e4, e6, e8, e10, e12) and |I_2| = 1 (c0, c1 in the slice e0 of leg 2). The cell
+  c1 lies in the leg-1 slice e12 but belongs to the leg-2 part, which R199 allows (parts, not full slices). So
+  Q(T^(1)) = 6 with T^(1) the 11 cells listed. OK.
+- Step 2. T^(1) has six leg-1 values; removing the slices e2, e8, e10 (cells c2, c3, c8, c9, c10, c11) costs at
+  most three: Q(X) >= 3, and X has three leg-1 values. OK (remark 1 of pass 1 on "deleting one index" stands).
+- Step 3, second proof (auditor). With A, B invertible and B (Y C^T) diagonal for all Y in S, the map Y -> Y C^T
+  is a bijection of S onto B^{-1} D, so the diagonal entries d_1, d_2, d_3 are independent linear forms in
+  (alpha, beta, gamma) and rank(Y C^T) = number of nonzero d_i. As polynomials
+  det(B^{-1}) d_1 d_2 d_3 = det M = alpha gamma (beta p + gamma q), p = det[s'; r'; t'], q = det[s'; v'; t'].
+  Unique factorisation: the d_i are alpha, gamma, beta p + gamma q up to scalars, and p != 0. At (0, 1, 0) the rank
+  must be one, but M(0, 1, 0) has rows t', r', 0 with r', t' independent (p != 0). Contradiction. This proof uses
+  the polynomial identity (both sides are determinants of matrices of linear forms, so it holds as polynomials,
+  also over finite fields). It agrees with the file's proof: there too the contradiction is that the element
+  beta-direction cannot be of rank one unless s', t', r' are dependent. OK over every field.
+- Conclusion. OK.
+- Closing section "Why it works, and what generalises". ERROR (in a remark, not used by R200): "For an instance
+  with m clauses the slice cover number is (sum of cycle halves) + m" is false in general. Minimum slice cover of
+  a degree-two support = n - mu(cell graph). If a variable x occurs positively in clause c and negatively in
+  clause c', the attachments are at positions 4j + 1 and 4j', at odd distance; matching c and c' to them leaves two
+  paths with an even number of vertices on C_x, so mu >= t + 1 and the cover is <= t + m - 1.
+  Counterexample: phi = (x1 or x2 or x3) and (not x1 or x4 or x5): n = 26, t = 12, m = 2, cover 13.
+  Correct statement: t + ceil(m/2) <= cover <= t + m (mu <= n/2, n = 2t + m; upper bound from the alternating
+  matching of the cycles). Consequence for the plan sketched there: the deficiency cover - t is between
+  ceil(m/2) and m, not always m. Annotated in place (bracket) and in the auditor note; original text kept.
+
+### Tests
+
+    $ python3 audits/scripts/audit_clause_gadget_pass2.py 2 3 4 5 7 8 9 11 13 16
+    q=2 (p=2, k=1): determinant identity 2000 random OK; classes of C admitting a restriction to <3>: mode 0: 0 of 15; mode 1: 4 of 15; mode 2: 1 of 15; mode 3: 8 of 15
+    q=3 (p=3, k=1): ... mode 0: 0 of 40; mode 1: 9 of 40; mode 2: 1 of 40; mode 3: 27 of 40
+    q=4 (p=2, k=2): ... mode 0: 0 of 85; mode 1: 16 of 85; mode 2: 1 of 85; mode 3: 64 of 85
+    q=5 (p=5, k=1): ... mode 0: 0 of 156; mode 1: 25 of 156; mode 2: 1 of 156; mode 3: 125 of 156
+    q=7 (p=7, k=1): ... mode 0: 0 of 400; mode 1: 49 of 400; mode 2: 1 of 400; mode 3: 343 of 400
+    q=8 (p=2, k=3): ... mode 0: 0 of 585; mode 1: 64 of 585; mode 2: 1 of 585; mode 3: 512 of 585
+    q=9 (p=3, k=2): ... mode 0: 0 of 820; mode 1: 81 of 820; mode 2: 1 of 820; mode 3: 729 of 820
+    q=11 (p=11, k=1): ... mode 0: 0 of 1464; mode 1: 121 of 1464; mode 2: 1 of 1464; mode 3: 1331 of 1464
+    q=13 (p=13, k=1): ... mode 0: 0 of 2380; mode 1: 169 of 2380; mode 2: 1 of 2380; mode 3: 2197 of 2380
+    q=16 (p=2, k=4): ... mode 0: 0 of 4369; mode 1: 256 of 4369; mode 2: 1 of 4369; mode 3: 4096 of 4369
+
+(about 2 minutes in total; q = 25, 27 were started and not finished, not claimed.) Method: X restricts to <3> iff
+for some surjective C the space S C^T is spanned by three rank-one matrices with independent left factors and
+independent right factors; invariant under C -> g C, so C runs over the rank-3 reduced row echelon matrices; all
+points of P(S) listed. Mode 0 = X: no restriction over any of the ten fields. Controls: mode 1 (X without c5),
+mode 2 (X plus the cell c (x) u (x) v), mode 3 (three disjoint cells) admit restrictions; over the primes the
+counts of modes 1, 2, 3 for p = 2, 3, 5 (4, 9, 25; 1; 8, 27, 125) equal those of the pass 1 C program, which
+counted by a different method. Field tables for q <= 16 checked for associativity and distributivity.
+
+    $ python3 audits/scripts/audit_clause_gadget_pass2_cover.py
+    one clause (the R200 gadget)   cells 13  halves t =  6  m = 1  t + m =  7  minimum slice cover =  7
+    x positive and x negative      cells 26  halves t = 12  m = 2  t + m = 14  minimum slice cover = 13
+    x positive twice               cells 26  halves t = 12  m = 2  t + m = 14  minimum slice cover = 14
+    x, y in opposite signs         cells 26  halves t = 12  m = 2  t + m = 14  minimum slice cover = 13
+    three clauses, signs mixed     cells 39  halves t = 18  m = 3  t + m = 21  minimum slice cover = 20
+    random formulas (3..5 variables, 1..3 clauses): cover != t + m in 118 of 200; always t <= cover <= t + m
+
+### Verdict
+
+Second AI audit, pass 2: no gap found in R200 (Q(T) = 6 over every field, given R199); second proof of Step 3
+recorded; GF(4), GF(8), GF(9), GF(16) now tested. One ERROR in a remark of the closing section (slice cover number
+of general instances), with counterexample; annotated, R200 not affected. Status stays PENDING AUDIT. A later pass
+should look at: any later file that quotes "cover = t + m" (none found by grep in proofs/ and papers/*.tex today).

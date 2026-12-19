@@ -73,3 +73,13 @@ Lemma F (not yet audited by the audit session). Nothing above was changed. Remar
 2. In the last sentence of "Status and significance", "and which contains almost all hard cases found" refers to
    the class of acyclic supports.
 3. The registry row R218 still quotes "215/400 cyclic", a count this file dropped in (C6).
+
+## Auditor note (2026-12-19, audit run 299, pass 2)
+
+Second AI audit, pass 2 (audits/AUDIT_ACYCLIC_REDUCTION_CLAUDE.md): no gap found, no new finding; (ii) remains
+conditional on Lemma K (open) and on Lemma F. Nothing above was changed. The item left by pass 1 is closed: the
+unsatisfiable direction of (i) was tested on the acyclic supports themselves ((C2) colouring), with nu_ind decided
+from the definition of an induced matching (no use of Lemma A0): for the unsatisfiable 8-clause formula on three
+variables (104 cells, t = 48) nu_ind = 47; for its subformulas with one clause removed (91 cells, t = 42)
+nu_ind = 42 (audits/scripts/audit_acyclic_pass2_unsat.py; scope and outputs in the audit file).
+
