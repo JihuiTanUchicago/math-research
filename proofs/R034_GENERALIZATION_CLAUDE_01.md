@@ -2400,7 +2400,9 @@ The open single-product cases are \(|P'|,|P|\ge2\) beyond R059 (\(|P'|=|P|=2\)).
   single-monomial \(P\) (the R054 configuration with the roles exchanged). Calibrated at
   \(p=7\) (\(\lambda=3\): 2).
 
-No product with \(|P'|=2\) and \(|P|\ge2\) exceeding 2 rows was found. Next proof
+No product with \(|P'|=2\) and \(|P|\ge2\) exceeding 2 rows was found.
+[Auditor, run 291: read this modulo \(P\mapsto P+P'\); for harmonic \(\lambda\) the valid \(P=m+P'\), \(|P|=3\), covers 3 rows. See the Auditor note of run 291 at the end of the file.]
+Next proof
 target: \(|P'|=2\), arbitrary \(P\), by combining the R059 analysis of the binomial
 (sharing: one grounded class; disjoint: the partner restrictions of section 53)
 with the profile-separated peeling of R062.
@@ -4667,5 +4669,101 @@ ordered choices of the groups of \(u_0,v_0\); the SET of covered rows is compare
 every \((A,B,C)\) at \(p=3\), \(p=5\) (all \(\lambda\)) and \(p=7\) (all \(\lambda\); 3 121 152 products each); all
 \(|A|,|B|\le3\) at \(p=11\) (\(\lambda=2,3\)), \(\le2\) at \(p=11\) (\(\lambda=6,10\)), \(p=13\) (\(\lambda=2,7\)), \(p=17\) (\(\lambda=9\)), with
 every \(|C|=1\) and sampled larger \(C\); random products at \(p=19,23,29,31\). No mismatch.
+
+second AI audit: no gap found.
+
+## Auditor note (2026-12-19, audit run 291): second pass of sections 69 to 73 (R064)
+
+Nothing in the statements or proofs of sections 72, 73 is changed. R064 was rederived by hand once more and found
+correct; it also holds for \(p=3\) (the first pass started at \(p=5\)). Three additions.
+
+**1. The rows depend only on the span of \(P\) and \(P'\) (remark on section 69).** Since \(\operatorname{Tr}(P'P')=0\)
+(the pair \((a,b)\) is counted twice), \(P+P'\) is valid whenever \(P\) is, and the generators \(\operatorname{Tr}(tP)\),
+\(\operatorname{Tr}(tP')\) span the same space for \(P\) and for \(P+P'\). So every statement "for \(|P|\ge2\)" must be read
+for the smaller of \(|P|\), \(|P+P'|\). Literally, the last sentence of section 69 has the counterexample
+\(P'=y_0z_0+y_1w_0\), \(P=y_0z_0+y_1z_0+y_1w_0=P'+y_1z_0\) (\(p=5\) or \(7\), \(\lambda=2\)): valid, \(|P|=3\), 3 rows, the same
+rows as for the monomial \(P=y_1z_0\) (the R054 configuration with the roles exchanged, as section 69 says). The
+sentence is a report of a search, not a claim; the hill climbing did not visit these \(P\).
+
+**2. Section 69 replaced by exhaustive enumeration at small \(p\).** Every binomial \(P'\) up to translation (555 at
+\(p=5\), 1533 at \(p=7\)), every valid \(P\) with \(|P|\le4\) (monomials of \(P'\) allowed), \(\lambda=2,3\); maximum number of rows
+over the \(P\) with \(|P|\le|P+P'|\):
+
+| \(P'\) | \(|P|=1\) | \(|P|=2\) | \(|P|=3\) | \(|P|=4\) |
+|---|---|---|---|---|
+| disjoint | 3 (\(\lambda=2\); \(\lambda=3=1/2\) at \(p=5\)), 2 (\(p=7\), \(\lambda=3\)) | 1 | 1 | 1 |
+| sharing, same type | 2 | 1 | 1 | 1 |
+| sharing, two types, \(p=7\), \(\lambda=3\) | 2 | 2 | 1 | 1 |
+| sharing, two types, harmonic (\(p=5\); \(p=7\), \(\lambda=2\)) | 2 | 2 | 2 | 2 |
+
+(\(p=5\): both \(\lambda=2\) and \(\lambda=3=1/2\) are harmonic.) The same enumeration at the author's prime \(p=11\) (5973
+binomials, \(|P|\le3\), \(\lambda=2,3\)) gives the same columns \(|P|=1,2,3\) (\(\lambda=3\): rows 1 and 3 of the table; \(\lambda=2\):
+rows 1 and 4). So at these primes a binomial \(P'\) with \(2\le|P|\le4\) (\(\le3\) at \(p=11\)) never
+exceeds 2 rows, modulo \(P\mapsto P+P'\); consistent with R059, with the table of section 70 and with section 76.
+Histograms: audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md, pass 2 of sections 69 to 73.
+
+**3. Normal form for a sharing binomial of ONE type (not in the file; the analogue of R064).**
+
+*Proposition (auditor).* Let \(p\) be an odd prime, \(\lambda\ne0\), \(P'=s(x+x')\) with \(s\in S\), \(x\ne x'\) in the same group
+\(X\ne S\), \(T\) the third group, \(P\) a sum of cross monomials. Then \(\operatorname{Tr}(PP')=0\) iff
+\[
+P=s\,L+\sigma\,(x+x')+\sum_{f\in D}\bigl(g^fP'+g^{-f}P'\bigr),
+\]
+with \(L\) a sum of variables of \(X\cup T\), \(\sigma\) a sum of variables of \((S\setminus\{s\})\cup T\), \(D\) a set of exponents
+taken up to sign. The kernel of \(P\mapsto\operatorname{Tr}(PP')\) has dimension \(2p+(2p-1)+(p-1)/2=(9p-3)/2\). Differences
+from R064: no \(\varepsilon\)-term (\(xx'\) is not a cross monomial); \(\sigma\) may contain variables of the third group; and
+two translates meet the sharing monomials (below).
+
+*Proof.* Index each group by \(\mathbb Z_p\) so that \(g\) adds 1 to every index (divide the indices of the \(w\)-group
+by \(\lambda\)), with \(s=S_0\), \(x=X_0\), \(x'=X_d\), \(d\ne0\); \(a=S_0X_0\), \(b=S_0X_d\). A monomial \(m\) contributes \([ma]\) if
+\(m\cap a=\emptyset\) and \([mb]\) if \(m\cap b=\emptyset\). Monomials containing \(S_0\) contribute nothing (the term \(sL\)).
+Classes of different profiles are different.
+
+Profile \(SX^2T\) (from \(m=X_jT_k\)): every such set contains \(S_0\) as its only \(S\)-variable, so equal classes are
+equal sets. The sets are \(\{S_0,T_k,X_j,X_0\}\) and \(\{S_0,T_k,X_j,X_d\}\) for \(j\notin\{0,d\}\) and \(\{S_0,T_k,X_0,X_d\}\), the last
+one from \(X_0T_k\) (with \(b\)) and from \(X_dT_k\) (with \(a\)); otherwise pairwise distinct. So \(P\) has no \(X_jT_k\),
+\(j\notin\{0,d\}\), and \(X_0T_k\in P\) iff \(X_dT_k\in P\): the part \(\sigma_T(x+x')\).
+
+Profile \(S^2XT\) (from \(m=S_iT_k\), \(i\ne0\)): \([ma]=\{S_i,S_0,T_k,X_0\}\), \([mb]=\{S_i,S_0,T_k,X_d\}\). Two classes with the
+same \(X\)-variable are equal only as sets (same monomial). Here the single \(X\)-variables \(X_0\), \(X_d\) are NOT the
+same, and there is a nontrivial coincidence: \(g^{d}\{S_i,S_0,T_k,X_0\}=\{S_{i+d},S_d,T_{k+d},X_d\}\) is a \(b\)-class iff
+\(i=-d\), namely \([S_{-d}T_k\cdot a]=[S_dT_{k+d}\cdot b]\). So \([ma]\) has a second source only if \(i=-d\), and \([mb]\) only if
+\(i=d\). As \(d\ne-d\), every \(m=S_iT_k\) has a class with no other source: \(P\) contains no such monomial.
+
+Profile \(S^2X^2\) (from \(m=S_iX_j=:(i,j)\), \(i\ne0\)): \(\alpha(i,j)=[ma]\) for \(j\ne0\), \(\beta(i,j)=[mb]\) for \(j\ne d\). Write
+\((i;u,v)\) for the class of \(\{S_i,S_0,X_u,X_v\}\); \((i;u,v)=(i';u',v')\) iff they are identical or \(i'=-i\),
+\(\{u',v'\}=\{u-i,v-i\}\). With \(\alpha(i,j)=(i;j,0)\), \(\beta(i,j)=(i;j,d)\) this gives the complete list of the other sources
+of a class:
+
+- \(\alpha(i,j)\): (A1) \(\alpha(-i,-i)\) if \(j=i\); (A2) \(\beta(i,0)\) if \(j=d\); (A3) \(\beta(-i,-i)\) if \(j=i+d\); (A4) \(\beta(d,j+d)\) if \(i=-d\).
+- \(\beta(i,j)\): (B1) \(\beta(-i,d-i)\) if \(j=i+d\); (B2) \(\alpha(i,d)\) if \(j=0\); (B3) \(\alpha(-i,d-i)\) if \(j=i\); (B4) \(\alpha(-d,j-d)\) if \(i=d\).
+
+Here \((i,i)=g^ia\), \((i,i+d)=g^ib\), \((i,0)\) and \((i,d)\) are the monomials sharing \(x\), resp. \(x'\); note
+\((d,d)=g^da\) and \((-d,0)=g^{-d}b\) are both. The vectors \((i,0)+(i,d)=S_i(x+x')\) are valid by (A2)/(B2), and
+\(g^fP'+g^{-f}P'=(f,f)+(f,f+d)+(-f,-f)+(-f,d-f)\) is valid: \(\alpha(f,f)=\alpha(-f,-f)\), \(\beta(f,f+d)=\beta(-f,d-f)\),
+\(\alpha(f,f+d)=\beta(-f,-f)\) (both exist iff \(f\ne-d\)), \(\beta(f,f)=\alpha(-f,d-f)\) (both exist iff \(f\ne d\)).
+
+Conversely let \(U\) be the set of the \((i,j)\in P\), \(i\ne0\); its classes cancel.
+(a) If \(j\notin\{0,d,i,i+d\}\): only (A4), (B4) can apply; if \(i\ne-d\), \(\alpha(i,j)\) has no other source, and if \(i=-d\),
+\(\beta(i,j)\) has none. So \(U\) has no such monomial.
+(b) Add \(S_i(x+x')\) for every \((i,0)\in U\): now no \((i,0)\) is in \(U\), so no class \(\beta(i,0)\) occurs.
+(c) Fix a half system \(H\ni d\) of \(\mathbb Z_p\setminus\{0\}\). For \(f\in H\) with \((f,f)\in U\) add \(g^fP'+g^{-f}P'\), and for
+\(f=d\) also \(S_{-d}(x+x')\), to keep \((-d,0)\) out. Now \((f,f)\notin U\) for \(f\in H\), in particular \((d,d)\notin U\).
+(d) \((i,d)\in U\) with \(i\ne\pm d\): for \(\alpha(i,d)\), (A1), (A3), (A4) do not apply and (A2) is excluded by (b):
+impossible. So the only possible monomial \((i,d)\) is \((-d,d)\).
+(e) \((-f,-f)\in U\), \(f\in H\): \(\alpha(-f,-f)\) has the sources \(\alpha(f,f)\) (absent by (c)), \(\beta(-f,0)\) if \(f=-d\) (absent, and
+\(-d\notin H\)), \(\beta(d,0)\) if \(f=d\) (absent): impossible. So \(U\) contains no \((i,i)\).
+(f) \((i,i+d)\in U\), \(i\ne-d\): \(\alpha(i,i+d)\) has the only other source \(\beta(-i,-i)\), absent by (e): impossible.
+(g) \(U\subseteq\{(-d,d)\}\): the other sources of \(\alpha(-d,d)\) are \(\beta(-d,0)\) (A2) and \(\beta(d,2d)\) (A4), absent by (b), (c) and
+by (f). So \(U=\emptyset\). The vectors are independent: \(g^fP'+g^{-f}P'\), \(f\in H\), is the only one containing \((f,f+d)\). \(\square\)
+
+Test (audits/scripts/audit_r034_claude_sec69_73_pass2.py, mode E): for every sharing binomial up to translation
+the kernel of \(P\mapsto\operatorname{Tr}(PP')\) was computed by Gaussian elimination and equals the span above (same type,
+dimension \((9p-3)/2\)) resp. the R064 span (two types, \((7p-1)/2\)): \(p=3\) (\(\lambda=1,2\)), 5 (2, 3), 7 (2, 3, 5),
+11 (2, 3, 6), 13 (3, 4). For disjoint binomials the kernel dimension takes several values (for example 6, 7, 8,
+9 and 30 at \(p=7\); the value \((9p-3)/2\) exactly for \(P'=a+g^fa\), checked at \(p=5,7\)); no normal form is proposed for them.
+
+The row count for this one-type normal form is not proved here (data: at most 2 rows, and at most 1 when
+\(2\le|P|\le4\) modulo \(P\mapsto P+P'\), \(p=5,7\), and \(|P|\le3\) at \(p=11\)).
 
 second AI audit: no gap found.

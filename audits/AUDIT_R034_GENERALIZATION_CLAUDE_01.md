@@ -3399,3 +3399,250 @@ Nothing specific in these sections. The same coordinates (g a
 translation on each group, D an affine line of slope mu) would give exact
 row sets for R061(a) and for the binomial P' of sections 69 to 73; not
 done.
+
+
+## Audit pass 2 of sections 69 to 73 (2026-12-19, run 291; item 25b-13): data of 69 to 71, reduction of 72, R064
+
+Audited state: blob 34c51ccf21 of the proof file (last commit touching it:
+f53a50d, the auditor's run 290), lines 2391 to 2501. Re-audit under rule
+(b), angles taken from the pass 1 leftovers: (i) section 69 (hill-climbing
+data) replaced by exhaustive enumerations; (ii) the binomial of ONE type,
+for which the file has no normal form; (iii) R064 once more by hand and
+at p = 3. New script with integer bit vectors, no code shared with pass 1
+or with the author's r410.py, r428.py to r430.py (the author's scripts
+were not run).
+
+### Hand check of sections 72, 73
+
+All classes of a monomial m against a = s x, b = s y were listed by
+profile again (S X^2 Y, S X Y^2: single S-variable s itself, sets
+pairwise distinct, so no XY-monomial except xy and no (x, y'), (y, x');
+S^2 X^2, S^2 Y^2: translates with D_a = -D_a, D_b = -D_b; S^2 X Y: y,
+resp. x, is the single variable of its group IN EVERY set of this
+profile, so equal classes are equal sets: C_f = C_h iff f = h, pairing
+(x, s') with (y, s'), f in D_a iff -f in D_b). Every use of the
+single-variable rule in 72, 73 is with the SAME variable. The only
+arithmetic input is f != -f for f != 0 (p odd) and g^f x != x
+(lambda != 0); nothing needs p >= 5. Result: sections 72 (i), (ii), the
+two lemmas of 73 and R064: OK.
+
+### Findings
+
+- Sections 72, 73, R064: OK (as in pass 1). R064 also holds at p = 3
+  (mode E).
+- Section 69, last sentence ("No product with |P'| = 2 and |P| >= 2
+  exceeding 2 rows was found"): MINOR. P and P + P' are both valid
+  (Tr(P'P') = 0) and give the same generator span, hence the same rows.
+  So for harmonic lambda the valid P = m + P' with |P| = 3 covers 3 rows
+  (P' = y0 z0 + y1 w0, P = P' + y1 z0; p = 5, 7, 11, lambda = 2): a
+  product with |P'| = 2, |P| >= 2 and 3 rows exists; it is the
+  single-monomial configuration in disguise. The sentence reports a
+  search, so it is not a false claim, but any future statement "binomial
+  P', |P| >= 2: at most 2 rows" must be made modulo P -> P + P'.
+  Annotated in section 69 and in the Auditor note of run 291.
+- Section 69, exhaustive replacement (mode F): with P counted modulo
+  P -> P + P', a binomial P' with 2 <= |P| <= 4 (p = 5, 7) or
+  2 <= |P| <= 3 (p = 11) never exceeds 2 rows; three rows only for a
+  disjoint P' with a single monomial P (lambda = 2 or 1/2 tested), two
+  rows with |P| >= 2 only for a sharing P' of two types. This agrees
+  with R059, R062/R063 by symmetry, sections 70 and 76.
+- Sections 70, 71: not rerun (reproduced in pass 1). Mode F reproduces
+  the content of the table of section 70 on ALL binomials: for two
+  types, p = 7, lambda = 3, |P| = 3 the maximum is 1 modulo P + P'
+  (the 252 products with 2 rows among the |P| = 3 are exactly of the
+  form m + P'); lambda = 2: maximum 2.
+- New (auditor), binomial of one type P' = s(x + x'): normal form
+  P = s L + sigma (x + x') + sum of pairs g^f P' + g^-f P', sigma in
+  (S minus s) union T, kernel dimension (9p - 3)/2. Proved by hand (the
+  proof is in the Auditor note of run 291 in the proof file) and
+  confirmed as an equality of spaces (mode E). Two points where the
+  one-type case differs from the argument of sections 72, 73 and where
+  a careless transfer would be wrong: (1) for m = S_i T_k the two
+  classes have single X-variables x and x', which are DIFFERENT, so the
+  single-variable rule does not apply and there is a real coincidence
+  [S_-d T_k a] = [S_d T_(k+d) b] (x' = g^d x in normalised indices);
+  such m are still excluded because -d != d; (2) the translates
+  g^d a = S_d x' and g^-d b = S_-d x are sharing monomials.
+- Disjoint binomials: kernel dimension not constant (p = 7: 6, 7, 8, 9,
+  30; p = 13: 9, 10, 11, 12, 57); (9p - 3)/2 exactly when b is a
+  translate of a (checked p = 5, 7). No normal form attempted.
+
+No GAP, no ERROR. One MINOR (annotation), one addition.
+
+### Tests
+
+    python3 audits/scripts/audit_r034_claude_sec69_73_pass2.py E p lam
+    python3 audits/scripts/audit_r034_claude_sec69_73_pass2.py F p lam k
+
+Mode E (kernel of P -> Tr(P P') for every binomial up to translation;
+asserts: predicted vectors valid, independent, and as many as the kernel
+dimension):
+
+    E: p 3 lambda 1
+       disjoint                72 binomials up to translation; kernel dimensions {5: 54, 8: 9, 12: 9}
+       sharing, same type      18 binomials up to translation; kernel dimensions {12: 18}
+       sharing, two types      27 binomials up to translation; kernel dimensions {10: 27}
+       normal form = kernel in all 45 sharing binomials (two types: (7p-1)/2 = 10; same type: (9p-3)/2 = 12)
+    E: p 3 lambda 2
+       disjoint                72 binomials up to translation; kernel dimensions {5: 54, 8: 9, 12: 9}
+       sharing, same type      18 binomials up to translation; kernel dimensions {12: 18}
+       sharing, two types      27 binomials up to translation; kernel dimensions {10: 27}
+       normal form = kernel in all 45 sharing binomials (two types: (7p-1)/2 = 10; same type: (9p-3)/2 = 12)
+    E: p 5 lambda 2
+       disjoint               420 binomials up to translation; kernel dimensions {6: 300, 7: 60, 8: 30, 21: 30}
+       sharing, same type      60 binomials up to translation; kernel dimensions {21: 60}
+       sharing, two types      75 binomials up to translation; kernel dimensions {17: 75}
+       normal form = kernel in all 135 sharing binomials (two types: (7p-1)/2 = 17; same type: (9p-3)/2 = 21)
+    E: p 5 lambda 3
+       disjoint               420 binomials up to translation; kernel dimensions {6: 300, 7: 60, 8: 30, 21: 30}
+       sharing, same type      60 binomials up to translation; kernel dimensions {21: 60}
+       sharing, two types      75 binomials up to translation; kernel dimensions {17: 75}
+       normal form = kernel in all 135 sharing binomials (two types: (7p-1)/2 = 17; same type: (9p-3)/2 = 21)
+    E: p 7 lambda 3
+       disjoint              1260 binomials up to translation; kernel dimensions {6: 126, 7: 882, 8: 126, 9: 63, 30: 63}
+       sharing, same type     126 binomials up to translation; kernel dimensions {30: 126}
+       sharing, two types     147 binomials up to translation; kernel dimensions {24: 147}
+       normal form = kernel in all 273 sharing binomials (two types: (7p-1)/2 = 24; same type: (9p-3)/2 = 30)
+    E: p 7 lambda 2
+       disjoint              1260 binomials up to translation; kernel dimensions {6: 126, 7: 882, 8: 126, 9: 63, 30: 63}
+       sharing, same type     126 binomials up to translation; kernel dimensions {30: 126}
+       sharing, two types     147 binomials up to translation; kernel dimensions {24: 147}
+       normal form = kernel in all 273 sharing binomials (two types: (7p-1)/2 = 24; same type: (9p-3)/2 = 30)
+    E: p 7 lambda 5
+       disjoint              1260 binomials up to translation; kernel dimensions {6: 126, 7: 882, 8: 126, 9: 63, 30: 63}
+       sharing, same type     126 binomials up to translation; kernel dimensions {30: 126}
+       sharing, two types     147 binomials up to translation; kernel dimensions {24: 147}
+       normal form = kernel in all 273 sharing binomials (two types: (7p-1)/2 = 24; same type: (9p-3)/2 = 30)
+    E: p 11 lambda 2
+       disjoint              5280 binomials up to translation; kernel dimensions {8: 990, 9: 3630, 10: 330, 11: 165, 48: 165}
+       sharing, same type     330 binomials up to translation; kernel dimensions {48: 330}
+       sharing, two types     363 binomials up to translation; kernel dimensions {38: 363}
+       normal form = kernel in all 693 sharing binomials (two types: (7p-1)/2 = 38; same type: (9p-3)/2 = 48)
+    E: p 11 lambda 3
+       disjoint              5280 binomials up to translation; kernel dimensions {8: 990, 9: 3630, 10: 330, 11: 165, 48: 165}
+       sharing, same type     330 binomials up to translation; kernel dimensions {48: 330}
+       sharing, two types     363 binomials up to translation; kernel dimensions {38: 363}
+       normal form = kernel in all 693 sharing binomials (two types: (7p-1)/2 = 38; same type: (9p-3)/2 = 48)
+    E: p 11 lambda 6
+       disjoint              5280 binomials up to translation; kernel dimensions {8: 990, 9: 3630, 10: 330, 11: 165, 48: 165}
+       sharing, same type     330 binomials up to translation; kernel dimensions {48: 330}
+       sharing, two types     363 binomials up to translation; kernel dimensions {38: 363}
+       normal form = kernel in all 693 sharing binomials (two types: (7p-1)/2 = 38; same type: (9p-3)/2 = 48)
+    E: p 13 lambda 3
+       disjoint              8892 binomials up to translation; kernel dimensions {9: 1872, 10: 6084, 11: 468, 12: 234, 57: 234}
+       sharing, same type     468 binomials up to translation; kernel dimensions {57: 468}
+       sharing, two types     507 binomials up to translation; kernel dimensions {45: 507}
+       normal form = kernel in all 975 sharing binomials (two types: (7p-1)/2 = 45; same type: (9p-3)/2 = 57)
+    E: p 13 lambda 4
+       disjoint              8892 binomials up to translation; kernel dimensions {9: 1872, 10: 6084, 11: 468, 12: 234, 57: 234}
+       sharing, same type     468 binomials up to translation; kernel dimensions {57: 468}
+       sharing, two types     507 binomials up to translation; kernel dimensions {45: 507}
+       normal form = kernel in all 975 sharing binomials (two types: (7p-1)/2 = 45; same type: (9p-3)/2 = 57)
+
+Mode F (every binomial P' up to translation, every valid P with
+|P| <= k, monomials of P' allowed; rows = classes [y0 z_a w_a] in the
+span of all Tr(t P), Tr(t P'); second histogram: only P with
+|P| <= |P + P'|). Run times: seconds for p = 5, about 1 minute for
+p = 7, k = 4, about 5 minutes for p = 11, k = 3.
+
+    F: p 5 lambda 2: 555 binomials P' up to translation, every valid P with |P| <= 4
+       disjoint             |P| = 1:     1170 valid P, rows histogram {1: 970, 2: 160, 3: 40}; with |P| <= |P + P'|: {1: 970, 2: 160, 3: 40}
+       disjoint             |P| = 2:     1650 valid P, rows histogram {0: 1170, 1: 480}; with |P| <= |P + P'|: {0: 870, 1: 360}
+       disjoint             |P| = 3:     2010 valid P, rows histogram {0: 510, 1: 1300, 2: 160, 3: 40}; with |P| <= |P + P'|: {0: 510, 1: 330}
+       disjoint             |P| = 4:     2790 valid P, rows histogram {0: 2190, 1: 600}; with |P| <= |P + P'|: {0: 1320, 1: 240}
+       sharing, same type   |P| = 1:      600 valid P, rows histogram {1: 480, 2: 120}; with |P| <= |P + P'|: {1: 480, 2: 120}
+       sharing, same type   |P| = 2:     3240 valid P, rows histogram {0: 2820, 1: 420}; with |P| <= |P + P'|: {0: 2760, 1: 420}
+       sharing, same type   |P| = 3:    12600 valid P, rows histogram {0: 11700, 1: 900}; with |P| <= |P + P'|: {0: 11700, 1: 420}
+       sharing, same type   |P| = 4:    39360 valid P, rows histogram {0: 38520, 1: 840}; with |P| <= |P + P'|: {0: 36480, 1: 660}
+       sharing, two types   |P| = 1:      825 valid P, rows histogram {1: 585, 2: 240}; with |P| <= |P + P'|: {1: 585, 2: 240}
+       sharing, two types   |P| = 2:     4425 valid P, rows histogram {0: 2940, 1: 1425, 2: 60}; with |P| <= |P + P'|: {0: 2880, 1: 1410, 2: 60}
+       sharing, two types   |P| = 3:    15675 valid P, rows histogram {0: 11320, 1: 4195, 2: 160}; with |P| <= |P + P'|: {0: 11320, 1: 3640, 2: 40}
+       sharing, two types   |P| = 4:    41850 valid P, rows histogram {0: 32920, 1: 8830, 2: 100}; with |P| <= |P + P'|: {0: 30880, 1: 7930, 2: 40}
+       witness of 3 rows, disjoint, |P| = 1: P' = ((0, 5), (1, 10)), P = ((1, 5),)
+       witness of 3 rows, disjoint, |P| = 3: P' = ((0, 5), (1, 10)), P = ((0, 5), (1, 5), (1, 10))
+    F: p 5 lambda 3: 555 binomials P' up to translation, every valid P with |P| <= 4
+       disjoint             |P| = 1:     1170 valid P, rows histogram {1: 970, 2: 160, 3: 40}; with |P| <= |P + P'|: {1: 970, 2: 160, 3: 40}
+       disjoint             |P| = 2:     1650 valid P, rows histogram {0: 1170, 1: 480}; with |P| <= |P + P'|: {0: 870, 1: 360}
+       disjoint             |P| = 3:     2010 valid P, rows histogram {0: 510, 1: 1300, 2: 160, 3: 40}; with |P| <= |P + P'|: {0: 510, 1: 330}
+       disjoint             |P| = 4:     2790 valid P, rows histogram {0: 2190, 1: 600}; with |P| <= |P + P'|: {0: 1320, 1: 240}
+       sharing, same type   |P| = 1:      600 valid P, rows histogram {1: 480, 2: 120}; with |P| <= |P + P'|: {1: 480, 2: 120}
+       sharing, same type   |P| = 2:     3240 valid P, rows histogram {0: 2820, 1: 420}; with |P| <= |P + P'|: {0: 2760, 1: 420}
+       sharing, same type   |P| = 3:    12600 valid P, rows histogram {0: 11700, 1: 900}; with |P| <= |P + P'|: {0: 11700, 1: 420}
+       sharing, same type   |P| = 4:    39360 valid P, rows histogram {0: 38520, 1: 840}; with |P| <= |P + P'|: {0: 36480, 1: 660}
+       sharing, two types   |P| = 1:      825 valid P, rows histogram {1: 585, 2: 240}; with |P| <= |P + P'|: {1: 585, 2: 240}
+       sharing, two types   |P| = 2:     4425 valid P, rows histogram {0: 2940, 1: 1425, 2: 60}; with |P| <= |P + P'|: {0: 2880, 1: 1410, 2: 60}
+       sharing, two types   |P| = 3:    15675 valid P, rows histogram {0: 11320, 1: 4195, 2: 160}; with |P| <= |P + P'|: {0: 11320, 1: 3640, 2: 40}
+       sharing, two types   |P| = 4:    41850 valid P, rows histogram {0: 32920, 1: 8830, 2: 100}; with |P| <= |P + P'|: {0: 30880, 1: 7930, 2: 40}
+       witness of 3 rows, disjoint, |P| = 1: P' = ((0, 5), (1, 12)), P = ((0, 12),)
+       witness of 3 rows, disjoint, |P| = 3: P' = ((0, 5), (1, 12)), P = ((0, 5), (0, 12), (1, 12))
+    F: p 7 lambda 3: 1533 binomials P' up to translation, every valid P with |P| <= 4
+       disjoint             |P| = 1:     3465 valid P, rows histogram {1: 2961, 2: 504}; with |P| <= |P + P'|: {1: 2961, 2: 504}
+       disjoint             |P| = 2:     4788 valid P, rows histogram {0: 3780, 1: 1008}; with |P| <= |P + P'|: {0: 2772, 1: 756}
+       disjoint             |P| = 3:     5670 valid P, rows histogram {0: 1323, 1: 3843, 2: 504}; with |P| <= |P + P'|: {0: 1323, 1: 882}
+       disjoint             |P| = 4:     9135 valid P, rows histogram {0: 7623, 1: 1512}; with |P| <= |P + P'|: {0: 4851, 1: 756}
+       sharing, same type   |P| = 1:     1764 valid P, rows histogram {1: 1512, 2: 252}; with |P| <= |P + P'|: {1: 1512, 2: 252}
+       sharing, same type   |P| = 2:    13104 valid P, rows histogram {0: 11970, 1: 1134}; with |P| <= |P + P'|: {0: 11844, 1: 1134}
+       sharing, same type   |P| = 3:    68796 valid P, rows histogram {0: 66150, 1: 2646}; with |P| <= |P + P'|: {0: 66150, 1: 1134}
+       sharing, same type   |P| = 4:   285768 valid P, rows histogram {0: 283500, 1: 2268}; with |P| <= |P + P'|: {0: 274176, 1: 1638}
+       sharing, two types   |P| = 1:     2205 valid P, rows histogram {1: 1701, 2: 504}; with |P| <= |P + P'|: {1: 1701, 2: 504}
+       sharing, two types   |P| = 2:    16317 valid P, rows histogram {0: 12474, 1: 3717, 2: 126}; with |P| <= |P + P'|: {0: 12348, 1: 3696, 2: 126}
+       sharing, two types   |P| = 3:    80115 valid P, rows histogram {0: 65520, 1: 14343, 2: 252}; with |P| <= |P + P'|: {0: 65520, 1: 12684}
+       sharing, two types   |P| = 4:   295911 valid P, rows histogram {0: 252126, 1: 43659, 2: 126}; with |P| <= |P + P'|: {0: 242550, 1: 41013}
+    F: p 7 lambda 2: 1533 binomials P' up to translation, every valid P with |P| <= 4
+       disjoint             |P| = 1:     3465 valid P, rows histogram {1: 3045, 2: 336, 3: 84}; with |P| <= |P + P'|: {1: 3045, 2: 336, 3: 84}
+       disjoint             |P| = 2:     4788 valid P, rows histogram {0: 3780, 1: 1008}; with |P| <= |P + P'|: {0: 2772, 1: 756}
+       disjoint             |P| = 3:     5670 valid P, rows histogram {0: 1323, 1: 3927, 2: 336, 3: 84}; with |P| <= |P + P'|: {0: 1323, 1: 882}
+       disjoint             |P| = 4:     9135 valid P, rows histogram {0: 7623, 1: 1512}; with |P| <= |P + P'|: {0: 4851, 1: 756}
+       sharing, same type   |P| = 1:     1764 valid P, rows histogram {1: 1512, 2: 252}; with |P| <= |P + P'|: {1: 1512, 2: 252}
+       sharing, same type   |P| = 2:    13104 valid P, rows histogram {0: 11970, 1: 1134}; with |P| <= |P + P'|: {0: 11844, 1: 1134}
+       sharing, same type   |P| = 3:    68796 valid P, rows histogram {0: 66150, 1: 2646}; with |P| <= |P + P'|: {0: 66150, 1: 1134}
+       sharing, same type   |P| = 4:   285768 valid P, rows histogram {0: 283500, 1: 2268}; with |P| <= |P + P'|: {0: 274176, 1: 1638}
+       sharing, two types   |P| = 1:     2205 valid P, rows histogram {1: 1701, 2: 504}; with |P| <= |P + P'|: {1: 1701, 2: 504}
+       sharing, two types   |P| = 2:    16317 valid P, rows histogram {0: 12474, 1: 3717, 2: 126}; with |P| <= |P + P'|: {0: 12348, 1: 3696, 2: 126}
+       sharing, two types   |P| = 3:    80115 valid P, rows histogram {0: 65604, 1: 14175, 2: 336}; with |P| <= |P + P'|: {0: 65604, 1: 12516, 2: 84}
+       sharing, two types   |P| = 4:   295911 valid P, rows histogram {0: 252210, 1: 43491, 2: 210}; with |P| <= |P + P'|: {0: 242634, 1: 40845, 2: 84}
+       witness of 3 rows, disjoint, |P| = 1: P' = ((0, 7), (1, 14)), P = ((1, 7),)
+       witness of 3 rows, disjoint, |P| = 3: P' = ((0, 7), (1, 14)), P = ((0, 7), (1, 7), (1, 14))
+    F: p 11 lambda 3: 5973 binomials P' up to translation, every valid P with |P| <= 3
+       disjoint             |P| = 1:    14355 valid P, rows histogram {1: 13035, 2: 1320}; with |P| <= |P + P'|: {1: 13035, 2: 1320}
+       disjoint             |P| = 2:    19470 valid P, rows histogram {0: 16830, 1: 2640}; with |P| <= |P + P'|: {0: 12210, 1: 1980}
+       disjoint             |P| = 3:    22440 valid P, rows histogram {0: 4785, 1: 16335, 2: 1320}; with |P| <= |P + P'|: {0: 4785, 1: 3300}
+       sharing, same type   |P| = 1:     7260 valid P, rows histogram {1: 6600, 2: 660}; with |P| <= |P + P'|: {1: 6600, 2: 660}
+       sharing, same type   |P| = 2:    83160 valid P, rows histogram {0: 78870, 1: 4290}; with |P| <= |P + P'|: {0: 78540, 1: 4290}
+       sharing, same type   |P| = 3:   660660 valid P, rows histogram {0: 649770, 1: 10890}; with |P| <= |P + P'|: {0: 649770, 1: 4290}
+       sharing, two types   |P| = 1:     8349 valid P, rows histogram {1: 7029, 2: 1320}; with |P| <= |P + P'|: {1: 7029, 2: 1320}
+       sharing, two types   |P| = 2:    95469 valid P, rows histogram {0: 81510, 1: 13629, 2: 330}; with |P| <= |P + P'|: {0: 81180, 1: 13596, 2: 330}
+       sharing, two types   |P| = 3:   726363 valid P, rows histogram {0: 649440, 1: 76263, 2: 660}; with |P| <= |P + P'|: {0: 649440, 1: 69300}
+    F: p 11 lambda 2: 5973 binomials P' up to translation, every valid P with |P| <= 3
+       disjoint             |P| = 1:    14355 valid P, rows histogram {1: 13255, 2: 880, 3: 220}; with |P| <= |P + P'|: {1: 13255, 2: 880, 3: 220}
+       disjoint             |P| = 2:    19470 valid P, rows histogram {0: 16830, 1: 2640}; with |P| <= |P + P'|: {0: 12210, 1: 1980}
+       disjoint             |P| = 3:    22440 valid P, rows histogram {0: 4785, 1: 16555, 2: 880, 3: 220}; with |P| <= |P + P'|: {0: 4785, 1: 3300}
+       sharing, same type   |P| = 1:     7260 valid P, rows histogram {1: 6600, 2: 660}; with |P| <= |P + P'|: {1: 6600, 2: 660}
+       sharing, same type   |P| = 2:    83160 valid P, rows histogram {0: 78870, 1: 4290}; with |P| <= |P + P'|: {0: 78540, 1: 4290}
+       sharing, same type   |P| = 3:   660660 valid P, rows histogram {0: 649770, 1: 10890}; with |P| <= |P + P'|: {0: 649770, 1: 4290}
+       sharing, two types   |P| = 1:     8349 valid P, rows histogram {1: 7029, 2: 1320}; with |P| <= |P + P'|: {1: 7029, 2: 1320}
+       sharing, two types   |P| = 2:    95469 valid P, rows histogram {0: 81510, 1: 13629, 2: 330}; with |P| <= |P + P'|: {0: 81180, 1: 13596, 2: 330}
+       sharing, two types   |P| = 3:   726363 valid P, rows histogram {0: 649660, 1: 75823, 2: 880}; with |P| <= |P + P'|: {0: 649660, 1: 68860, 2: 220}
+       witness of 3 rows, disjoint, |P| = 1: P' = ((0, 11), (1, 22)), P = ((1, 11),)
+       witness of 3 rows, disjoint, |P| = 3: P' = ((0, 11), (1, 22)), P = ((0, 11), (1, 11), (1, 22))
+
+Controls of the new script: the numbers of valid P agree with a direct
+enumeration of all k-subsets (p = 3, k = 2, 3, 4, and p = 5, k = 3; a
+first version counted each 4-set three times, found by this control and
+corrected before any number was recorded); row sets and validity agree
+with the pass 1 functions rows_of, sig on 1600 random pairs (P, P'),
+p = 5, 7, 11 (712 with a covered row).
+
+### Not done
+
+- Sections 70, 71 tables were not recomputed in the author's
+  normalisation (the factor 2 of pass 1 stays unexplained).
+- r410.py, r428.py were not run; their p = 11 searches go to |P| <= 6,
+  the exhaustive enumeration here stops at |P| = 3 for p = 11 and at
+  |P| = 4 for p = 5, 7.
+- No row bound is proved for the one-type normal form, and no normal
+  form for disjoint binomials.
+
+### Verdict (sections 69 to 73, pass 2)
+
+second AI audit: no gap found. R064 unchanged.
