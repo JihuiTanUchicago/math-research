@@ -3121,3 +3121,154 @@ R058 and section 50 (item 25b-9, pass 2 in run 287). r417.py to r423.py. The man
 second AI audit: no gap found (the gap of pass 1 in Step 1, class 3, was found again independently
 and its repair confirmed; Steps 2, 3 confirmed as exact statements about the span on every
 configuration for all primes 5 <= p <= 31, and at p = 3).
+
+## Audit pass 2 of sections 62 to 65 and the Lemma of section 66 (2026-12-19, run 289; item 25b-11): R060, R061, R062
+
+Audited state: blob d4b403d2cb (HEAD a90003a), which contains the pass 1
+annotations and the Auditor revision of run 26. Scope: sections 62, 63,
+64 and the Lemma of section 66 REDERIVED on paper from the definitions
+before reading the proofs (angle of this pass), then compared line by
+line with the text and with the run 26 repair; data of section 65
+(r425) and of section 66 (r426) reproduced with a new program; r424,
+r425 not read; r426.py read (22 lines) only to explain a factor 2.
+
+### Rederivation (auditor), and comparison
+
+Notation: m0 = u0 v0, W the third group, shifts s_U, s_V, s_W (a
+permutation of 1, 1, lambda). Profiles of the classes of E_t:
+
+| t in | alpha (u0 v) | beta (u v0) | gamma (u0 w) | delta (v0 w) |
+|---|---|---|---|---|
+| U | U^2 V | U^2 V | U^2 W | yzw |
+| V | V^2 U | V^2 U | yzw | V^2 W |
+| W | yzw | yzw | W^2 U | W^2 V |
+
+Grounds [t m0]: U^2 V, V^2 U, and the yzw line l(m0). Consequence used
+everywhere: U^2 W occurs only in the U-group, V^2 W only in the
+V-group, W^2 U and W^2 V only in the W-group, so in any representation
+of a row each group's combination must have these parts equal to zero
+on its own, and the grounded yzw classes are exactly l(m0).
+
+- R060. OK. The yzw classes are Z_p^2; with u_a v_b w_c normalised to
+  a = 0 the line of a UV monomial is the fibre of b - a s_V / s_U, so UV
+  lines are parallel and a monomial on the line L is g^f m_L with
+  distinct f; E_{w_c} restricted to L is x^c sigma_L. The diagonal
+  meets every line of each of the three parallel families exactly once
+  (for the family zw this is a(1 - lambda), bijective because lambda is
+  not 1: the only place where lambda != 1 enters; lambda != 0 is needed
+  for the classes to have p elements). Auditor's sharper form, which the
+  proof gives without change: for ANY sum P of UV monomials (Tr not
+  needed) the number of covered rows is
+
+      1 + [ exactly one line L* != l(m0) carries monomials of P, and
+            gcd(sigma_L*, x^p - 1) = 1 over F2 ].
+
+  In particular a second row needs an odd number of monomials on L*.
+  Tested as an equality (mode A below).
+- Section 63, Reduction lemma. OK. (i) the V-variable v0 is alone in its
+  group in [m m0], so a translation matching two such classes is
+  trivial. (ii) j s_U = a and a' = -a, j s_V = b and b' = -b: uses p odd
+  only through "the pair is two different monomials". (iii) OK.
+  MINOR (reading): the decomposition P = A + B + Gamma + Delta omits the
+  monomial m0 itself, which may belong to P (m0 m0 = 0); it contributes
+  only grounded classes, like a translate, and is deleted by (iii) with
+  f = 0.
+- Group W. OK (classes {u0, w1, w2} have one U-variable; |W| >= 2).
+- Groups U, V. The run 26 correction is right: I obtained
+  T(k) Gamma(c) + T(-k) Gamma(c - k s_W / s_U) = 0 independently, hence
+  T inside {u0} iff Gamma_W is neither empty nor W. New in this pass:
+  the criterion is tested as a dimension statement on every P visited
+  (dimension of the admissible T in U minus u0: 0, (p-1)/2 for
+  Gamma_W = W, p-1 for Gamma empty), modes C, D.
+- R061(a). OK with the run 26 repair; rederived: when both W-sets are
+  full, the U-group vectors are the full lines l(u_k v0) and the V-group
+  vectors the full lines l(u0 v), all parallel to l(m0).
+- R061(b). OK. MINOR (reading): "at most 2 rows" is attained for
+  |P| = 1 except when the row of the line l(u0 w) is its grounded point
+  (one w per type; 6 of the 6p single monomials over the three types
+  give one row, mode C).
+- Section 64. OK. The sentence "By section 63 the U-group contributes
+  nothing" is true for Delta empty for the reason given in the run 26
+  revision (no yzw class at all), independent of the false paragraph.
+  "At most one row off l_2 and l(m0)": epsilon = 0 would make e_r
+  grounded. The three bounds may count d(m0) twice; harmless.
+- Lemma of section 66. OK.
+- Case list of R062: exhaustive.
+
+### Tests
+
+    python3 audits/scripts/audit_r034_claude_sec62_66_pass2.py MODE p lam [arg]
+
+Pure Python, rows by F2 elimination on integers, three types of m0.
+
+Mode A (exact form of R060; exhaustive |P| <= arg over ALL p^2 monomials
+of type UV, then 3000 random P per type on one or two lines with a pair
+of translates half of the time): predicted = computed in every case.
+
+    A 5 2 (|P|<=3)   16875 sums, two rows in 3804       A 5 3: same
+    A 7 3 (|P|<=3)   67947 sums, two rows in 6600
+    A 11 2 (|P|<=3)  895083 sums, two rows in 30030     (13 s)
+    A 13 3 (|P|<=2)  52095 sums, two rows in 9768
+    A 17 2 (|P|<=2)  134715 sums, two rows in 17817
+
+Mode B (section 66, r426: p = 11, lambda = 2, m0 = y0 z0, all P of 2 or
+3 sharing monomials):
+
+    (|P|, rows): (2,1) 821, (2,2) 20, (2,3) 20, (3,1) 11420, (3,2) 40, (3,3) 20
+    three rows by kinds: beta gamma 10, alpha delta 10, alpha beta gamma 10, alpha beta delta 10
+    every three-row triple contains a three-row pair (asserted); example y0 w1 + y1 z0: 3 rows
+
+The text has 20 for each kind: exactly twice. r426.py sums over the
+list `reps` of r399.py (six representatives, see pass 1 of sections 40
+to 43), and for lambda = 2 only m0 of type yz gives three rows. Same
+pattern p - 1 per kind at p = 5, 7, 13; for lambda = 3, 6, 10 at p = 11
+and m0 = y0 z0: no three-row product of size <= 3. MINOR (reading note
+only): the counts of section 66 are per six representatives.
+
+Mode C (ALL P of at most arg sharing monomials; R061(a), (b), R062,
+Lemma of 66, U / V criterion asserted on each): no violation. Rows
+1 / 2 / 3, three types together:
+
+    p = 11, lambda = 2, |P| <= 4          lambda = 3
+    R060 (sharing only)       18525 / 60 / 0      18525 / 60 / 0
+    R061(a)                   172728 / 60 / 0     172728 / 60 / 0
+    R061(b), |P| = 1          6 / 60 / 0          6 / 60 / 0
+    R061(b), |P| >= 2         3300 / 0 / 0        3300 / 0 / 0
+    one empty, |.| = 1        88666 / 460 / 40    88626 / 540 / 0
+    one empty, |.| = 2        69630 / 0 / 0       69630 / 0 / 0
+    one empty, |.| >= 3       22770 / 0 / 0       22770 / 0 / 0
+
+    p = 13, |P| <= 3: lambda = 2: "|.| = 1" 23022 / 408 / 48; lambda = 4: 22974 / 504 / 0
+    p = 17, |P| <= 3, lambda = 2: "|.| = 1" 53350 / 544 / 64; all other lines x / y / 0
+    p = 5, |P| <= 4, lambda = 2, 3: "|.| = 1" 2590 / 184 / 16 (both harmonic at p = 5)
+
+Mode D (random large P, shapes: up to 15 sharing monomials; Gamma_W = W;
+Gamma_W = Delta_W = W; one of Gamma, Delta empty; pair of translates
+added half of the time and the rows compared): no violation at
+(p, lambda, trials per type) = (7, 2, 400), (7, 3, 400), (11, 2, 4000),
+(11, 3, 4000), (13, 2, 4000), (13, 4, 4000), (17, 3, 2000),
+(19, 2, 2000), (23, 2, 1000). Full W-set: always one row (5142 sums at
+p = 11, 5148 at p = 13, 2537 at 17, 2548 at 19, 1265 at 23). Three rows:
+only at lambda = 2 (5 sums at p = 13), always with a single gamma or
+delta. This reproduces the content of the table of section 65 (never
+above 3; 3 only for harmonic lambda), not its histograms (different
+sampling).
+
+Observation (not a statement of these sections): with |Gamma_W| = 2 or
+|Delta_W| = 2 and the other set empty, one row in every case visited
+(69630 sums at p = 11, 26928 at p = 17). Still unproved in the
+repository as far as these sections go (pass 1 of item 25b-12 has the
+same remark).
+
+### Not checked
+
+r424.py, r425.py not read; histograms of section 65 not reproduced as
+such. For |P| >= 5 at p >= 11 only random sums. "Manuscript Theorem 9"
+(section 65) belongs to the paper rows of the checklist.
+
+### Verdict (sections 62 to 66 lemma, pass 2)
+
+second AI audit: no gap found (beyond the gap repaired in run 26, whose
+repair was rederived and confirmed). Two reading notes (m0 itself in P;
+counts of section 66 per six representatives) and one sharper form of
+R060.

@@ -4575,3 +4575,26 @@ audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md, pass 2 of sections 53 to 60. Supp
    \(p=3\), \(\lambda=2\) either.
 
 second AI audit: no gap found.
+
+## Auditor note (2026-12-19, audit run 289): second pass of sections 62 to 65 and the Lemma of section 66
+
+No statement of these sections is changed. R060, the Reduction lemma, "Group \(W\)", the corrected "Groups
+\(U\), \(V\)" criterion, R061 (with the repair of 2026-12-04), section 64, R062 and the Lemma of section 66
+were rederived from the definitions before reading the proofs; details in
+audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md, pass 2 of sections 62 to 66. Supplements:
+
+1. Sharper form of R060 (same proof): for any sum \(P\) of monomials of type \(UV\) the number of covered rows
+   is \(1+[\)exactly one line \(L^*\ne\ell(m_0)\) carries monomials of \(P\) and \(\gcd(\sigma_{L^*},x^p-1)=1\) over
+   \(\mathbb F_2]\). Verified as an equality on all \(P\) with \(|P|\le3\) at \(p=5,7,11\), \(|P|\le2\) at
+   \(p=13,17\), and on random \(P\) of any size on one or two lines.
+2. Reading notes. (a) In section 63, \(P\) may also contain \(m_0\) itself; it contributes only grounded classes
+   and is deleted like a translate (\(f=0\) in (iii)). (b) The counts "(20)" of section 66 are sums over the
+   six representatives of `r399.py`; for one \(m_0=y_0z_0\) at \(p=11\), \(\lambda=2\) they are 10 for each of the four
+   kinds (\(p-1\) at \(p=5,7,13\)). (c) In R061(b) a single \(\gamma\) or \(\delta\) gives 2 rows except when the row
+   of its line is the grounded point (then 1).
+3. New program audits/scripts/audit_r034_claude_sec62_66_pass2.py: all \(P\) of at most 4 sharing monomials at
+   \(p=11\) (\(\lambda=2,3\)), at most 3 at \(p=13,17\), and random large \(P\) (including full \(W\)-sets) for
+   \(p\le23\): no violation of R061(a), R061(b), R062, the Lemma of section 66 or the corrected \(U\), \(V\)
+   criterion (tested as a dimension count); three rows only for \(\lambda=2\) and a single \(\gamma\) or \(\delta\).
+
+second AI audit: no gap found.
