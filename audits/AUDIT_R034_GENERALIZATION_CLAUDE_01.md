@@ -3878,3 +3878,92 @@ L_X (a random L_X is added and the result compared).
 ### Verdict (sections 81, 82, pass 2)
 
 second AI audit: no gap found.
+
+## Audit pass 2 of section 98 (2026-12-19, run 292; item 25b-16): R067, the mixed case |sigma| = |L| = 1
+
+Second AI audit (same model family as the author; not an independent
+human review). Audited blob: 65f01f86ad for section 98 (the auditor
+note of run 292 was appended after it; section 98 itself unchanged
+since pass 1).
+Scope: section 98 only (statement and whole proof of R067), together
+with the auditor remark of run 30 for l in {x, y}, and the counts of
+sections 96, 97 that follow from R067 (two-unit configurations
+6 * 4 (p-1) p^2; two unit rows 168 / 440 at p = 7 / 11, lambda = 2).
+NOT in scope and not re-run: the searches and SAT / hill-climbing data
+of sections 83 to 95 (pass 1 reproduced the displayed products only).
+Angle: pass 1 compared the spans group by group with the spans written
+in the proof (p <= 11). This pass (i) rederives every case by hand
+before looking at the proof's intermediate claims, and (ii) tests the
+THEOREM as one exact statement, the set of unit vectors and the
+dimension of the yzw-span computed jointly over the three groups, for
+every l in X u Y (x, y included), extended to p = 13 exhaustively and
+p = 17, 19, 23 by sampling, with the row clause decided by the line map
+rather than by a list of harmonic values.
+
+### Findings by step
+
+- Separation by group: OK (for eps = 0 the non-yzw profiles are X^2 S,
+  Y^2 S, S^2 X, S^2 Y, one family per group of t; the S-group has no yzw
+  class; for eps = 1 also X^2 Y, Y^2 X).
+- eps = 0, Y-group: OK. alpha on {y-c} (and y), beta on {y, y+c},
+  alpha_{y-c} = beta_{y+c}; W_1 = (x-e, y-c) + (l, y),
+  Z = (x, y-c) + (x-e, y) + (l, y+c): recomputed, agree.
+- eps = 0, X-group: OK. Pairs through x: alpha_u = [u = l] gamma_x +
+  [u = x-e] gamma_{x+e}. Pairs through x-e give gamma_t = [t = l+e]
+  gamma_{x-e} for t not in {x, x+e}. Generic l: uses x-e != l+e
+  (l != x-2e), x-e != x+e (p odd), and the private pair {x+e, l}
+  (l != x-e); only gamma_x = alpha_l survives. l = x+e: gamma_l free
+  with alpha_{x-e} = gamma_l, V = (x, y-c) + (x-e, y), U = Z + V; needs
+  x-e != x+2e (p != 3). l = x-2e: gamma_{x-e} free and pure,
+  U = (l, y-c). l = x-e: gamma constant on X \ {x}; the p-1 >= 4 terms
+  of V' in the column y-c against at most 2 from W_1, Z: V' is in no
+  unit (this is where p >= 5 is used a second time). All four agree
+  with the text.
+- Units for eps = 0: OK (supports recomputed; disjoint in the two
+  two-unit cases; W_1 + Z has weight 3 for l = x-e, 5 otherwise).
+- eps = 1: OK. The sentence "gamma_sigma leaves [sigma s l]
+  uncancelled" was checked with care, because S^2 X classes with
+  different X-variables (x and l) CAN coincide after translation
+  ([sigma s l] = [t s x] when l = g^d x, t = g^{-d} s). It is correct
+  because the S^2 Y equations have already confined alpha to {sigma}
+  and gamma to {s, sigma}, and alpha_sigma {sigma, s}@x cancels against
+  gamma_s {s, sigma}@x; nothing is left to cancel {sigma, s}@l.
+- Rows: OK. The six displacements of U for l = g^{-2d} x are
+  (-2d, -lambda d), (-d, -2 lambda d), (d, 2 lambda d), (2d, lambda d),
+  (-d, lambda d), (d, -lambda d): diagonal iff lambda = 2, 1/2, 1/2, 2,
+  -1, -1.
+- Byproduct (not in the text, consistent with it): the dimension of
+  the yzw-span is 2 for eps = 1; for eps = 0 it is 3, and 4 exactly
+  when l is g^d, g^{-d} or g^{-2d} of x or y (and 4 / 2 for l in
+  {x, y}, as in the remark of run 30).
+
+No MINOR, GAP or ERROR. The hypothesis l not in {x, y} of the unit
+clause (pass 1) stays as annotated.
+
+### Tests
+
+    cd audits/scripts
+    python3 audit_r034_claude_sec98_pass2.py U p lam [n]
+
+asserts in every configuration (all six group assignments, all x, y,
+d != 0, l in X u Y, eps): unit set = predicted set, dimension =
+predicted, two rows only in the family l = g^{-2d} x or y with eps = 0,
+and there exactly when the displaced point is on the diagonal.
+
+    U: p 5 lambda 2: 12000 configurations; ... configurations with 2 rows: 80     (lambda 3 = 1/2: 80; lambda 4 = -1: 80)
+    U: p 7 lambda 2: 49392 configurations; ... 2 rows: 168      (lambda 3: 0; lambda 4 = 1/2: 168; lambda 6 = -1: 168)
+    U: p 11 lambda 2: 319440 configurations; ... 2 rows: 440    (lambda 3: 0; lambda 6 = 1/2: 440; lambda 10 = -1: 440)
+    U: p 13 lambda 2: 632736 configurations; ... 2 rows: 624
+    U: p 13 lambda 7: 120000 configurations (sampled); ... 2 rows: 95     (7 = 1/2)
+    U: p 17 lambda 9: 48000 configurations (sampled); ... 2 rows: 21      (9 = 1/2)
+    U: p 19 lambda 18: 30000 configurations (sampled); ... 2 rows: 7      (18 = -1)
+    U: p 23 lambda 5: 18000 configurations (sampled); ... 2 rows: 0       (not harmonic)
+
+At p = 7, lambda = 2 the configurations with two units and l not in
+{x, y} number 7056 = 6 * 4 (p-1) p^2 (section 97), those with two unit
+rows 168 (section 96 table; 440 at p = 11). The value 624 at p = 13 is
+not stated in the file (its p = 13 run reports the maximum only).
+
+### Verdict (section 98, pass 2)
+
+second AI audit: no gap found.
