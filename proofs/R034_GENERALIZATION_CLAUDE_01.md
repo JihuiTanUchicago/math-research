@@ -4468,3 +4468,35 @@ audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md, pass 2 of sections 33, 34):
    (section 33) is still not reproduced beyond three.
 
 Verdict for sections 33, 34, second pass: second AI audit: no gap found.
+
+## Auditor revision (2026-12-19, second AI audit, run 285): sections 35 to 39, second pass
+
+No statement was changed. Remarks (details and commands in
+audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md, pass 2 of sections 35 to 39;
+script `audits/scripts/audit_r034_claude_sec35_39_pass2.py`):
+
+1. The block list of section 37 was typed again from the text and agrees,
+   as a formal sum, with the residual of an independent implementation of
+   sections 10, 11, for all eleven known tiles of \(\lambda=3\) at three
+   primes each. In every case the flattening rank of the residual equals
+   the number of distinct quadric classes: grouping equal quadrics is
+   optimal among corrections (quadric in \(x\)) times (invariant pure
+   quadric).
+2. Rows missing from the table of section 37 (window with parameters
+   reduced to \((-N/2,N/2]\)): \(N=32\): \(m_Z,m_S=8,2\), \(w=93\),
+   \(23/18\); \(N=44\): \(12,2\), \(w=127\), \(31/26\); \(N=59\): \(9,10\),
+   \(w=195\), \(49/28\); and the auditor's tiles of run 282, \(N=80\):
+   \(23,3\), \(w=261\), \(56/49\); \(N=122\): \(30,10\), \(w=354\),
+   \(91/70\). For every tile R052 gives
+   \(\sigma\le\frac{1+m}{N}p^2+\frac{(2m+1)w+c}{N}p+c+s\) with
+   \(c=1+2m_Z+3m_S\), \(s=2m_Z+m_S\); for \(N=122\):
+   \(\sigma(Q_p^{(3)})\le\frac{41}{122}p^2+236p+161\) for all primes
+   \(p>354\) (full expansion checked at \(p=359\), and \(N=80\) at
+   \(p=263\)).
+3. Reading note: with monomial rows in the window, the R052 value is
+   below \((p^2+1)/2\) at every prime only from \(p=911\) (\(N=68\)),
+   \(1063\) (\(N=80\)), \(1361\) (\(N=122\)); the tile \(N=122\) beats
+   \(N=68\) at every prime only beyond \(p=58913\).
+4. The SAT reports of sections 37 to 39 are still not reproduced.
+
+Verdict for sections 35 to 39, second pass: second AI audit: no gap found.

@@ -2631,3 +2631,138 @@ invariant quadrics, equal to (9p - 3)/2.
 
 Sections 33, 34, pass 2: second AI audit: no gap found. No GAP, no
 ERROR, no repair; one remark (n = 5) appended to the proof file.
+
+## Audit pass 2026-12-19 (run 285): sections 35 to 39, second pass (R051, R052)
+
+Audited file: proofs/R034_GENERALIZATION_CLAUDE_01.md, blob 4a5493f58a
+(HEAD e591947), lines 1350 to 1480, read again completely. Re-audit by
+rule (b) (no research commit since ef94e26). Angle of this pass: the
+block list of section 37 typed a second time from the displayed text and
+compared, as a formal sum of (x-pair, trace class) terms, with the
+residual of an implementation of sections 10, 11 that pass 1 did not use;
+R052 evaluated on tiles it had never been evaluated on (N = 32, 44, 59 of
+r375_l3.txt; the auditor's tiles N = 80, 122 of run 282); explicit linear
+terms for every tile.
+
+### Findings by statement
+
+- Section 35 (R051) and section 37, block list. Rederived by hand from
+  the x-linear terms as displayed in section 37: for one orbit product
+  with factors A = sum_a x_a l_a + (pure), B = sum_b x_b l'_b + (pure),
+  the x-degree-two part of sum_j g^j(AB) is sum_{a != b} x_a x_b
+  Tr(l_a l'_b), because g fixes x. Hub: the 1 + 2 m_Z + m_S x-terms of
+  A_0 against x_gamma w_gamma. Z-spoke: 2 x-terms of A against 1 of B.
+  S-spoke: 2 against 2, of which the pair ((lambda+1)t, (lambda+1)t)
+  vanishes. This gives exactly the displayed list, 1 + 4 m_Z + 4 m_S
+  blocks. OK. Blocks between different products do not exist, so
+  nothing is missing between copies. OK.
+- Lemma of section 37. Tr(w_{i+s} w_{j+s}) = Tr(w_i w_j) because s is a
+  multiple of lambda mod p; Tr(y y) is fixed since y is not moved. OK.
+  Remark: Tr(z_i z_j) is invariant too (not needed: no zz block occurs),
+  and the mixed traces yz, yw, zw are NOT invariant (test D), so the
+  split "2 m_Z + m_S shared, 1 + 2 m_Z + 3 m_S new per copy" is exactly
+  what the lemma gives and cannot be improved by the same argument.
+- Theorem R052, count. J = floor((p-1-w)/N) + 1 equals the number of
+  copies placed by the independent rule "s = -lo, -lo + N, ... while
+  s + hi <= p - 1" (asserted for every tile and prime of test B). The
+  grouped correction (sum over copies of x x) times (shared quadric) is
+  one product of two quadratic forms. OK.
+- Degenerate coincidences only lower the count ("at most" is right): a
+  shared class can be 0 or two shared classes can coincide
+  (Tr(y_0 y_{-t}) = Tr(y_0 y_t); for N = 17 only 4 distinct shared
+  classes against 2 m_Z + m_S = 6). In all 33 runs of test B the number
+  of distinct classes is between count - 28 and count.
+- By-product 1 (optimality inside the shape). In all 33 runs the
+  flattening rank of the residual (x-pairs against pure quadric classes)
+  EQUALS the number of distinct classes. So, for these tiles, grouping
+  equal quadrics is optimal among corrections of the form
+  (quadric in x) times (g-invariant pure quadric): R052 loses nothing
+  there beyond the listed coincidences.
+- By-product 2 (R052 for the tiles missing from the table of section
+  37; window w with all parameters reduced to (-N/2, N/2]):
+
+      N    m_Z, m_S   w     per copy / shared   leading coefficient
+      32   8, 2       93    23 / 18             11/32
+      44   12, 2      127   31 / 26             15/44
+      59   9, 10      195   49 / 28             20/59
+      80   23, 3      261   56 / 49             27/80
+      122  30, 10     354   91 / 70             41/122
+
+  With c = 1 + 2 m_Z + 3 m_S, sh = 2 m_Z + m_S and N J >= p - w,
+  J <= (p - 1 - w)/N + 1, the formula of R052 gives for every tile
+      sigma <= (1+m)/N p^2 + ((2m+1) w + c)/N p + c + sh
+  (proof: the formula is p^2 - (2m+1) p J + c J + sh). For N = 122:
+      sigma(Q_p^(3)) <= (41/122) p^2 + 236 p + 161   for all primes p > 354.
+  For N = 68 the same computation gives 152 p + 89, consistent with the
+  constant 320 of the text (valid, not sharp; pass 1 found 150.95).
+  Checked for all primes below 60000 (test E, no violation).
+- MINOR (reading note, no statement is false). The bounds of R052 with
+  monomial rows in the window are weaker than the baseline (p^2+1)/2 of
+  the table of section 38 for small p: the R052 value is below
+  (p^2+1)/2 for every prime only from p = 31 (N = 5), 97 (N = 8),
+  149 (N = 11), 163 (N = 17), 239 (N = 20), 911 (N = 68), 1063 (N = 80),
+  1361 (N = 122). In particular "23/68 p^2 + 320 p + 39 for all primes
+  p > 228" is true but says nothing new for 228 < p < 709. And the tile
+  N = 122 gives a smaller R052 value than N = 68 only from p = 6211 on,
+  irregularly, and at every prime only beyond p = 58913. The text already
+  says that the linear term comes from the uncovered rows.
+- Sections 36, 38, 39: nothing new in this pass (table arithmetic and
+  witnesses were verified in pass 1; not repeated).
+- SAT reports of sections 37 (last paragraph), 38 (last paragraph), 39:
+  still NOT reproduced. They are data without a dependent theorem. The
+  enumeration of run 284 handles at most three changed coefficients and
+  lambda = 2, r = 1; the statements here (p = 7 with r = 2; p = 13 with
+  r = 4 on row subsets) are out of its reach.
+
+No GAP, no ERROR. One MINOR (reading note). Proof file: one dated
+auditor note appended, no statement changed.
+
+### Tests
+
+Script audits/scripts/audit_r034_claude_sec35_39_pass2.py (block list
+typed from the text of section 37; residual from
+audit_r034_claude_sec12_14_pass2.py, functions hub_spokes, mechanism,
+literal; nothing from pass 1 or from the author's scripts).
+
+    python3 audits/scripts/audit_r034_claude_sec35_39_pass2.py A B D   (8 s)
+    python3 audits/scripts/audit_r034_claude_sec35_39_pass2.py C E     (6 s)
+
+Output (shortened; 33 lines of A, B, three primes per tile):
+
+    N   5 mZ,mS  0, 1 w   4 | p   7 J 1 | identity True blocks = residual True shared invariant True (1 <= 1) | classes   4 <= R052 count   5 | flattening rank   4 | total     32 <= formula     33
+    N   8 mZ,mS  2, 0 w  18 | p  47 J 4 | ... True ... True ... True (4 <= 4) | classes  24 <= R052 count  24 | flattening rank  24 | total   1293 <= formula   1293
+    N  17 mZ,mS  1, 4 w  40 | p  97 J 4 | ... (4 <= 6) | classes  64 <= R052 count  66 | flattening rank  64 | total   5205 <= formula   5207
+    N  32 mZ,mS  8, 2 w  93 | p 197 J 4 | ... (18 <= 18) | classes 110 <= R052 count 110 | flattening rank 110 | total  22371 <= formula  22371
+    N  44 mZ,mS 12, 2 w 127 | p 269 J 4 | ... (26 <= 26) | classes 150 <= R052 count 150 | flattening rank 150 | total  41307 <= formula  41307
+    N  59 mZ,mS  9,10 w 195 | p 379 J 4 | ... (27 <= 28) | classes 214 <= R052 count 224 | flattening rank 214 | total  84731 <= formula  84741
+    N  68 mZ,mS 17, 5 w 228 | p 439 J 4 | ... (37 <= 39) | classes 233 <= R052 count 239 | flattening rank 233 | total 113934 <= formula 113940
+    N  80 mZ,mS 23, 3 w 261 | p 509 J 4 | ... (49 <= 49) | classes 245 <= R052 count 273 | flattening rank 245 | total 151418 <= formula 151446
+    N 122 mZ,mS 30,10 w 354 | p 727 J 4 | ... (70 <= 70) | classes 433 <= R052 count 434 | flattening rank 433 | total 293414 <= formula 293415
+    (all 33 lines: identity True, blocks = residual True, shared invariant True, rank = classes <= count)
+    lambda = 2, N = 5 (gamma 4, S1), p = 7, 11, 13, 29: same checks hold: True
+    negative control (one block removed, N = 11, p = 37): blocks = residual False
+    failures: 0
+    D. lambda 3 p 7 (also (3,11), (2,11), (4,13), (5,17)): Tr invariant for all i, j, s: {'yy': True, 'ww': True, 'zz': True, 'yz': False, 'yw': False, 'zw': False}
+    C. N  80 p 263 (w 261, J 1): products  55334 = (1+m) p J + (p - N J) p + 104 classes | equals Q_p: True | R052 formula  55335
+       N 122 p 359 (w 354, J 1): products  99960 = (1+m) p J + (p - N J) p + 158 classes | equals Q_p: True | R052 formula  99963
+    E. N  68 (...; w 228; per copy/shared 50/39): leading 23/68 = 0.33824, L = 151.62, K = 89 | violations for primes w < p < 60000: 0 | largest (formula - leading)/p: 150.95
+       N  80 (...; w 261; per copy/shared 56/49): leading 27/80 = 0.33750, L = 173.61, K = 105 | violations: 0 | largest: 173.61
+       N 122 (...; w 354; per copy/shared 91/70): leading 41/122 = 0.33607, L = 235.78, K = 161 | violations: 0 | largest: 235.11
+       N = 122 against N = 68 (primes 355 <= p < 200000): first prime where N = 122 is smaller: 6211; last prime where it is not: 58913; smaller at 14506 of 17913 primes
+       p 359: N = 68: 96710, N = 80: 90988, N = 122: 99963, (p^2+1)/2 = 64441
+       p 100003: N = 68: 3394475268, N = 80: 3391371617, N = 122: 3382775895, (p^2+1)/2 = 5000300005
+
+The thresholds against (p^2+1)/2 were computed by a short inline loop
+over the primes w < p < 5000 with the same formula (not kept as a file).
+
+### Not checked
+
+Every SAT statement of sections 37 to 39; r397.py. The residual
+implementation of run 282 and the block list typed here share the
+constants beta, c_1, c_2 of section 10 (typed twice, from the same
+text). Literal expansions with the new tiles only at J = 1 (larger J for
+these tiles: by classes only, test B, and by run 282 at p = 401 to 647).
+
+### Verdict (sections 35 to 39, pass 2)
+
+second AI audit: no gap found.
