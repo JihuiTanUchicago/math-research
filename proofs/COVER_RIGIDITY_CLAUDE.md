@@ -129,3 +129,18 @@ remains open as stated. Nothing above was changed. Remarks:
    stated.
 3. R198 confirmed exhaustively over F_2 (q <= 4) and F_3 (q <= 3) for all sets of pairwise non-proportional leg
    vectors (audits/scripts/audit_acyclic_cover.py, mode r198).
+
+## Auditor note (2026-12-19, audit run 300, pass 2)
+
+Second AI audit, pass 2 (audits/AUDIT_COVER_RIGIDITY_CLAUDE.md): no gap found in R198, R199, R202, R203. Nothing
+above was changed. Notes:
+1. R198 is equivalent to a statement on Hadamard products: for subspaces U, V of F^q,
+   dim(U * V) >= dim U + dim V - q, with equality (and dim U + dim V >= q) only for coordinate subspaces whose
+   supports cover [q] (U, V, (U * V)^perp are the annihilators of the leg vectors). In this form R198 was confirmed
+   exhaustively for q <= 6 over F_2, q <= 5 over F_3, q <= 4 over F_4, F_5, F_7, F_8, q <= 3 over F_9
+   (audits/scripts/audit_cover_rigidity_pass2.py), degenerate leg vectors included.
+2. Step (2) of the partial write-up: the hypotheses of Lemma F hold for each leg part (a sub-support of a tight
+   support is tight). The audited written proof of Lemma F is Appendix B of papers/subrank_complexity.tex.
+3. experiments/s22/r826_glue.py: its counter "r202ok" tests the block partition of R198, not the vanishing
+   pattern of R202; that pattern and the identity of R203 were tested by the auditor on full solution spaces of (*)
+   over F_2, F_3, F_5 (q = 3, 4).
