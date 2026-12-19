@@ -61,3 +61,51 @@ of round 928 (small-d base case claimed for a class that contains one-cell group
 Hall-type condition of round 929 is automatic for two-cell supports). No registry row is affected.
 A later pass should look at: Q over fields other than F_2 for the 144 exceptional d = 4 supports (2 or 3 one-cell
 groups, a cell without private value); SAT data never reproduced.
+
+## Pass 2, 2026-12-19 (run 298, checklist item 26c-6b)
+
+Audited blob: 80dcaec88d (file last modified by the auditor commit of run 37; no research commit since; HEAD 76a4a93).
+Scope: the whole file reread (103 lines). Angle: close the item left by pass 1 (Q of the 144 exceptional d = 4
+supports over fields other than F_2), with a search method different from pass 1, and look for a field-independent
+argument. SAT data of rounds 927, 928 again NOT reproduced (no SAT solver).
+
+### Findings
+
+- Round 927, observations 1 and 2: rederived without reading pass 1 (cells = 2t + m with t = sum 2 k_x; groups of
+  at most two cells give d >= t + m/2; nu_ind <= t). OK.
+- Round 928 equivalence and round 929 necessary condition: reread, OK (as pass 1).
+- Bracketed auditor note of round 928 (ERROR of pass 1): stands. New information on its 144 undecided supports:
+  (i) Q < 3 over F_2, F_3, F_4, F_5, F_7 for all 144 (tests T5, T6). Criterion used: T_Z restricts to <3> iff there
+  are a hyperplane U of F^4 and b_k, c_k (k = 1, 2, 3) with b_j S(Phi) c_k = 0 on U for j != k and the functionals
+  Phi -> b_k S(Phi) c_k independent on U; for fixed U, b the c_k range over linear spaces W_k and the existence of
+  independent functionals is Rado's rank condition on the three image spaces L_k.
+  (ii) 7 isomorphism classes (14 without the swap of coordinates 2, 3) (test T7). Two classes (48 supports) have
+  n2 = n3 = 3 and are settled over every field by hand (rank-one elements of the slice span have only two
+  y-directions; written in the proof file, Auditor note of run 298, item 2). The auditor checked the two slice
+  spans against the cells by hand; the argument uses only al^2 = 0 => al = 0.
+  (iii) the remaining five classes (96 supports) are OPEN over fields other than the five tested.
+  (iv) the term-rank condition in all three directions refutes none of the 144 (test T7): F121 extends to one-cell
+  groups at d = 4.
+- No GAP, no ERROR, no repair.
+
+### Tests
+
+T5. `gcc -O2 -o fq audits/scripts/audit_lemma_k_pass2_fq.c`; `./fq q control` for q = 2, 3, 4, 5, 7: the induced
+    3-matching gives `Q >= 3 is 1` for every q; the second control (two copies of the 2 x 2 x 2 tensor with slices
+    I and the swap matrix) gives 0 for q = 2, 4 and 1 for q = 3, 5, 7, as it must (x^2 - 1 has two roots exactly in
+    odd characteristic; in characteristic 2 the tensor is W (+) W, R142).
+    `./fq 2 cmp 300 1` -> `q = 2 cmp: 300 random supports (arbitrary, not nec. linear), agreement 300, of which Q >= 3: 10`
+    (comparison with the (A, B) enumeration of pass 1; 10 s).
+T6. `python3 audits/scripts/audit_lemma_k_acyclic_gadget.py census 4 2 exc4.txt` (as T4 of pass 1; 144 lines), then
+    `./fq q exc4.txt`: `q = 2: supports 144, with Q >= 3: 0, with Q < 3: 144`; the same line for q = 3, 4, 5, 7
+    (0.03 s, 0.2 s, 1.4 s, 7 s, 96 s).
+T7. `python3 audits/scripts/audit_lemma_k_pass2_classes.py exc4.txt` ->
+    `supports: 144  refuted by the term-rank (Hall) condition in some direction: 0`; 14 classes without swap, 7 with
+    swap, sizes 16, 24, 16, 16, 16, 32, 24; the two classes of size 24 have dimensions (4, 3, 3).
+
+### Verdict
+
+second AI audit: no gap found (pass 2); the pass 1 ERROR annotation stands. Still open after this pass: Q < 3 over
+fields other than F_2, F_3, F_4, F_5, F_7 for 96 of the 144 exceptional supports (five classes, listed by T7).
+A later pass should look at: a field-independent proof for these five classes (B is invertible there since n2 = 3
+after the swap); SAT data never reproduced.

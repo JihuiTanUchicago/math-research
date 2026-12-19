@@ -101,3 +101,30 @@ gadgets), the equivalence of round 928 and the necessary condition of round 929 
    (795 and 9803 supports) carry no information. (The step "a subspace of dimension k contains a vector with at least
    k nonzero entries" is valid over every field, F_2 included: add the vectors of a reduced echelon basis.)
 3. The SAT data of rounds 927 and 928 were not reproduced (no SAT solver in the audit sandbox).
+
+## Auditor note (2026-12-19, recurring audit session, run 298, pass 2)
+
+Second AI audit (same model family as the author, not an independent human review): no gap found, no new finding.
+Record: audits/AUDIT_LEMMA_K_GADGET_CLAUDE.md, pass 2. Nothing above was changed. Update of item 1 of the Auditor
+revision of 2026-12-05 (the 144 acyclic tight d = 4 supports with nu_ind = 2 that are settled neither by slice cover
+nor by R143; "over other fields not settled"):
+
+1. Q < 3 holds for all 144 over F_2, F_3, F_4, F_5 and F_7, by a complete search with a different method than in
+   pass 1 (hyperplane U of F^4, three projective points b_k, linear algebra for the c_k, Rado's condition;
+   audits/scripts/audit_lemma_k_pass2_fq.c, validated against the pass 1 enumeration on 300 random supports).
+2. The 144 supports form 7 classes under permutations of values and the swap of the second and third coordinates.
+   For two classes (48 supports), with representatives
+   (0,0,0), (0,1,1), (1,0,1), (2,1,2), (3,2,2)   and   (0,0,0), (0,1,1), (1,0,2), (2,1,2), (3,2,0)
+   (n2 = n3 = 3), Q < 3 holds over EVERY field: a restriction to <3> has B, C invertible, so the span of the four
+   slices would contain three rank-one matrices x_i y_i^T with y_1, y_2, y_3 independent. The spans are
+   {[[al, be, 0], [0, al, ga], [0, 0, de]]} and {[[al, 0, be], [0, al, ga], [de, 0, 0]]}; the minor on rows 0, 1 and
+   columns 0, 1 is al^2, so al = 0 on rank-one elements, and then be*ga = be*de = 0 (first), be*de = ga*de = 0
+   (second): every rank-one element has y in {e_1, e_2} (first) or in {e_0, e_2} (second), two directions only.
+3. For the other five classes (96 supports, six cells, dimensions (4, 3, 4) up to the swap) Q < 3 is verified over
+   the five fields above only; over other fields, in particular infinite ones, it is OPEN in this audit (no claim of
+   the archive depends on it).
+4. The term-rank form of the necessary condition of round 929, applied in all three directions (for every direction
+   and every set S of values, the remaining cells need a matching of size 3 - |S| in the other two coordinates;
+   valid over every field because rank <= term rank), refutes Q >= 3 on none of the 144 supports
+   (audits/scripts/audit_lemma_k_pass2_classes.py). So F121 (rank information alone cannot certify Q <= nu_ind)
+   extends to supports with one-cell groups, at d = 4, in all three directions.
