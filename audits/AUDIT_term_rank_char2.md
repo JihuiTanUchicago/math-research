@@ -97,3 +97,79 @@ replaced by a memoised search. No result was recorded from the first version.)
 
 Second AI audit: no gap found. One wording remark (Theorem 6.2). The tex file was not modified. Open for a human:
 novelty against Glynn 1998 and the exact content of Amanov-Yeliussizov Theorem 1.2.
+
+## Pass 2, 2026-12-19 (audit run 301)
+
+Audited file: papers/term_rank_char2.tex, 195 lines, blob be77fd5ea7 before the auditor revision of this run
+(repository HEAD a19c31e). The file grew by 32 lines since pass 1 (Section 5 "Odd characteristic": Theorem
+thm:charp, Proposition prop:groupalg; the paragraph on hq^(p) in Section 8; abstract and introduction). Read
+completely, line by line. Angle of this pass: the new statements against proofs/CHARP_TERM_RANK_CLAUDE.md (R229,
+R230, audited in run 50), each rederived; the identity behind thm:charp tested as an identity (pass 1 of the note
+tested only divisibility of N(phi)); Theorem thm:nu1 decided by exhaustive search over six fields (pass 1: by
+reasoning only). Not in scope: the bibliography (no web access was attempted in this run; the open citation items of
+pass 1 stand), the scripts of experiments/s23, the companion papers.
+
+### Findings by statement
+
+**Theorem thm:charp.** OK. Rederived: Det(<q>) expanded in the first factor over all maps phi; G_phi acts freely by
+sigma_k -> sigma_k g on (sigma_2, ..., sigma_d), keeps the product (rows of one fibre read the same slice) and
+changes the sign by sgn(g)^(d-1) = 1 for odd d; so N(phi) is a multiple of prod m_j! and vanishes in characteristic
+p when some fibre has at least p elements. For the remaining phi, N(phi) = Det(Y_phi) and the factors k >= 2 are
+treated by the part of Lemma lem:CB that holds over every field. A nonzero term gives q support cells
+(phi(i), j_sigma_2(i), ..., j_sigma_d(i)), distinct in coordinates 2..d, each first coordinate at most p - 1 times.
+Border version as in Proposition prop:border. The statement allows p = 2, where it is Theorem thm:main. Agrees with
+R229 of the note.
+- Test (mode charp), d = 3, integer tensors and matrices, rectangular formats: the identity
+  Det((A_1 x A_2 x A_3)T) = sum_phi prod_i A_1[i, phi(i)] sum_J det A_2[:, J_2] det A_3[:, J_3] Det(T_phi[:, J_2, J_3])
+  holds over Z with all phi (194 of 194 instances), and modulo p with the sum restricted to fibres smaller than p
+  (p = 2, 3, 5; 194 of 194). Controls: injective phi only fails for p = 3, 5 (90 of 182); fibres smaller than p - 1
+  fails for p = 3 (46 of 97) and for p = 2.
+
+**Sentence before thm:charp** (nu <= nu^(p)_f <= min_{g != f} n_g, nu^(2)_f = nu). OK.
+
+**Proposition prop:groupalg.** OK. (A x A x B)T_m = m <m> multiplied out; m is invertible because m <= p - 1.
+BQ(T_m) <= m also follows from thm:charp. Witnesses: (a, a, 2a) uses each third value exactly twice (a and
+a + m/2); (0, b, b) and (a, 0, a) use one value m times, which is allowed because m <= p - 1 (the paper does not say
+this; MINOR, not changed). No complete mapping: sum argument checked (m(m-1)/2 = m/2 mod m). The m - 1 cells of the
+converse: coordinates checked by hand (third coordinates: evens 0..m-2 and odds 1..m-3). Agrees with R230.
+- Test (mode groupalg): all 18 pairs (p, m) with p <= 19: character identity, the m - 1 matching, the three
+  witness families: all valid; no complete mapping by exhaustive backtracking for m <= 12; controls m = 3, 5, 7, 9
+  have one.
+
+**Remark after prop:groupalg** (threshold p - 1 not shown necessary; open). Correctly stated. Auditor remark: the
+random test of run 50 (mode r229b) is consistent with a threshold 2 at q = 3; nothing is claimed.
+
+**Section 8, paragraph on hq^(p).** OK: for injective phi, T_phi is a subtensor with reordered slices, and a box
+with a unique transversal has Det = +- product with any factor distinguished.
+
+**Theorem thm:nu1, full even cube.** OK, now also by computation (mode cube): for all coefficients (alpha = 1 by
+scaling) over F_2, F_3, F_4, F_5, F_7, F_9, "T is a sum of two rank-one tensors" (equivalent to Q = 2 for a concise
+2 x 2 x 2 tensor) holds exactly when the characteristic is odd and alpha beta gamma delta is a square: 0
+disagreements (0 of 1, 4 of 8, 0 of 27, 32 of 64, 108 of 216, 256 of 512 cubes have Q = 2).
+
+**Section 7, definition of the majority family.** MINOR, corrected in the tex: "the set of cells that agree with
+$p$" is a misprint for $u$ (p is also the characteristic). One letter changed, the original recorded in a TeX
+comment on the same line. papers/term_rank_char2.pdf was NOT rebuilt (it still shows the misprint and may predate
+other edits; not compared).
+
+**Everything else** (Lemma lem:CB, Sections 3, 4, 6, Lemma lem:intersecting, Proposition prop:limit): re-read, no
+new finding; pass 1 stands.
+
+### Compilation
+
+pdflatex, two passes, copy in a scratch directory, after the one-letter correction: 9 pages, no error, no warning
+about references or citations.
+
+### Tests run
+
+    python3 audits/scripts/audit_term_rank_paper_pass2.py charp
+    python3 audits/scripts/audit_term_rank_paper_pass2.py groupalg
+    python3 audits/scripts/audit_term_rank_paper_pass2.py cube
+
+(each a few seconds; outputs summarised above)
+
+### Verdict
+
+Second AI audit: no gap found. Two MINOR (misprint corrected; unstated use of m <= p - 1). Open for a human, as in
+pass 1: novelty against Glynn 1998 (also for thm:charp, as the paper itself says), Amanov-Yeliussizov Theorem 1.2,
+the complete-mapping references (Maillet, Paige, Hall-Paige: not opened; the fact used is proved in the paper).
