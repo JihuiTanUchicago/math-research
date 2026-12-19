@@ -96,3 +96,68 @@ file; no statement changed.
 
 A later pass should: check the Grigoriev-Pasechnik statement against the paper; audit Proposition prop:thr2, Lemma
 lem:proj and Theorem thm:fptR of papers/subrank_complexity.tex against this file.
+
+## Pass 2: 2026-12-19, run 306
+
+- Audited blob: ea1d465fd4 (165 lines; last commit touching the file 623a9e1, an auditor commit; no research
+  change since pass 1).
+- Angle: (1) the cited theorem of Grigoriev-Pasechnik, left unchecked by pass 1, compared with the source;
+  (2) R231, R232 (corrected proof), the projection lemma and R233 rederived by hand; (3) new tests: the
+  finite-field remark of round 976, the one-minor case of R231 with witnesses BUILT by the proof, the multilinear
+  lemma over small finite fields.
+- Scope: whole file read line by line. Records only: plan, literature paragraphs, round 977. Not read:
+  experiments/s25, the REVIEW_* files. Not checked: de Silva-Lim 2008 (replaced by the self-contained argument),
+  R141, the arXiv numbers of the other citations.
+- Verdict: second AI audit: no gap found. The condition "conditional on the Grigoriev-Pasechnik citation as far
+  as this audit goes" of pass 1 is lifted for Section 1 of the cited paper (see finding 1).
+
+### Findings
+
+1. Citation of R232 (item of pass 1, CLOSED). Source read through a fetch of the arXiv version
+   (https://arxiv.org/pdf/cs/0403008, Section 1; reported by a fetch agent, short quotations and paraphrase).
+   Theorem 1.2 there: K real closed, D a computable subring, Q = (Q_1, ..., Q_k) with deg Q_j <= 2 (not
+   necessarily homogeneous), p in D[Y_1..Y_k] of degree <= d; a set of real univariate representations of points
+   meeting every connected component of Z(p(Q(X)), K^n) is computed in (dn)^{O(k)} arithmetic operations in D;
+   for D = Z the coefficients of the output and of the intermediate data have bit size (dn)^{O(k)} times the
+   input bit size. Corollary 1.6 there: emptiness of Z(p(Q(X)), K^n) is checked within the same bound. This is
+   what the corrected proof of R232 quotes (theorem number, corollary number, bit-size clause for D = Z all
+   agree). Applied with k_GP = k^2 n_3 + 1, n_GP = k(n_1 + n_2) + 1, d <= 4 n_3 + 2: the stated bound follows.
+   Q' = (Phi(x, y), t^2) has components of degree exactly 2, covered. Limit: the arXiv version was read, not the
+   journal version; the proof of the cited theorem was not read.
+2. R231 (a), (b), (c): OK, rederived. (c): a linear space of semidefinite forms of dimension >= 2 would have its
+   punctured plane covered by the two disjoint relatively closed sets K - 0 and -K - 0: impossible. Multilinear
+   lemma: OK over infinite fields by the density argument of the file. Complex variant: OK for characteristic
+   != 2.
+3. R232 corrected proof: OK. rank(all) - rank(off) = k iff for r = rank(off) (<= n_3 - k) all (r+1)-minors of the
+   off-diagonal block vanish and some (r+k)-minor is nonzero; conversely the two conditions for any r force the
+   difference to be >= k, hence = k. Z(p_r o Q') nonempty iff F_r = 0 and G_r > 0 at some (x, y).
+4. Projection lemma, R233: OK. With m <= k^2 the running time is N^{O(k^4)} per projection.
+5. Finite-field remark (round 976): confirmed exhaustively over F_3 (the 3456 tensors equivalent to <2> are
+   exactly those with Delta a nonzero square; 3456 = |GL_2(F_3)|^3 / (2 * 2^4), the orbit size) and on random
+   samples over F_5, F_7.
+6. Information, not a finding: over F_2 and F_3 the multilinear lemma has no counterexample among bilinear maps
+   F^2 x F^2 -> F^2 (pass 1 noted that the PROOF needs an infinite field; the statement may still hold over
+   finite fields in general, not investigated; it is used only over infinite fields).
+
+### Tests
+
+    python3 audits/scripts/audit_r231_pass2.py      (about 12 s)
+    fq: q = 3: 6561 tensors (exhaustive); equivalent to <2>: 3456; disagreements with 'Delta is a nonzero square': 0
+         orbit size of <2> expected |GL_2|^3 / (2 (q-1)^4) = 3456
+    fq: q = 5: 4000 tensors (random); equivalent to <2>: 2156; disagreements: 0
+    fq: q = 7: 1500 tensors (random); equivalent to <2>: 835; disagreements: 0
+    line: 400 integer tensors 2 x 2 x n3 (n3 = 2, 3, 4): {'indef, witness built': 337,
+          'semidefinite, no witness in box': 40, 'indef, no rational-square plane found': 23}
+    mult: bilinear maps F_2^2 x F_2^2 -> F_2^2 with all partial maps of rank <= 1: 46; image not in a line: 0
+    mult: the same over F_3 (6561 maps): partial rank <= 1 for 321; image not in a line: 0
+
+"line": f = det M(c) is the only minor; classification exact (principal minors of the rational Gram matrix). For
+indefinite f the witness is built as in (a), (b) (plane with square discriminant, the two roots, kernels of the
+two rank-one slices) and verified exactly. The 23 cases "no rational-square plane found" are a limit of the
+search (60 small integer vectors; a real witness may need irrational roots), not disagreements; the 40
+semidefinite cases have no witness with entries in {-1, 0, 1}.
+
+### For a later pass
+
+Nothing specific in this file. The interface with papers/subrank_complexity.tex (prop:thr2, lem:proj, thm:fptR)
+is covered by the rows of that paper.

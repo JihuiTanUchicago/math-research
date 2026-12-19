@@ -163,3 +163,10 @@ image in a line") needs an infinite field (Zariski density); both uses (R, algeb
 degree and component counts, but did not check the cited Grigoriev-Pasechnik statements (theorem numbers, bit-size
 clause) against the source, so R232 and R233 are, as far as this audit goes, conditional on that citation. Verdict:
 second AI audit: no gap found. Details and tests: audits/AUDIT_REAL_SUBRANK_HARDNESS_CLAUDE.md.
+
+Auditor note (2026-12-19, second AI audit, run 306, pass 2): no gap found; no statement changed. The cited
+statements of Grigoriev-Pasechnik were compared with Section 1 of the arXiv version (cs/0403008): Theorem 1.2
+(maps of degree <= 2 over a real closed field, (dn)^{O(k)} operations, bit-size clause for D = Z) and
+Corollary 1.6 (emptiness) exist with these numbers and say what the corrected proof of R232 uses; note (2) above
+is lifted to that extent (the proof of the cited theorem was not read). See
+audits/AUDIT_REAL_SUBRANK_HARDNESS_CLAUDE.md, Pass 2.
