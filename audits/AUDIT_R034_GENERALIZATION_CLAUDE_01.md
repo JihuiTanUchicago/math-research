@@ -2766,3 +2766,147 @@ these tiles: by classes only, test B, and by run 282 at p = 401 to 647).
 ### Verdict (sections 35 to 39, pass 2)
 
 second AI audit: no gap found.
+
+## Audit pass 2 of sections 40 to 43 (2026-12-19, run 286; item 25b-8): R053 to R056
+
+Audited file: proofs/R034_GENERALIZATION_CLAUDE_01.md, blob 97ea964949
+(before the auditor note of this run), lines 1482 to 1717, read completely
+again. No research commit since ef94e26. Angle of this pass: the two
+leftovers of pass 1 (Lemma 1 tested on its own; a proof of the counts),
+and every case of sections 41 and 43 turned into an exact description of
+the row set, which is then asserted on every configuration.
+
+### Findings by statement
+
+- Section 41, Lemma 1 (graph criterion). OK, and now machine-tested
+  separately: union-find on the cubic classes with the grounded vertices
+  exactly as in the statement, against F2 elimination, on every valid P
+  with |P| <= 2 (sharing or not): 0 disagreements (test A).
+- Case S; Case D with type(m0) = {a,b}. OK: exactly one row on every
+  configuration (test B).
+- Case D (i). OK. Exact form: rows = {r0} plus r1 iff d(m1) = [a2 m1]
+  (the point G1 = G2 is a row); then r1 != r0.
+- Case D (ii). OK. Exact form: rows = {r0} + {r1 if E1} + {r2 if E2},
+  E1: d(m1) = [(g^c a0) m1], E2: d(m2) = [b1 m2], the three rows pairwise
+  distinct. Reading note: the alternative "r1 = G1 (then r1 = r2)" in the
+  text never occurs in (ii) (G1 = [b1 s2 a0] contains no translate of
+  m1 = (s0, b1) because s2 != s0), so it is harmless. The sentence
+  "r2 is covered iff r2 = G1" was attacked through the one configuration
+  it does not discuss (r2 = r1 = l(m1) cap l(m2), covered through the leaf
+  N1): impossible, since that point is [s0 b1 g^{-c} a0] and E1 asks for
+  [s0 b1 g^{c} a0]; confirmed by enumeration (0 cases at p = 7, 11).
+- Section 42. Support lemma, lemma share1+pair: OK (reread; unchanged).
+- Section 43. Every case reread. The bounds "<= 2" stated for (1,2),
+  (2,1), (3,0), (0,3) and for (1,0) with alpha alpha or beta beta are
+  correct but not sharp: these kinds give exactly one row (short proofs
+  below). Reading note on case (1,0), alpha beta: "c_v (v != v1) iff
+  [v u0 v1] = [v u1 v0], i.e. v1 = g^{-2e} v0" holds for one v only,
+  v = g^{-e} v0 (the translation must also carry v to v0); the conclusion
+  is unaffected.
+
+No GAP, no ERROR, no MINOR that changes a statement.
+
+### Proposition C (auditor): the counts of section 41 hold for all primes
+
+Fix m0 = (u0, v0); count unordered P = {m1, m2}, m0 not in P, Tr(P m0) = 0.
+Non-sharing pairs and Case S and Case D with type(m0) = {a,b} give one row.
+Remaining: m1 = (s0, b1) of another type than m0 (s in {u, v}: 2p choices),
+m2 of the type of m0.
+(i) m2 = (s0, a2), a2 != a0. The points of l(m1) are [t m1], t in the group
+a, bijectively, so d(m1) = [a* m1] for one a*, and a* = a0 iff
+d(m1) in l(m0) iff b1 is the one b with d(m0) = [b m0]. Two rows iff
+a2 = a* != a0: 2(p - 1) products.
+(ii) m2 = (g^c s0, a0), c != 0. E1 holds iff g^c a0 = a*: for each of the
+2(p - 1) monomials m1 with a* != a0 exactly one c. E2 holds iff b1 = b*
+where d(m2) = [b* m2]: for each of the 2(p - 1) monomials m2 exactly one
+m1. Hence #E1 = #E2 = 2(p - 1), and with T = #(E1 and E2):
+two-row products 2(p - 1) + 4(p - 1) - 2T, three-row products T.
+By the table of section 41, T = 0 unless lambda is harmonic; for a
+harmonic value two of the six assignments are consistent, each with
+sigma != 0 free and beta determined: T = 2(p - 1) over the three types
+of m0. So over m0 in {y0z0, y0w0, z0w0}: 18(p - 1) two-row products for
+non-harmonic lambda (the text's 36(p - 1) with six representatives),
+and 14(p - 1) two-row, 2(p - 1) three-row products for harmonic lambda
+(the text's 4(p - 1)), p >= 5. For |P| = 1: rows = {d(m0), d(m1)}, two
+rows iff d(m1) != d(m0): 2(p - 1) of the type of m0 and 2p - 2 of the other
+types, 12(p - 1) in all.
+
+### Proposition D (auditor): the share3 count 24(p - 1) (text: 48(p - 1))
+
+Notation of section 43, m0 not in P, lambda not in {0, 1}, p >= 5.
+(a) alpha beta gamma, alpha = (u0, v1), beta = (g^e u0, v0), gamma =
+(u0, w): rows = {d(m0)}, plus [w beta] and [v1 gamma] (each if it is a
+row) when v1 = g^e v0, plus [(g^{-e} v0) gamma] (if a row) when
+v1 = g^{-2e} v0. This is the case analysis of the text with the
+quantifier on v made explicit. Count: first family, e free, exactly one
+w makes [w beta] a row and exactly one makes [v1 gamma] a row, the same w
+only for harmonic lambda: 2(p - 1) two-row products; second family, e
+free, exactly one w: p - 1. Total 3(p - 1); same for alpha beta delta.
+(b) X gamma delta, X in {alpha, beta}: a single gamma and a single delta
+delete every H_t except H_{w*} when w_gamma = w_delta = w*, and
+H_{w*} = [w* X]: rows = {d(m0)} plus [w* X] if it is a row: p - 1 products
+for X = alpha, p - 1 for X = beta.
+(c) One row for every other kind multiset:
+ alpha alpha gamma (all three contain u0): the classes [v u0 v_i] are the
+ pairs {v, v_i}; {v, v1} with v outside {v0, v1, v2} occurs in H_v only
+ and is not grounded, so only H_{v1}, H_{v2} survive, they share the
+ ungrounded {v1, v2}, and H_{v1} + H_{v2} = H_{w_gamma} has weight two.
+ beta beta gamma: H_{w_gamma} = [w beta1] + [w beta2], two ungrounded
+ points occurring nowhere else; in H_v the classes [v u1 v0], [v u2 v0]
+ are different (a translation exchanging v and v0 has order two) and are
+ grounded for v = g^{e1} v0, v = g^{e2} v0 respectively, never both; a sum
+ of several H_v contains several points c_v.
+ gamma delta delta: after the deletions by the single gamma the survivors
+ are H_v and H_{w_gamma}; the class [v v0 w1] of H_v (v != v0) is private
+ and not grounded, so no H_v survives and no point is left.
+ gamma gamma gamma: only the H_v carry points, with disjoint supports,
+ and the grounded points all lie in H_{v0}.
+ (2,0), (0,2), (0,0): one row by the text.
+Total per m0: 3 + 3 + 1 + 1 = 8, hence 24(p - 1) two-row share3 products
+over the three types of m0 for non-harmonic lambda; for harmonic lambda
+(a) loses 2 per three-row product: 20(p - 1) two-row and 2(p - 1)
+three-row. All numbers agree with pass 1 and with the text.
+
+Consequence: heredity (R055 (c)) for share3 is now explicit: every
+multi-row share3 product is of kind (a) or (b), and its rows are those of
+a sub-product of at most two monomials: in (a) gamma + beta for the first
+family (its conditions E1, E2 of Case D(ii) are exactly "[v1 gamma] is a
+row", "[w beta] is a row") and gamma alone for the second (the row is
+d(gamma)); in (b) the single monomial X (the row is d(X)).
+
+### Tests
+
+Script audits/scripts/audit_r034_claude_sec40_43_pass2.py (written from
+the statements; shares nothing with the pass 1 script).
+
+    python3 audits/scripts/audit_r034_claude_sec40_43_pass2.py 5      (all lambda)
+    python3 audits/scripts/audit_r034_claude_sec40_43_pass2.py 7
+    python3 audits/scripts/audit_r034_claude_sec40_43_pass2.py 11     (40 s)
+    python3 audits/scripts/audit_r034_claude_sec40_43_pass2.py 13 2 3 5   (18 s)
+    python3 audits/scripts/audit_r034_claude_sec40_43_pass2.py 17 2 3     (100 s)
+
+It asserts: (A) graph criterion = elimination; (B) the exact row sets of
+Cases S, D{a,b}, D(i), D(ii) and the counts of Proposition C; (D) the row
+set of EVERY share3 product equals the description of Proposition D.
+No assertion failed. Sample output:
+
+    p 17 lambda 3
+      (A) configurations |P| <= 2: 6657, graph criterion != elimination: 0
+      (B) cases: {'S': 2304, 'D(i)': 1632, 'D(ii)': 1632, 'D ab': 867} | all case assertions passed
+          counts / (p-1): {'D(i) two-row': 6.0, 'E1': 6.0, 'E1&E2': 0.0, 'E2': 6.0, 's1 two-row': 12.0, 's2 three-row': 0.0, 's2 two-row': 18.0}
+      (C) share3 with >= 2 rows, (kinds, rows) -> count / (p-1): {('abc', 2): 9.0, ('abd', 2): 9.0, ('acd', 2): 3.0, ('bcd', 2): 3.0} | total two-row / (p-1): 24.0
+    p 17 lambda 2 (harmonic)
+          counts / (p-1): {'D(i) two-row': 6.0, 'E1': 6.0, 'E1&E2': 2.0, 'E2': 6.0, 's1 two-row': 12.0, 's2 three-row': 2.0, 's2 two-row': 14.0}
+      (C) ... {('abc', 2): 7.0, ('abc', 3): 1.0, ('abd', 2): 7.0, ('abd', 3): 1.0, ('acd', 2): 3.0, ('bcd', 2): 3.0} | total two-row / (p-1): 20.0
+
+### Not checked
+
+r398.py to r404.py not run. Propositions C and D rest on the hand cases
+(2,0), (0,2), (0,0) of section 43 as read in pass 1 (their one-row claim
+is asserted by test D for p <= 17 only). Share1+pair products are not in
+the new script (pass 1 covered them). p >= 19 only by the hand proofs.
+
+### Verdict (sections 40 to 43, pass 2)
+
+second AI audit: no gap found. The "symbolic proof (not done)" of section
+40 is supplied (Propositions C, D).

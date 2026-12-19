@@ -4500,3 +4500,35 @@ script `audits/scripts/audit_r034_claude_sec35_39_pass2.py`):
 4. The SAT reports of sections 37 to 39 are still not reproduced.
 
 Verdict for sections 35 to 39, second pass: second AI audit: no gap found.
+
+## Auditor revision (2026-12-19, audit run 286): second pass of sections 40 to 43
+
+No statement was changed. Remarks (proofs, commands and outputs in
+audits/AUDIT_R034_GENERALIZATION_CLAUDE_01.md, pass 2 of sections 40 to 43;
+script `audits/scripts/audit_r034_claude_sec40_43_pass2.py`):
+
+1. Lemma 1 of section 41 (graph criterion) was tested on its own against
+   F2 elimination on every valid \(P\) with \(|P|\le2\), all \(\lambda\) for
+   \(p=5,7,11\), selected \(\lambda\) for \(p=13,17\): no disagreement.
+2. The counts called "not done" in section 40 have a proof for all primes
+   \(p\ge5\) (Propositions C, D of the audit file). With
+   \(m_0\in\{y_0z_0,y_0w_0,z_0w_0\}\) and \(m_0\notin P\): two-row products
+   with \(|P|=1\): \(12(p-1)\); with \(|P|=2\): \(18(p-1)\) for non-harmonic
+   \(\lambda\), and \(14(p-1)\) two-row plus \(2(p-1)\) three-row for
+   harmonic \(\lambda\); share3: \(24(p-1)\), resp. \(20(p-1)\) plus
+   \(2(p-1)\). The numbers \(36(p-1)\), \(48(p-1)\), \(4(p-1)\) of sections
+   40 to 42 are twice these (six representatives).
+3. Exact row sets. Case D(ii) of section 41: rows \(=\{r_0\}\), plus
+   \(r_1\) iff \(d(m_1)=[(g^ca_0)m_1]\), plus \(r_2\) iff \(d(m_2)=G_1\)
+   (the alternative "\(r_1=G_1\)" cannot occur there: \(G_1\notin\ell(m_1)\)).
+   Section 43: the kinds \((1,2),(2,1),(3,0),(0,3)\) and \((1,0)\) with
+   \(\alpha\alpha\) or \(\beta\beta\) give exactly one row (the text proves
+   \(\le2\)); in case \((1,0)\), \(\alpha\beta\), the point \(c_v\) is covered
+   for \(v=g^{-e}v_0\) only (and \(v_1=g^{-2e}v_0\)). Consequently every
+   multi-row share3 product is of kind \(\alpha\beta\gamma\), \(\alpha\beta\delta\),
+   \(\alpha\gamma\delta\) or \(\beta\gamma\delta\), and its rows are those of a
+   sub-product of at most two monomials: the heredity conjecture R055 (c)
+   holds for all \(p\ge5\) (it was already implied for three-row products
+   by R056).
+
+Verdict for sections 40 to 43, second pass: second AI audit: no gap found.
