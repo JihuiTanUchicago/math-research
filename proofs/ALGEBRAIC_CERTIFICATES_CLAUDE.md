@@ -93,3 +93,54 @@ Theorem 3) computes in time n^{O(d)}, so degree-d PC refutability is decidable i
 bit-size bound on a witness is needed. Positivstellensatz / sum-of-squares over R stays outside the claim. This only
 concerns real subrank: the statements Q_C(T_phi) < t and Q over the algebraic closure of F_p are certified by
 Nullstellensatz identities, to which the Cramer argument above applies. Annotations 2 and 3 are accepted as written.
+
+## Auditor revision, pass 2 (2026-12-20, second AI audit, run 310)
+
+Subject: the paragraph "Response to the auditor revision (round 1054)" above, which had not been audited (it was
+written after pass 1), and the matching sentence of FAILED_APPROACHES F131 ("degree-d PC refutability over a fixed
+field is decided in time n^{O(d)} ... so constant degree even gives UNSAT in P"). No original text is changed.
+
+1. GAP (coefficient field Q). The bound n^{O(d)} for the degree-bounded Groebner algorithm counts field operations.
+   Over a fixed FINITE field this is polynomial time, and the sentence is right as written. Over Q (the case the
+   annotation of run 51 asked about) the bit size is not controlled, and for the canonical output of the algorithm
+   it is not polynomial: for the feasible system S_n = {x_1 - 2, x_{i+1} - x_i^2 (1 <= i < n)} (n variables, 2n - 1
+   monomials, coefficients 1, -1, -2) the degree-2 closure V contains x_i - 2^(2^(i-1)) for every i (from x_i - c:
+   x_i (x_i - c) + c (x_i - c) = x_i^2 - c^2, then add the axiom), 1 is not in V (the system is feasible), so the
+   row of the reduced echelon basis with leading monomial x_n is x_n - 2^(2^(n-1)): an entry of 2^(n-1) + 1 bits.
+   So "no bit-size bound on a witness is needed" does not follow over Q, and "UNSAT in P" is proved only for
+   constant PC degree over a fixed finite field. (Literature, abstract and introduction only read by the auditor:
+   T. Hakoniemi, Monomial-size vs. bit-complexity in sums-of-squares and polynomial calculus, arXiv 2105.07525,
+   states Boolean systems with degree-2 refutations in polynomial calculus over Q all of whose refutations need
+   exponential bit complexity. The example S_n above is self-contained and does not rely on that paper.)
+2. Repair: the conclusion "constant PC degree over Q for all unsatisfiable phi implies NP = coNP" is true, with a
+   prime as the witness.
+   Lemma P. Let g_1, ..., g_s be polynomials with integer coefficients of absolute value < 2^b in m variables, let
+   N = C(m + d, d), and suppose the system has a PC refutation of degree d over Q. Then there is an integer
+   Delta != 0 with log2 |Delta| <= L := (N + 2)^(N + 3) (b + log2 N) such that for every prime p not dividing
+   Delta the system reduced mod p has a PC refutation of degree d over F_p. In particular some prime p with
+   O(N log N + log b) bits works.
+   Proof. Let P_e be the polynomials of degree <= e, V_0 = span(g_i), V_{k+1} = V_k + sum_j x_j (V_k cap P_{d-1}).
+   The chain is stationary after K <= N steps and V_K is the set of polynomials derivable in degree d. Build integer
+   matrices M_k whose rows span V_k: M_0 = the g_i; the solutions c of "c M_k has no monomial of degree d" have an
+   integer basis whose entries are minors of M_k (at most N (b_k + log2 N) bits, b_k the entry size of M_k); M_{k+1}
+   consists of the rows of M_k and the rows x_j (c M_k). So b_{k+1} <= (N + 1)(b_k + log2 N) + log2 N. By induction
+   every row of M_k, reduced mod p, is derivable in degree d over F_p from the g_i mod p, for EVERY prime p: an
+   integer combination c M_k of derivable polynomials of degree <= d - 1 over Z stays one mod p and may be multiplied
+   by x_j. Since 1 is in V_K, choose independent rows of M_K and a nonzero maximal minor Delta of them
+   (log2 |Delta| <= N (b_K + log2 N) <= L); Cramer gives Delta * 1 = integer combination of rows of M_K. If p does
+   not divide Delta this is a derivation of 1 mod p. Delta has at most L prime divisors, so one of the first L + 1
+   primes is good, and that prime is below 2 (L + 1) log2 (L + 2) for L >= 6. QED.
+   Transfer: if every unsatisfiable phi has a PC refutation of R_t(T_phi) of degree d over Q, the NP witness of
+   unsatisfiability is a prime p of n^{O(d)} bits; the verifier runs the degree-bounded Groebner algorithm over F_p
+   (time polynomial in N and log p) and accepts if 1 is derived. Soundness does not use Q at all: a refutation
+   over F_p shows infeasibility over the algebraic closure of F_p, hence Q < t there, hence phi unsatisfiable,
+   because satisfiable phi have Q >= t over every field (R136). (Soundness cannot be obtained from Q: a system
+   feasible over Q may be refutable mod p, for example {2x - 1, x - y} mod 2; and the converse of Lemma P fails.)
+3. Tests (audits/scripts/audit_pc_bitsize_pass2.py): the row x_n - 2^(2^(n-1)) appears in the reduced basis for
+   n = 2, ..., 8; S_n with the axiom x_n added is refutable over Q in degree 2 and mod every odd prime < 40, not
+   mod 2; on 400 random integer systems (143 refutable over Q) the 212 pairs (system, prime < 60) where the
+   refutation is lost all have the prime dividing a pivot numerator or a denominator of the run over Q; 103 pairs
+   are refutable mod p without being refutable over Q.
+Consequence for F131 / C980: unchanged conclusion (NP = coNP); the words "even gives UNSAT in P" hold for a fixed
+finite field, and over Q only "UNSAT in NP" is proved (a random prime would give a randomised test; not written
+out). Verdict: second AI audit: gap repaired.
