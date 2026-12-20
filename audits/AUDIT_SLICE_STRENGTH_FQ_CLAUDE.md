@@ -2372,3 +2372,94 @@ R115 unchanged (repaired forms (a), (b); original form OPEN GAP). Not PROVEN. A 
 vertex-cover hardness sources (needs a human or a working fetch); R113 (c) census at r = 5 (how many instances
 besides R138 fail; needs a faster search or about an hour of CPU); subrank of the R138 tensor over F_3.
 
+
+## Audit pass of run 321 (2026-12-20), pass 2: lines 666 to 716 (rounds 593 to 599, row 26c-21j) and lines 717 to 789 (rounds 600 to 610, row 26c-21k)
+
+Audited blob: 1dc0967ad3 (HEAD 8c9dd81, an auditor commit; no research commit on the file since pass 1 of these
+lines). Angle: every hand statement rederived before rereading the pass 1 notes; the items pass 1 named for a
+later pass (C594 beyond 2 x 2 x 2; a second reader for G2; R119 by machine) done by new programs written from
+the statements:
+- audits/scripts/audit_r594_chow_2x2x3_pass2.c (gcc -O2; 30 s)
+- audits/scripts/audit_r596_r610_pass2.py (python3; 5 s)
+
+NOT done: the cited sources (Hazan-Safra-Schwartz, Kann, Karp, Aharoni; pass 1 looked up Hazan-Safra-Schwartz
+only); the SAT / z3 data r594 to r601, r606 were not re-run (partly replaced by the exhaustive counts below);
+C594 on 2 x 3 x 3 (2^18 tensors, 2.8 million products: not attempted); R122 by machine; round 609 (2), (3) by
+machine (hand only); Q of the 8-edge example by machine (hand only, G1); rounds 594, 595, 604, 605 are
+assessments and were only read.
+
+### Row 26c-21j, lines 666 to 716
+
+- Round 593, sandwich R/6 <= Chow <= R: rederived (a rank-one term is a product of three block forms; the
+  block-trilinear part of l1 l2 l3 is a 3 x 3 permanent, six rank-one terms). OK.
+- Round 596, Glynn on the transpose: perm(M) = (1/4) sum_{delta, delta_1 = 1} (prod delta) prod_k (sum_j delta_j
+  M_jk); each of the four terms is rank one with factor k in block k. Test T1: exact on 500 integer matrices. OK.
+- Round 597, derivative bound: the mixed second derivative in two different variables of l1 l2 l3 is a
+  combination of l1, l2, l3 in every characteristic (only mixed derivatives across blocks are needed, so no
+  factor 2 appears); conciseness gives a space of dimension n1 + n2 + n3. OK.
+- R118: rederived (contract the last factor with a functional with nonzero coordinates). Corollary (a): rank
+  <= term rank. OK.
+- F045 (C598 false outside characteristic 2): support of F[Z/2] is pairwise intersecting, Q = 2 by the two
+  idempotents, local algebra over F_2. OK.
+- Round 599 reformulation: both directions. 'every proper extension of P inside [2]^3 has nu = 2': each element
+  outside P is the complement of an element of P. OK.
+- P1 (auditor data, C594; no claim changed). Chow(f_T) = R(T) for ALL 4095 nonzero 2 x 2 x 3 tensors over F_2,
+  formal polynomial identities, no solver: the 349 504 products of three nonzero linear forms in seven variables
+  are pairwise distinct; 63 tensors have R = Chow = 1, 1050 have R = Chow = 2, and the remaining 2982 have R = 3
+  and Chow >= 3 (no sum of two products), hence Chow = 3. No tensor of this format has rank 4 over F_2, so the
+  undecided case 'Chow <= 3 with R = 4' does not occur. Output:
+      products of three linear forms: 349504, distinct: 349504
+      R = 1, Chow = 1: 63 tensors
+      R = 2, Chow = 2: 1050 tensors
+      R = 3, Chow >= 3: 2982 tensors
+      violations of 'Chow = R for R <= 3, Chow >= 3 for R >= 4': 0
+- P2 (auditor data, C597 / R119 at the smallest case over F_3). Through the reformulation of round 599,
+  exhaustively over all choices of the six vectors u in F_3^2 (up to sign, which does not change the span):
+  for none of the 16 maximal pairwise intersecting supports of [2]^3 (every intersecting support lies in one)
+  are e_1^{(x)3} and e_2^{(x)3} both in the span of the edge tensors. So Q_{F_3}(T_H) = 1 for every H in [2]^3
+  with nu(H) = 1 (pass 1 had F_2 for all 80 supports and F_3 for the parity configuration only). Control: the
+  routine finds solutions for the support {000, 111}. Test T6.
+
+Verdict (pass 2). R118 with corollary (a), the sandwiches and bounds of rounds 593, 596, 597, F045 and the
+reformulation of round 599: second AI audit: no gap found. C594 stays a conjecture (now with exhaustive data
+for 2 x 2 x 2 and 2 x 2 x 3 over F_2). Not PROVEN.
+
+### Row 26c-21k, lines 717 to 789
+
+- R119: expansion rederived (summing over sigma_f gives the determinant of the q x q matrix of the chosen
+  columns of A_f; an alternating polynomial identity, valid in characteristic 2). Test T2: over Z, the direct
+  evaluation of Det on (A_1 x ... x A_k x C) T equals the expansion on 152 random restrictions (k = 2, 3;
+  q = 2, 3), Det = 0 on the 38 of them with m(T) < q, Det(<q>) = 1. Corollary 1: support elements pairwise
+  distinct in the k vertex coordinates are exactly matchings. Corollary 2: conditional on the quoted theorems.
+- R120: restated from R119, R114, R117 (not re-audited here), Aharoni, truncated projective planes. OK.
+- R121 (a): the composed polynomial is identically zero when m(T) < q (every term has a zero coefficient or a
+  determinant with a repeated column), so it vanishes over every extension field and on closures. OK.
+  (b): (H + M_m)^{(x)n} is the disjoint union over subsets of coordinates; m > 2^n |E|^n makes every
+  binom(n,j) nu(H^{(x)j}) a base-m digit. Test T4: nu((H + M_m)^{(x)2}) = m^2 + 2 m nu(H) + nu(H x H) by exact
+  matching on 50 cases. OK.
+  (c) with the repair G2 of run 167: SECOND READING of G2, done before rereading it in detail. Upper bound:
+  uniform distribution on a matching, injectivity of each part projection, subadditivity, concavity: OK.
+  Lower bound: the part-f projection T -> T_f is onto (its image is nonempty and S_n-invariant, S_n transitive
+  on T_f), fibres of equal size; maximality of M inside T gives T inside the union of k |M| fibres; type class
+  size bound; supermultiplicativity (a product of matchings is a matching) and Fekete; density of rational P.
+  Every step holds; no gap found in G2. Tests T5a (nu(H) <= 2^h, nu(H x H) <= 2^{2h} on 13 hypergraphs with h
+  replaced by a lower estimate attained by an explicit P, which can only produce false alarms; none) and T5b
+  (equal fibres, |M| >= min_f |T_f| / k on 210 random maximal matchings in 7 type classes; smallest value of
+  k |M| / min_f |T_f| is 1.5). The parity configuration has nu(H x H) = 4 as stated in G2.
+- Round 601, 608: the 8-edge example has nu = 3 and m_f = 4 for each of the three free factors (T7). G1 of
+  run 167 reread and rederived (rows outside {i, j} of the images of y2, y3 vanish): OK. The invertibility of
+  the Y-map follows from conciseness of <4>.
+- F048: P(<q>) = 1 and the expansion rederived; test T3: P(<q>) = 1 for all splits (q = 2, 3), P = 0 on all 816
+  (restriction, split) pairs without an admissible configuration. The fully permuted sum is zero as a
+  polynomial over Z (replace every sigma_f by sigma_f tau with tau odd: P = -P), hence in every
+  characteristic; confirmed on 40 random integer arrays.
+- Round 609 (2): rederived. Reading note N2: 'restrict each factor of the target to the annihilator' is, in
+  the proof, a composition with a corank-one quotient map of the target factor killing the image A v_s of
+  the slice vector (not a restriction to a hyperplane of the source); with this reading the image of R dies
+  and <q> loses at most one unit per slice (shear so that the killed vector is e_1, then project the other
+  factors away from e_1). (3): Gallai-Edmonds count as in pass 1. OK.
+- R122: rederived (a rational vector space is not a finite union of proper subspaces). OK, hand only.
+
+Verdict (pass 2). R119 with Corollaries 1 and 2 (conditional on the quoted hardness theorems), R120, R121
+(a), (b), F048, the lemma of round 609, R122: second AI audit: no gap found. Round 608 (repair G1) and R121
+(c) (repair G2): reread, second AI audit: gap repaired, no gap found in the repairs. Not PROVEN.

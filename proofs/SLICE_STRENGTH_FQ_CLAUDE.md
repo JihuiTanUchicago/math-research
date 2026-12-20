@@ -3464,3 +3464,20 @@ any auditor run (a fetch of arXiv:1105.4175 was refused again in this run).
 Verdict (pass 2). R113 (equivalence, cases (a), (b)), round 586 (r = 3), R114 with the repair G1 of run 165, R115
 (two-sided bound), R116, R117: second AI audit: no gap found. Corollary of R115: unchanged (gap repaired in forms
 (a), (b); original form OPEN GAP). Not PROVEN.
+
+## Auditor revision (second AI audit, run 321, 2026-12-20): pass 2 of lines 666 to 789 (rounds 593 to 610)
+
+Provenance: recurring audit session (same family as the author; not the independent human review required for
+PROVEN). No statement changed; notes only. Details and tests: audits/AUDIT_SLICE_STRENGTH_FQ_CLAUDE.md, pass of
+run 321; programs audits/scripts/audit_r594_chow_2x2x3_pass2.c, audits/scripts/audit_r596_r610_pass2.py.
+
+P1 (auditor data for C594, round 594). Chow(f_T) = R(T) for all 4095 nonzero 2 x 2 x 3 tensors over F_2
+(exhaustive, formal polynomial identities, no solver): 63 of rank 1, 1050 of rank 2, 2982 of rank 3.
+P2 (auditor data, rounds 598 to 600). Q_{F_3}(T_H) = 1 for every pairwise intersecting support H in [2]^3
+(exhaustive through the reformulation of round 599), in agreement with R119.
+P3. The repair G2 of run 167 (R121 (c) at every order) has now been read a second time, by another run of the
+same audit session: no gap found; its two inequalities were also tested on small hypergraphs.
+N2 (reading note, round 609 (2)). 'restrict each factor of the target to the annihilator' means: compose with
+a corank-one quotient of the target factor that kills the image of the slice vector.
+
+Verdict: second AI audit: no gap found (pass 2). Not PROVEN.
