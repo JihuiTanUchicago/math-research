@@ -2835,3 +2835,112 @@ Commands: `gcc -O2 -o /tmp/q4 audits/scripts/audit_r648_q_fp_pass2.c && /tmp/q4`
 Second AI audit: no gap found (pass 2) in R137, the proved cases of round 647, R138 (over F_2). One bracketed
 annotation added at the first bullet of round 649 (new datum Q_F3(A) = 4, original text kept). Note P3 in the
 Auditor revision of run 324.
+
+## Audit pass 2026-12-20 (run 325), pass 2: lines 1131 to 1167 (rounds 652 to 655, row 26c-21r) and lines 1168 to 1207 (rounds 656 to 660, row 26c-21s)
+
+Audited file: proofs/SLICE_STRENGTH_FQ_CLAUDE.md, blob 0eaf6d58d1 at HEAD 7191954 (lines 1131 to 1207 unchanged since
+pass 1 of run 170). Angle of this pass: (1) every proof step of R139, R140, R142, the facts of round 656 and R141
+rederived by hand before looking at the notes of run 170; (2) R140 and R142 tested FROM THE STATEMENT with a
+decision procedure that is not the proof and not the SAT encoding of the author: a slice-space ("pencil")
+reformulation derived by the auditor, cross-checked against naive enumeration.
+
+### Scope
+
+Read line by line: rounds 652 to 660. Rederived: R139, R140 (all four cases), R142, facts (i), (ii) of round
+656, R141 (a), (b) (degree and monomial counts). NOT done: the author programs r652_*.py, r653_f3.py, r656_w3.py,
+r657_iso.py were not read or run; C9 with colour counts (3,3,3) over F_2 was again not decided by machine (it is
+covered by the later theorem R143, row 26c-21t, so the datum is no longer needed as evidence); the literature
+of rounds 659, 660 (Chen-Ye arXiv:2506.16132, Derksen-Makam-Zuiddam, the gap results) was not opened: the two
+sentences attributing statements to Chen-Ye are UNVERIFIED; no theorem of these rounds depends on them.
+
+### The reformulation used by the programs (auditor)
+
+A star is S = u (x) X + v (x) Y with X = u' w^T + v' w'^T, Y = u' w'^T. Hence <r> = S_1 + ... + S_m iff
+D_r = span{E_11, ..., E_rr} is contained in P_1 + ... + P_m, P_i = span{X_i, Y_i}: the e_l-slices of <r> are the
+E_ll and lie in the span of the X_i, Y_i; conversely write E_ll = sum_i a_li X_i + b_li Y_i and put
+u_i = sum_l a_li e_l, v_i = sum_l b_li e_l. So 'Q(W^{(+)m}) >= r' is a finite search over m-tuples of pencils
+in r x r matrices. For m = 2, r = 3: dim(P_1 + P_2) <= 4 and D_3 inside force the off-diagonal parts of
+P_1 + P_2 to span at most a line, which cuts the pair loop.
+
+### Tests run
+
+    gcc -O2 -o p2 audits/scripts/audit_r655_r660_pencils_f2_pass2.c
+    ./p2 2 2 ; ./p2 3 2 ; ./p2 3 3 ; ./p2 4 3            (0.7 s in total)
+    r=2 m=2 over F_2: 25 distinct pencils (as subspaces, dim <= 2)
+    pairs with D_2 inside P1+P2: 92  => <2> IS a sum of 2 stars over F_2
+    r=3 m=2 over F_2: 589 distinct pencils (as subspaces, dim <= 2)
+    pairs with D_3 inside P1+P2: 0  => <3> is NOT a sum of 2 stars over F_2
+    r=3 m=3 over F_2: 589 distinct pencils (as subspaces, dim <= 2)
+    first pencil: 126 orbit representatives under S_3; pairs (P1,P2) with codim of D in P1+P2 at most 2: 20325
+    triples with D_3 inside P1+P2+P3: 115343  => <3> IS a sum of 3 stars over F_2
+    r=4 m=3 over F_2: 12301 distinct pencils (as subspaces, dim <= 2)
+    first pencil: 748 orbit representatives under S_4; pairs (P1,P2) with codim of D in P1+P2 at most 2: 5732
+    triples with D_4 inside P1+P2+P3: 0  => <4> is NOT a sum of 3 stars over F_2
+
+    gcc -O2 -o pp audits/scripts/audit_r655_pencils_fp_pass2.c
+    ./pp 2 ; ./pp 3 ; ./pp 5 ; ./pp 7                    (0.002 s, 0.01 s, 0.9 s, 20 s)
+    q=2: 4096 parameter tuples, 104 distinct pencils with off-diagonal part of dimension <= 1 (4 inside D_3)
+      pairs tested: 636 (largest line class 6); pairs with D_3 inside P1+P2: 0; control (D_3 inside P1+P2+<E_33>): 62
+    q=3: 142884 parameter tuples, 314 distinct pencils ...; pairs tested: 1938 (largest line class 9); pairs with D_3 inside P1+P2: 0; control: 173
+    q=5: 16000000 parameter tuples, 1502 distinct pencils ...; pairs tested: 9030 (largest line class 15); pairs with D_3 inside P1+P2: 0; control: 659
+    q=7: 395771236 parameter tuples, 4594 distinct pencils ...; pairs tested: 26866 (largest line class 21); pairs with D_3 inside P1+P2: 0; control: 1637
+      => over F_7, <3> is NOT a sum of two stars, i.e. Q(W (+) W) = 2
+
+    python3 audits/scripts/audit_r652_r660_pass2.py      (3.4 s)
+    Test 1: m_fg(W) = 2 for the three pairs; m_fg >= k+1 on 240 properly coloured odd cycles (k = 2..5)
+    Test 2: colour counts (k,k,1), k = 1..7: k+1 values in the two alternating coordinates; 'both uniform' has the unique solution p_even = 1/(k+1); third entropy = log(k+1) - 2/(k+1)
+       k = 1: 2^(max_P min_f H) = 1.890 (lower estimate by mirror ascent; text: 1.890; k + 1 = 2)
+       k = 2: 2.982 (text: 2.982)   k = 3: 3.994 (text: 3.995)   k = 4: 4.998 (text: 4.998)
+       C7 colour counts (2,3,2): 4.000 (text: 4.000)
+       C9 colour counts (3,3,3): 5.670 (text: 5.670)
+       W (+) W: 3.780 (text: 3.78; additivity of the support functionals gives 2 * 2^h(1/3) = 3.7798)
+    Test 3: naive enumeration over F_2: 136 star tensors in 2x2x2 (<2> is a sum of two, not one), 25040 in 3x3x3; <3> = S1 + S2 has 0 solutions (pencil program: 0)
+    Test 4: R142 step on 2656 random stars with S(1,1,1) != 0 (F_2, F_3, F_5, F_7; r = 2, 3, 4): star killed, <r> -> <r-1>
+    Test 5: F058: 32 of 300 random triples of symmetric 4x4 slices vanishing on Z x Z (dim Z = 2) have Q = 3 > n - d = 2 (explicit first instance printed)
+    ALL TESTS PASSED
+
+The optimiser of Test 2 is a concave maximisation by mirror ascent; its values are lower estimates of the
+maximum (3.994 against the quoted 3.995 is an optimiser tolerance, not a discrepancy).
+
+### Findings
+
+- Round 652, Det-type bounds. OK. m_fg(W) = 2 and m_fg(C_{2k+1}) >= k + 1 confirmed (test 1).
+- R139. OK. With the numbering of the proof: x_0 is private in one alternating coordinate, x_{2k} in the
+  other, the interior cells in the third; each alternating coordinate has k shared values and one private
+  value; 'both marginals uniform' is a linear system of rank 2k + 1 (test 2, exact arithmetic), whose solution
+  is p_even = 1/(k+1); third entropy log(k+1) - 2/(k+1). Q is an integer < k + 1. The chain
+  Q <= asymptotic subrank <= min over theta of the upper support functional = 2^{max_P min_f H} (minimax,
+  fixed basis) is the standard one; Strassen's theorem itself was not re-proved.
+- Round 652 numerics. Reproduced (test 2), including C7, C9 and the direct sum (the support functionals are
+  additive, so the value for W (+) W is 2 * 1.8899 = 3.78).
+- Round 653. OK (reformulation; the slice-space statement for W (+) W is the m = 2 case of the pencil
+  reformulation above). Timed-out F_3 run: read only.
+- Round 654. Superseded by round 655; read only.
+- R140. OK. Case A, B1, B2 rederived; details checked: det diag(N_1, N_2) = t_1^2 t_2^2, so rank <= 3 iff
+  t_1 t_2 = 0; in B1 the two rank-one forms are independent, hence one multiple each of e_0 e_0^T and
+  e_2 e_2^T; in B2 the vectors p_1, p_2 are a basis of F^2, which is what makes N^(1) q_2 = 0 a consequence of
+  p_j^T N^(1) q_2 = 0. NEW in this pass: the statement decided exhaustively over F_2, F_3, F_5, F_7 by the
+  pencil search (pass 1 and the author: F_2, F_3 only); positive control in each field.
+- Round 656. OK. (i), (ii) rederived. Datum Q(W^{(+)3}) = 3 over F_2: CONFIRMED by an independent exhaustive
+  search (./p2 4 3: no triple of pencils among 12301 contains D_4; ./p2 3 3 finds 115343 triples with the
+  first pencil up to symmetry). This closes the item left by run 170.
+- Round 657 (F058). OK: violations found by an independent test (32 of 300 random triples; the text reports
+  28 of 398 with its own distribution).
+- R141. OK. (a) deg delta = 3(q-1) r^3 in 3rn unknowns; at most (3rn+1)^D reduced monomials. (b) degree 12 in
+  6n unknowns; the identity test is over the ground field, so the subfield remark is correct. Not tested by
+  machine in this pass (pass 1 ran (a) for q = 2, r = 2 and the Det criterion over F_3, F_5, F_7).
+- Round 659. Assessment and literature: read only, UNVERIFIED citations.
+- R142. OK. The three cases cover 'two of u_1, u'_1, w'_1 nonzero'; each term of the star contains one of the
+  two killed vectors in every case; the index-1 term of <r> dies through the factor with the plain projection
+  or, in the first case, through gamma. Step executed on 2656 random stars over four fields (test 4), and the
+  statement decided exhaustively for (r, m) = (3, 2) over F_2, F_3, F_5, F_7 and (4, 3) over F_2.
+- Remarks (2) to (4) of round 660: (2), (3) follow from the proof; (4) depends on R137 and on
+  Q(A (+) B) <= Q(A) + sr(B), audited in rows 26c-21q and earlier; not rederived here.
+
+No GAP, no ERROR, no MINOR.
+
+### Verdict
+
+Second AI audit: no gap found (pass 2) in R139, R140, R141, R142 and the facts of rounds 656, 657. No change to
+the proof file. Open for a later pass: Q(W^{(+)4}) = 4 over F_2 and Q(W^{(+)3}) = 3 over F_3 by machine (both
+beyond the present pair loop); the Chen-Ye citations.
