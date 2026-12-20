@@ -3037,3 +3037,102 @@ Second AI audit: no gap found (pass 2) in R143 (first hypothesis), R144, R145, t
 lemma, the kill certificates and the equivalence C669 <=> claw lemma. One ERROR in a remark (E326, round 662,
 annotated, no consequence), one MINOR (M326, round 664, annotated). L, L*, C669 are conjectures. Open for a
 later pass: W8 sign classes over F_5, F_7; claw lemma at r = 5; data lines with a SAT solver.
+
+
+## Audit pass 2026-12-20 (run 327): rounds 674 to 677 (row 26c-21v) and 678 to 684 (row 26c-21w), pass 2
+
+Audited blob of proofs/SLICE_STRENGTH_FQ_CLAUDE.md before this run: 8c93c82205 (last commit touching the file:
+df829bd, an auditor commit; the research session has not changed these lines since pass 1); after the
+annotations of this run: 96b0a35365. Lines 1333 to 1426 read completely. Angle of this pass: every hand
+statement rederived before reading its proof; instead of one solver witness per support (pass 1), ALL full
+restrictions (B, C) over F_2 are enumerated by a new C program and the statements are tested on each of them;
+the two items left by pass 1 for row v (padding obstruction of round 676 from the R136 definition; Lemma F at
+d = 4) done.
+
+### Scope not covered
+
+Author programs and stored outputs (experiments/s22/r674 to r684) not read and not rerun. Data lines not
+reproduced: 675 (gadget runs 7x8x9, 7x7x10, 13x15x20), 676 (204351 / 29193 / 433000 / 50), 677 (199772 /
+279860), 678 (204513 of 204535; census 20821 of 80748), 679 (F_3 solver, 42024 / 7), 680 (297085 / 610248 /
+130852), 681 (852 / 804 / 12 / 36 of 840), 683 (828108 / 497963), 684 (1429156; 366 classes). Nothing was
+tested over a field other than F_2. Literature sentence of round 674 not checked (no web fetch attempted).
+The heuristic paragraphs (meta-observation of 674, design attempts of 682) were read only.
+
+### Findings
+
+- Round 674, value-deletion rule: OK (cells containing a value form one slice; Q(S + R) <= Q(S) + sr(R),
+  rederived for slice rank one: project the first factor along u and keep q - 1 independent images).
+- Round 675, format reduction: OK. Needs the smallest dimension equal to r (A square, hence invertible).
+  Test T1.
+- Round 676, structure in the full case: OK ('Cauchy-Binet' is multilinearity of det in the rows of D).
+- Round 676, padding obstruction: MINOR M327. Conclusion d >= T + 1 correct; the reason given (a cycle cell
+  with a private a-value is unavoidable) is false in general. Correct count d_c = T + (U_c + m) / 2
+  >= T + ceil(m / 2). Annotated. Test T6.
+- Round 677, steps (1) to (8) with the notes of run 172: OK. Step (4) rederived (the only cells that can
+  enter the box of I' + x are y and w). Test T3: every full restriction, no violation. New facts: support of
+  c_y in case (8) is {j} in half of the instances and {i, j} in the other half; the cell t of (8) never
+  survives in Z'' in these formats, so the unproved avoidance step was never exercised.
+- Round 678, 679 examples: OK by hand (E00 + 2 E02 + E22; (e0 - e2) e0^T + e2 e0^T = E00).
+- Round 679, reformulation: ERROR E327 (remark, no registered consequence). 'Hall type or surround type' is
+  not exhaustive with the stated definition of Hall type; counterexample Z0 (6 cells, tight, linear, value
+  degree 2, no system with distinct b- and c-values, Hall holds in b and in c, covering number 3 = d, not
+  full over F_2). Annotated with the correct trichotomy. Test T5.
+- Round 680, index structure: OK (injective map edges -> vertices inside each component, equal totals, so
+  every component is unicyclic); rank-2 and rank-1 group statements OK. Test T3.
+- Round 681, observation: OK; one step not written (distinctness of the selected values), supplied in note
+  P1 (d) of the Auditor revision.
+- Round 682, row replacement: OK, rederived; equivalence confirmed on every restriction. Test T3.
+- Round 683, R146: OK, rederived (u != v by linearity; the mate of y is never a partner). Consequences (i) to
+  (iii): OK. Test T4 (exhaustive in two formats).
+- Round 684, R147 and hereditary fullness: OK, rederived (no hypothesis on the support is needed for R147).
+
+### Tests
+
+Programs: audits/scripts/audit_r674_r684_full_pass2.c (all full restrictions over F_2 by enumeration of B and
+linear solution for the rows of C) and audits/scripts/audit_r674_r684_pass2.py (written from the statements;
+gadget() re-implements the definition of round 644; uses also the definition-based solver of run 326).
+Build and run (the test selection changes the random stream; the numbers below belong to these commands):
+
+    gcc -O2 -o full_f2 audit_r674_r684_full_pass2.c ; gcc -O2 -o qf2 audit_r661_r672_qf2_pass2.c
+    python3 -u audit_r674_r684_pass2.py ./full_f2 ./qf2 156     (1 s)
+    python3 -u audit_r674_r684_pass2.py ./full_f2 ./qf2 26      (20 s)
+    python3 -u audit_r674_r684_pass2.py ./full_f2 ./qf2 3       (56 s)
+    python3 -u audit_r674_r684_pass2.py ./full_f2 ./qf2 7       (1 s)
+    python3 -u audit_r674_r684_pass2.py ./full_f2 ./qf2 4       (1 s)
+
+Outputs (abridged):
+
+    T1 format reduction versus Q >= d from the definition: 120 supports, 84 full, disagreements 0
+    T2 Lemma F, tight, d = 3: 3000 supports, 2625 full, 2625 with a PIM, full without PIM 0, PIM but not full 0
+    T2 Lemma F, tight, d = 4: 3000 supports, 2142 full, 2142 with a PIM, full without PIM 0, PIM but not full 0
+       arbitrary value-degree-2 supports (d <= 3): 1500, full 1026, full without PIM 458, of which linear 0
+    T3 (d in [2, 3], nb <= 4, nc <= 6): supports 1500, full_supports 1432, restrictions 377814, sanity_fail 0,
+       singletons 134178, s1_fail 0, s2_checked 44162, s2_fail 0, s3_fail 0, s3_zx_fail 0, s5_fail 0, s6 44162,
+       s6_fail 0, s6_cy_zero 11912, s7 23806, s7_fail 0, s8 20356, s8_c_y_support_j_only 10178, s8_t_alive 0,
+       s8_fail 0, r680_fail 0, r680_sdr_count_fail 0, rank2_groups 257852, rank1_pairs 687796,
+       cancellation_groups 602872, w2d 7532, w2d_fail 0, minweight_fail 0, strongF_fail 5160,
+       rowrep_cases 5870178, rowrep_ok 676154, rowrep_iff_fail 0
+    T3 (test 7: d = 4, nb <= 4, nc <= 5): supports 40, full_supports 21, restrictions 1728, all *_fail 0,
+       s8 816, s8_t_alive 0, w2d 504, strongF_fail 0, rowrep_cases 34176
+    T4 R146, ALL linear value-degree-2 supports inside (3, 3, 3): 5661 supports, 15795 selections, disagreements 0
+    T4 R146, ALL linear value-degree-2 supports inside (2, 4, 4): 6392 supports, 20432 selections, disagreements 0
+    T5 Z0: tight True, value degree <= 2 True, linear True, systems with distinct b- and c-values 0,
+       Hall in b True, in c True, slice covering number 3 (d = 3), full over F_2 (enumeration) 0, (QF2) 0
+       random tight supports (d <= 4): supports 6000, no_system 272, no_system_but_Hall 77,
+       of_these_cover_d 60, of_these_full 0
+    T6 300 R136 gadgets: d_colour = T + (U_colour + m) / 2 violated 0 times, U_colour = 0 in 1 case,
+       d_colour >= T + ceil(m / 2) violated 0 times
+       two clauses with first literals x0, not-x0 (T = 12), 4000 colourings: (d - T, U) seen: (1, 0), (2, 2), ..., (8, 14)
+
+Limits of the tests: F_2 only; T3 has d <= 4 and small b-, c-formats, so the open case of step (8) (t alive)
+is not reached; Lemma F at d = 4 only for nb <= 5.
+
+### Verdict
+
+Steps (1) to (8) of round 677, format reduction, index structure of round 680, observation of 681, row
+replacement, R146, R147, hereditary fullness: second AI audit: no gap found (pass 2). E327 (false dichotomy in
+a remark of round 679) and M327 (reason of the padding obstruction) annotated; no registered statement
+affected. Lemma F (C676) remains a conjecture. Not PROVEN.
+
+A later pass should look at: the class (ii) of the E327 annotation (is non-fullness provable there by a claw
+type argument?); step (8) with t alive (needs larger formats or a proof that it cannot occur); F_3.
