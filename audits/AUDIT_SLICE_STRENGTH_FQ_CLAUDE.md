@@ -2105,3 +2105,51 @@ NOT checked: all SAT data of rounds 541 to 550; Feige, Karam, Sawin-Tao, AKZ in 
 Lines 233 to 336: R095 to R098: second AI audit: no gap found (pass 2; scope as stated, lighter than pass 1 for
 R095 and R098). Not PROVEN. A later pass should look at: R095's gap lemma on an instance with minUnsat >= 2
 (open since pass 1); Feige / Sawin-Tao / Karam / AKZ in the originals.
+
+## Pass 2 of lines 337 to 402 (rounds 551 to 560; R099 to R102): 2026-12-20 (run 318, checklist item 26c-21d)
+
+Audited file: blob d33359aba6 (lines 337 to 402 unchanged since pass 1 of run 163). Scope, exactly: all of lines 337
+to 402 read once in this run. Rederived by hand: the factor-2 lemma of round 553 (s-linear coefficient, lead set P,
+count |A| + 2|B| + |P|), the reductions of R100 and R101 (items (a), (b), (c) and audit items of round 558), the
+arithmetic of the constants. Reread, not rederived: R099 (the sharpening N5 of run 163 was reread and is correct),
+R102. New angle: the value sr(T_G) = VC(G) decided EXACTLY over F_2 (pass 1 tested only the combinatorial side
+sc = VC and relied on Sawin-Tao). NOT checked: the three cited hardness statements (a web fetch of
+arXiv:1612.00156 and arXiv:1502.03316 through a fetch agent was refused in this run: nothing was read); SAT data of
+rounds 551, 552, 554; rounds 551 (idea (a)), 554, 560 (plan) contain no claim.
+
+### Findings
+
+- E318 (ERROR in a remark, round 557, statement of R101): '53/52 < 100/99 is smaller, so the NP constant stays
+  100/99 for all d >= 3' is false arithmetic (53/52 = 1.0192 > 100/99 = 1.0101). The theorem is not affected; its
+  first NP clause (53/52 - eps for d >= 4, 4-regular graphs, Brooks 4-colouring, K_5 components removed) is the
+  stronger one and was discarded by the remark. Registry row R101 and the paper state 100/99 for every d (true,
+  weaker). Annotated in the proof file; Auditor revision of run 318. Pass 1 (run 163) did not notice this.
+- Factor-2 lemma: OK. With w := psi s, an A-product L H has s-linear coefficient L_0 H_1 because psi kills the
+  w-part of L; a B-product gives G_0 l_{H'} + l_G H'_0; all four are (linear form in x) times (quadric in x);
+  f_psi has support the projection of {t : psi(t_4) != 0} (injectivity: no cancellation), an antichain; cover by
+  |A| + 2|B| slices, lifted, plus |P| = dim V <= |A| slices {w = a}: sc(Z) <= 2|A| + 2|B|.
+- R100, R101 (a), (b), (c): OK as in pass 1. In (b) the three cases of the non-closing pair (endpoint pair, endpoint
+  plus private, two privates) each determine the edge.
+- R102: OK conditional on the quoted Corollary 15 (for partition rank d >= 4 is automatic once D >= 3).
+- M4 of run 163 (K_4 components) stands; the same remark is needed for K_5 in the 4-regular case (in E318).
+
+### Tests
+
+    python3 audits/scripts/audit_slice_strength_fq_r551_572_pass2.py        (1.4 s)
+
+      TA  triangle dims [2, 2, 2]  VC = 2, exact sr over F_2 = 2
+      TA  C5       dims [3, 3, 4]  VC = 3, exact sr over F_2 = 3
+      TA  control: all-ones 2x2x2 tensor: slice cover 2, exact sr = 1 (the decision procedure sees cancellation)
+      TA  R100: exact sr_F2(T_G) = VC(G) on 60 random 3-coloured graphs, VC distribution [(1, 11), (2, 27), (3, 20), (4, 2)]
+
+  Method: sr(T) = min over all pairs of subspaces (U1, U2) of codim U1 + codim U2 + dim span{T(u1, u2, .)}; all
+  subspaces of the two smallest factors enumerated (dimensions at most 4 and 5). Limits: F_2 only, small graphs
+  (classes of size at most 3), d = 3 only; R101 at d = 4 and R099 not retested in this run.
+
+### Verdict
+
+Lines 337 to 402: R099, R100, R101, R102, factor-2 lemma: second AI audit: no gap found (pass 2; R100 to R102
+conditional on the quoted vertex-cover theorems, still not read). One ERROR in a remark (E318, false inequality
+53/52 < 100/99; consequence: the NP constant for d >= 4 is 53/52, not 100/99). Not PROVEN. A later pass should look
+at: the Chlebik-Chlebikova constants and arXiv:1612.00156 / arXiv:1502.03316 in the originals (needs a human or a
+working fetch); exact prk = VC at d = 4 on graph tensors.

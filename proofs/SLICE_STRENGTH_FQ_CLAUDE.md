@@ -378,7 +378,7 @@ Hypergraph route (to reach UG 3/2 - eps via vertex cover on 3-partite 3-uniform 
 (a) Every edge has a private vertex, the endpoint pairs are distinct, so the constant-sum lemma (all d coordinates) makes Z an antichain; Sawin-Tao: sr(T_G) = sc(Z) = VC(G) (private slices are swapped for endpoints).
 (b) For d >= 4: every edge occupies at most two of the parts 1, 2, 3, hence has a private vertex there; the (x1,x2,x3)-projection is injective (private vertices are distinct) and the constant-sum lemma applied to those three coordinates (closing vertex = a private vertex among parts 1..3; the remaining pairs are distinct: endpoint pairs of a simple graph or pairs containing a fresh private vertex) makes it an antichain. R097: prk(T_G) = sc(Z) = VC(G).
 (c) R099 on the antichain support of (a): S_{d-1,1}(f_{T_G}) = VC(G).
-**Theorem (R101).** Over every field and for every eps > 0: slice rank of {0,1} d-tensors (d >= 3), partition rank of {0,1} d-tensors (d >= 4) and slice strength S_{d-1,1} of {0,1} d-forms (d >= 3) are UG-hard to approximate within 2(d-1)/d - eps (vertex cover on d-partite graphs with the partition given, arXiv:1612.00156), so the UG factor tends to 2; and NP-hard to approximate within 53/52 - eps for d >= 4 (vertex cover on 4-regular graphs, Chlebik-Chlebikova via arXiv:1612.00156 Lemma 3.5; Brooks gives a polynomial 4-colouring except for K5 components) and 100/99 - eps for d >= 3. (53/52 < 100/99 is smaller, so the NP constant stays 100/99 for all d >= 3; padding a 3-coloured instance with private vertices in further parts keeps the value, so 100/99 - eps holds for every d.)
+**Theorem (R101).** Over every field and for every eps > 0: slice rank of {0,1} d-tensors (d >= 3), partition rank of {0,1} d-tensors (d >= 4) and slice strength S_{d-1,1} of {0,1} d-forms (d >= 3) are UG-hard to approximate within 2(d-1)/d - eps (vertex cover on d-partite graphs with the partition given, arXiv:1612.00156), so the UG factor tends to 2; and NP-hard to approximate within 53/52 - eps for d >= 4 (vertex cover on 4-regular graphs, Chlebik-Chlebikova via arXiv:1612.00156 Lemma 3.5; Brooks gives a polynomial 4-colouring except for K5 components) and 100/99 - eps for d >= 3. (53/52 < 100/99 is smaller, so the NP constant stays 100/99 for all d >= 3; padding a 3-coloured instance with private vertices in further parts keeps the value, so 100/99 - eps holds for every d.) [Auditor annotation, run 318, 2026-12-20: the inequality in this parenthesis is false: 53/52 = 1.0192... is LARGER than 100/99 = 1.0101.... So the theorem as stated gives the NP constant 53/52 - eps for every d >= 4 (and 100/99 - eps at d = 3); 'stays 100/99' undersells it. See the Auditor revision of run 318 at the end of this file.]
 Checks (r557_dcol.py, d = 4): 40 random 4-coloured graphs: labels injective, projection injective and an antichain, sc = VC(G) in all; tiny cases: exact F2 partition rank = VC(G).
 
 ## Round 558: R101 audit; tightness on the graph class; NP constants
@@ -3376,3 +3376,30 @@ seen). The field-independence used in the Corollary of R094 (round 539) is there
 statement and the introduction; Section 8.1 itself has still not been read verbatim by any auditor run.
 Details and the new tests (R094 at slice rank 3, R097 at d = 4, n = 3, cover 3: no mismatch in 6000 + 6000 cases
 over F_2): audits/AUDIT_SLICE_STRENGTH_FQ_CLAUDE.md, pass 2 sections of run 317.
+
+## Auditor revision (run 318, 2026-12-20, recurring audit session, pass 2 of rounds 551 to 572)
+
+No original text deleted; one bracketed annotation added in round 557 (statement of R101).
+
+E318. (ERROR in a parenthetical remark of round 557; the theorem R101 itself is not affected.) The remark says
+   '53/52 < 100/99 is smaller, so the NP constant stays 100/99 for all d >= 3'. Arithmetic: 53/52 = 1.01923...,
+   100/99 = 1.01010..., so 53/52 > 100/99. Consequence: the first clause of R101 ('NP-hard within 53/52 - eps for
+   d >= 4') is the stronger one, and the correct summary is
+       NP constant 100/99 - eps at d = 3 and 53/52 - eps for every d >= 4
+   for slice rank, partition rank (d >= 4) and slice strength S_{d-1,1}, conditional on the quoted statement for
+   4-regular graphs (Chlebik-Chlebikova as quoted through arXiv:1612.00156 Lemma 3.5; NOT read by the auditor: the
+   web fetch of arXiv:1612.00156 was refused in this run). The argument, checked: a connected 4-regular graph other
+   than K_5 has a 4-colouring computable in polynomial time (Brooks, constructive); a K_5 component has cover
+   number 4 and is removed, and a multiplicative gap alpha >= 1 survives the removal of a fixed additive part
+   (if VC <= c then VC - 4k <= c - 4k, and if VC >= alpha c then VC - 4k >= alpha (c - 4k)); then the R101
+   construction with d = 4 (value preserved: Sawin-Tao, R097, R099), and padding with private vertices for d > 4.
+   The same constant transfers to the later results that only quote 'the R101 instances' at order d >= 4
+   (R106 geometric rank of order d: round 570 says 100/99, which is true but weaker). The registry row R101 and
+   papers/partition_rank_hardness.tex (table: '100/99; 1.36 for large d') state 100/99 for every d: true, not
+   optimal; 53/52 could be stated for 4 <= d < d_0. No status changed.
+
+Checked with no finding in pass 2 (details in audits/AUDIT_SLICE_STRENGTH_FQ_CLAUDE.md): R099, the factor-2 lemma
+of round 553, R100, R102, R103, R104, the restriction-of-scalars lemma, R106 (round 571), the bound of round 572,
+the repair G1 and the auditor note N6 of run 164 (N6 rederived line by line and tested by brute-force counts).
+G2 of run 164 (clause 'c < 1.36' for 3-tensors in the Corollary of R104 and in R105) is still an OPEN GAP.
+
