@@ -62,3 +62,11 @@ nu^{(p)}_f = m for all f. Attribution: Euler is cited in the surveys only for th
 goes back to Maillet 1894 (Wanless survey), the abelian case to Paige 1947, finite groups to Hall-Paige 1955. Exhaustive
 check (experiments/s25/review_r230/check_r230.py) for (p, m) in (3,2), (5,2), (5,4), (7,2), (7,6), (13,4), (13,6), (17,8),
 (31,6); odd m = 3, 5, 7 give nu = m as a control.
+
+## Auditor note (2026-12-20, second AI audit, run 308, pass 2)
+No statement changed. Verdict: second AI audit: no gap found (R229, R230); thm:charp and prop:groupalg of
+papers/term_rank_char2.tex agree with this file. Auditor remark with proof in audits/AUDIT_CHARP_TERM_RANK_CLAUDE.md
+(Lemma M, d = 3, unreviewed, not a registry result): if Q(T) >= q >= 3, then for each f the support has q cells
+pairwise distinct in the two other coordinates and not all equal in coordinate f, over every field. For q = 3 this
+is nu^(3)_f >= 3 in every characteristic, so random supports cannot discriminate R229 at p = 3, q = 3. An integer
+tensor that does (Q = 3 mod 7 and mod 13, Q < 3 mod 3 with nu^(3)_f = 2): Z[x]/(x^3 - 1) in the basis 1, x - 1, (x - 1)^2.
