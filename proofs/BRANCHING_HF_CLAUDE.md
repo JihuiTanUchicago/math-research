@@ -98,3 +98,53 @@ The induction was executed for every choice of the variable on 300 random unsati
 R221 was checked by an independent builder and an exact search on 130 multiset formulas
 (audits/scripts/audit_branching_parity.py). The slice cover number 13 of the conflict gadget (Section 4 (b)) is
 confirmed. Verdict: second AI audit: no gap found.
+
+## Auditor revision (2026-12-20, second AI audit, run 309, pass 2)
+
+No original text changed. One finding on the hypotheses (U) and (B) of Section 2, and a weaker pair that suffices
+(details, witness and commands: audits/AUDIT_BRANCHING_HF_CLAUDE.md, Pass 2; script
+audits/scripts/audit_branching_parity_pass2.py, mode hyp).
+
+Finding. (U) and (B) as stated are incompatible with the conjecture Q = nu_ind on tight supports of degree two
+(papers/subrank_complexity.tex, Section "Order three"; it follows from Lemma K by Theorem condK). Reason: nu_ind does
+not satisfy (U), (B). Write conf(y) = (y y y)(-y -y -y) (26 cells, t = 12, nu_ind = 11) and take, with occurrences
+numbered in the order written,
+
+    phi_B = (-x y y)(-x -y -y)(-x z z)(-x -z -z)(x u u)(x -u -u)(x w w)(x -w -w)     (104 cells, t = 48),
+    phi_U = (-x y y)(-x -y -y)(-x z z)(-x -z -z)(x x x)                               (65 cells, t = 30).
+
+Both are unsatisfiable, phi_B has no unit clause, phi_U has (x x x) and not (-x -x -x). The restrictions are
+phi_B|x=1 = conf(y) conf(z), phi_B|x=0 = conf(u) conf(w), phi_U|x=1 = conf(y) conf(z): two conflict gadgets on disjoint
+values, t = 24, nu_ind = 22 (nu_ind is additive over supports with disjoint values). But nu_ind(phi_B) = 47 = t - 1
+and nu_ind(phi_U) = 29 = t - 1: an induced matching of that size takes on C_x a set with one cell less than an
+alternating class, which is the odd class near some attachments and the even class near the others (two runs of two
+unchosen cells), so one defect on C_x serves two "conflicts" at once. Hence
+
+    Q(T_phi_B) >= 47 > 46 = nu_ind(phi_B|x=b) + t(phi_B) - t(phi_B|x=b)   for both b,
+    Q(T_phi_U) >= 29 > 28 = nu_ind(phi_U|x=1) + t(phi_U) - t(phi_U|x=1).
+
+So (B) at phi_B, or (U) at phi_U, forces Q(T_conf (+) T_conf) >= 23 = nu_ind + 1 on a 52-cell tight support of degree
+two; with (C) (applied to conf(y) conf(z)) it forces Q = 23 exactly. Consequences: (i) if Q = nu_ind holds on tight
+supports of degree two (in particular if Lemma K holds), then (U) and (B) are false; (ii) if (U) or (B), and (C), hold,
+then Q = nu_ind and Lemma K are false. The two routes to NP-hardness (Lemma K; (U), (B), (C)) exclude each other as
+stated. The Proposition (R222) is a conditional statement and stays correct. The restriction of (U), (B) to
+unsatisfiable phi (remark 2 of the run 51 revision) does not help: phi_B, phi_U are unsatisfiable.
+
+Weaker hypotheses that suffice (auditor's proposal; implied by (U), (B); compatible with Q = nu_ind, where they
+reduce to (H_F) itself):
+(U*) If phi is unsatisfiable, contains the unit clause (l l l) on x and not the opposite one, and
+     Q(T_{phi|x=l}) <= t(phi|x=l) - 1, then Q(T_phi) <= t(phi) - 1.
+(B*) If phi is unsatisfiable, has no unit clause on x, and Q(T_{phi|x=b}) <= t(phi|x=b) - 1 for b = 0, 1, then
+     Q(T_phi) <= t(phi) - 1.
+The proof of the Proposition goes through word for word with (U*), (B*), (C): the induction hypothesis is exactly the
+premise. Equivalently one may replace the right-hand sides of (U), (B) by their maximum with t(phi) - 1. In this form
+the sentence of Section 4 (b), "the DPLL decomposition does not localise the difficulty", is sharp: any proof of (B*)
+must use the deficiency t - Q only through "at least 1", since deficiencies are not monotone under restriction
+(deficiency 1 for phi_B, 2 for both restrictions, at the level of nu_ind).
+
+Also checked in this pass (no finding): Appendix A of papers/subrank_complexity.tex (blob 5aa5dd0c88) against the
+multiset wording of Section 1, line by line; a builder written from the appendix alone, with the colouring of Lemma A1
+as written and the labels of Lemma A2 as exact linear forms (the five shapes of the proof are the only ones that
+occur, all labels pairwise distinct), on 66 multiset formulas with exact nu_ind.
+Verdict: second AI audit: no gap found in R221 and in the Proposition R222; hypotheses (U), (B) of C947 conflict with
+the conjecture Q = nu_ind (weaker forms (U*), (B*) proposed).
