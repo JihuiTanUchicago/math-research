@@ -85,3 +85,74 @@ procedure for the bounded instance.
 
 - lem:proj and thm:fptR of papers/subrank_complexity.tex against this file.
 - The exact statement of the cited decision procedure (bit-size dependence, the reduction of the complex case).
+
+## Pass 2: 2026-12-20, run 307
+
+- Audited blob: 5f10cbb80b (the pass 1 text plus the auditor revision of run 50; 55 lines). Proof file not changed
+  in this pass.
+- Angle: items left by pass 1: lem:proj and thm:fptR of papers/subrank_complexity.tex (blob 5aa5dd0c88, lines 67 to
+  79) against this file; the lemma executed beyond k = 2, d = 3; Remark (1) and the converse tested exactly.
+- Scope: whole file reread line by line; the two manuscript statements and their proofs read completely. Not read:
+  Renegar 1992, Basu-Pollack-Roy, Gabizon-Raz (no fetch possible in this run; the statement used from Renegar,
+  decision of an existential sentence with s polynomials of degree <= D in N variables and integer coefficients of
+  bit size L in time poly(L) (sD)^{O(N)}, is quoted from the auditor's memory of Theorem 1.1 and is not verified
+  against the source). REVIEW_R235_AGENT.md not read.
+- Script: audits/scripts/audit_r235_pass2.py.
+
+### Findings
+
+Lemma (generic projection), rederived: for the factor being projected, the k^{d-1} vectors obtained by contracting
+the other factors with the current witness span U, dim U <= min(k^{d-1}, n_f); the witness condition is a statement
+about the linear relations among these vectors, so it is preserved by a map injective on U, and the new rows are the
+old functionals transported to pi(U) and extended. The next factor uses the tensor already projected and the witness
+already updated. OK. Order d: OK (tested at d = 4).
+
+lem:proj of the manuscript against this file: the manuscript adds the coordinate-subtensor form over every field
+(some min(mu, n_d) coordinates are injective on U because a basis matrix of U has dim U independent rows): OK, this
+is R233's projection lemma. The infinite-field clause is the sequential form of this file (order pi_d, pi_1, ...,
+pi_{d-1}, each exceptional set depending on the previous choices). Same hypotheses, same conclusion. OK.
+
+thm:fptR of the manuscript against this file: N = 2 d mu (the corrected constant of the review paragraph), family
+V_t = (t^{i(j-1)}), weight w(S) = sum_j (rho - j + 1)(s_j - 1), degree bound (n - 1) rho (rho + 1)/2, enumeration of
+all tuples in {0, ..., (n - 1) mu (mu + 1)/2}^d, bit size L + O(d mu n log(n mu)) (this file: L + d m (n - 1)
+log(D + 1) + d log n, the same order). All consistent. MINOR (count, immaterial): the manuscript says "d r^d
+variables and r^d equations" also for C; after splitting into real and imaginary parts the sentence has 2 d r^d real
+variables and 2 r^d equations. f(r, d) changes by a constant in the exponent only. Not edited (no statement is
+affected); recorded here for the author.
+"Deterministically, over a field of characteristic 0" in the manuscript: needed only so that {0, ..., D} has D + 1
+distinct elements; consistent with the theorem (R and C).
+
+Remark (1): the number of linear maps F_q^n -> F_q^m injective on a fixed r-dimensional subspace is
+q^{mn} prod_{i = m-r+1}^{m} (1 - q^{-i}); confirmed exhaustively (below). OK.
+
+### Tests
+
+```
+$ python3 audits/scripts/audit_r235_pass2.py inj
+F_2, n = 4, m = 2, r = 2: injective maps 96 of 256, formula 96, density 0.3750 (>= 0.2887: True)
+F_2, n = 4, m = 3, r = 2: injective maps 2688 of 4096, formula 2688, density 0.6562 (>= 0.2887: True)
+F_2, n = 3, m = 3, r = 3: injective maps 168 of 512, formula 168, density 0.3281 (>= 0.2887: True)
+F_3, n = 3, m = 2, r = 2: injective maps 432 of 729, formula 432, density 0.5926 (>= 0.2887: True)
+F_3, n = 3, m = 2, r = 1: injective maps 648 of 729, formula 648, density 0.8889 (>= 0.2887: True)
+F_2, n = 5, m = 2, r = 2: injective maps 384 of 1024, formula 384, density 0.3750 (>= 0.2887: True)
+$ python3 audits/scripts/audit_r235_pass2.py neg
+converse over F_2: 150 random 3 x 3 x 3 tensors projected to 2 x 2 x 2, projected Q >= 2 in 14 cases, violations of Q(projection) <= Q(T): 0
+$ python3 audits/scripts/audit_r235_pass2.py proj
+random maps, k = 2, d = 3, format 7^3 -> at most 4 per factor over F_32003: 20 trials, dim U in [4, 4], non-injective steps 0, final witness check failed 0
+vandermonde maps, k = 2, d = 3, format 7^3 -> at most 4 per factor over F_32003: 20 trials, dim U in [4, 4], non-injective steps 0, final witness check failed 0
+random maps, k = 3, d = 3, format 11^3 -> at most 9 per factor over F_32003: 4 trials, dim U in [9, 9], non-injective steps 0, final witness check failed 0
+vandermonde maps, k = 3, d = 3, format 11^3 -> at most 9 per factor over F_32003: 4 trials, dim U in [9, 9], non-injective steps 0, final witness check failed 0
+random maps, k = 2, d = 4, format 9^4 -> at most 8 per factor over F_32003: 4 trials, dim U in [8, 8], non-injective steps 0, final witness check failed 0
+vandermonde maps, k = 2, d = 4, format 9^4 -> at most 8 per factor over F_32003: 4 trials, dim U in [8, 8], non-injective steps 0, final witness check failed 0
+```
+In mode proj the planted tensor is <k> on the first k coordinates plus random cells outside [k]^d, so the
+off-diagonal vectors are nonzero and dim U = k^{d-1} at every step (the extremal case of the lemma; pass 1 used
+k = 2, d = 3 only). Limits: a prime field of size 32003 stands in for an infinite field; few trials at k = 3 and at
+d = 4; random entries are drawn from {1, ..., N} reduced modulo P; the decision procedure for the bounded instance is
+not executed.
+
+### Verdict
+
+Second AI audit: no gap found, conditional (as in pass 1) on the cited decision procedure for the existential theory
+of the reals. Item of pass 1 closed: lem:proj and thm:fptR of the manuscript agree with this file (one immaterial
+MINOR on a variable count over C). Item still open: the exact statement of Renegar's theorem against the source.
