@@ -541,7 +541,7 @@ n = 4 gap supports (r579_gap4.py, random coefficients, F_13, F_17, F_19): GR est
 Tool. Strassen (Str91 Lemma 5.1, Prop 5.4; restated in Christandl-Vrana-Zuiddam arXiv:1709.07851 Thm 4.4, Cor 4.5): if a 3-tensor f has a tight support Phi (injective u_i : I_i -> Z with u_1+u_2+u_3 = 0 on Phi), then Q~(f) = max_{P in P(Phi)} min_i 2^{H(P_i)}. CVZ: for tight tensors asymptotic slice rank equals asymptotic subrank.
 The constant-sum labelling lemma (R100 construction) is exactly a tightness certificate, so for the R100 graph tensors
   Q~(T_G) = asymptotic slice rank(T_G) = 2^{h*(G)},  h*(G) = max_P min_i H(P_i)  (P over edges),
-a concave maximization, solvable to additive accuracy eps in time poly(|G|, log 1/eps).
+a concave maximization, solvable to additive accuracy eps in time poly(|G|, log 1/eps). [Auditor annotation, run 319, 2026-12-20: h*(G) is a function of the tensor T_G, that is of G TOGETHER WITH its proper 3-colouring (the colouring decides in which part each private index sits), not of G alone. Path with 4 edges: h* = 3/2 for the colouring of the example below, h* = 1 for the 2-colouring; C_6: log2 3 + 1/3 for the cyclic colouring, log2 3 for the 2-colouring. The same holds for SR(T_G (x) T_G) (path: 6 against 4). The cycle formula of round 582 is for the cyclic colouring. No theorem is affected. See M1 of the Auditor revision of run 319 at the end of this file.]
 
 Example T (path with 4 edges, 3x3x3, four 0/1 terms):
   T = x_{v0} y_{v1} z_{p01} + x_{p12} y_{v1} z_{v2} + x_{v3} y_{p23} z_{v2} + x_{v3} y_{v4} z_{p34}.
@@ -3403,3 +3403,32 @@ of round 553, R100, R102, R103, R104, the restriction-of-scalars lemma, R106 (ro
 the repair G1 and the auditor note N6 of run 164 (N6 rederived line by line and tested by brute-force counts).
 G2 of run 164 (clause 'c < 1.36' for 3-tensors in the Corollary of R104 and in R105) is still an OPEN GAP.
 
+
+## Auditor revision (second AI audit, run 319, 2026-12-20, pass 2): lines 498 to 588 (rounds 573 to 583: R107 to R112)
+
+Original text is kept; one annotation was appended in place (round 580, after the definition of h*(G)). Details and
+tests: audits/AUDIT_SLICE_STRENGTH_FQ_CLAUDE.md (pass 2 of run 319),
+audits/scripts/audit_slice_strength_fq_r573_583_pass2.py.
+
+M1. (MINOR, rounds 580 to 583; no theorem affected.) The quantities written h*(G), Q~(T_G) and SR(T_G (x) T_G)
+   depend on the proper 3-colouring used to build T_G, not on the graph G alone, because the colouring decides
+   the part of each private index. Two exact examples.
+   (a) Path v0 v1 v2 v3 v4. Colouring (X, Y, Z, X, Y) (the example T of round 580): h* = 3/2 (N1 of run 165).
+       2-colouring (X, Y, X, Y, X), all private indices in Z: the Y-part has only the two indices v1, v3, so
+       H(P_Y) <= 1 for every P, and the uniform P has marginals (1/4, 1/2, 1/4), (1/2, 1/2), uniform on 4:
+       h* = 1, so Q~ = 2 = VC against 2^{3/2}. The slice covers of the squares are 6 and 4.
+   (b) C_6. Cyclic colouring: h* = 1 + h(1/3) = log2 3 + 1/3 (round 582). 2-colouring: the X- and Y-parts have
+       three indices each, so h* <= log2 3, attained by the uniform P: Q~ = 3 = VC against 3.78. The slice
+       covers of the squares are 12 and 9.
+   Reading: every statement of R110, R111, R112 is about a tensor (a coloured graph) and is correct as such. The
+   data lines of rounds 580 to 583 that name a graph only ('paths P_k', 'C3, C6, C9', the registry sentence
+   'h*(C_{3k}) = log2 k + h(1/3)' in row R112) are for the colouring i -> i mod 3 along the path or cycle
+   (K_{3,3}: its 2-colouring); the proof of the cycle formula uses this ('rotation by three positions preserves
+   each part'). The observation of round 582 that SR(T_G (x) T_G) is not a function of VC(G) and |E| has (a) as its
+   smallest instance: the same graph with two colourings.
+
+Checked with no new finding in pass 2: R107 and R109 with the repair G3 of run 164 (the piece analysis was turned
+into an exact count of Z(F_q), which agrees with counts from the definition for q = 2, 3, 5, 7 on 120 instances,
+and whose degree in q is N - VC(H) on all of them), F038, R108, round 579 (with M9 of run 164), R110 (ii), R111
+(conditional on the quoted theorems, still not read by any auditor run), R112 (digit argument rederived; padding
+formula tested with the triangle tensor), the cycle formula, the lemma of round 583 (63 pairs), N2 of run 165.

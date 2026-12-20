@@ -2210,3 +2210,101 @@ Lines 403 to 497: R103, R104 (bounds), R105 for 100/99 and 4/3 (with G1), R106, 
 (pass 2). G2 unchanged: second AI audit: OPEN GAP for the clause 'c < 1.36' at order 3 (missing: NP-hardness of
 vertex cover within 1.36 - eps on 3-colourable graphs with the colouring given). Not PROVEN. A later pass should
 look at: KMZ and Nemhauser-Trotter in the originals; the registry rows R104, R105 still carry the 1.36 clause.
+
+## Pass 2 of lines 498 to 538 (rounds 573 to 579; R107 to R109): 2026-12-20 (run 319, checklist item 26c-21f)
+
+Audited file: blob 7c074ec505 before the auditor revision of run 319 (lines 498 to 538 unchanged since run 164,
+including its bracketed annotation in the upper-bound step of R107). Scope, exactly: all of lines 498 to 538 read
+once in this run; G3, M8, M9 of the second Auditor revision of run 164 reread. Rederived by hand: the piece
+analysis, the lower bound and the iterated upper bound of R107; R109; the semicontinuity argument and R108; the
+zero set and the count of F038; the valuation argument and the slice cover of round 579. Read only: round 573
+(SAT data, F037), the coverage statistics of rounds 577, 578, the n = 4 gap supports. Also read:
+papers/partition_rank_hardness.tex lines 220 to 230 (Theorem R107 there). NOT checked: KMZ Lemma 5.5 and
+Theorem 3.2, Sawin-Tao; scripts experiments/s22/r573 to r579 not re-run.
+
+### Findings
+
+- R107, piece analysis: OK. At a non-private c at most one edge lacks a private x- or y-coordinate; for
+  |L(c)| >= 2 solve f_c = 0 for a private coordinate p of a surviving edge; p != 0 is the condition 'sum of the
+  other surviving terms != 0', a nonzero polynomial (distinct edges at c have distinct (x, y) pairs) in variables
+  that are not solved for at any vertex (a solved coordinate lies in one edge, hence at one z-vertex). The piece
+  is a nonempty open subset of a graph over a torus; codimension |S| + #{c : |L(c)| >= 2}.
+  New in pass 2: the same analysis gives the number of F_q-points of every piece exactly (formula in the script
+  header: A_k, B_k = number of k-tuples of units with sum 0, resp. a fixed unit). The sum over all exact zero
+  sets equals |Z(F_q)| counted from the definition in all 480 tested (instance, q) pairs, with random nonzero
+  coefficients, so the count does not depend on the coefficients, as the proof predicts. The degree of the count
+  polynomial is N - VC(H) in all 120 instances: this is R107 / R109 in counting form, independent of the
+  upper-bound recipe.
+- R107, lower bound (with M8) and upper bound (with G3): OK. Every treated z-vertex lies in the cover and is
+  treated once.
+- Paper, Theorem R107: the proof sketch there says 'a minimum cover without private vertices (adjusted where
+  |L(c)| = 1) gives a nonempty piece'. This wording does not exclude the iteration and is acceptable for a
+  sketch; a full version should say that the adjustment is repeated until no c has |L(c)| = 1 (G3). No edit.
+- Round 576 audit list: OK. F038: Z = pairs of parallel vectors, dim 4, GR = 2 < 3 = sc; count
+  p^4 + p^3 - p also at p = 2.
+- R108: OK. {c : GR(T_c) <= r} is closed (fibres are cones), so GR_gen is the maximum over all coefficient
+  vectors including those with zeros.
+- R109: OK; property (P) is exactly what the piece analysis uses (60 instances of class W in PA).
+- Round 579: OK; cover 3 (the slices x = 0, y = 0 cover five of the six cells); count 4p^3 - 3p^2 also at
+  p = 2, 7.
+
+### Tests
+
+    python3 audits/scripts/audit_slice_strength_fq_r573_583_pass2.py        (2 s; PA, PB)
+
+      PA  exact count of Z(F_q) = sum over exact zero sets of the piece counts: 60 matching-class and 60 class-W instances, 480 (instance, q) pairs with q in {2,3,5,7}, all equal; degree of the count polynomial = N - VC(H) in all 120
+          instances with an edge private in x and y: 77; fully private edge: 38; a z-vertex of degree >= 3: 55
+      PB  F038: |Z(F_p)| = p^4 + p^3 - p; plane a+b+c = 2: |Z(F_p)| = 4p^3 - 3p^2, slice cover 3: ok for p = 2, 3, 5, 7
+
+  Limits of PA: at most 5 x-coordinates and 10 x- and y-coordinates; prime fields only (F_4 not tested); the
+  degree is read off at one large q from the formula, which PA validates only at q <= 7.
+
+### Verdict
+
+Lines 498 to 538: R107, R109: second AI audit: gap repaired (G3 of run 164; pass 2 found nothing further). F038,
+R108, round 579: second AI audit: no gap found (pass 2). Not PROVEN. A later pass should look at: KMZ Lemma 5.5
+and Theorem 3.2 in the original; the n = 4 gap supports; F_4.
+
+## Pass 2 of lines 539 to 588 (rounds 580 to 583; R110 to R112): 2026-12-20 (run 319, checklist item 26c-21g)
+
+Audited file: same blob 7c074ec505 (lines 539 to 588 unchanged since run 165, including its three bracketed
+annotations). Scope, exactly: all of lines 539 to 588 read once in this run; N1, N2 of the Auditor revision of
+run 165 reread. Rederived by hand: the labels, (a), (c), (d) of the example; the squeeze of R111; the direct-sum
+decomposition, additivity and digit argument of R112; the cycle formula; the lemma of round 583. Read only: the
+data lines (r580_asym, r580_small, r582_sq, r583_prod). NOT checked: Strassen Str91 Lemma 5.1 / Prop 5.4,
+Christandl-Vrana-Zuiddam Thm 4.4 / Cor 4.5, the Tao-Sawin entropy bound, KMZ, arXiv:2105.08394 (no fetch was
+attempted in this run; earlier runs were refused). R110 (i) and R111 remain conditional on them.
+
+### Findings
+
+- M1 (MINOR, new). h*(G), Q~(T_G) and SR(T_G (x) T_G) depend on the proper 3-colouring used to build T_G and not on
+  G alone. Path with 4 edges: h* = 3/2 (colouring of the example) against 1 (2-colouring); C_6: log2 3 + 1/3
+  against log2 3; slice covers of the squares 6 against 4 and 12 against 9. Both values in each pair are exact
+  (a part with two, resp. three, used indices bounds the entropy; the uniform distribution attains it). No
+  theorem is affected: R110 to R112 are statements about tensors. The graph-only data lines and the registry
+  sentence 'h*(C_{3k}) = log2 k + h(1/3)' are for the colouring i -> i mod 3. Annotated in round 580; M1 of the
+  Auditor revision of run 319. Registry not edited (MINOR).
+- Example T: labels sum to 0 on the four cells and are injective per part; (a), (c), (d): OK.
+- R111: OK as a squeeze, conditional on the three citations.
+- R112: OK. (A (+) <m>)^(x)n = direct sum over j of binom(n,j) m^(n-j) copies of A^(x)j; binom(n,j) R(A^j) <=
+  2^n N^n < m; the terms with j >= 2 sum to at most m^(n-1) - 1, so floor(R / m^(n-1)) = m + n VC(G). GR additive
+  (product of zero sets), SR additive here already as a covering number. New test: A = triangle tensor.
+- Cycle formula: OK for the cyclic colouring (see M1).
+- Lemma of round 583 and the bound SR(T_G (x) T_H) >= max(VC nu): OK; tested with N2 on 63 pairs.
+
+### Tests
+
+    python3 audits/scripts/audit_slice_strength_fq_r573_583_pass2.py        (PC, PD)
+
+      PC  path with 4 edges: h* = 3/2 for the colouring (0,1,2,0,1) of round 580, h* = 1 for the 2-colouring (Q~ = 2.83 against 2); C_6: 2^h* = 3.7798 cyclic, exactly 3 for the 2-colouring
+          covers: sc(path4) = 2, 2;  sc(path4 squared) = 6 (cyclic), 4 (2-colouring);  sc(C6 squared) = 12, 9
+      PD  R112, A = triangle tensor (sc 2, sc of the square 3): sc((A + <m>)^2) = m^2 + 4m + 3: m = 1: 8; m = 2: 15; m = 3: 24
+          product lemma: max(VC nu) <= sc(T_G x T_H) <= min(VC |E|) on 63 pairs of coloured graph tensors (lower bound attained in 44)
+
+  PC evaluates entropies of the uniform distribution only; the upper bounds are the hand arguments above.
+
+### Verdict
+
+Lines 539 to 588: R110, R111 (conditional on Strassen / CVZ, Tao-Sawin, KMZ, not read), R112, lemma of round 583:
+second AI audit: no gap found (pass 2); one MINOR (M1). Not PROVEN. A later pass should look at: the cited
+theorems in the originals (needs a human or a working fetch); the random-graph ranges of r580_asym.
