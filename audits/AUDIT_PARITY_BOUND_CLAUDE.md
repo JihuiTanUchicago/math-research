@@ -50,3 +50,60 @@ second AI audit: no gap found.
 - The general statement of F129 (round 961: for every formula the even classes of all cycles form a box with a
   unique transversal, so pq >= t always) lives in papers/term_rank_char2.tex (Proposition on limitations); it was
   not read in this pass.
+
+## Pass 2: 2026-12-20 (recurring audit session, run 309, checklist item 26c-17a)
+
+Audited file: proofs/PARITY_BOUND_CLAUDE.md, blob b7e6de5e44 before this pass's auditor note (last commit touching
+it: ae2709a). Also read, the item left by pass 1: Section "Limitations" and Proposition prop:limit of
+papers/term_rank_char2.tex (blob 46b39531e4), with the definition of Det and of hq. Angle: rederive the general
+statement, and compute pq exactly on the three gadgets with a new builder (written from Appendix A of
+papers/subrank_complexity.tex, not from the pass 1 script).
+
+### Findings
+
+- Criterion of round 958, "pq >= nu_ind", the 26-cell example: reread, OK as in pass 1; the new builder gives the
+  same numbers (26 cells, t = 12, nu_ind = 11, even class: box of 13 cells, 1 transversal).
+- prop:limit (general F129), rederived. S = even positions of all cycles: independent in the cell graph, so pairwise
+  distinct in every coordinate; t cells. An odd cycle cell has a value outside S (private, or the clause value of a
+  positive attachment, shared only with a clause cell). So box(S) = S plus the clause cells with three negative
+  occurrences. A transversal R containing such a clause cell c omits the attachment a sharing a value with c, and the
+  two cycle-edge values of a (values of S, in coordinates other than that of the clause edge) lie only in a and in
+  its two odd neighbours, which are outside the box: not covered. So R is inside S, R = S. One term in Det, nonzero
+  over every field. OK. The formula Det is used only as a polynomial; invariance is not needed for this statement. OK.
+- Auditor datum, sharper than the file: pq = nu(supp) = t + 1 on all three gadgets of the file ((x x x), (x y y),
+  (x x x)(-x -x -x)). Hand argument for the matching S' = even class + the clause cell c+ of a clause whose
+  attachments are all at odd positions: every even cell that is not an attachment has a private value and is in
+  every transversal; an even attachment is the only box cell at its two cycle-edge values other than its odd
+  neighbours, and an odd neighbour that is in the box (a positive attachment) cannot be used because it shares a
+  value with a chosen even cell or leaves the other cycle-edge value of that even cell uncovered; c+ is then forced.
+  Unique transversal, odd. This hand argument is a sketch; the evidence is the enumeration of all maximum
+  matchings below.
+  Not an error of the file ("pq >= t" is what it claims); it strengthens F129: pq does not even improve on nu(supp).
+
+No GAP, no ERROR, no MINOR. One auditor note appended to the proof file (no statement changed).
+
+### Tests
+
+    $ python3 audits/scripts/audit_branching_parity_pass2.py pq                  (0.2 s)
+    phi = [(1, 1, 1)] : cells 13 t 6 nu_ind 6 nu(supp) 7 ; number of maximum matchings 1
+       even class: size 6 box cells 6 transversals 1
+       maximum matchings: (box cells, transversals) -> count [((10, 1), 1)]
+       => pq = nu(supp) = 7 = t + 1
+    phi = [(1, 2, 2)] : cells 13 t 6 nu_ind 6 nu(supp) 7 ; number of maximum matchings 1
+       even class: size 6 box cells 6 transversals 1
+       maximum matchings: (box cells, transversals) -> count [((10, 1), 1)]
+       => pq = nu(supp) = 7 = t + 1
+    phi = [(1, 1, 1), (-1, -1, -1)] : cells 26 t 12 nu_ind 11 nu(supp) 13 ; number of maximum matchings 8
+       even class: size 12 box cells 13 transversals 1
+       maximum matchings: (box cells, transversals) -> count [((17, 1), 6), ((18, 1), 2)]
+       => pq = nu(supp) = 13 = t + 1
+
+pq <= nu(supp) is R227 (audited in item 26c-8b, not reread). Not run: r958_pq.py (needs pysat).
+
+### Verdict
+
+second AI audit: no gap found.
+
+### For a later pass
+
+- Is pq = nu(supp) on every Z(phi)? (Plausible from the private values; not proved, not needed.)
