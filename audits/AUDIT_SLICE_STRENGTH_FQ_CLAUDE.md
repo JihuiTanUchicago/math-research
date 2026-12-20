@@ -2944,3 +2944,96 @@ No GAP, no ERROR, no MINOR.
 Second AI audit: no gap found (pass 2) in R139, R140, R141, R142 and the facts of rounds 656, 657. No change to
 the proof file. Open for a later pass: Q(W^{(+)4}) = 4 over F_2 and Q(W^{(+)3}) = 3 over F_3 by machine (both
 beyond the present pair loop); the Chen-Ye citations.
+
+
+## Audit pass 2026-12-20 (run 326): rounds 661 to 665 (row 26c-21t) and 666 to 672 (row 26c-21u), pass 2
+
+Audited blob of proofs/SLICE_STRENGTH_FQ_CLAUDE.md: 0eaf6d58d1 (last commit touching the file: 7191954, an
+auditor commit; the research session has not changed these lines since pass 1). Lines 1208 to 1330 read
+completely. Angle of this pass: R143, R144, R145, the claw addendum, the pivot lemma and the kill certificates
+rederived by hand before reading the proofs; new programs written from the statements (no import of earlier
+audit scripts, no author program read); the two items left by pass 1 for row t (R136 instances in Z* from the
+gadget definition; mu on the gadgets) done.
+
+### Scope not covered
+
+Author programs and their stored outputs (experiments/s22/r661 to r672) not read and not rerun. All data
+lines of rounds 663, 665, 666 (Observation 3), 667, 668 (mu values other than the one-clause gadget), 669
+(hybrid values, SAT), 670 (r = 5, 6), 671 (counts 476/624 etc.), 672 not reproduced. W8 over F_5, F_7 not
+decided. Q(W8) >= 4 not rerun (pass 1 did). Claw lemma only at r = 4. Unsatisfiable gadgets not built (too
+large for the brute force used here; run 324 tested R136 on 19 unsatisfiable formulas). A 3-clause gadget
+(39 cells) did not finish in the time box and was dropped from test T3.
+
+### Findings
+
+- R143. OK. Lower bound: a cell in the box of an independent set S has all three values shared, so no
+  private value (the text says 'degree 3', which is inexact when two values are shared with the same cell;
+  note P1). Upper bound: with v the f-vector of x and v_1 != 0, the maps w -> (w_l - (v_l / v_1) w_1)_{l >= 2}
+  on factors f, g and the projection on the third factor send e_1^{(x)3} to 0 (third factor) and e_l^{(x)3} to
+  itself for l >= 2; they kill every cell containing the f- or g-value of x, which is N[x] because f, g carry
+  all shared values of x. The same maps restrict T_{Z - N[x]} onto <r-1>, and Z - N[x] satisfies the
+  hypotheses, so the induction is on the class itself. alpha(Gamma - N[x]) <= alpha(Gamma) - 1. Test T1.
+- Round 662 (F059). ERROR E326 in a remark: 'mu equals sum 2k_x for every formula' is false (mu = alpha(Gamma)
+  >= sum 2k_x + 1 on every gadget with a clause; counterexample: the one-clause gadget, mu = 7, sum 2k = 6,
+  which is also the value printed in round 668). The conclusion (mu does not separate; F059) uses only
+  mu >= sum 2k_x and stands. Annotated.
+- Claw addendum. OK. D_3 has dimension 3 and lies in the span of three matrices, so they form a basis of
+  D_3; b q'^T and s' c^T are rank-one diagonal, hence multiples of E_ii, E_jj, and i != j by independence;
+  p p'^T = M - lambda E_ij has nonzero entries (i, j) and (k, k) and zero entry (i, k): impossible in rank one.
+- R144. OK. Both directions and the two nu_ind facts rederived; Z - y stays in Z_cl with fewer centres
+  (deletion creates no centre). Test T2 (394 centres).
+- Round 664 (F060). MINOR M326: 'every centre has three non-centre neighbours' needs linearity; annotated.
+  The corrected formulas of pass 1 not rederived again.
+- R145. OK. Closure of Z* under deletion: a component of Z - y either contains a former neighbour of y (now a
+  non-centre, since the shared value lay in exactly two cells) or is a component of Z. (a): a cell of Z_y in
+  the box of I in Z is in the box in Z_y; y (and z) are not surrounded because a non-centre y has a private
+  value, and a centre y shares with z a value that lies in no other cell. (b), (i) => (ii), (ii) => (i)
+  rederived; the last centre on a path to a non-centre has a non-centre neighbour. Test T2 (2513 centres).
+- 'The R136 instances are in Z*', 'not in Z_cl': OK from the definition of round 644 (attachment cells and
+  clause cells have three edges of three colours; the 3k non-attachment cells of a cycle have degree 2).
+  Test T3 on gadgets built by an independent implementation, tightness by a rational nullspace test.
+- Round 666. Observation 1 OK. F061 (W8): all stated properties confirmed (T4); coefficient dependence over
+  F_3 is the pass 1 annotation, not redone.
+- Round 668. Merged support: confirmed to be the image of W8 under a: 3 -> 2, b: 2 -> 0, nu_ind = 2, Q >= 3.
+- Round 669, pivot lemma. OK. The image of e_i under the projection along alpha with pivot i is
+  -alpha' / alpha_i, so <r> goes to <r-1> + D with D of rank <= 1; one more projection along the first factor
+  of D with pivot m and dropping m in the other factors gives <r-2>.
+- Round 670. Equivalence C669 <=> claw lemma OK in both directions. The four kill triples are exactly the
+  triples (one vector per factor) hitting all four cells (enumeration, T6). Cost-2 certificates OK: with two
+  pivots at i and one at k, after dropping {i, k} the i-term dies in the factor with pivot k and the k-term in
+  a factor with pivot i. drop2 OK.
+- Round 671 example. OK over F_2, and over F_3, F_5, F_7 with e_2 -> -f_1 in factor 1 (T5).
+- Round 672. The one-step reduction is correct (cost 1, kills the centre and one leaf). Data not reproduced.
+
+### Tests
+
+Build and run:
+  gcc -O2 -o qf2 audits/scripts/audit_r661_r672_qf2_pass2.c
+  python3 -u audits/scripts/audit_r661_r672_pass2.py ./qf2            (tests 1 to 3: several minutes, not timed separately)
+  python3 -u audits/scripts/audit_r661_r672_pass2.py ./qf2 456        (0.3 s)
+Controls of the solver: claw Q >= 3: 0, Q >= 2: 1; W Q >= 2: 0, Q >= 1: 1; 4-cycle support of run 171: Q >= 2: 0.
+Output (first run included a fifth formula in T3 that did not finish and was then removed from the script;
+T4 to T6 from the second command):
+  T1 R143 over F2: 80 supports (15 with a doubled pair, 15 not tight), skipped 0, violations 0
+     control (run 171 M1, no private values): alpha 2 Q>=2: 0 Q>=1: 1
+  T2 nu_ind(Z) = max_y nu_ind(Z_y) and nu_ind(Z_y) <= nu_ind(Z): 1146 supports with a centre, 2513 centres
+     (L* form), 394 centres (Z_cl form), violations 0
+  T3 gadget, 1 clause(s): 13 cells, max value degree 2, tight True, in Z* True, in Z_cl False, clause cells all
+     centres True, #attachment centres 3, sum 2k = 6, nu_ind = 6, alpha = max_P nu_ind(P) = 7   (two formulas)
+  T3 gadget, 2 clause(s): 26 cells, same properties, sum 2k = 12, nu_ind = 12, alpha = 13 (shared variables)
+     and 14 (disjoint variables)
+  T4 W8: every value in exactly two cells True, degrees all 3, linear True, Moebius-ladder (Wagner) True,
+     alpha 3, nu_ind 2, tight False, centres 8; Q(W8) >= 3 over F2: 1; merged support of round 668: nu_ind 2,
+     Q >= 3: 1; merge a:3->2, b:2->0 of W8: same support up to renaming True
+  T5 round 671 example over F2, F3, F5, F7: support of <5> - C = (0,0,0), (1,0,3), (1,1,1), (2,4,3), (3,3,3);
+     image under the merge restriction: three cells with coefficient 1 in distinct coordinates
+  T6 kill triples found by enumeration: (a,b,g), (a,h,e), (d,b2,g), (z,b,g2)
+     claw lemma r = 4 over F2: 4000 random claw images (2915 with the centre covering no diagonal index),
+     3977 distinct nonzero tensors <4> - C, failures of Q >= 2: 0
+
+### Verdict
+
+Second AI audit: no gap found (pass 2) in R143 (first hypothesis), R144, R145, the claw addendum, the pivot
+lemma, the kill certificates and the equivalence C669 <=> claw lemma. One ERROR in a remark (E326, round 662,
+annotated, no consequence), one MINOR (M326, round 664, annotated). L, L*, C669 are conjectures. Open for a
+later pass: W8 sign classes over F_5, F_7; claw lemma at r = 5; data lines with a SAT solver.
