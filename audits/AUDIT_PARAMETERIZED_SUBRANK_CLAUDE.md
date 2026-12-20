@@ -55,3 +55,69 @@ file; no statement changed. The deterministic bound depends on cited constructio
 
 A later pass should: audit Proposition prop:fpt of papers/subrank_complexity.tex against this file; R235
 (proofs/FPT_INFINITE_FIELDS_CLAUDE.md) is the companion over R and C.
+
+## Pass 2: 2026-12-20, run 307
+
+- Audited blob: f9ad77c80a (the pass 1 text plus the auditor revision of run 49; the history of this clone starts at
+  506e718, so the comparison with blob 07d9063778 is by line count only: 89 lines + 6 lines of auditor revision).
+- Angle: remove the dependence of the deterministic part on cited small-bias constructions; interface with
+  Proposition prop:fpt of papers/subrank_complexity.tex (blob 5aa5dd0c88, lines 59 to 64); R234 rederived without
+  reading the proof first.
+- Scope: whole file reread (95 lines). Checked as proofs: Theorem R234, the five corrections of the review paragraph,
+  prop:fpt of the manuscript. Not checked: Chen-Ye (arXiv:2506.16132; the dichotomy of the plan of round 983, declared
+  unchecked by the author and not used by any theorem here) and Yang (arXiv:2405.11699): both fetches failed in this
+  run (no approval available in an unattended session). AGHP and AMN not read (no longer needed, see below).
+  experiments/s26 and REVIEW_R234_AGENT.md not read.
+- Script: audits/scripts/audit_r234_pass2.py.
+
+### Findings
+
+R234 rederived: for A_2*, ..., A_d* fixed, A_1 -> (A_1 x A_2* x ...)T is linear in A_1, the fibre over <k> is an
+affine subspace containing A_1*, row by row a_i M_1 = (row i of the flattening of <k>), codimension k rank M_1 <= k^d.
+Any A_1 in it gives a witness (A_1, A_2*, ..., A_d*), so the next fibre is nonempty. After d - 1 steps the last factor
+is a linear system (diagonal vectors independent modulo the off-diagonal span). OK, as in pass 1.
+
+Derandomisation: OK. MINOR (dependence on citations, now removed). The file and the manuscript rely on explicit
+eps-biased sets over F_p from AGHP (p = 2) and AMN (general p), with a remark that the bias notion of AMN differs by a
+factor at most q. Neither statement was checked in pass 1 or by the internal review. A self-contained family is now
+recorded in the proof file (auditor revision of run 307): D = {(Tr(y x^i))_{i < m} : x, y in F_{q^l}} has bias at most
+(m - 1)/q^l, by counting roots of P_a = sum a_i X^i and using that y -> Tr(y c) is onto F_q for c != 0. It works
+directly over F_q (no identification of F_q^m with F_p^{sm} is needed) and gives |D| < q^2 m^2/eps^2, hence the stated
+running time q^{O(d k^d)} (kn)^{O(d)} with explicit exponent 2(d - 1) of kn in the number of candidates.
+
+prop:fpt of the manuscript against this file: same statement (time q^{O(d r^d)} (rn)^{O(d)}), same proof. The
+manuscript writes the deviation bound as eps (weaker than (1 - q^{-c}) eps, correct), and takes eps = q^{-r^d}/2, for
+which q^{-c} - eps > 0 for every c <= r^d. OK. The manuscript still cites AGHP and AMN for the family; with the lemma
+above the citation is a pointer, not a dependency. No change made to the manuscript (a one-line proof of the family
+could be added by the author; suggestion only).
+
+Plan of round 983 (not a theorem): the implication "Q(T) < k implies slice rank <= f(k)" is attributed to Chen-Ye and
+remains unverified. Nothing in R234 or R235 uses it.
+
+### Tests
+
+```
+$ python3 audits/scripts/audit_r234_pass2.py bias
+F_2, l = 4, m = 5: |D| = 256, exact maximal bias = 0.250000, bound (m - 1)/p^l = 0.250000, ok: True
+F_2, l = 5, m = 6: |D| = 1024, exact maximal bias = 0.156250, bound (m - 1)/p^l = 0.156250, ok: True
+F_2, l = 6, m = 6: |D| = 4096, exact maximal bias = 0.078125, bound (m - 1)/p^l = 0.078125, ok: True
+F_3, l = 2, m = 4: |D| = 81, exact maximal bias = 0.333333, bound (m - 1)/p^l = 0.333333, ok: True
+F_3, l = 3, m = 4: |D| = 729, exact maximal bias = 0.111111, bound (m - 1)/p^l = 0.111111, ok: True
+F_3, l = 4, m = 5: |D| = 6561, exact maximal bias = 0.049383, bound (m - 1)/p^l = 0.049383, ok: True
+F_5, l = 2, m = 4: |D| = 625, exact maximal bias = 0.120000, bound (m - 1)/p^l = 0.120000, ok: True
+$ python3 audits/scripts/audit_r234_pass2.py hit
+F_2, m = 6, |D| = 4096, bias 0.07812, codimension 3: 1500 systems x all right-hand sides; least Pr = 0.10547 (> 0: True), max |Pr - p^-c| / ((1 - p^-c) eps) = 0.829
+F_2, m = 6, |D| = 16384, bias 0.01562, codimension 4: 800 systems x all right-hand sides; least Pr = 0.06152 (> 0: True), max |Pr - p^-c| / ((1 - p^-c) eps) = 1.000
+F_3, m = 5, |D| = 6561, bias 0.04938, codimension 2: 600 systems x all right-hand sides; least Pr = 0.09602 (> 0: True), max |Pr - p^-c| / ((1 - p^-c) eps) = 0.938
+```
+The bias is computed exactly over all nonzero a. In the second line of mode hit (l = 7, m = 6) the exact bias 2/128 is
+below the bound 5/128. Limits: prime q only (the lemma for q = p^s is proved, not tested); no end-to-end run of the
+deterministic algorithm (at k = 2, d = 3, n = 3 the fibres can be single points, so the family would have to be the
+whole space; a meaningful run needs a support of about 2^24 points per factor).
+
+### Verdict
+
+Second AI audit: no gap found. One MINOR closed (dependence of the deterministic bound on unread citations replaced by
+a proved lemma, appended to the proof file; no statement changed).
+
+A later pass should: read Chen-Ye and Yang when a fetch is possible; test the family over F_4 or F_9.

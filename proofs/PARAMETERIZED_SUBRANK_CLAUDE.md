@@ -93,3 +93,23 @@ No statement changed. Note on round 984 (KMW): with M_a of size n_2 x n_3 the ve
 writes N_i y_j). In the derandomisation of R234 only positivity of each step probability is used: some support point
 lies in S_1, then some support point lies in S_2 for that A_1, and so on. Verdict: second AI audit: no gap found.
 Details and tests: audits/AUDIT_PARAMETERIZED_SUBRANK_CLAUDE.md.
+
+## Auditor revision (2026-12-20, second AI audit, run 307, pass 2)
+No statement changed. Addition: the derandomisation of R234 can be made independent of the cited small-bias
+constructions (Alon-Goldreich-Hastad-Peralta, Azar-Motwani-Naor; neither source was read by the auditor).
+Lemma (auditor; a standard powering construction, proved here). Let q be a prime power, m >= 1, l >= 1, K = F_{q^l},
+Tr = Tr_{K/F_q}, and D = {(Tr(y x^i))_{i = 0, ..., m-1} : x, y in K}, a multiset of q^{2l} points of F_q^m. Then D is
+eps-biased in the sense of the review paragraph above with eps = (m - 1)/q^l.
+Proof. Let a in F_q^m be nonzero and P_a = sum_i a_i X^i, a nonzero polynomial of degree < m. For the point of D given
+by (x, y), a . point = Tr(y P_a(x)) by F_q-linearity of Tr. If P_a(x) != 0, then y -> Tr(y P_a(x)) is a surjective
+F_q-linear map K -> F_q, so its value is uniform on F_q when y is uniform on K, and the average over y of the
+nontrivial additive character omega^{Tr_{F_q/F_p}(.)} of F_q is 0. If P_a(x) = 0 (at most m - 1 values of x) the
+average over y has absolute value at most 1. Hence |E_D omega^{Tr(a . x)}| <= (m - 1)/q^l. QED.
+Use. Take l minimal with q^l >= (m - 1)/eps; then |D| = q^{2l} < q^2 m^2/eps^2. With m = k n_j and eps = q^{-k^d}/2
+this is |D_j| < 4 q^{2 k^d + 2} (k n_j)^2, and the product of the d - 1 supports has size q^{O(d k^d)} (kn)^{2(d-1)},
+the bound stated in correction (3). An irreducible polynomial of degree l over F_q is found by exhaustive search among
+q^l < q m/eps candidates. So Theorem R234 (deterministic part) holds without any citation.
+Tests (audits/scripts/audit_r234_pass2.py, prime q only): the exact maximal bias equals (m - 1)/p^l in six of seven
+parameter sets and is below it in the seventh; D meets every tested affine subspace with the predicted deviation.
+Verdict: second AI audit: no gap found. Not done: the abstracts of arXiv:2506.16132 (Chen-Ye, plan of round 983, not
+used by R234) and arXiv:2405.11699 (Yang) could not be fetched in this run. Details: audits/AUDIT_PARAMETERIZED_SUBRANK_CLAUDE.md.
