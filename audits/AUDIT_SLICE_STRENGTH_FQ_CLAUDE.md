@@ -2318,7 +2318,7 @@ exhaustive search of my own), and a point count for R116 with psi < 2 VC. All li
 Also read: papers/partition_rank_hardness.tex Theorems R116, R117 (statements and proofs, lines 203 to 208 and
 299 to 304).
 NOT done: the cited hardness theorems (fetch of arXiv:1105.4175 refused: permission not answered); R113 (c) at
-r = 5 beyond the single R138 instance (a census of two support triples, 65 536 cases, did not finish in 240 s and
+r = 5 beyond the single R138 instance (a census of two support triples, 65 536 cases, was stopped unfinished after about 200 s and
 a census of all triples not in 420 s: no information); round 584 SAT data (Q_F2 of graph tensors, 2W, 3W, the 25
 supports 4x4x4); round 587, 588 data over F_3, F_5; F040; exact strength of any f_H; fields other than F_2 for
 subrank.
@@ -2358,7 +2358,7 @@ subrank.
       R113 (c), r = 4, all 60 disjoint support triples: 245760 cases, Q >= 3 in 245760, witness check failures 0
       R138 tensor A = <5> + S mod 2: 25 cells; Q >= 4 ? 0 (R138 claims 0)
       R138 tensor: Q >= 3 by deleting indices (0, 0, 0): yes
-    ./sub r5      (optional r = 5 census of two support triples: did not finish in 240 s; no output, no information)
+    ./sub r5      (optional r = 5 census of two support triples: stopped unfinished after about 200 s; no output, no information)
 
     python3 audits/scripts/audit_r590_psi_lt_2vc_pass2.py                                  (6 s)
       R116 stratification on instances with psi < 2 VC: 40 (hypergraph, p) cases, mismatches 0
