@@ -474,3 +474,136 @@ bound 2(d - 1) = 4 from a smaller one (no syzygy was seen above m = 2).
 ### For a later pass
 
 A scaled machine run of the whole reverse direction of R081 (steps 1 to 5 on a planted relative decomposition).
+
+## Pass 2, slice 3: 2026-12-20 (run 312, checklist item 26c-18c)
+
+Audited blob: 83fef7524d (unchanged since pass 2 of slices 1 and 2). Scope: lines 251 to 461 (rounds 474 to
+486: R084, R085, R086, R087 and the negative notes), read again line by line; proofs/HALF_DIMENSION.md read
+completely with F_q, q = 2^k, in mind. Angle of this pass: rederive R084, R085 and the accounting without the
+pass 1 notes, and produce the datum pass 1 asked for (R004 / H4 over F_4).
+
+### Findings
+
+- R084. OK. Rederived. ">=": the l_i of a minimal decomposition cut out V' of codimension <= a; shrink V' to
+  codimension exactly a (restriction does not increase S_{2,2}). "<=": f - f o pi lies in the ideal of the a
+  coordinates defining V' (identity of polynomials), and S_{2,2}(f o pi) <= S_{2,2}(f|V') by pull-back.
+- R085. OK. Rederived, with the interface to R079 (lines 78 to 106): the rank in R079 is the rank of a quadratic
+  form in S^2 Y; an element of the ideal of <= a linear forms has rank <= 2a; restriction to codimension <= a
+  lowers rank by <= 2a; Theta depends on k through f(k + rho) and is used with k' <= k. Accounting: the open
+  robustness statement rho_{U|X'} >= 2s + 1 - 2(a' - delta) together with rho_{U|X'} <= 2b - 2k + 2 delta gives
+  2(a + b) >= 2s + 2k + 1 + 2(a - a'), hence a + b >= s + k + 1. Correct as a conditional statement.
+- R086, R087. OK (conditional as stated). theta is an algebra homomorphism over every field of characteristic
+  two; mu is defined on Lambda^2 E because F^2 = 0; H2, H4 (iii), (iv): the three counts hold with q in place
+  of 2 (q^n - q^{n-1} >= q^{n-1} needs only q >= 2). No new remark beyond pass 1 (quadratic budget with the
+  disjoint-block anchor; MINOR on the bias sentence of round 484, which still stands).
+- Negative notes (rounds 476, 479, 480, 484, 486): read; nothing claimed.
+
+No GAP, no ERROR. Verdict: second AI audit: no gap found (R086, R087 conditional as stated).
+
+### Test: R004 (t = 1) and H4 (r = 2) over F_4 (item of pass 1 closed in this form)
+
+    $ python3 audits/scripts/audit_r087_f4_pass2.py          # standard library, 5 s
+    Part A: kernel = <c1, c2> in 80 of 80 pencils; Part B: nullity 3 in 80 of 80
+    structured n = 12 (c1 of rank exactly 10): 10 of 10 pencils with kernel dim 2 and nullity 3
+    control (ranks 4, n = 8): Part A kernel dim 10 Part B nullity 11
+    control (one element of rank 4, four of rank 10, n = 10): Part A kernel dim 6 Part B nullity 7
+
+Part A: for c1, c2 in Lambda^2 F_4^n (n = 10, 11, 12) with every nonzero F_4-combination of rank > 8 and
+Q = c1 c2, the kernel of c -> c Q on Lambda^2 is exactly <c1, c2>; since c3 c4 = Q implies c3 Q = c4 Q = 0, every
+second decomposition has the same lift c1 ^ c2: R004 for t = 1 over F_4 on these 90 instances. Part B: the
+solutions of c1 d1 + c2 d2 = 0 are exactly d = M c with M symmetric (the linear form of H4 for r = 2, see
+AUDIT_HALF_DIMENSION.md). The second control shows the hypothesis is used over F_4 itself: one F_4-combination of
+rank 4 is enough to enlarge both kernels. Scope: random pencils, not exhaustive; t = 1 and r = 2 only.
+
+### For a later pass
+
+R004 for t = 2 over F_4 has no feasible test (n >= 18). The whole chain R087 still has no end-to-end instance.
+
+## Pass 2, slice 4: 2026-12-20 (run 312, checklist item 26c-18d-1)
+
+Same blob. Scope: lines 463 to 678 (rounds 487 to 499), read again line by line. Angle of this pass (item left
+by pass 1): derive the first-order and second-order tests by hand and implement them independently of
+experiments/s22 (pass 1 had re-run the author's code), on ALL killers from the brute-force enumerator instead of
+the candidate list of r488.decide. SAT-dependent rows remain out of scope (no solver).
+
+### Derivation (by the auditor; no gauge to a symplectic basis)
+
+A 2-pair decomposition of a cubic S: (L) l1 B1 + m1 A1 + l2 B2 + m2 A2 = S, (S) A1 B1 + A2 B2 = 0. If the four
+forms are independent they span a 4-dimensional killer K. Let z be any basis of K, f = M z, and
+Q = M^T (B1, A1, B2, A2). Then (L) sum_j z_j Q_j = S and (S) sum_{j<k} pi_jk Q_j Q_k = 0 with
+pi = M^{-1} J M^{-T}, alternating of full rank (squares vanish in E, so only the alternating part of the pairing
+matters); every full-rank alternating pi occurs (28 matrices). Choose a complement W and grade by K-degree:
+Q_j = C_j + sum_l z_l n_jl + (K-quadratic), C_j in Lambda^2 W, n_jl in W.
+
+    (L1)  S_1 = sum_j z_j C_j                        defines the C_j
+    (L2)  n_jl + n_lj = t_jl (j < l)                 S_2 = sum_{j<l} z_j z_l t_jl
+    (S0)  sum_{j<k} pi_jk C_j C_k = 0 in Lambda^4 W                              first order (Lemma FO)
+    (S1)  for every l:  sum_k D_k n_kl = 0 in Lambda^3 W,  D_k = sum_j pi_jk C_j  second order
+
+In the symplectic basis of the file (pi = J) this is exactly the system of round 493: "(L) in K-degree 2 gives
+n_jl + n_lj = coefficients of T; (S) in K-degree 1 gives sum_k C_{2k+1} n_{2k,l} + C_{2k} n_{2k+1,l} = 0". The
+diagonal unknowns n_ll occur in (S1) and not in (L2), which is the bug the author reports having fixed in
+round 493. The rank-3 systems of rounds 489 (FO3) and 499 (SO3) were rederived the same way from
+(L) m1 A1 + l2 B2 + m2 A2 = S, (S) A1 B1 + A2 B2 = 0: both agree with the text.
+
+### Findings
+
+- Rounds 488, 489: every nonzero form of <x,u,v> kills xuv, and a product of three independent forms of
+  <x,u,v> is xuv (determinant 1 over F_2). OK.
+- Round 490: orbit sizes add up to 2^20 (checked by hand); GL-invariance of s. OK.
+- Round 496: dimension count (a >= 2, b >= 1, so c <= 1 for zero reductions) OK; coverage was confirmed by brute
+  force in pass 1 and the same brute-force lists are the input of the test below.
+- Rounds 493, 498: the second-order test is a correct necessary condition (derivation above), and the
+  independent implementation reproduces the outcome of the round 498 table on the full killer lists:
+
+| case | 4-dim killers (all) | no full-rank pi passes (S0) | excluded by (S1) | survivors | file (representatives up to GL_3) |
+|---|---|---|---|---|---|
+| R090, three xuv | 23079 | 12789 | 10290 | 0 | 5411: 3843 / 1568 / 0 |
+| R088 orbit 166656 | 11487 | 9135 | 2352 | 0 | 1305 / 378 / 0 |
+| R089 class 3 | 15967 | 13825 | 2142 | 0 | 2263 / 332 / 0 |
+| R089 class 6 | 7371 | 7035 | 336 | 0 | 1005 / 54 / 0 |
+| R089 class 7 | 10171 | 4144 | 5194 | 833 = 7 x 119 | 736 / 756 / 119 |
+| R089 class 9 | 4557 | 4557 | 0 | 0 | 651 / 0 / 0 |
+| R089 class 10 | 4375 | 4263 | 112 | 0 | 609 / 18 / 0 |
+
+  The first three numeric columns are not comparable with the file's (all killers here, a redundant list of
+  GL_3-representatives there); the survivor column is, and it agrees in all seven cases (class 9: 4557 = 7 x 651,
+  class 7: 833 = 7 x 119). So "no 2-pair decomposition with four independent forms" is now confirmed for R090,
+  orbit 166656 and classes 3, 6, 9, 10 by a program that shares no code and no candidate generation with the
+  author's. With the hand proof of pass 1 for forms of rank 3 (FO3) and the absence of killers of dimension <= 2,
+  R090 and the orbit 166656 row of R088 no longer depend on the author's scripts at all.
+- R089 class 7: the 833 surviving killers (784 with 4 surviving pi out of 4, 49 with 12 out of 12) are not
+  settled by first and second order; they rest on the author's SAT runs, as the file says. Data for a later
+  pass: the affine solution space of (L2), (S1) has dimension 18 (3136 pairs (K, pi)) or 30 (588 pairs). The
+  third-order step is: K-quadratic parts q_jlm (24 bits), (L3) 4 equations, (S2) for l < m:
+  sum_{j<k} pi_jk (C_j q_klm + C_k q_jlm + n_jl n_km + n_jm n_kl) = 0, quadratic in n; so it is an enumeration
+  over 2^18 resp. 2^30 values of n, not linear algebra. Not done.
+- Rounds 487, 489, 491 (plain SAT rows, random sweeps), 492 to 495, 497: records of solver runs; read only.
+
+No GAP, no ERROR. Verdict: R090 and R088 (s = 2 rows): second AI audit: no gap found (rank-4 part now
+confirmed by independent code); R089 class 7 and all s <= 1 rows still rest on unreproduced SAT runs.
+
+### Tests (standard library and gcc; 25 s per case at most)
+
+    $ python3 audits/scripts/audit_r498_so_pass2.py control
+    positive control: planted 2-pair decompositions on K = <x0..x3>, 9 variables: 300 of 300 pass FO and SO
+    negative control x0 x4 x5 + x1 x6 x7 on K = <x0..x3> (hand: FO needs pi_01 = 0, so 28 - 16 = 12 pass FO): (12, 12)
+    $ for c in xuv3 A class3 class6 class7 class9 class10; do python3 audits/scripts/audit_r498_so_pass2.py $c; done
+    xuv3 ...: 4-dim killers (brute force) 23079 | excluded by FO 12789 | excluded by SO 10290 | survivors 0
+      histogram (full-rank pi passing FO, passing FO and SO): [((0, 0), 12789), ((4, 0), 9261), ((12, 0), 1029)]
+    A ...: 11487 | 9135 | 2352 | survivors 0          [((0, 0), 9135), ((4, 0), 2205), ((12, 0), 147)]
+    class3 ...: 15967 | 13825 | 2142 | survivors 0    [((0, 0), 13825), ((4, 0), 1953), ((12, 0), 189)]
+    class6 ...: 7371 | 7035 | 336 | survivors 0       [((0, 0), 7035), ((4, 0), 315), ((12, 0), 21)]
+    class7 ...: 10171 | 4144 | 5194 | survivors 833   [((0, 0), 4144), ((4, 0), 4704), ((4, 4), 784), ((12, 0), 441), ((12, 12), 49), ((28, 0), 49)]
+    class9 ...: 4557 | 4557 | 0 | survivors 0         [((0, 0), 4557)]
+    class10 ...: 4375 | 4263 | 112 | survivors 0      [((0, 0), 4263), ((4, 0), 105), ((12, 0), 7)]
+
+Limits of the test: the positive control plants decompositions of three special shapes on a coordinate killer
+(it guards against a too strict test; a too lenient test cannot produce a false exclusion). Orbit 357120 of
+R088 (T = 045 + 123) plus xuv is the case "xuv3". SO3 (round 499) was rederived, not re-implemented.
+
+### For a later pass
+
+R089 class 7 without a solver: the third-order enumeration described above in C (2^18 per pair is feasible;
+the 588 pairs with a 30-dimensional space need a reduction first, e.g. by the stabilizer of (K, pi)). The plain
+SAT rows (s <= 1 orbits plus xuv) could be replaced by the same FO / rank <= 1 analysis with one pair.
