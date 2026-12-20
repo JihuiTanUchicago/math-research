@@ -359,3 +359,118 @@ on K instead of K^*); a third (a 10 minute timeout on the symplectic enumeration
 Second AI audit: no gap found in the hand arguments of rounds 500 to 519; case (ii) of R091 (graph killers) and the
 isotropic half of rank 4 are confirmed by an independent solver-free program; R091 as a whole still rests on the
 author's SAT runs without proof logs (split killers, case (i)) and on FO5 / SO5, which no audit has reproduced.
+
+## Pass 2, slice 1: 2026-12-20 (run 311, checklist item 26c-18a)
+
+Audited file: proofs/LOWER_BOUND_PROGRAM_CLAUDE_01.md, blob 83fef7524d (HEAD 1fac062 at the start of the run).
+Scope: lines 1 to 131 (R077, R078, R079, R080) and the first two paragraphs of round 471, re-read line by line.
+Angle of this pass (different from pass 1, which executed the reverse argument of R079 on planted lifts): each
+proof rederived again by hand, then the one external input (the matrix-space theorem behind f(d) = d over a
+general field, the item pass 1 left to "a later pass or a human") attacked from two sides: an exhaustive
+search over F_3 and F_5 in small size, and the abstract of a second published source.
+
+### Findings
+
+- R077 (algebraically closed). OK. Small cases of the bound checked by hand: d = 1 gives f = 1 (a nonzero
+  quadratic form takes every value, so the functional is induced by one u.u); d = 2 gives f = 2.
+- R078. OK (same derivation as pass 1; the sharpening a f(a) of pass 1 stands, not needed).
+- R079. OK. Rechecked in particular: R lies in W (x) S^2 Y by its definition; every element of M = im R# is
+  R#(xi') with xi' a sum of f(k + rho) squares, each giving a form of rank <= rho (so <= 2 rho as claimed);
+  D + M has ranks <= Theta, so P meets it in 0 and the lambda_i exist; isotropy; Witt; pure-X part. The
+  components of bidegree (3,1), (1,3) are not used and need not be.
+- R080. OK. B is contained in S_T because every xi vanishing on S_T vanishes on B; equality by dimension;
+  injectivity of mu on S^2(B) by disjoint monomial supports.
+- Round 471, R077 with f(d) = d. OK as a deduction: E + N invertible for all N in the linear space is the same
+  as "the linear space E^{-1} N contains no matrix with eigenvalue -1", and since the space is closed under
+  scalars, "no nonzero eigenvalue in F". The quoted bound h(h-1)/2 is the only external input.
+
+No GAP, no ERROR. Verdict: second AI audit: no gap found (general-field versions still conditional on the
+cited matrix-space theorem; see the two data below).
+
+### Data on the cited matrix-space theorem
+
+1. Exhaustive search (new, audits/scripts/audit_quinlan_f3_pass2.c, gcc, 5 seconds): all linear subspaces of
+   M_h(F_p) in which no matrix has a nonzero eigenvalue in F_p, by depth-first search over increasing
+   normalised bases.
+
+       $ gcc -O2 -o q audits/scripts/audit_quinlan_f3_pass2.c; ./q 3 2; ./q 3 3; ./q 5 2
+       p = 3, h = 2: 27 of 81 matrices have no nonzero eigenvalue in F_p
+       lines inside G: 13
+       largest dimension of a subspace inside G: 1 (bound h(h-1)/2 = 1)
+       p = 3, h = 3: 6291 of 19683 matrices have no nonzero eigenvalue in F_p
+       lines inside G: 3145
+       largest dimension of a subspace inside G: 3 (bound h(h-1)/2 = 3)
+         increasing normalised bases reached at depth 1: 3145, depth 2: 445200, depth 3: 66924
+       p = 5, h = 2: 225 of 625 matrices have no nonzero eigenvalue in F_p
+       largest dimension of a subspace inside G: 1 (bound h(h-1)/2 = 1)
+
+   So the theorem (and with it the affine form, and R077 with f(d) = d for minimal rank h <= 3) holds over F_3
+   for h <= 3 and over F_5 for h = 2, with the bound attained. A first version of the program had a bug
+   (candidates inside the current span were not removed, which inflated the depth); corrected before these
+   runs; the strictly upper triangular space (dimension 3) is the positive control. Not done: h = 4 over F_3,
+   h = 3 over F_5 (too large for the time box).
+2. Second source (fetched this run): the abstract of C. de Seguins Pazzis, "Large affine spaces of non-singular
+   matrices", arXiv:1102.2493v5 (DOI 10.1090/S0002-9947-2012-05705-9), reads: "Let K be an arbitrary
+   (commutative) field with at least three elements. It was recently proven that an affine subspace of M_n(K)
+   consisting only of non-singular matrices must have a dimension lesser than or equal to n(n-1)/2." Every
+   field of characteristic not 2 has at least three elements, so the hypothesis of round 471 is inside the
+   stated range, F_3 included. Only the abstract was read (the body and Quinlan's paper were not); the abstract
+   does not name the author of the "recently proven" bound. The same abstract was already noted in row 26c-5j.
+
+### For a later pass
+
+The body of arXiv:1102.2493 or Quinlan (2011), for the proof itself: still a job for a human. The rank
+thresholds of R078 to R080 remain untested (no feasible size).
+
+## Pass 2, slice 2: 2026-12-20 (run 311, checklist item 26c-18b)
+
+Same blob. Scope: lines 133 to 249 (R081, R082, R083, rounds 469, 472, 473) re-read line by line against
+proofs/R007_LINEAR_HARDNESS.md sections 1 to 3 (re-read). Angle: the interfaces (what R082 needs from R079 and
+R081, coefficients of the instance, the explicit upper bound) by hand, and a numerical test of the one lemma
+of the reverse direction that pass 1 did not execute (Lemma 2 in the polynomial ring, step 2).
+
+### Findings
+
+- Interface R079 / R082. OK. Q_X = Q_* is a quartic in the X variables only, the A_j are a basis of U' (so
+  independent), rho_U of R079 is the relative rank of R081 (cofactors H_j in S^2 X), probes on fresh variables.
+- Coefficients in {0, 1, -1}. OK, by hand: the monomials of the products (P_i + A_i)(R_i + B_i) are pairwise
+  distinct; C_0 can be taken as the point with all SAT variables and all w equal to 0 (entries 0 or 1); D has
+  the basis "one vector per SAT variable (entries +1 or -1 at its literal occurrences, +1 in its Boolean block)
+  and one per w (+1 at its two occurrences)"; the other generators of U' are monomials; in A_j B_j the
+  Y-monomial u_l v_m determines j. Remark: the claim depends on this choice of basis of D, which the text does
+  not name.
+- Upper bound s + k + 1 on every instance. OK: Q_* is displayed as s + 1 products (yz times C_0 is one), plus
+  the k products A_j B_j.
+- R081 reverse, step 2 (order: drop yZ, zZ terms; then monomials (3 anchor, x), x local other than y, z, meet
+  no pattern of the criterion). OK. Lemma 2 in the polynomial ring gives more than stated: a nontrivial syzygy
+  forces a nonzero combination of rank <= 2(d - 1). Tested below.
+- Steps 1, 3, 4, 5 and the forward direction: re-read, same conclusions as pass 1 (which checked steps 4, 5
+  with indeterminate coefficients). Sign in step 5: C_0 - sum u_i v'_i in D.
+- R083. OK given the cited theorem: rank exactly 2s and hyperbolicity come from R080 applied to the projected
+  lift; thresholds 32 s^2 (R080) and 2 rho (2 rho + k) (R079).
+- MINOR (unchanged from pass 1, already supplied there and in the papers by runs 181, 182): the lower bound
+  str >= s + k on satisfiable instances is not written in round 468.
+
+No GAP, no ERROR. Verdict: second AI audit: no gap found (R083 conditional on the cited theorem). The reverse
+direction of R081 as a whole is still not machine checked.
+
+### Test (standard library, about a second)
+
+audits/scripts/audit_lemma2_commutative_pass2.py: a syzygy sum_j H_j w_j = 0 exists iff the d n cubics H_j x_i
+are dependent; random d-tuples of quadratic forms over F_p classified by the minimum rank m of the pencil.
+
+    $ python3 audits/scripts/audit_lemma2_commutative_pass2.py 3 2 4 3000 1
+      m = 1: [37, 2]   m = 2: [1049, 33]   m = 3: [1484, 0]   m = 4: [369, 0]     ([independent, syzygy])
+    syzygy with m > 2(d-1) = 2: NONE
+    $ python3 audits/scripts/audit_lemma2_commutative_pass2.py 5 2 4 2000 2
+      m = 1: [5, 0]   m = 2: [590, 3]   m = 3: [1035, 0]   m = 4: [366, 0]
+    $ python3 audits/scripts/audit_lemma2_commutative_pass2.py 3 3 5 1500 3
+      m = 1: [3, 0]   m = 2: [451, 16]   m = 3: [413, 0]   m = 4: [611, 0]   m = 5: [2, 0]
+    planted control (H_1 = x1 x2, H_2 = -x0 x2): min rank 2, dependent: True   (all three runs)
+
+Limits: small sizes; for d = 3 the sample has few tuples with m in the range 3, 4 that would separate the
+bound 2(d - 1) = 4 from a smaller one (no syzygy was seen above m = 2).
+
+### For a later pass
+
+A scaled machine run of the whole reverse direction of R081 (steps 1 to 5 on a planted relative decomposition).
