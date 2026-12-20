@@ -2463,3 +2463,81 @@ for 2 x 2 x 2 and 2 x 2 x 3 over F_2). Not PROVEN.
 Verdict (pass 2). R119 with Corollaries 1 and 2 (conditional on the quoted hardness theorems), R120, R121
 (a), (b), F048, the lemma of round 609, R122: second AI audit: no gap found. Round 608 (repair G1) and R121
 (c) (repair G2): reread, second AI audit: gap repaired, no gap found in the repairs. Not PROVEN.
+
+
+## Audit pass 2026-12-20 (run 322), pass 2: lines 790 to 826 (rounds 611 to 617, row 26c-21l)
+
+Audited blob: d39619bed6 (HEAD 52cbb1c; these lines unchanged since run 167). Angle of this pass: R124 by machine, as
+asked by run 167, with the reduction rebuilt from the text of round 613 only (no author script read); the rest
+reread line by line. Not done: the R123 algorithm itself was not implemented; r611, r613, r615, r617 outputs not
+re-run; CGLV Section 2.1 and Chlebik-Chlebikova not opened (the constants 95/94 and 48/47 with exactly two
+occurrences agree with what the auditor recalls of that paper, which is not a check).
+
+### Tests
+
+Command: `python3 audits/scripts/audit_r613_oblique_pass2.py` (2 s). Output:
+
+    t0 ok: solver = brute force on 150 supports in [3]^3 (32 orderable); k = 2: orderable iff partial matching on 300 supports in [4]^2
+    t1 ok: support antichain-orderable iff formula NAE-satisfiable on 90 formulas (79 satisfiable, 11 not); up to 66 support elements; assignment read off every ordering found
+    t2 ok: the position-sum ordering of the completeness proof is an antichain ordering on 79 satisfiable formulas
+
+Command: `python3 audits/scripts/audit_r611_r626_pass2.py` (8 s), line t1:
+
+    t1 ok: g_T of the Q(i) tensor has dimension 4, X-components a I + b J (disc = -4 b^2): test accepts, no regular element diagonalizable over Q
+
+How R124 was encoded: one clause = three fresh pair groups (literal at position f in part f), elements
+(p_1, p_2, p_3), (p'_1, p'_2, p'_3), p and p' swapped for a negated literal; consecutive occurrences of a
+variable in different parts are linked by the elements (a, b', c), (a', b, c) with a fresh singleton c (this
+forces equal orientations); occurrences in the same part go through a fresh pair group in the next part. The
+solver has one variable per unordered pair of indices of a part, two clauses per pair of elements, and
+transitivity clauses; every ordering it returns is re-verified from the definition, and the assignment read off
+the pair groups is checked to be consistent along copies and NAE-satisfying (the soundness direction).
+
+### Findings
+
+- R123. OK over the algebraic closure (M1 of run 167 stands; its example confirmed exactly, t1).
+- Round 612. OK. k = 2 statement (partial matching) confirmed by brute force.
+- R124. OK. Reduction, soundness and completeness confirmed by machine on small formulas; membership in NP is
+  immediate (the orders are the certificate).
+- Rounds 614, 615. OK (615 is data, not re-run).
+- R125 and split bound. OK conditional on the quoted constants.
+
+### Verdict
+
+Second AI audit: no gap found. Proof file not edited.
+
+
+## Audit pass 2026-12-20 (run 322), pass 2: lines 827 to 895 (rounds 618 to 626, row 26c-21m)
+
+Audited blob: d39619bed6 (these lines unchanged since run 168). Angle: the quantities that run 168 checked only by hand
+(the entropies behind Q~ = 2m and 2k, tau = n on the regular family) by machine, and a line by line rereading.
+Not done: G1 of the Auditor revision of run 168 (asymptotic slice rank of tight supports at every order) was NOT
+reread in this pass, so R128 still rests on one auditor reading; author scripts r618 to r626 not re-run; no
+source opened (Strassen, Sawin-Tao, Aharoni, arXiv:2307.11689).
+
+### Tests
+
+Command: `python3 audits/scripts/audit_r611_r626_pass2.py` (8 s), lines t2 to t4:
+
+    t2 ok: tau = n on 60 3-regular 3-partite hypergraphs (57 with a perfect matching, 3 without); tau <= 2 nu on 300 random 3-partite hypergraphs
+    t3 ok: round 625 distribution: H(P_1) = log2(2m) and H(P_f) >= log2(2m) for f = 2, 3, 4 on 40 instances
+    t4 ok: round 626 (t <= n - 2): |part 1| = 2k, every part-1 index in a cell, VC(G'') = N0 iff VC(G0) > t, min entropy = log2(2k) on 40 instances (13 with VC(G0) > t)
+
+t3 and t4 build the hypergraphs of rounds 625 and 626 from the text and compute the marginals of the stated
+distribution in exact rational arithmetic (entropies in floating point). With the trivial upper bound
+min_f H(P_f) <= log2 |part 1| this gives max_P min_f H(P_f) = log2(2m), log2(2k). The 'tau <= 2 nu' line is only
+a sanity test of the cited theorem of Aharoni on tiny hypergraphs.
+
+### Findings
+
+- Rounds 618, 620, 621, 622. OK (reread; 620 (3): the preimage of Sing s under a linear map has codimension at
+  most codim Sing s, so r <= psi).
+- R126. OK conditional on the 'exactly three' 3DM statement (M2 of run 168 stands).
+- R127. OK with the annotation of run 168.
+- R128. (1), (2) and the final equivalence OK; the order-4 formula is G1 of run 168 (not reread).
+- R129. OK with t <= n - 2 (M1 of run 168 stands; t4 uses exactly this hypothesis).
+
+### Verdict
+
+Second AI audit: no gap found (R126, R127, R129); R128: unchanged, second AI audit: gap repaired (run 168).
+Proof file not edited.
