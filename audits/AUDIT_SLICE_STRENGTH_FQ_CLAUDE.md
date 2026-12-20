@@ -3337,3 +3337,85 @@ Verdict: rounds 699 to 703: second AI audit, pass 2: no gap found in Lemma K', R
 the ERROR of run 174 stands and its corrected criterion is confirmed by an independent derivation and by tests
 on supports (still auditor text: no human reader). Rounds 704 to 707: second AI audit, pass 2: no gap found;
 non-fullness of the census supports confirmed by a third method. Not PROVEN.
+
+## Run 330 (2026-12-20), pass 2: lines 1597 to 1631 (rounds 708 to 713, row 26c-21ab) and lines 1633 to 1710 (rounds 714 to 729, row 26c-21ac)
+
+Audited blob of the proof file: 630f6b1748 (last commit touching it: b8177db, an auditor commit; no research
+commit since run 329). Read line by line: rounds 708 to 729; registry rows R156 to R159 in full; round 699 and
+the R150 row for the remark of round 729. Author programs (experiments/s22/r708_* to r729_*) not read.
+
+Angle of this pass. Pass 1 (run 175) tested R157 / R158 on restrictions CONSTRUCTED with prescribed types and
+was thin at d >= 4. Here nothing is constructed: every full restriction over F_2 of every support in a
+complete family is listed by exhaustion over B (audit_r708_r713_rank1_pass2.c, a copy of the run-327 lister
+with a rank-one filter), and the statements are evaluated on all of them.
+
+Findings by statement.
+- R156: reread; (i), (ii) follow from case zeroing; OK (no new test: propagation level, covered by pass 1).
+- R157: OK. Rederived (private c-values; Hall on the b-value graph; propagation of the i_p-coordinate).
+- R158: OK. (1), (2), (3) rederived. The end cases m = 1 were written out: both cells vanishing contradicts
+  delta != 0; one vanishing and one bad contradicts 'the mate of a bad cell is non-vanishing'; two bad cells
+  contradict (1). One silently used fact (every rank-1 two-cell group of a full restriction has a type) is
+  proved in the Auditor revision of run 330 (rank of [b_x b_y][c_x c_y]^T); MINOR, no change of statement.
+- R159: OK; verified on every full restriction of d = 3 (t159), not on a sample.
+- Round 713, basis changes: OK; exhaustive over GL_2(F_2)^2 and GL_3(F_2)^2 (tbasis): the pairs (G, H) with
+  G E_ii H^T diagonal for all i are exactly the r! pairs G = H = permutation matrix.
+- F072: phenomenon confirmed at the level of supports (723 of the 1296 (support, i, q) triples of d = 3 that are
+  valid for some full restriction have a PIM of Z - G_q that does not extend); the author's 84 % (other
+  population) not reproduced.
+- Rounds 714 to 728: experiment records; hand sentences of 715 and 718 as in pass 1 (not retested).
+- Rounds 721 / 722: counts of the input side reproduced (below). SAT side NOT reproduced.
+- R161: not retested in this pass (pass 1: rederived, own solver).
+- Round 729 remark. First sentence (Lemma K for all subsupports <=> block-fullness; Lemma K + Lemma F give
+  C642): OK. Second sentence: ERROR E330. 'With (B, C) fixed, block-fullness is reachable iff the group
+  matrices span only r dimensions' is false in the 'only if' direction. Counterexample: Z = {(0,0,0), (1,1,1),
+  (2,0,1)}, B = C = I_2, r = 2 = Q(Z) (two b-values) < d = 3; M_0 = E_00, M_1 = E_11, M_2 = E_01; the span has
+  dimension 3 and the groups {0, 1} are a full 2-subset through the same (B, C). In R150 terms this is the
+  alternative 'A has a zero column', which the sentence drops. Correct: a full r-subset S through (B, C) exists
+  iff span{M_p : p in S} = D_r for some S. Consequence: none found (grep 'block-full': only the first sentence
+  is quoted, in STATUS_SUBRANK_ORDER3_CLAUDE.md line 98 and CHANGELOG); the 81 % is a lower bound. Annotated.
+
+Tests (run from audits/scripts; build: gcc -O2 -o /tmp/a330/full_r1 audit_r708_r713_rank1_pass2.c).
+
+    python3 -u audit_r708_r713_pass2.py tbasis
+    r = 2: |GL_r| = 6, pairs with G E_ii H^T diagonal for all i: 2, not monomial 0;  r = 3: 168, 6, 0
+    python3 -u audit_r708_r713_pass2.py t3            (62 s)
+    d = 3: 51 partial matchings, 5 b-orbits; supports 199, with a full restriction 144 (all 144 have an
+    all-rank-1 one), full and without PIM 0; full restrictions 2600916, all-rank-1 1151868, no_type 0,
+    type assignments 1696356 (mixed 1235928, uniform 460428), bad cells 170004, two_bad 0, bad_mate_vanishing 0,
+    choices 2804604, choice_not_pim 0, no_choice 0, R157 form: 744624 choices, not PIM 0, no choice 0
+    python3 -u audit_r708_r713_pass2.py t4 5 ORBIT    for ORBIT = 4, 6, 7, 8, 9 (nb = 5, 5, 5, 4, 4; 1 to 4 min each)
+    orbit 8: supports 328, full 33, restrictions 20160, rank1 3264 (all uniform), choices 3264
+    orbit 9: 326, 19, 7776, 2016 (all uniform), 2016
+    orbit 4: 362, 67, 310464, 88992, type assignments 95616 (mixed 42624), bad cells 4896, choices 113088
+    orbit 6: 364, 111, 804096, 189696, 223008 (156960), 25920, 255648
+    orbit 7: 363, 125, 847320, 245448, 296280 (240984), 126480, 334584
+    sum: 1743 supports, 355 full, 1989816 full restrictions, 529416 all-rank-1, 620184 type assignments
+    (440568 mixed), 157296 bad cells, 708600 choices; no_type, two_bad, bad_mate_vanishing, choice_not_pim,
+    no_choice, r157_choice_not_pim, r157_no_choice, supports_full_no_pim: all 0
+    python3 -u audit_r708_r713_pass2.py t4s 15 SEED   for SEED = 1, 2, 3, 4 (nb = nc = 6; 2 to 3 min each)
+    60 supports (53 full), 1239024 full restrictions, 419280 all-rank-1, 521856 type assignments (386688 mixed),
+    175920 bad cells, 571392 choices; all failure counters 0
+    python3 -u audit_r708_r713_pass2.py t159          (about 3 min)
+    d = 3: supports 199, full 2600916, index_checks 7802748, no_q 0, q_with_D_nonzero 9539244, q_minor_ok 7802748,
+    q_ok_but_not_full 0; valid_pairs 1296, pairs_with_nonextending_pim 723
+    (q_minor_ok = index_checks: over F_2 the Laplace expansion of an odd determinant has an odd number of
+    nonzero terms; the count says exactly one such q per (restriction, i) on average, not a claim.)
+    python3 audit_r721_r722_counts_pass2.py 4 ; ... 5        (1 s; about 2 min)
+    d = 4: matchings 513, b-orbits 10, connected linear supports 3321, without PIM 1745
+    d = 5: matchings 6345, b-orbits 16, connected linear supports 64341, without PIM 43095
+    python3 audit_r729_pass2.py
+    t1: M_p = E_00, E_11, E_01, dim span 3, X (groups 0, 1 full through (B, C)) True, Y (span of dimension r) False
+    t2: valid 20000, X 6688, Y 932, Y_not_X 0, X_not_Y 5756
+
+Coverage statement for d = 4: by the b/c exchange the family 'nb <= 5 or nc <= 5' is covered completely; the
+supports with nb >= 6 and nc >= 6 only through the 60 samples with nb = nc = 6. Everything is over F_2 and for
+all-pairs supports (the hypothesis of R157 / R158); connectedness and tightness are not imposed.
+
+Not done: d = 5 (the lister stops at d = 4); other fields in this pass (pass 1: F_3, F_5, F_7 by
+construction); R156 and R161 not retested; all author data lines (F070, F072 percentages, r710 to r712 counts,
+F073 to F082, C711, C713); the SAT side of the R160 census (d = 5: '6 with a pattern, all non-tight'), which
+no audit run has reproduced; author programs not read. No web fetch attempted.
+
+Verdict: rounds 708 to 713 (R156 to R159): second AI audit, pass 2: no gap found. Rounds 714 to 729: second AI
+audit, pass 2: no gap found in the hand statements except ERROR E330 in the remark of round 729 (annotated,
+corrected statement given, no consequence); R160: census input counts reproduced, census itself not. Not PROVEN.
