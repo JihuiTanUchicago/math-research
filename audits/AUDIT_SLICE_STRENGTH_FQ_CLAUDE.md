@@ -2153,3 +2153,60 @@ conditional on the quoted vertex-cover theorems, still not read). One ERROR in a
 53/52 < 100/99; consequence: the NP constant for d >= 4 is 53/52, not 100/99). Not PROVEN. A later pass should look
 at: the Chlebik-Chlebikova constants and arXiv:1612.00156 / arXiv:1502.03316 in the originals (needs a human or a
 working fetch); exact prk = VC at d = 4 on graph tensors.
+
+## Pass 2 of lines 403 to 497 (rounds 561 to 572; R103 to R106): 2026-12-20 (run 318, checklist item 26c-21e)
+
+Audited file: blob d33359aba6 before the auditor revision of run 318 (lines 403 to 497 unchanged since run 164,
+including its two bracketed annotations). Scope, exactly: all of lines 403 to 497 read once in this run, and the
+Auditor revision of run 164 (G1, G2, N6, M5 to M7) reread. Rederived by hand: R103 (round 567), R104 and its
+Corollary with G1, the restriction-of-scalars lemma and the inequality in the proof of R105, R106 (round 571, both
+bounds), round 572 lower bound, and N6 line by line (this note had never had a second reading). Read only, not
+rederived: rounds 561 to 566 (conditional lemma, examples, conjectures, literature). New angle: R104 and N6 tested
+against counts of Z(F_q) taken from the definition, including F_4 and F_5 (pass 1 compared the stratum formula
+with brute force for q = 2, 3 only and never tested the stated bounds of N6). NOT checked: KMZ Theorems 1 and 3.1,
+Nemhauser-Trotter, the vertex-cover sources in the originals; scripts r561 to r572 (SAT, Groebner) not re-run.
+
+### Findings
+
+- R103: OK. On S_{A,B} each f_w is a linear form in private variables that occur nowhere else, with coefficients
+  among the nonvanishing x_u, y_v; codimension |A| + |B| + |W(A,B)|, minimum VC(G). Characteristic free.
+- R104: OK (each stratum term <= q^(N - VC), at most 2^(n12) strata, one term >= (1 - 1/q)^(n12) q^(N - VC)).
+  Corollary: OK for 100/99 and 4/3 with G1; G2 (the clause 'c < 1.36' for 3-tensors) is still an OPEN GAP and
+  is still annotated in the Corollary and in R105. Nothing new was found that would close it.
+- G1 (run 164) reread: VC(G) = |V_1| + VC(G[V_half]), VC(H) >= |V(H)|/2, gap preserved: OK.
+- Restriction of scalars and the proof of R105: a nonzero F_Q-linear functional is onto F_Q, so its trace is
+  nonzero; AR_q(T') = m AR_Q(T); the two displayed bounds are m times those of R104: OK.
+- R106, round 571: OK. Upper bound: with a minimum cover no w in C cap V_d has L(w) empty (M6); a surviving edge
+  at w has a private coordinate in groups 1..d-1 because d - 2 >= 1. Lower bound charging: OK.
+- N6 (auditor note of run 164): OK. Piece count (the map p_e -> m_e is a bijection of F_q^*, one p_e per surviving
+  edge, a_k counts k-tuples of units with sum zero); a_k <= (q-1)^(k-1) for k >= 2 (the last unit is determined);
+  a_k >= (q-1)^k / (2q) for q >= 3, k >= 2 (worst case k = 3: factor 1 - 1/(q-1)^2 >= 3/4); N <= |V| + (d-2)|E|.
+  The stated two-sided bound follows. With E318 of this run the order-4 instances also give 53/52 for analytic
+  rank of 4-tensors by the same note (4-regular: N <= (2 + 2 * 4) VC), conditional as there.
+- Round 572: Q(T_G) >= nu(G) and nu <= Q <= VC <= 2 nu: OK given KMZ Theorem 1 as quoted.
+- Round 570 consequence line ('NP-hard within 100/99 - eps (1.36 - eps for large d)' for GR_d): true; by E318 the
+  constant is 53/52 for d >= 4.
+
+### Tests
+
+    python3 audits/scripts/audit_slice_strength_fq_r551_572_pass2.py        (same run, second part)
+
+      TB  d = 3, q = 2:  40 instances, bounds hold; smallest slack below 1.415, above 2.322
+      TB  d = 3, q = 3:  40 instances, bounds hold; smallest slack below 0.797, above 0.921
+      TB  d = 3, q = 4:  38 instances, bounds hold; smallest slack below 0.596, above 0.539
+      TB  d = 3, q = 5:  28 instances, bounds hold; smallest slack below 0.496, above 0.370
+      TB  d = 4, q = 3:  40 instances, bounds hold; smallest slack below 2.425, above 2.914
+      TB  d = 4, q = 4:  33 instances, bounds hold; smallest slack below 1.791, above 1.865
+      TB  d = 4, q = 5:  13 instances, bounds hold; smallest slack below 1.476, above 1.383
+      TB  R104 (d = 3) and N6 (d = 4) bounds confirmed by brute-force counts of Z(F_q); |Z| <= 2^N q^(N-VC) in all
+
+  Honest reading of TB: the instances are tiny (N <= 9) and the bounds are loose there (slack never below 0.37),
+  so the test would catch a wrong normalisation or a wrong VC, not a small error in a constant. The inequality
+  |Z| <= 2^N q^(N - VC) is the lower-bound half of R103 / R106 in counting form and is the sharper check.
+
+### Verdict
+
+Lines 403 to 497: R103, R104 (bounds), R105 for 100/99 and 4/3 (with G1), R106, N6: second AI audit: no gap found
+(pass 2). G2 unchanged: second AI audit: OPEN GAP for the clause 'c < 1.36' at order 3 (missing: NP-hardness of
+vertex cover within 1.36 - eps on 3-colourable graphs with the colouring given). Not PROVEN. A later pass should
+look at: KMZ and Nemhauser-Trotter in the originals; the registry rows R104, R105 still carry the 1.36 clause.
