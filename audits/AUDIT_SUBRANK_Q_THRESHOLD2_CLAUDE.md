@@ -131,3 +131,53 @@ permutations of equal factors and Frobenius on a factor (algebra automorphisms o
 witnesses, so once an orbit representative p has been tried as a member of a witness, no witness meets the orbit
 of p. The value agrees with the independent computation of this pass ('canon 4 2,2,2' above), made before
 Section 8 was seen. The decision part (F137, item 44 closed) contains no proof. Not audited further.
+
+## Pass 2 of Sections 1 to 4 (R237, R238, threshold-3 lemma): 2026-12-20 (recurring audit session, run 315, checklist item 26c-20a)
+
+Audited file: blob 1e5865825e (lines 1 to 152: Sections 1 to 4 and the auditor revision of run 56; unchanged since
+that revision). Scope: these lines read again line by line; Lemma 1, Lemma 2, the corrected criterion (ii)' and the
+proof of R238 rederived by hand. Different angle from pass 1: a finite-field probe in which the truth "Q_F(T) >= 2"
+is decided from the definition (no use of Lemma 1 / Lemma 2). NOT checked: the literature caveat (CGZ Theorem 1.10,
+arXiv 2503.17273: one fetch attempted, refused); the round-1086 table (not rerun); Sections 5 to 8 (row 26c-20c).
+
+### Findings
+
+- Lemma 1: OK. det[s u + t m_1, t m_2] = t (s det[u, m_2] + t det[m_1, m_2]), P = det[u, m_2], discriminant P^2.
+- Lemma 2: OK. Lambda^2(v^perp) has codimension n_b - 1 = dim(v ^ F^{n_b}) and pairs to zero with v ^ w;
+  p ^ q in v ^ F^{n_b} iff p, q, v dependent (if p ^ q = v ^ w != 0 the two planes coincide).
+- Corrected criterion (ii)' (auditor revision item 1): OK. The elementary fact (v in U cap W, dim U, dim W >= 2,
+  dim(U + W) >= 3 give p in U, q in W independent of v) rederived; all genericity conditions are nonempty open
+  conditions on one affine space, so they hold together.
+- R238: OK with the repair of run 56. Necessity in format (2,2,2) and sufficiency when a side is >= 3 agree with
+  the exhaustive data below.
+- Threshold-3 lemma with the characteristic-free argument of revision item 4: OK.
+- Observation (data, not a statement of the file). In every finite field and format tested, INCLUDING F_2, the
+  R238 criterion holds exactly: flattening ranks all >= 2 and one >= 3 gave Q >= 2 without exception, some rank
+  <= 1 gave Q <= 1, and in format 2 x 2 x 2 over F_3, F_5, F_7 one has Q = 2 iff the hyperdeterminant is a nonzero
+  square. So the hypothesis "F infinite" of R237 / R238 was not seen to be necessary for the part "some r_i >= 3";
+  the file has no proof for finite fields (the density argument does not apply), and none is claimed here.
+
+### Tests
+
+    gcc -O2 -o audit_r238_finite_pass2 audits/scripts/audit_r238_finite_pass2.c ; ./audit_r238_finite_pass2 p na nb nc N
+    (columns: tensors with some flattening rank <= 1 [Q>=2 / Q<=1]; all >= 2 and some >= 3 [Q>=2 / Q<=1]; ranks (2,2,2) [Q>=2 / Q<=1])
+      F_3 2x2x2 all 6561:        0 / 705;   0 / 0;        3456 / 2400; Det = 0: 0 / 1536, square: 3456 / 0, nonsquare: 0 / 864
+      F_5 2x2x2 all 390625:      0 / 9505;  0 / 0;        216000 / 165120; Det = 0: 0 / 69120, square: 216000 / 0, nonsquare: 0 / 96000
+      F_7 2x2x2 random 300000:   0 / 2701;  0 / 0;        164332 / 132967; Det = 0: 0 / 40362, square: 164332 / 0, nonsquare: 0 / 92605
+      F_2 2x3x2 all 4096:        0 / 358;   2520 / 0;     756 / 462
+      F_2 2x3x3 all 262144:      0 / 2122;  251496 / 0;   5292 / 3234      (same counts for 3x3x2)
+      F_2 2x4x2 all 65536:       0 / 1486;  57960 / 0;    3780 / 2310
+      F_2 3x3x3 random 2000000:  0 / 156;   1998932 / 0;  564 / 348
+      F_3 2x3x2 all 531441:      0 / 6033;  449280 / 0;   44928 / 31200    (same counts for 3x2x2 and 2x2x3)
+      F_3 2x3x3 random 200000:   0 / 37;    199450 / 0;   293 / 220
+      F_3 3x3x2 random 200000:   0 / 50;    199431 / 0;   295 / 224
+      F_3 3x3x3 random 60000:    0 / 0;     60000 / 0;    0 / 0
+      F_5 2x3x2 random 200000:   0 / 164;   190238 / 0;   5517 / 4081
+    No deviation line printed in any run. (In formats larger than 2 x 2 x 2 the (2,2,2)-core class is only counted,
+    not compared with the hyperdeterminant of the core.)
+
+### Verdict
+
+Sections 1 to 4 with the auditor revision of run 56: second AI audit: no gap found (pass 2). Not PROVEN (no
+independent human review). A later pass should look at: the literature overlap, still unread; a proof (or a
+counterexample in a larger format) of the criterion over finite fields is research, not audit.
