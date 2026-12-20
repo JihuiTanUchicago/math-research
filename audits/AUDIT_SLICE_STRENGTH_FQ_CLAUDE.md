@@ -2003,3 +2003,105 @@ k = 3. NOT checked: the author's SAT scripts; S_{d-k,1^k} itself for k >= 2 (onl
 Lines 1 to 80: second AI audit: no gap found (pass 2). Not PROVEN (no independent human review). One citation note
 appended to the proof file. Nothing appended to the shared files. A later pass should look at: nothing specific;
 an exact S_{d-k,1^k} for k >= 2 needs a SAT solver.
+
+## Pass 2 of lines 141 to 232 (rounds 532 to 540; R094): 2026-12-20 (recurring audit session, run 317, checklist item 26c-21b)
+
+Audited file: blob ec2bf21b31 (lines 141 to 232 unchanged since pass 1). Scope: lines 141 to 232 read again line by
+line; R094 (upper bound, induction, Corollary), round 537 item 2, round 539 items (i) to (iv), round 540 items 1, 2
+rederived. Different angle from pass 1: (1) an exact test of R094 where sr(T3) = 3 (pass 1 reached sr <= 2 only),
+by a decision procedure for "partition rank <= 2" written and proved by the auditor; (2) the cited paper of Blaeser
+et al., through a fetch agent (machine report; the auditor did not see the text). NOT checked: the author's SAT
+data (rounds 532, 535, 536, 537, 538, 540 item 3); k >= 2 at sr = 3; fields other than F_2 at sr = 3.
+
+### Findings
+
+- R094, upper bound: OK (C_k is linear in T3; three lifts, each one partition term).
+- R094, lower bound: OK. Rederived: K has dimension m >= n - t; v in K equal to 1 on an information set I, so
+  |supp v| >= m (also when K = 0: v = 0, S empty, and the bound reads prk(C_{k-1}(T3)) <= n <= t <= r); a bad
+  term contracts to l_i(v) R_i = 0; a good term to a product over the same bipartition minus w^k, both blocks
+  non-empty; C_k(T3) contracts to C_{k-1}(T3 diag_z(v)); the map z_c -> v_c^{-1} z_c (c in S), z_c -> 0 (c not in
+  S) on the z factor sends it to C_{k-1}(T3|_S) and does not increase partition rank; C_{k-1} is additive over the
+  z-layers and a single layer is one partition term. Total (r - t) + (n - |S|) <= r. The induction keeps T3 fixed.
+- Round 540 item 1: OK (the (1,1,1,1)-part of G H is the sum of G^alpha H^(1-alpha) over alpha in {0,1}^4 with
+  |alpha| = deg G; at most 6 products, each across a bipartition). Item 2: correct description of an obstacle.
+- Citation, MINOR. The file quotes "Blaeser et al. (SODA 2021) Theorem 1.4 / 5.1", "Section 5", "Lemma 5.3". In
+  arXiv:1911.02534v1, as reported by the fetch agent, the slice rank hardness is in Section 8.1 without a
+  numbered theorem (introduction, read verbatim by the agent: Problem 1 is posed for T in F^n x F^n x F^n with
+  no hypothesis on F; reduction from bom-SAT, "every variable occurs exactly thrice, once in a 3-clause and
+  twice in 2-clauses"; the labelling is Lemma 8.3; Tao-Sawin for antichain edge sets). Lemmas 8.1 to 8.3 and the
+  gadget (18 literal nodes, 18 free nodes, 18 local edges, cover 9 per variable) were NOT read verbatim by the
+  agent (model summary only). The agent found characteristic 0 only in Theorem 8.9 (minrank). So the numbering
+  "5.x" is presumably that of the SODA version (not seen), and the field-independence quoted in round 539 is
+  supported by the problem statement and the introduction, not yet by a verbatim reading of Section 8.1. Note
+  appended to the proof file.
+
+### Decision procedure used in the test (auditor)
+
+For a 4-tensor X (a multilinear form on V_1 x ... x V_4), prk(X) <= 2 iff one of:
+(a) prk(X) <= 1, i.e. one of the 7 flattenings has rank <= 1;
+(b) for some group g and some hyperplane H of V_g, the restriction X|_H (group g restricted to H) has prk <= 1.
+    Proof: if X = l(x_g) R + P then X|_{ker l} = P|_{ker l}. Conversely if X|_H = P, a product across a
+    bipartition, extend P to V_g through a projection V_g -> H; the extension is a product across the same
+    bipartition and X - P~ vanishes for x_g in H, hence equals l(x_g) R with ker l = H;
+(c) both terms have 2|2 splits: the same split iff that flattening has rank <= 2; different splits s1, s2 iff for
+    some A, B the s2-flattening of X - A (x)_{s1} B has rank <= 1 (2^18 pairs over F_2 in format 3^4).
+The same argument with (a), (b) decides slice rank <= 2 of a 3-tensor (every slice term has a singleton block).
+
+### Tests
+
+    gcc -O2 -o audit_r538 audits/scripts/audit_r538_copy_sr3_pass2.c ; ./audit_r538 6000 7 6000      (37 s)
+      control 1: planted two-term tensors, 28 type pairs x 20: 560 of 560 accepted (prk exactly 2: 466)
+      control 2: round 536 item 1 support (slice cover 3): prk = 2
+      control 3: sum_c x_c y_c z_c w_c: prk = 3 (3 means >= 3)
+      control 4: 50 uniformly random 3x3x3x3 tensors: prk >= 3 in 50
+      R094, k = 1, 6000 tensors T3 of format 3x3x3 over F_2: (sr, prk(C_1)) counts: (1,1) x 354 (2,2) x 2380
+        (3,3) x 3266; mismatches 0
+  The 6000 tensors: dense random, sparse random (3 to 9 cells), Hadamard shape l(z) o R plus one cell, sums of
+  three random slice terms (a quarter each). Control 2 also confirms the F_2 claim of round 536 item 1 (prk = 2
+  exactly). Limits: F_2 only; k = 1 only; a sample, not all 2^27 tensors.
+
+### Verdict
+
+Lines 141 to 232: R094 and its Corollary: second AI audit: no gap found (pass 2). Not PROVEN (no independent
+human review). The Corollary remains conditional on the field-independence of the slice rank hardness of Blaeser
+et al., now supported by a machine report of the introduction of the arXiv version only. A later pass should
+look at: Section 8.1 of arXiv:1911.02534 verbatim (a human, or a fetch of the middle of the PDF); k = 2 at sr = 3.
+
+## Pass 2 of lines 233 to 336 (rounds 541 to 550; R095 to R098): 2026-12-20 (run 317, checklist item 26c-21c)
+
+Audited file: blob ec2bf21b31 (lines 233 to 336 unchanged since run 163; the auditor revision of run 163 at the end
+of the file was not reread in full). Scope, exactly: all of lines 233 to 336 read once in this run. Rederived by
+hand: R096 (including the lead-set claim) and R097 with its audit of round 548. Reread and checked, not rederived
+from scratch: gap lemma and copy-cycle gap of R095, degeneration lemma of R098 and round 550. Rounds 543, 544 and
+the literature sentences: read only. New test: R097 at d = 4, n = 3 with slice cover 3 (pass 1 had 2x2x2x2 only).
+NOT checked: all SAT data of rounds 541 to 550; Feige, Karam, Sawin-Tao, AKZ in the originals.
+
+### Findings
+
+- R096: OK. The claim Lead(V_1 (x) F + F (x) V_2) = L0 = P_1 x [n] U [n] x P_2 holds: Lead is monotone, so the
+  lead set contains Lead(V_1 (x) F) = P_1 x [n] (x_1-major lex: the top row index of sum_j v_j (x) e_j is the
+  largest lead of the v_j) and [n] x P_2, and dim = n |P_1| + n |P_2| - |P_1| |P_2| = |L0|. The rest as in pass 1.
+- R097: OK. psi(c0) = lambda_c0 + sum_{c < c0} lambda_c psi^(c)(c0) (sum over c not in P), so lambda can be chosen
+  in increasing order; x_d is taken outside the three projected coordinates; no cancellation in the contraction by
+  injectivity; slices of supp T' lift; total (r - r_d) + |P| <= r. Round 548 item 4 covers the inherited hypothesis.
+- R095 (gap lemma, copy-cycle gap, arithmetic) and R098 (degeneration lemma, R098 chain): nothing new against
+  pass 1; the false sentence of round 542 and notes N1 to N3 of run 163 stand as recorded.
+- Citation: same MINOR as in the section above (BILPS numbering; "Lemma 8.1" of round 543 agrees with the arXiv
+  numbering as reported; "Section 5", "Lemma 5.3" of round 541 do not).
+
+### Tests
+
+    same program, second part (output of the run above):
+      R097, d = 4, n = 3, 6000 supports with injective antichain 3-projection: (min(sc,3), min(prk,3)) counts:
+        (1,1) x 1417 (2,2) x 3875 (3,3) x 708; mismatches 0
+      control 5: antichain 3-projection, repeated triples allowed: prk < sc in 6 of 400
+      control 6: example of round 548: sc = 2, prk = 1
+  Supports of 2 to 7 points over F_2 (coefficients 1), the three projected coordinates chosen at random among the
+  four. Control 5 reproduces the sharpness claim of round 548 (injectivity cannot be dropped). Limits: F_2, d = 4,
+  n = 3, covers compared up to 3.
+
+### Verdict
+
+Lines 233 to 336: R095 to R098: second AI audit: no gap found (pass 2; scope as stated, lighter than pass 1 for
+R095 and R098). Not PROVEN. A later pass should look at: R095's gap lemma on an instance with minUnsat >= 2
+(open since pass 1); Feige / Sawin-Tao / Karam / AKZ in the originals.

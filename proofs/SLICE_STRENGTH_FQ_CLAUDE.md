@@ -3361,3 +3361,18 @@ agree with the descriptions in the self-audit of round 521, and Section 3 of the
 zero, as stated here. The orientation of the Gale order in the paper ("max supp") could not be compared reliably
 with the orientation of the Lemma of this file (minimal elements for sorted index sequences); this does not
 matter for R092 / R093, whose supports are antichains.
+
+## Auditor revision (second AI audit, run 317, 2026-12-20): lines 141 to 336, pass 2
+
+No statement is changed. One note (MINOR, citations). Rounds 538, 539 and 541 quote Blaeser, Ikenmeyer, Lysikov,
+Pandey, Schreyer as "SODA 2021, Theorem 1.4 / 5.1", "Section 5", "Lemma 5.3". The arXiv version
+(arXiv:1911.02534v1) was read this run through a fetch agent (machine report, not by the auditor directly, and
+only the introduction and the end of the paper verbatim). There the slice rank hardness is Section 8.1, without a
+numbered theorem; the Tao-Sawin statement, the vertex cover lemma and the antichain labelling are Lemmas 8.1,
+8.2, 8.3 (round 543 already uses "Lemma 8.1"). The introduction poses the problem for T in F^n x F^n x F^n with
+no hypothesis on F and describes the reduction from bom-SAT (every variable three times, once in a 3-clause and
+twice in 2-clauses), as in round 541. The numbers "5.x" are presumably those of the proceedings version (not
+seen). The field-independence used in the Corollary of R094 (round 539) is therefore supported by the problem
+statement and the introduction; Section 8.1 itself has still not been read verbatim by any auditor run.
+Details and the new tests (R094 at slice rank 3, R097 at d = 4, n = 3, cover 3: no mismatch in 6000 + 6000 cases
+over F_2): audits/AUDIT_SLICE_STRENGTH_FQ_CLAUDE.md, pass 2 sections of run 317.
