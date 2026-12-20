@@ -2674,3 +2674,164 @@ Command: `python3 audits/scripts/audit_r631_r637_pass2.py` (2 s). Output:
 Second AI audit: no gap found (pass 2) for F054, R130, R131, R132, the corrected proof of R114, R133 (conditional
 on the cited Cauchy-Davenport theorem), R134. No edit of these lines; notes P4 in the Auditor revision of run 323.
 
+
+## Audit pass 2026-12-20 (run 324), pass 2: lines 1012 to 1075 (rounds 639 to 644, row 26c-21p)
+
+Audited blob of proofs/SLICE_STRENGTH_FQ_CLAUDE.md: adff46c8f9 (HEAD f5aee96, auditor commit of run 323; these
+lines unchanged since the research session, apart from the run 169 annotation at 643 (iv)).
+Scope: lines 1012 to 1075 read completely. Angle of pass 2: R135 rederived before reading its proof; Lemma A and
+Lemma B tested universally at small size; R136 instances built from the text with an exact solver written for
+this pass (pass 1 had only 6 unsatisfiable gadgets). NOT re-run: the 117 / 270 case statistics of round 639, the
+1090 / 260 counts of round 642 (only its displayed degree-3 example was decided), Q_F2 >= 7 on the one-clause
+gadget, the author programs. E1's corrected formula of run 169 was not rederived a second time (still: second reader).
+
+### Tests
+
+Command: `python3 audits/scripts/audit_r639_r644_pass2.py` (standard library, 90 s). Output:
+
+    == Test 1: Lemma A of R135 (nu_ind <= 1 on a tight support => slice or star)
+      format (3, 3, 3): supports with (T1): 11775; with (T1),(T2): 10371; tight: 9711; (T1),(T2) but not tight: 660
+        tight with nu_ind <= 1: 459, not in a slice or star: 0; all (T1),(T2) supports with nu_ind <= 1 not in a slice or star: 0
+      format (3, 3, 4): supports with (T1): 116424; with (T1),(T2): 100188; tight: 89412; (T1),(T2) but not tight: 10776
+        tight with nu_ind <= 1: 924, not in a slice or star: 0; all (T1),(T2) supports with nu_ind <= 1 not in a slice or star: 0
+      random constant-sum supports in [5]^3: 3134 drawn (all tight by the rank test), 400 with nu_ind <= 1, all in a slice or a star
+      control: Fano quadruple: T1 True, has_fano True, tight False, nu_ind 1, slice or star False
+    == Test 2: Lemma B of R135 (no 2x2x2 tensor x(x)y(x)u + x(x)v(x)z + w(x)y(x)z is equivalent to <2>)
+      F_2: orbit of <2> has 108 tensors; star-form tensors tested 4096; in the orbit: 0
+      F_3: orbit of <2> has 3456 tensors; star-form tensors tested 531441; in the orbit: 0
+    == Test 3: F055 (round 641) and the degree-3 example of round 642
+      H tight: True; nu_ind = 2; nu = 3
+      restriction of the 0/1 tensor of H over Z (all coefficients 1): [((0, 0, 0), 1), ((1, 1, 1), 1), ((2, 2, 2), 1)]
+      with coefficients t1..t5: a-functional t3*a0 - t2*a1 (t2 = coeff of (0,4,1), t3 of (1,3,1)) cancels the two extra cells; diagonal entries t5, t4, t1*t3: nonzero, so Q = 3 for every coefficient choice over every field (remark, hand check)
+      degree-3 example of round 642: tight True, nu_ind 2, Q_F2 >= 3: True
+      controls of the Q >= 3 test: W + point (Q = 2): False; <3>: True
+    == Test 4: graph reformulation of round 642 and items (i), (ii) of round 643
+      400 random properly 3-edge-coloured simple subcubic graphs (342 with a degree-3 vertex, 388 with tight support): nu_ind (definition) = max non-surrounding independent set = max_I (|I| - s(I)) in all cases
+      (the identities do not use tightness; simple graph = two cells share at most one value = (T1))
+    == Test 5: R136 (reduction from 3-SAT), instances built from the text
+      one-clause gadget: 13 cells, format (7, 8, 9), degree <= 2: True, tight: True, nu_ind from the definition: 6, solver: 6, enumeration on the graph: 6
+      exact solver (clause states x cycle DP) = plain enumeration on 40 random gadgets with 1 to 3 clauses
+      75 formulas (3 or 4 variables, up to 8 clauses): satisfiable 56, unsatisfiable 19; OPT <= sum 2 k_x always; OPT = sum 2 k_x iff satisfiable: all
+      deficit sum 2 k_x - OPT on the unsatisfiable ones: [(1, 19)]
+      colouring found, support of degree <= 2, (T1), tight (rank test over Q) on 15 of the instances (largest: 104 cells)
+    ALL TESTS PASSED
+
+### Findings
+
+- Round 639 (data). Read only. The sentence '2 exceptions in about 270 tight cases' is a count, not reproduced.
+- Round 640 (R135). OK. Rederived: (T1) two cells agreeing in two coordinates have equal third labels; (T2) the
+  four label equations give 2 gamma(e3) = 2 gamma(x3), which needs labels in a torsion-free group (integers, as in
+  the definition). Lemma A, the case check written out: with e = (x1, x2, e3), f = (x1, f2, x3), g = (g1, x2, x3),
+  a cell h meeting each of e, f, g in exactly one coordinate and agreeing with x in at most one coordinate must be
+  (g1, f2, e3) (one agreement with x contradicts the count against one of e, f, g); with e, f, g it is the Fano
+  quadruple. Test 1: Lemma A holds on ALL supports of [3]^3 and [3] x [3] x [4] satisfying (T1), (T2) (10371 and
+  100188 supports, 459 + 924 tight ones with nu_ind <= 1), so Lemma A uses only (T1), (T2), which is weaker than
+  tight (660 and 10776 supports satisfy both without being tight). Lemma B: the form of a star tensor is preserved
+  under restriction; sP + tR = y'(x)(s u' + t z') + s v'(x)z' has rank 2 for s != 0. Test 2: no tensor of the star
+  form in F^2 (x) F^2 (x) F^2 lies in the GL_2^3 orbit of <2>, all 4096 (F_2) and 531441 (F_3) choices of the six
+  vectors.
+- Round 641 (F055). OK. Tightness by exact linear algebra, nu_ind = 2, nu = 3, restriction = <3> over Z (test 3).
+  Remark (P2 of the revision): the cancellation works for arbitrary nonzero coefficients t_1..t_5 on the five
+  cells (third a-functional t_3 a_0 - t_2 a_1), so Q = 3 for every tensor with this support, not only the 0/1 one.
+- Round 642. OK for the graph reformulation (test 4: 400 random coloured graphs, definition against the two graph
+  formulas). The displayed degree-3 example is tight, has nu_ind = 2 and Q_F2 >= 3 (test 3, exact: all pairs of
+  3-dimensional quotients of the two 4-dimensional coordinates). MINOR, no edit: 'Gamma has maximum degree 3 with
+  a proper 3-edge-colouring' and 'induced matching iff ...' need that two cells share at most one value (T1), true
+  for tight supports; the counts 1090 / 260 were not reproduced.
+- Round 643. (i), (ii): OK (test 4 covers (ii) = (i)). (iii): read, the constraint is vacuous on claw-free
+  graphs (a degree-3 vertex in a triangle has two adjacent neighbours); the citation Minty / Sbihi is standard,
+  not opened. (iv): run 169 annotation stands, not re-derived.
+- Round 644 (R136). OK. Upper bound reread: runs of outside vertices, sum (g_i - 1) = 2 d_x (also when S misses the
+  cycle: one cyclic run of length 4k, at most k <= 4k = 2 d_x attachments); attachments at distance >= 3; a clause
+  vertex in S needs three attachments in runs of length >= 2; |S| <= sum 2k_x - sum d_x + floor(2 sum d_x / 3).
+  Test 5: solver exact by construction (clause states in S / witness literal, cycle dynamic programme) and
+  validated on 41 small gadgets against plain enumeration; 75 formulas with 19 unsatisfiable ones (the 8-clause
+  formula on 3 variables, 16 formulas on 4 variables, perturbations): OPT = sum 2 k_x iff satisfiable in all; the
+  deficit on unsatisfiable instances is always exactly 1. Colouring, degree 2, (T1) and tightness verified by exact
+  linear algebra on 15 instances up to 104 cells; nu_ind from the support definition = 6 on the one-clause gadget.
+
+### Verdict
+
+Second AI audit: no gap found (pass 2) in R135, F055, the reformulations of rounds 642, 643 (i) to (iii), R136.
+No edit of these lines. Notes P1, P2 in the Auditor revision of run 324.
+
+## Audit pass 2026-12-20 (run 324), pass 2: lines 1076 to 1130 (rounds 645 to 650, row 26c-21q)
+
+Audited blob: adff46c8f9 (as above). Scope: lines 1076 to 1130 read completely. Angle of pass 2: the item left
+by pass 1 ('Q(A) over F_3, 121^3 kernel triples, needs C') was done; R137, the proved star cases and the lower
+bound of R138 were recomputed from the statements. NOT re-run: the SAT data of rounds 645, 646 (C5, C7, sums of
+triangles; decided exactly by run 170 for C5, C7, W (+) W), the random-star statistics of 647 to 649, the
+analytic ranks of round 650 (reproduced by run 170), the search of round 650. Sawin-Tao (R137) remains unread;
+run 170 showed it is not needed.
+
+### Tests
+
+Commands: `gcc -O2 -o /tmp/q4 audits/scripts/audit_r648_q_fp_pass2.c && /tmp/q4` (26 s) and
+`python3 audits/scripts/audit_r645_r650_pass2.py` (1 s). Outputs:
+
+    p = 2: 31 lines in F_p^5, 29791 triples
+      control <5>: triples with quotient = <4>: 4205 (expected > 0)
+      control g.<4>: first hit found: 1 (expected 1)
+      control <3> (+) e3(x)(e3 e4 + e4 e3): first hit: 1 (expected 1)
+      control <3> (+) 0: triples: 0 (expected 0)
+      control <2> (+) W: triples: 0 (expected 0: the tensor lives in format 4 x 4 x 4 and is not equivalent to <4>, its slice span contains a rank-2 pencil of W)
+      R138 tensor A = <5> - S: integer entries in [-3, 1]; nonzero cells mod 2: 25
+      R138 tensor over F_2: triples of kernel lines with quotient equivalent to <4>: 0  => Q_F2(A) >= 4 is FALSE
+    p = 3: 121 lines in F_p^5, 1771561 triples
+      control <5>: triples with quotient = <4>: 110925 (expected > 0)
+      control g.<4>: first hit found: 1 (expected 1)
+      control <3> (+) e3(x)(e3 e4 + e4 e3): first hit: 1 (expected 1)
+      control <3> (+) 0: triples: 0 (expected 0)
+      control <2> (+) W: triples: 0 (expected 0: the tensor lives in format 4 x 4 x 4 and is not equivalent to <4>, its slice span contains a rank-2 pencil of W)
+      R138 tensor A = <5> - S: integer entries in [-3, 1]; nonzero cells mod 3: 25
+        hit: kernel lines (12020), (01101), (00102)
+        hit: kernel lines (00102), (01101), (00121)
+        hit: kernel lines (00102), (01101), (01121)
+        hit: kernel lines (00102), (01101), (01212)
+        hit: kernel lines (10202), (01101), (00102)
+        hit: kernel lines (01212), (01101), (00102)
+      R138 tensor over F_3: triples of kernel lines with quotient equivalent to <4>: 6  => Q_F3(A) >= 4 is TRUE
+
+    == Test 1: W (+) A restricts to <5> over Z (lower bound of R138, every field)
+      integer entries of A: [-3, -2, -1, 1]; cells: 27; image of W (+) A = <5>: True
+    == Test 2: the R138 tensor over F_3 (round 649 left 'Q(A) >= 4' undecided)
+      explicit maps F_3^5 -> F_3^4 (rows = functionals):
+        alpha = [[0, 0, 1, 0, 1], [0, 0, 2, 0, 1], [0, 2, 0, 1, 0], [1, 1, 2, 0, 2]]
+        beta  = [[0, 2, 2, 1, 2], [0, 0, 2, 0, 1], [0, 0, 0, 2, 0], [1, 0, 0, 0, 0]]
+        gamma = [[0, 1, 0, 0, 0], [0, 1, 2, 0, 2], [0, 1, 0, 2, 0], [1, 0, 0, 0, 0]]
+      (alpha (x) beta (x) gamma) A = <4> over F_3: True   => Q_F3(A) >= 4
+      A equivalent to <5> over F_3: False (1 projective rank-one points in the slice span)   => Q_F3(A) = 4 exactly
+      (A equivalent to <5> over F_2: False; 1 projective rank-one points in the slice span)
+      consequence: over F_3, Q(W (+) A) = 5 = Q(W) + Q(A): no superadditivity for this A; R138 is an F_2 phenomenon
+    == Test 3: proved cases (i), (ii) of the star lemma (round 647), as stated, on random stars
+      897 random stars over F_2, F_3, F_5 (r = 2 to 5) falling under (i) or (ii): the stated functionals give <r-1> in all
+    == Test 4: R137 (combinatorial identities): nu_ind = alpha = |V| - nu = slice covering number
+      288 random supports (paths and even cycles, at most 12 cells): the three numbers agree, so alpha <= Q <= sr <= covering number forces Q = alpha
+      (odd cycles: covering number = alpha + 1, as the text says; not tested here)
+    ALL TESTS PASSED
+
+### Findings
+
+- Round 645 (R137). OK. alpha = nu_ind = |V| - nu(Gamma) = covering number on 288 random supports (test 4); the
+  chain alpha <= Q <= sr <= covering number is field-free.
+- Round 646 (data). Read only.
+- Round 647. OK. The splitting <r> = R_W + R_A and the cases (i), (ii) executed as stated on 897 random stars
+  over F_2, F_3, F_5 (test 3): the stated functionals give exactly <r - 1>.
+- Round 648 (R138). OK over F_2. Lower bound: W (+) A -> <5> over Z recomputed (test 1). Q_F2(A) >= 4 false:
+  third independent confirmation (run 170 Python, run 320 C, this C program with a different loop structure).
+- Round 649 (data), first bullet. NEW DATUM, not an error of the text (the text says 'did not finish'): over F_3
+  the R138 tensor (integer tensor <5> - S reduced mod 3, 25 cells) has Q = 4. The C program finds 6 triples of
+  kernel lines with quotient equivalent to <4>; from the first one the Python script builds explicit maps
+  alpha, beta, gamma: F_3^5 -> F_3^4 and verifies (alpha (x) beta (x) gamma) A = <4> from the definition of A;
+  A is not equivalent to <5> (its slice span has one rank-one point). Hence over F_3: Q(A) = 4 and
+  Q(W (+) A) = 5 = Q(W) + Q(A), so this A is NOT a superadditivity witness in characteristic 3; R138 is an F_2
+  statement, as the text already says, and C650 / G1 (gain of W in characteristic != 2) stay open. Controls of
+  the decision procedure: <5>, g.<4>, <3> (+) (one rank-2-slice term) positive; <3> (+) 0, <2> (+) W negative.
+- Round 650 (data). The annotation of run 170 stands. The guess of the text ('the F2 example may well have
+  Q(A) = 4 over C') is now a fact over F_3; over C it is still open (the F_3 maps do not lift automatically).
+
+### Verdict
+
+Second AI audit: no gap found (pass 2) in R137, the proved cases of round 647, R138 (over F_2). One bracketed
+annotation added at the first bullet of round 649 (new datum Q_F3(A) = 4, original text kept). Note P3 in the
+Auditor revision of run 324.

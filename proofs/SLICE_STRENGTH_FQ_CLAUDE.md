@@ -1116,7 +1116,7 @@ Consequences. (1) C647 (the star lemma) is false over F2 (F056), so the route 'Q
 
 ## Round 649: field dependence and minimality of R138 (data only)
 
-- Over F3 the decision 'Q(A) >= 4' for the R138 tensor A did not finish in 560 s with the one-hot SAT encoding (r649_f3.py, r649_f3.txt); R138 stays an F2 statement. Since the coefficients of A differ between characteristics (overlapping cells of S add up), the example may change in characteristic 0.
+- Over F3 the decision 'Q(A) >= 4' for the R138 tensor A did not finish in 560 s with the one-hot SAT encoding (r649_f3.py, r649_f3.txt); R138 stays an F2 statement. [Auditor annotation, run 324: decided by an exact search. Over F_3 the tensor A (integer tensor <5> - S reduced mod 3) has Q(A) = 4: explicit maps to <4> in note P3 of the Auditor revision of run 324, and A is not equivalent to <5>. So over F_3, Q(W (+) A) = 5 = Q(W) + Q(A) and this A is not a superadditivity witness in characteristic 3.] Since the coefficients of A differ between characteristics (overlapping cells of S add up), the example may change in characteristic 0.
 - Minimality: 600 further random stars at r = 4 over F2 (r649_r4.txt) and the exhaustive disjoint case at r = 3 give no instance with Q(<r> - S) <= r - 2; r = 5 is the smallest size where a failure was found.
 - Remark: Q(W (+) A) - Q(A) = 2 = sr(W) is the largest possible jump for a W summand, by Q(S + R) <= Q(S) + sr(R).
 
@@ -3514,3 +3514,34 @@ condition is n - floor(eps n) <= (n - floor((1 - eps) n))^2, true for all n >= 4
 Verdict: F052, F054, R130, R131, R132 with the corrected proof of R114, R133, R134: second AI audit: no gap found
 (pass 2). R133 remains conditional on the cited linear Cauchy-Davenport theorem (not read; tested exhaustively by
 run 169 in three small fields). Not PROVEN.
+
+## Auditor revision (second AI audit, run 324, 2026-12-20): pass 2 of lines 1012 to 1130 (rounds 639 to 650)
+
+Provenance: recurring audit session (same family as the author; not the independent human review required for
+PROVEN). No theorem changed, no error found. One bracketed annotation was added at the first bullet of round 649
+(original text kept). Details and tests: audits/AUDIT_SLICE_STRENGTH_FQ_CLAUDE.md, passes of run 324; programs
+audits/scripts/audit_r639_r644_pass2.py, audits/scripts/audit_r648_q_fp_pass2.c,
+audits/scripts/audit_r645_r650_pass2.py.
+
+P1 (note on R135). Lemma A uses only (T1) and (T2), not tightness: it holds on all supports of [3]^3 and
+[3] x [3] x [4] with (T1), (T2) (exhaustive; many of them are not tight). Lemma B was confirmed universally in the
+format 2 x 2 x 2 over F_2 and F_3 (no star-form tensor is in the orbit of <2>). So R135 holds for every support
+with (T1) and (T2).
+P2 (note on F055). The cancellation works for arbitrary nonzero coefficients t_1, ..., t_5 on the cells
+(0,2,3), (0,4,1), (1,3,1), (2,4,0), (3,0,1): replace a_0 - a_1 by t_3 a_0 - t_2 a_1; the restriction is
+diag(t_5, t_4, t_1 t_3). So Q = 3 > nu_ind = 2 for every tensor with support H over every field.
+P3 (new datum for rounds 649, 650; not a correction). Over F_3 the R138 tensor A = <5> - S (mod 3) has Q(A) = 4.
+Witness (rows are functionals on F_3^5, coordinates e_0..e_4):
+  alpha = (0,0,1,0,1), (0,0,2,0,1), (0,2,0,1,0), (1,1,2,0,2)
+  beta  = (0,2,2,1,2), (0,0,2,0,1), (0,0,0,2,0), (1,0,0,0,0)
+  gamma = (0,1,0,0,0), (0,1,2,0,2), (0,1,0,2,0), (1,0,0,0,0)
+give (alpha (x) beta (x) gamma) A = <4> over F_3 (verified from the definition of A). Q(A) = 5 is excluded (the
+slice span of A contains one rank-one point). The exact search (all 121^3 triples of kernel lines) finds 6
+triples; the same program finds none over F_2 (third confirmation of Q_F2(A) = 3). Consequence: over F_3,
+Q(W (+) A) = Q(W) + Q(A); the superadditivity of R138 is specific to F_2 for this tensor, and C650 (and target
+G1 of proofs/SUBRANK_GAIN_CLAUDE.md) remain open. Characteristic 0 is not decided by this.
+P4 (note on R136). With an exact solver on 75 formulas (19 unsatisfiable): OPT = sum 2 k_x iff satisfiable, and
+on every unsatisfiable instance tested OPT = sum 2 k_x - 1.
+
+Verdict: R135, F055, R136, R137, the proved cases of round 647, R138 (over F_2): second AI audit: no gap found
+(pass 2). Not PROVEN.
