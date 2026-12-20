@@ -3221,3 +3221,119 @@ proved by these rounds. Not PROVEN.
 
 A later pass should look at: S(Z, X) at d = 5 or over F_3 (needs a new enumerator); Lemma DE over GF(16) (not
 needed if the hand proof is accepted); a planted R148 family with vanishing cells and with longer cycles.
+
+## Run 329 (2026-12-20), pass 2: lines 1523 to 1567 (rounds 699 to 703, row 26c-21z) and lines 1569 to 1595 (rounds 704 to 707, row 26c-21aa)
+
+Audited blob e8004e3798 (last commit touching the file: 88915c0, an audit commit; last research commit 10e0184
+as before). Pass 1 was run 174. Angle of this pass: (i) everything of run 174 on rounds 699 to 703 was tested on
+matrix images (random D, kappa), and the corrected criterion of run 174 is auditor text 'not checked by anyone
+else': this pass rederives it without reading its proof first and tests R150, Lemma K' and the criterion on
+restrictions of actual supports T_Z; (ii) pass 1 of rounds 704 to 707 reproduced the propagation certificate
+R155: this pass does not use propagation at all and decides fullness of the census supports by exhaustion over
+B over F_2, F_3, F_5, F_7 (d = 3) and F_2, part of F_3 (d = 4).
+
+Findings, rounds 699 to 703.
+
+- Round 699, Lemma K': OK (rederived). With all M_p diagonal the image of Psi is D_r, so dim ker Psi = d - r > 0;
+  any k != 0 in ker Psi and any p in supp k work. Test a1: 1194 sampled restrictions with W = 0 on supports, a
+  zero column reachable in all (Kprime_fail 0).
+- Round 701, R150 and corollaries (1) to (3): no gap found (rederived: A m_jk = delta_jk e_j; ker Psi = S^perp;
+  the rows move independently in A_i + ker Psi, so column p can be cleared iff some kappa in ker Psi has
+  kappa_p != 0 or the column is already zero). Run 174 noted its own test of the hard direction as weak (287
+  instances without a zero column). Test a1 here: 13500 restrictions of random supports (F_2, F_3, F_5; r = 2, 3;
+  d = r + 1 to r + 3), of which 4746 have no zero column and no reachable one ('hard') and 2918 have no zero
+  column but a reachable one; (a) by brute force over A + ker Psi agrees with (b), (c), (d) in all 13500, and
+  the structure statements (A m_jk = delta_jk e_j, dim S = r + dim W) hold in all.
+- Round 702, R151 normal form: OK (dim ker A = 1 and W in ker A; L != 0 since dim S = d; kappa = c e_p would give
+  a zero column).
+- Round 702 last clause and round 703 first sentence: the ERROR of run 174 stands (annotated there). Use by
+  later text: grep for 'row space', 'R151' in proofs/, papers/, registry: proofs/LEMMA_K_ACYCLIC_CLAUDE.md
+  (lines 23, 69, 79) quotes only the normal form; no file uses the false clause. Registry row R151 still carries
+  the clause in its statement, with the auditor note of run 174 (registry line 1323).
+- Corrected criterion of run 174 (single entry L = E_jk, d = r + 1): independently rederived, no gap found.
+  My derivation: V = span{M_q} = D_r + <E_jk> (the d = r + 1 independent M_q lie in it); zero column p for
+  (G B, H C) iff the r independent rank-one matrices g_i h_i^T lie in, hence span, the hyperplane U_p =
+  span{M_q : q != p}; rank-one elements of V are c E_ii, e_j (delta e_j + tau e_k)^T and (tau e_j + delta e_k)
+  e_k^T (a matrix diag(delta) + tau E_jk with tau != 0 has rank >= 2 as soon as some delta_i, i not in {j, k},
+  is nonzero or delta_j delta_k != 0); a basis of left vectors and of right vectors forces all E_ii (i not in
+  {j, k}), one element of the second kind with delta != 0 and one of the third kind with delta != 0 (two of
+  the same kind share the left vector e_j or the right vector e_k); so U_p = U_{t,s}, and M_q in U_{t,s} reads
+  kappa_q = t m_jj(q) + s m_kk(q). Same statement as run 174. One point that run 174 leaves implicit and that
+  the first version of my test tripped on: for general (G, H) the pair (G B, H C) is NOT the (B, C)-part of any
+  restriction (E_ii need not lie in span{G M_q H^T}); only the pairs with G^{-1} D_r H^{-T} inside V are. The
+  criterion handles this correctly (it requires g_i h_i^T in U_p), and 'same row spaces' in the statement means
+  B' = G B, C' = H C (B, C have rank r). Not a finding.
+  Test a2 (on supports, brute force over GL_r x GL_r, every hit re-verified on the tensor T_Z): 535 single-entry
+  hard cases (F_2, F_3, F_5 with r = 2; F_2 with r = 3), 1665 columns, 0 mismatches; reachable in all 475 cases
+  with r = 2 (consequence (1) of run 174) and in 39 of 60 with r = 3.
+
+Findings, rounds 704 to 707.
+
+- Round 704: 'full means every M_p diagonal with independent diagonals' OK (r = d: A invertible, so all
+  off-diagonal patterns m_jk vanish). Nullstellensatz step OK. Computation not rerun (no computer algebra).
+- Round 705: 'all dimensions >= 4 automatically' OK (8 cells, value degree <= 2). Components: fullness passes to
+  any union of a-groups (take |P| diagonal positions where the diagonals of the M_p, p in P, have an invertible
+  minor and keep those rows of B, C), hence to components; perfect induced matchings of components unite. OK.
+- Round 706, two-cell group lemma: rederived, OK over any field. 'S_p need distinct representatives' (a nonzero
+  term of det D) and 'a value shared by two rank-2 groups needs meeting supports' (its vector is nonzero and
+  lies in both coordinate spans): OK.
+- Round 707, rules: sound over any field (as in pass 1).
+- Direct non-fullness, new in this pass (the statements of R152, R153, R154 over small fields, without
+  Groebner bases, SAT or propagation): the 19 supports of experiments/s22/r694_d3.txt have no full restriction
+  over F_2, F_3, F_5, F_7 (all 19), and over F_11, F_13 for the 11 supports with min(nb, nc) = 3; the 312
+  supports of r705_d4.txt have no full restriction over F_2 (all 312, program of run 327), and over F_3 for the
+  120 supports with min(nb, nc) = 4 and the first 12 with min(nb, nc) = 5 (132 of 312). Exhaustive over B
+  (rows up to scaling and order), linear algebra for C. This closes 'SAT runs not reproduced' of pass 1 for
+  F_2, and covers the F_p timeouts recorded in round 705 for p = 3, 5, 7 at d = 3 (instance 14 included).
+- Controls: new program against the run-327 program on 3000 random 6-cell supports over F_2 (263 full, 2737
+  not, 0 disagreements); supports with a monomial full restriction over F_3, F_5, F_7 (d = 3) and F_3 (d = 4):
+  126 of 126 found full.
+- No new GAP, ERROR or MINOR point.
+
+Tests. Build: gcc -O2 -o /tmp/a329/fullp audits/scripts/audit_r704_r707_fullp_pass2.c ;
+gcc -O2 -o /tmp/a329/full_f2 audits/scripts/audit_r674_r684_full_pass2.c
+
+    python3 -u audits/scripts/audit_r699_r707_pass2.py a1      (about 90 s)
+    a1 p=2 r=2 d=3: n 1500, nozero 980, a 719, mism 0, struct 0, diag 202, Kprime_fail 0, hard 781
+    a1 p=2 r=2 d=4: n 1500, nozero 770, a 1217, mism 0, struct 0, diag 38, Kprime_fail 0, hard 283
+    a1 p=2 r=2 d=5: n 1500, nozero 820, a 1500, mism 0, struct 0, diag 13, Kprime_fail 0, hard 0
+    a1 p=2 r=3 d=4: n 1500, nozero 624, a 1306, mism 0, struct 0, diag 430, Kprime_fail 0, hard 194
+    a1 p=2 r=3 d=5: n 1500, nozero 326, a 1460, mism 0, struct 0, diag 99, Kprime_fail 0, hard 40
+    a1 p=3 r=2 d=3: n 1500, nozero 1177, a 364, mism 0, struct 0, diag 41, Kprime_fail 0, hard 1136
+    a1 p=3 r=2 d=4: n 1500, nozero 1014, a 773, mism 0, struct 0, diag 3, Kprime_fail 0, hard 727
+    a1 p=3 r=3 d=4: n 1500, nozero 588, a 1269, mism 0, struct 0, diag 357, Kprime_fail 0, hard 231
+    a1 p=5 r=2 d=3: n 1500, nozero 1365, a 146, mism 0, struct 0, diag 11, Kprime_fail 0, hard 1354
+  (n: restrictions; nozero: the sampled A has no zero column; a: (a) true by brute force; diag: W = 0;
+  hard: no zero column and (a) false. r = 3 uses planted unit
+  columns on three cells, see the script.)
+
+    python3 -u audits/scripts/audit_r699_r707_pass2.py a2      (about 4 min)
+    a2 p=2 r=2: hard1 300, cols 900, reach 405, mism 0, cases_reach 300, multi 42, valid_GH 2400
+    a2 p=3 r=2: hard1 150, cols 450, reach 236, mism 0, cases_reach 150, multi 22, valid_GH 43200
+    a2 p=5 r=2: hard1 25, cols 75, reach 41, mism 0, cases_reach 25, multi 5, valid_GH 320000
+    a2 p=2 r=3: hard1 60, cols 240, reach 46, mism 0, cases_reach 39, multi 3, valid_GH 1440
+  (multi: codimension-one hard cases with more than one off-diagonal entry in L, skipped; valid_GH: pairs
+  (G, H) for which (G B, H C) is the (B, C)-part of a restriction.)
+
+    python3 -u audits/scripts/audit_r699_r707_pass2.py b1      (20 s)
+    fullp p = 2, 3, 5, 7: supports with a full restriction: 0 of 19 each (p = 7: 16 s); full_f2: full 0 of 19
+    python3 -u audits/scripts/audit_r699_r707_pass2.py b2
+    b2: random d = 3 supports 3000, full 263, not full 2737, disagreements 0
+    python3 -u audits/scripts/audit_r699_r707_pass2.py b3 0 2 ; ... b3 1 2      (26 s each)
+    supports 156 + 156, with a full restriction over F_2: 0, refused 0
+    python3 -u audits/scripts/audit_r699_r707_pass2.py b4
+    p = 11: full 0 of 11 (1 s); p = 13: full 0 of 11 (2 s)
+    python3 -u audits/scripts/audit_r699_r707_pass2.py b5 4 ; ... b5 5 12
+    d = 4, p = 3, min(nb, nc) = 4: full 0 of 120 (3 s); min(nb, nc) = 5: full 0 of 12 (42 s)
+    python3 -u audits/scripts/audit_r699_r707_pass2.py b6
+    controls: 40 of 40 (p = 3, d = 3), 40 of 40 (p = 5, d = 3), 6 of 6 (p = 7, d = 3), 40 of 40 (p = 3, d = 4)
+
+Not done: data lines of rounds 699 to 703 and F069 (author programs need SAT; not read); Groebner computations;
+C707 data (d = 5, 6); d = 4 census over F_3 for the remaining 180 supports with min(nb, nc) = 5 (about 3.5 s
+each with fullp, 10 minutes in total) and over F_5; the census numbers themselves (reproduced in pass 1, not
+again); general L in the codimension-one hard case. No web fetch attempted.
+
+Verdict: rounds 699 to 703: second AI audit, pass 2: no gap found in Lemma K', R150, the normal form of R151;
+the ERROR of run 174 stands and its corrected criterion is confirmed by an independent derivation and by tests
+on supports (still auditor text: no human reader). Rounds 704 to 707: second AI audit, pass 2: no gap found;
+non-fullness of the census supports confirmed by a third method. Not PROVEN.
