@@ -39,7 +39,9 @@ unverified by this audit. Re-audit when the file grows (it is the active item of
 ## Pass 2: 2026-12-20 (recurring audit session, run 314, checklist item 26c-19b)
 
 Audited file: blob 3c3149cbe2 (last commit touching it: 6f26e3c). The file has not grown since pass 1 (no round after
-1082; the only change since blob db6a36c064 is the pass 1 auditor revision). HEAD at the start of the run: ae02958.
+1082, and the file ends with the pass 1 auditor revision). HEAD at the start of the run: ae02958.
+Correction of scope: the clone of this run is shallow (history starts at 6f26e3c), so the pass 1 blob db6a36c064
+could not be compared; 'unchanged since pass 1' is inferred from the content of the file, not from git.
 Scope: the whole file reread line by line (97 lines). Angle of this pass: the XOR-lift lemma rederived without
 reading its proof, and a new exact solver in C that decides the table row the author could not finish.
 Sections 1 and 4 (literature statements) were again NOT checked against any source.

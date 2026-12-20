@@ -62,7 +62,8 @@ Brown-Dobkin 3.52 n, the mu_2 values), and the uniqueness of the [8, 4, 4] code 
 ## Pass 2: 2026-12-20 (recurring audit session, run 314, checklist item 26c-19a)
 
 Audited file: blob 1106b8bd30 (last commit touching it: 6f26e3c, an auditor commit; the text of rounds 1074 to 1079 is
-unchanged since pass 1). HEAD at the start of the run: ae02958.
+unchanged since pass 1 as far as the content shows: the clone of this run is shallow, history starts at 6f26e3c,
+so the pass 1 blob baece93bc4 could not be compared). HEAD at the start of the run: ae02958.
 Scope: the whole file reread line by line (222 lines, including the pass 1 auditor revision). Angle of this pass:
 the two items left by pass 1 (uniqueness of the [8, 4, 4] code by enumeration; citations of Sections 1 and 5), and
 an independent proof-by-computation of R236 that does not use planes or information sets. The tables of
