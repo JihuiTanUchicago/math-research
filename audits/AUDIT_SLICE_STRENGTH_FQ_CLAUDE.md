@@ -3136,3 +3136,88 @@ affected. Lemma F (C676) remains a conjecture. Not PROVEN.
 
 A later pass should look at: the class (ii) of the E327 annotation (is non-fullness provable there by a claw
 type argument?); step (8) with t alive (needs larger formats or a proof that it cannot occur); F_3.
+
+## Audit pass 2026-12-20 (run 328): rounds 686 to 690 (row 26c-21x) and 691 to 696 (row 26c-21y), pass 2
+
+Audited blob: proofs/SLICE_STRENGTH_FQ_CLAUDE.md at commit a6932cb (blob 96b0a35365), lines 1429 to 1474
+(rounds 686 to 690), 1475 to 1520 (rounds 691 to 696) and the Auditor revisions of runs 173 and 174 (lines 3159
+to 3197). Last research commit touching the file: 10e0184 (unchanged since pass 1). Angle of this pass:
+rederive Lemma DE and the R149 induction without trusting pass 1, test Lemma DE exhaustively over several
+fields including characteristic 2, test the statement S(Z, X) on exhaustive sets of restrictions, redo the
+censuses with own code.
+
+### Scope
+
+Read completely, line by line: rounds 686 to 696, both Auditor revisions. Rounds 686, 687 (first part), 691 are
+heuristic (nothing claimed beyond R147, which was audited in run 327). Data lines were NOT reproduced, except
+the census of round 694 and the example of round 696.
+
+### Findings by statement
+
+- R148, round 687 (continued) and 688, original steps: the gap of run 173 stands (a double edge is not a whole
+  component). New: it is also a gap in characteristic 2 beyond F_2 (GF(4) example, test T4). Over F_2 the
+  original proof is complete; in fact over F_2 the rank-2 groups never form a cycle.
+- Lemma DE (run 173): OK. Formulas for c_x, c_x' checked from C^T = B^{-1} diag; cases (bb), (cc), (bc), (cb)
+  checked; exhaustive machine check below.
+- Repaired proof of R148, steps (1), (2): OK. Three small points for the reader are listed in the Auditor
+  revision of run 328 (sigma stays a bijection; one-element J cannot be doubled; role of tightness).
+- Rounds 689, 690 (torus degeneration): OK by hand (all identities; E = 0 criterion).
+- R149 (round 692): OK. Rederived: y has a mate; the mate survives (three sub-cases all make two rows of D
+  proportional to e_i); c_{y2} ~ e_j, b_{y2} in span(e_i, e_j), c_y in span(e_i, e_j); cases (i), (ii); the
+  three cases of the surround check; avoidance passes from R'' to R because the vectors differ only in
+  coordinate i. The case 'y and w in the same group' cannot occur (it would make the mate of y deleted).
+- Round 693 corollary, round 694 component statement, round 695 cancellation deletion lemma: OK.
+- Round 694, census sentence: MINOR M328. '19 ... up to relabelling' is right (independent enumeration; 12 up
+  to the exchange of b and c); '(212 further non-tight ones)' is a count of labelled supports in the author's
+  loop, not of classes; there are 4 non-tight classes (3 with the exchange). Annotated. No consequence.
+- Round 696 example: OK (rest has one PIM, no extension, remainder has two PIMs, both use (3,2,1)).
+
+### Tests
+
+Programs (written from the statements): audits/scripts/audit_r687_lemma_de_pass2.c,
+audits/scripts/audit_r686_r696_pass2.py; the latter uses the F_2 enumerator of run 327.
+
+    gcc -O2 -o /tmp/lemma_de audits/scripts/audit_r687_lemma_de_pass2.c
+    for q in 2 3 4 5; do /tmp/lemma_de $q full; done; for q in 7 8 9; do /tmp/lemma_de $q; done
+    GF(2) full: configurations 0 (no rank-2 double edge over F_2)
+    GF(3) full: configurations 18432, (configuration, pattern) pairs 42496, violations 0, some cover pair can share 5568
+    GF(4) full: configurations 1749600, pairs 2834352, violations 0, some cover pair can share 429624
+    GF(5) full: configurations 44236800, pairs 60481536, violations 0, some cover pair can share 8330240
+    GF(7): configurations 15603840, pairs 18328320, violations 0, some cover pair can share 2031816
+    GF(8): configurations 59122224, pairs 66897936, violations 0, some cover pair can share 6126960
+    GF(9): configurations 188375040, pairs 207735808, violations 0, some cover pair can share 15859168
+    (cover-equivalence failures 0 everywhere; total time about 1 minute)
+
+    gcc -O2 -o /tmp/full_f2 audits/scripts/audit_r674_r684_full_pass2.c
+    python3 audits/scripts/audit_r686_r696_pass2.py        (about 45 s)
+    T1-T3 supports 1480, full_supports 443 (d = 3: 384, d = 4: 59), restrictions 149434, clean 84030,
+          clean selections 84030 (all PIM), S_inst 215308, steps 267724, stepI 298250, case_i 28080,
+          case_ii 23832, cancellation groups 80037 (b-parallel 42830, c-parallel 37207), restrictions with a
+          vanishing cell 115312
+    T4  GF(4): the 6-cell example is a clean full restriction with double edge J_0 = J_1 = {0,1} and pendant
+        edge J_2 = {0,2}; 1 of 4 PIMs of Z[{0,1}] is surrounded after adding W'; 2 cover selections, both
+        without shared value, both PIMs
+    T5  d = 3 all-pairs, no PIM: 23 classes without the exchange of b and c (raw 590): tight 19, not tight 4;
+        15 classes with the exchange: tight 12, not tight 3; tight classes full over F_2: 0 of 12
+    T6  two a-values, no PIM: {(0,0,0),(1,1,0)} tight; {(0,0,1),(0,1,0),(1,0,0)} (W) tight, not full over F_2;
+        parity support, not tight
+    T7  round 696 example confirmed
+    T8  planted, F_3, F_5, F_7: tried 18000, tight clean full with a double edge 12542, selections without a
+        shared value 94869 (all PIM), selections with a shared value 5715 (always inside a double edge),
+        original recipe: 146 of 178870 selections are not PIMs
+    ALL TESTS PASSED
+
+Limits: T1 to T3 are over F_2 with d <= 4 (restrictions sampled down to 4000 per support when there are more);
+over F_2 the selection of R148 has no freedom, so R148 beyond F_2 rests on T8 (planted family: a double edge on
+{0,1}, every further index attached to an earlier one, optionally one singleton group; no vanishing cells) and
+on the exhaustive check of Lemma DE. S(Z, X) not tested at d = 5.
+
+### Verdict
+
+R148 with Lemma DE, torus degeneration, R149, corollary of 693, component statement of 694, cancellation
+deletion lemma: second AI audit: no gap found (pass 2). M328 (wording of a count in round 694) annotated. The
+repair of run 173 (Lemma DE) is auditor text and still has no independent human reader. Lemma F (C676) is not
+proved by these rounds. Not PROVEN.
+
+A later pass should look at: S(Z, X) at d = 5 or over F_3 (needs a new enumerator); Lemma DE over GF(16) (not
+needed if the hand proof is accepted); a planted R148 family with vanishing cells and with longer cycles.
