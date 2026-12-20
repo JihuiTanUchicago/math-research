@@ -82,3 +82,62 @@ the program (no side of length 2).
   side of the tensor equals nu + 1 = 4 (MAXQ = 4 is supported; cost grows like (number of projective points
   of F_p^{n_1}) choose 4). That is new data, a matter for the research session.
 - Rounds 963, 964, 966: the scripts were not re-run.
+
+## Pass 2: 2026-12-20, run 308
+
+- Audited blob: 6cf3e10b6b (the file with the auditor revision of run 50; the author's text is unchanged since
+  blob 252ceaec15). The proof file was not changed by this pass.
+- Angle: R228 rederived from the statement without reading the review paragraph first; one item of pass 1 (a
+  7-vertex factor-critical instance) decided with the exact program. Not done: scripts of rounds 963, 964, 966
+  not re-run (pysat / numerical optimiser; the SAT-dependent rows stay unreproduced by the auditor);
+  REVIEW_R228_AGENT.md not read.
+- Script: audits/scripts/audit_private_value_pass2.py.
+- Verdict: second AI audit: no gap found (R228). No GAP, no ERROR.
+
+### R228, rederived
+
+1. Q >= nu for private-value supports: a cell lying in the box of a matching has each coordinate equal to a
+   coordinate of some matching cell; its private value is then used by another cell unless it is itself a matching
+   cell. So the box contains only the matching and the restriction is a diagonal tensor. OK.
+2. Slice step. T_G = T' + C, where C collects the cells of the edges at v; all of them have the index of v in
+   the part of its colour, so C = e_v (x) M has slice rank 1, and T' is T_{G-v} with some zero slices (the
+   private indices of the deleted edges). If <r> = (A_1 x A_2 x A_3)(T' + C), then the image of C is x (x) M'
+   with x = A_1 e_v. Take P of size (r-1) x r, rank r - 1, P x = 0: (P x I x I)<r> = sum_i P e_i (x) e_i (x) e_i
+   is a restriction of T'; r - 1 of the vectors P e_i form a basis of F^(r-1), restricting factors 2, 3 to those
+   indices and inverting in factor 1 gives <r-1>. If x = 0 there is nothing to do. So Q(T_{G-v}) >= Q(T_G) - 1,
+   over every field. OK.
+3. If v lies in every maximum matching then nu(G - v) = nu(G) - 1. Iterating until no such vertex is left gives
+   Q(T_G) <= (nu(G) - nu(F)) + Q(T_F) (each step lowers nu by exactly one and Q by at most one). In F every
+   vertex is missed by a maximum matching of F, hence by a maximum matching of its component, and Gallai's lemma
+   makes every component factor-critical (isolated vertices included). OK.
+4. Prism: Q(T_prism) <= 1 + Q(T_{prism-v0}) needs only item 2. OK.
+5. Round 966, ear step: deleting every second interior vertex of the ear (k/2 slices) and then the last interior
+   vertex, which is pendant (one more), leaves G' and isolated vertices: Q(T_G) <= Q(T_G') + k/2 + 1, while
+   nu(G) = nu(G') + k/2 for factor-critical G'. As stated. OK.
+
+### New auditor datum (item of pass 1)
+
+Graph: triangle 0,1,2 with the ears 0-3-4-1 and 2-5-6-3 (7 vertices, 9 edges, maximum degree 3, nu = 3,
+factor-critical: checked by the script by brute force), colours 1: {0,4,6}, 2: {1,3,5}, 3: {2}; tensor format
+5 x 4 x 7, so the part of colour 2 has size 4 = nu + 1 and the exact program decides Q >= 4.
+
+    gcc -O2 -o qfull audits/scripts/audit_subrank_full_third.c      (in a scratch directory)
+    python3 audits/scripts/audit_private_value_pass2.py ./qfull 2 3
+    graph: 7 vertices, 9 edges, nu = 3, factor-critical: True, tensor format [5, 4, 7]
+       F2  Q >= 4 : False
+       F3  Q >= 4 : False
+    control: pendant edge 5-7 added, nu = 4, tensor format [6, 4, 8]
+       F2  Q >= 4 : True
+       F3  Q >= 4 : True
+
+(7.5 s.) So Q = nu = 3 over F_3 for this graph: one 7-vertex factor-critical instance of the kind that timed out
+in round 966 (not one of the six random instances of r966_f3.txt, whose edge lists are not recorded). F_2 is
+R226. Caveat as in pass 1: one AI-written program; the positive control shows it can answer 'true' at q = 4.
+The regression `audit_r228_r229_r230_r235.py graphs` was re-run: same output as in pass 1 (2.3 s).
+Over F_5 the same instance was not decided: the program was stopped after 330 s without an answer (781
+projective points of F_5^5 against 121 over F_3).
+
+### For a later pass
+
+- Rounds 963, 964, 966: scripts still not re-run. The same instance over F_5 (hours, or a smarter enumeration);
+  other 7-vertex factor-critical graphs need a colouring with a part of size 4.

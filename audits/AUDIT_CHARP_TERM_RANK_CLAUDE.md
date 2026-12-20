@@ -189,3 +189,19 @@ third nonzero slice at all). A first, larger configuration (F_7; f = 2, 3; q = 4
   n_f >= 3 nonzero slices (needs sides >= 4 in the other coordinates), then the exact program over F_5, F_7.
 - A support-level test of R229 at p = 3 with q = 4 (exact program with MAXQ = 4; minutes per batch over F_3).
 - Glynn 1998 still unread (fetch not available unattended).
+
+### Addendum of the same run: the several-cubes case at q = 3 is degenerate
+
+    python3 audits/scripts/audit_r229_pass2_search.py
+    4 4 3 3 (2, 2) [((0, 0), [1]), ((0, 1), [2]), ((1, 1), [1]), ((1, 2), [2]), ((3, 0), [2]), ((3, 2), [1])]
+    tries 1160902 keys [(2, 2)]
+    5 5 3 3 (2, 2) [((1, 1), [2]), ((1, 3), [0]), ((2, 0), [2]), ((2, 1), [0]), ((4, 0), [0]), ((4, 3), [2])]
+    tries 417423 keys [(2, 2)]
+
+(grid of the two coordinates other than f, cells coloured by sets of f-values; key = (colours carrying a
+3-matching, colours used).) In 1.16 million random 4 x 4 grids and 0.42 million 5 x 5 grids with all 3-matchings
+monochromatic, two carrying colours occur only as a 6-cycle with alternating colours and no further cell, i.e.
+with two nonzero f-slices, where Q <= 2 by flattening rank. By hand: a cell added to such a 6-cycle in a new row
+or column, or a second colour on a cycle edge, always gives a mixed 3-matching. So for q = 3 the relevant case of
+Lemma M is a single carrying slice, which is the case the 'mono' run above samples; the gradient argument with
+several cubes matters only for q >= 4 (not tested).
