@@ -1015,3 +1015,22 @@ statement changed, no gap found in the hand arguments. Notes:
    dimension 12 and 16 were not finished by the audit.
 4. Not reproduced by any audit: the fixed-form SAT runs of rounds 494 to 506 (split killers and case (i)) and the
    rank-5 tests FO5 / SO5 of rounds 510 to 512. R091 rests on them.
+
+## Auditor revision (2026-12-20, run 313, pass 2): rounds 500 to 519
+
+Second AI audit, pass 2 of lines 680 to 942; details in `audits/AUDIT_LOWER_BOUND_PROGRAM_CLAUDE_01.md`
+(Pass 2, slice 5). No statement changed, no gap found. Notes:
+
+1. Rank 5 (rounds 510 to 512) is now reproduced by an independent program
+   (`audits/scripts/audit_r511_rank5_pass2.py`, basis-free form of FO5 / SO5, no symplectic gauge, own killer
+   lists): no (hyperplane, \(\pi\)) class survives for A+A (259 killers), A+B (260), B+B (429).
+2. Record keeping (MINOR). The figures of round 511 "1913 hyperplane choices by FO5, 1152 (P, \(\pi\)) by SO5" for A+A
+   and of round 512 "FO5 3208 hyperplane choices" for B+B are the summary lines of one partial run each
+   (`r511_AA5_part2.txt`, `r512_BB5_q*.txt`). The totals over all killers, obtained by adding the per-killer lines of
+   the archived outputs and reproduced exactly by the audit program, are:
+   A+A 7261 hyperplanes / 3072 classes by SO5; A+B 6160 / 9168; B+B 10699 / 13536. The conclusion is unchanged.
+3. Rank 4 with symplectic kernel (round 509; note 3 of the revision of run 54) is now finished without SAT for all
+   pairs of 2-dimensional killers and all 28 forms, including annihilator dimensions 12 and 16
+   (`audits/scripts/audit_r509_symp_pass2.py` with a C enumerator): \(W\) is never zero and never a product.
+4. Still not reproduced by any audit: the fixed-form SAT runs of rounds 494 to 506 (split rank-6 killers and
+   case (i)). R091 rests on them; ranks 4 and 5 and case (ii) do not.

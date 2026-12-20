@@ -607,3 +607,96 @@ R088 (T = 045 + 123) plus xuv is the case "xuv3". SO3 (round 499) was rederived,
 R089 class 7 without a solver: the third-order enumeration described above in C (2^18 per pair is feasible;
 the 588 pairs with a 30-dimensional space need a reduction first, e.g. by the stabilizer of (K, pi)). The plain
 SAT rows (s <= 1 orbits plus xuv) could be replaced by the same FO / rank <= 1 analysis with one pair.
+
+## Pass 2, slice 5: 2026-12-20 (run 313, checklist item 26c-18d-2)
+
+Audited blob 83fef7524d (the blob of run 312; all commits touching the file since run 54 are auditor commits).
+Scope: lines 680 to 942 (rounds 500 to 519) read again line by line. Angle of this pass (the two items left by
+pass 1 that need no solver): (1) finish the symplectic half of rank 4 (round 509); (2) re-implement FO5 / SO5 of
+rounds 510 to 512 independently. Out of scope as before (no SAT solver): split rank-6 killers (rounds 492 to 495)
+and case (i) (rounds 500 to 506).
+
+### Rederived by hand in this pass
+
+- Case list for rank 6: zero reductions give (a, b, c) with a, b >= 2: split (2,4), (3,3), (4,2) and non-split
+  (2,3,1), (3,2,1), (2,2,2). Counts: a 5-dim split killer has 127 one-vector superspaces, 15 + 7 split, 105 not
+  (table of round 500: 210 = 2 x 105, 315 = 3 x 105, in agreement with 2 resp. 3 classes of 3-dim killers of A
+  resp. B in the table of round 514); for w = w1 + w2 with w_i not in K_i the intersections K cap V_i do not grow.
+  Shape (2,2): [8,2]_2 = 10,795 superspaces, of which 35 + 35 + 15 x 15 = 295 are split, 10,500 not (round 503). OK.
+- Round 504: 166656 x 120960 = 357120 x 56448 = |GL_6(F_2)| = 20,158,709,760; 120960 / 21 = 5760,
+  56448 / 49 = 1152. OK.
+- Round 507: ideal(K-bar) cap Lambda(F) = ideal of K-bar cap F (adapted basis); a killer of e1e2e3 + f1f2f3 meeting
+  both sides trivially is a graph of some theta in GL_3 and every theta works (determinant 1). Round 508, shape
+  (1,1): the extra vector w runs over 127 - 31 - 31 + 7 = 72 classes modulo G_theta (those with trivial side
+  intersections), and K-bar cap F = G_theta exactly, so the 168 x 72 = 12,096 killers are distinct. OK.
+- Round 509: a plane of a symplectic space is isotropic or nondegenerate; the image of Stab(N) in GL(F^6 / N) is
+  the full stabilizer of the plane N-perp / N (isotropic N: invariant = the plane <l3, m3>, 35 choices) resp.
+  Sp(N-perp) (symplectic N: invariant = a nondegenerate alternating form, 28 choices). OK.
+- Rounds 510 to 512, rank 5, basis-free (no symplectic basis). With l1 = 0, f = (m1, l2, m2, l3, m3) = M z,
+  T = sum z_j Q_j: (S) reads (sum_j u_j Q_j) B1 + sum_{j<k} rho_jk Q_j Q_k = 0, u = first row of M^{-T},
+  rho = N^T J N of rank 4 with radical r, u.r = 1. The gauge m1 -> m1 + p fixes u and moves r through the 16 vectors
+  with u.r = 1: 31 x 28 classes per killer, the (hyperplane, pi) of the file. Grading:
+  (S0) D0 b0 + sum rho_jk C_j C_k = 0 with D0 = sum u_j C_j; (L2) n_jl + n_lj = t_jl;
+  (S1) D0 beta_l + (sum_j u_j n_jl) b0 + sum_{j != k} rho_jk C_j n_kl = 0 for every l. In the coordinates of the
+  file (u = e_0, rho = J on z_1..z_4) this is the system of round 511. OK.
+- Round 512: no killer of dimension <= 3; dimension 4 only (2,2) split; dimension 5: (2,3), (3,2), (2,2,1),
+  and (1,1,3) for B+B: 259 = 255 + 2 + 2, 260 = 255 + 3 + 2, 429 = 255 + 3 + 3 + 168. OK.
+
+### Findings
+
+- MINOR (record keeping). Round 511 quotes "1913 hyperplane choices by FO5, 1152 (P, pi) by SO5" for A+A and
+  round 512 "FO5 3208 hyperplane choices" for B+B. These are the summary lines of single partial runs
+  (r511_AA5_part2.txt; r512_BB5_q0.txt / q1.txt), not totals. Adding the per-killer lines of the archived outputs
+  (each killer index once) gives A+A 7261 / 3072, A+B 6160 / 9168, B+B 10699 / 13536 (259, 260, 429 killers:
+  the index sets are complete, as round 512 says). Noted in an auditor revision of the proof file; no conclusion
+  changes.
+- Rank 5: confirmed. The independent program gives, for all three pairs, no surviving class and no b0 space over
+  the cap, and reproduces the three pairs of totals above exactly (with other representatives of the split (2,3) /
+  (3,2) killers and another gauge representative than the author's).
+- Rank 4, symplectic kernel: confirmed completely (pass 1 had left the annihilator dimensions 12 and 16).
+- No GAP, no ERROR.
+
+### Tests (standard library and gcc)
+
+    $ python3 -B audits/scripts/audit_r509_symp_pass2.py control
+    planted products recognised: 188 of 188
+    non-product controls: annihilator dimensions [16, 12, 14], C says [0, 0, 1]
+    agreement with the Python test of pass 1 on 60 random W (annihilator <= 8): True; products among them: 0
+    (the third control, q1 q2 + q1 q3 + q2 q3 = (q1 + q3)(q2 + q3), is a product: the program is right)
+    $ python3 -B audits/scripts/audit_r509_symp_pass2.py run            # 2 s
+    A+A: 441 killer pairs x 28 forms = 12348 data, 109 distinct W; W = 0: 0; annihilator dimensions {0: 36, 12: 48, 16: 25}; W a product of two quadrics: 0 of 109
+    A+B: 1029 killer pairs x 28 forms = 28812 data, 109 distinct W; W = 0: 0; annihilator dimensions {0: 12, 4: 48, 8: 48, 16: 1}; W a product of two quadrics: 0 of 109
+    B+B: 2401 killer pairs x 28 forms = 67228 data, 109 distinct W; W = 0: 0; annihilator dimensions {0: 4, 8: 48, 12: 48, 16: 9}; W a product of two quadrics: 0 of 109
+    $ python3 -B audits/scripts/audit_r511_rank5_pass2.py control
+    planted rank-5 decompositions passing FO5 and SO5: 4 of 8   (the other 4 have A1 = 0, b0 space 2^21 over the cap: not informative; none wrongly excluded)
+    negative control x0x5x6 + x1x7x8: classes 868, FO5-excluded 112, disagreement with the hand criterion: 0
+    $ for p in AA AB BB; do python3 -B audits/scripts/audit_r511_rank5_pass2.py run $p 500 1; done    # 4 s, 101 s, 364 s
+    A+A rank 5: killers processed 259 of 259; classes (hyperplane, pi) 224812; FO5-excluded 221740; SO5-excluded 3072; SURVIVORS 0; over cap 0; hyperplanes with every pi FO5-excluded 7261
+    A+B rank 5: killers processed 260 of 260; classes 225680; FO5-excluded 216512; SO5-excluded 9168; SURVIVORS 0; over cap 0; hyperplanes with every pi FO5-excluded 6160
+    B+B rank 5: killers processed 429 of 429; classes 372372; FO5-excluded 358836; SO5-excluded 13536; SURVIVORS 0; over cap 0; hyperplanes with every pi FO5-excluded 10699
+      (B+B graph (1,1,3): 168 killers, all 145,824 classes excluded by FO5)
+    $ python3 -B audits/scripts/audit_r511_rank5_pass2.py gauge
+    split(2,3) fq-rank 2: classes 13888, FO5 12352, SO5 1536 (= 16 x 96), pass 0
+    gauge check: hyperplanes whose number of excluded forms depends on the radical: 0 of 124
+
+The number 109 = 1 + 4 x 27 would be explained by two different spans of forced quadrics on each side with
+W = x0123 + x4567 common to the four pairs of spans; this explanation was not checked.
+
+Limits: the split (2,3) / (3,2) killers of the rank-5 run are one random 3-dim killer per forced-quadric-rank
+class (classes of sizes 315, 360 for A and 98, 441, 168 for B); that these classes are single orbits of the
+stabilizer is the author's claim (r492), consistent with the equal totals but not verified. The positive control
+does not isolate a too lenient test (which could not cause a false exclusion anyway).
+
+### Verdict
+
+Second AI audit: no gap found. Of R091, case (ii), rank 4 (both kernels) and rank 5 are now confirmed by
+independent solver-free programs; the split rank-6 killers and case (i) still rest on the author's fixed-form SAT
+runs without proof logs.
+
+### For a later pass
+
+Split rank-6 killers and case (i): FO / SO are linear and can be re-run on all of them with
+audit_r500_r512_twoplustwo.py (functions fo, so); the SO survivors then need an exhaustive search replacing the
+fixed-form SAT (a third-order step as described in Pass 2, slice 4), or a SAT solver with proof logs. Orbit
+representatives of rounds 492 and 504 (37 split killers; 8 / 26 / 32 superspace classes) by an own orbit
+computation.
