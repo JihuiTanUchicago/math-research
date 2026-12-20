@@ -181,3 +181,51 @@ arXiv 2503.17273: one fetch attempted, refused); the round-1086 table (not rerun
 Sections 1 to 4 with the auditor revision of run 56: second AI audit: no gap found (pass 2). Not PROVEN (no
 independent human review). A later pass should look at: the literature overlap, still unread; a proof (or a
 counterexample in a larger format) of the criterion over finite fields is research, not audit.
+
+## Pass 2 of Sections 5 to 8 (R239, R240, C1090 data): 2026-12-20 (recurring audit session, run 316, checklist item 26c-20c)
+
+Audited file: blob 1e5865825e (lines 154 to 285: Sections 5 to 8 and the auditor revision of run 57; unchanged
+since). Scope: these lines read again line by line; criterion, R239 (i), (ii), (iii), unit lemma,
+restriction-to-a-factor lemma and R240 rederived by hand; experiments/s30/r1093_f4cube.py read in full (not read in
+pass 1), not rerun. Different angle from pass 1: ground fields F_3 and F_5 (pass 1 was F_2 only), with a new
+program for any prime p. Literature: Chen-Ye Section 3 read through a fetch agent (machine report with quotations;
+the auditor did not see the text itself). NOT checked: r1090_fieldsub.py; the Lagrange witness over Q(2^(1/n)).
+
+### Findings
+
+- Criterion, R239 (i), (ii), (iii), unit lemma, restriction lemma, R240: OK (same derivations as pass 1; nothing
+  new found). In (ii) the count deg L_i L_j = 2r - 2 <= n - 1 and |F| >= r are the only hypotheses used.
+- Section 8, script r1093_f4cube.py: OK as a method. The maps (unit scalings of all x and of all y, permutations
+  of equal factors, Frobenius on single factors) send witnesses to witnesses; after the sets containing the
+  representative p are searched (candidates = the current pool, which still contains every pair outside the
+  removed orbits), removing the orbit of p is sound. The size-4 answer for F_4^3 is reproduced a third time below
+  (1080 candidate pairs, as in pass 1).
+- Section 6, literature: confirmed as far as a machine report allows. Chen-Ye Proposition 3.1 with d = 3 gives,
+  through its proof, Q >= floor((l-1)/2) + 1 = ceil(l/2): the lower bound R239 (ii) is theirs. No upper bound on
+  the subrank and nothing on products of fields in that paper (per the report). Note 1 of the new auditor
+  revision. MINOR (information only).
+- Section 6: the F_32 witness (1,1), (2,2), (29,29) is the first witness found by the new program as well.
+
+### Tests
+
+    gcc -O2 -o fp audits/scripts/audit_r1090_r1093_fp_pass2.c ; ./fp p R all|nonunit k1,k2,.. [time limit]
+    (first pair normalised to idempotents by global unit scaling, other entries monic, pairs increasing; "all" =
+    every pair with nonzero product, "nonunit" = pairs of non-units, used only for R > (n+1)/2)
+    p = 2: F_4^3 size 4 nonunit: NO (exhaustive), 1080 pairs, 4.8 s.  F_32 size 3: YES.  F_2 x F_4 x F_4 size 3: YES.
+    p = 3, mode all (largest size with a witness / next size refuted exhaustively):
+      F_9: 1 / 2;  F_27: 2 / 3;  F_81: 2 / 3;  F_3 x F_9: 2 / 3;  F_9 x F_9: 2 / 3;
+      F_3 x F_3 x F_9: 3 / 4;  F_3 x F_27: 3 / 4.
+      Unit lemma: among the normalised witnesses of size > (n+1)/2 (2307 for F_3 x F_3 x F_9, 1026 for F_3 x F_27)
+      none contains a unit; for size <= (n+1)/2 witnesses with units exist (e.g. 4836 of 4868 for F_9 x F_9).
+    p = 3, mode nonunit: F_9 x F_27 size 4: NO (185 pairs);  F_3 x F_9 x F_9 size 3: YES, size 4: NO
+      (3009 pairs, 949161 nodes, 67 s)  [new, m = 3];
+      F_3^3 x F_9 size 5 and F_9^3 size 4: TIMEOUT at 300 s, no witness seen (no information).
+    p = 5, mode nonunit: F_25 x F_25 size 2: YES, size 3: NO;  F_5 x F_5 x F_25 size 4: NO (3430 pairs).
+  All values equal sum of ceil(n_i / 2); R240 and the norm-form values (K x F x F, cubic x F) hold over F_3, F_5.
+  The program checks associativity, commutativity and the identity of each algebra before searching.
+
+### Verdict
+
+Sections 5 to 8: second AI audit: no gap found (pass 2). Not PROVEN (no independent human review). A short
+"Auditor revision" (two notes) appended to the proof file. Nothing appended to the shared files.
+A later pass should look at: F_9^3 over F_3 (size 4) with an orbit-pruned search; C1090 for m >= 3 is research.

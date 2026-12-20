@@ -1961,3 +1961,45 @@ Verdict: 760 reformulation, deletion lemma, R174, 767: second AI audit: no gap f
 ERROR (auxiliary sentence, corrected; no registered result affected).
 
 Addendum (run 178). Cross-reference found at the end of run 178: the CURRENT proof of Lemma F is Appendix B of papers/subrank_complexity.tex (lem:B-walk = R205 (1), lem:B-jcell = R204 / R205 (2), lem:B-cons = R214, lem:B-many = R217), and it was read completely by the second AI audit in runs 41 to 44 (rows 30a to 30d-2 of audits/STATUS.md, audits/AUDIT_subrank_complexity_appendixB.md: no gap found in any slice). So the open steps recorded for R168 (run 177) and R172 (run 178) are open in the history file proofs/SLICE_STRENGTH_FQ_CLAUDE.md only; the words 'not yet audited' in the notes of runs 177 and 178 apply to proofs/LEMMA_F_PROOF_CLAUDE.md and LEMMA_F_COMPLETE_CLAUDE.md as files, not to the Appendix B versions of R204, R205, R214. Not checked: whether Appendix B changed after run 44 (the clone's history does not reach the audited commits; the lemma labels are the same, the appendix now starts at line 219 instead of 185).
+
+## Pass 2 of lines 1 to 140 (Lemma, R092, R093, round 524): 2026-12-20 (recurring audit session, run 316, checklist item 26c-21a)
+
+Audited file: blob 4b091a47cd (lines 1 to 140; unchanged since pass 1). Scope: lines 1 to 80 read again line by
+line and rederived (substitution Lemma, R092, self-audit of round 521, R093, padding and mirror construction);
+lines 81 to 140 (Chow rank notes, no proof) read. Different angle from pass 1: (1) the cited paper, read through a
+fetch agent (machine report; the auditor did not see the text itself); (2) the constructions that pass 1 did not
+test: R093 copy construction with k = 2, 3 and r = 2, 3, block padding of round 524, mirror construction with
+k = 3. NOT checked: the author's SAT scripts; S_{d-k,1^k} itself for k >= 2 (only its two ends).
+
+### Findings
+
+- Lemma: OK. Substitution raises pivot indices (with multiplicity) to larger non-pivot indices; a bijection of
+  positions with b_i <= a_sigma(i) gives sorted b <= sorted a; equality forces no pivot in b. Linear forms are
+  homogeneous (an affine form is not killed by phi): implicit, noted in pass 1.
+- R092, round 521, R093, round 524: OK, as in pass 1.
+- Citation, MINOR: in the published version (ESA 2026, LIPIcs 388, Article 63, "Partition Rank and Algebraic
+  Circuit Lower Bounds") the four lemmas are numbered 10 (upper bound), 11 (lower bound, characteristic zero),
+  12 (hitting set, d >= 3), 14 (vertex cover, d >= 4), not 7, 8, 9, 10. The constructions as reported
+  (S'_i = S_i + {q + 1 - i}, q = n + m; X_u X_v X_{q+1-u} X_{q+1-v}, q = 2n; padding per edge) agree with the
+  file. Orientation of the Gale order of the paper not compared reliably; irrelevant on antichains. Note
+  appended to the proof file. This closes the item "BKW in the original" only at the level of a machine report.
+
+### Tests
+
+    python3 audits/scripts/audit_r523_r524_kslice_pass2.py 1          (4 s)
+      cases passed: 266  failures: 0  subspaces enumerated: 375401
+      copy construction (R093 / round 524): k=2 r=2 pad 0: 19 (F_2), 6 (F_3); pad 2: 5; pad 3: 5; k=2 r=3 pad 0: 7,
+      pad 2: 1; k=3 r=2 pad 0: 12, pad 2: 3;  mirror: k=2 n=3: 7 + 7, k=2 n=4: 63 + 62, k=3 n=3: 7, k=3 n=4: 62
+      control 1 (sets listed in reverse order): antichain property fails in 300 of 300
+      control 2 (one shared padding variable, hs of the graph = 2): f in the ideal of one variable: True
+  Per case: Gale antichain; hs(supp f) = hs of the instance; hs_k(supp f) = hs by brute force over families of
+  k-subsets; no subspace of linear forms of dimension hs - 1 contains f in its ideal (all subspaces, reduced
+  echelon forms; random nonzero coefficients over F_3); the coordinate subspace of a minimum hitting set does.
+  Limits: at most 13 variables; subspaces of dimension 2 only over F_2 with at most 9 variables; F_3 only up to
+  8 variables. So hs = 3 cases are thin (K_4-type instances mostly excluded).
+
+### Verdict
+
+Lines 1 to 80: second AI audit: no gap found (pass 2). Not PROVEN (no independent human review). One citation note
+appended to the proof file. Nothing appended to the shared files. A later pass should look at: nothing specific;
+an exact S_{d-k,1^k} for k >= 2 needs a SAT solver.

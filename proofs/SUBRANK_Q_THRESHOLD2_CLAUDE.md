@@ -283,3 +283,22 @@ No statement of Sections 5 to 7 is changed. Three notes (MINOR) and one datum.
 
 Verdict for Sections 5 to 7 (R239, R240): second AI audit: no gap found. Not PROVEN (no independent human review).
 The literature statements of Section 6 (Chen-Ye) were not checked.
+
+## Auditor revision (second AI audit, run 316, 2026-12-20): Sections 5 to 8, pass 2
+
+No statement is changed. Two notes.
+
+1. (Section 6, literature.) Chen-Ye, arXiv 2409.04034v4, Section 3 was read this run through a fetch agent (machine
+   report with verbatim quotations, not by the auditor directly). Proposition 3.1: for K infinite perfect, F / K of
+   degree l and d >= 2, R_K(T_{d,F}) <= (d-1)(l-1) + 1 and Q_K(T_{d,F}) >= ceil((l-1)/(d-1)); the proof
+   interpolates at m + 1 points of K with m = floor((l-1)/(d-1)) and so gives Q >= m + 1. For d = 3 (the bilinear
+   multiplication) this is floor((l-1)/2) + 1 = ceil(l/2): the lower bound of R239 (ii) IS the Chen-Ye bound
+   (same Lagrange argument). According to the report, no upper bound on the subrank (no ceil(n/2)) and nothing
+   on products of fields or on additivity of subrank appears in that paper; Theorem 3.7 is as quoted in Section 6.
+   So the reading "lower bound known (Chen-Ye), upper bound R239 (i) and R240 not found there" stands; novelty
+   of the upper bound against the rest of the literature remains unverified.
+2. (Data, other ground fields; audits/scripts/audit_r1090_r1093_fp_pass2.c.) R239 (i), the unit lemma, R240 and
+   the two "norm-form" values of the Section 5 test list were confirmed exhaustively over F_3 and F_5 on small
+   algebras, and C1090 holds in two new cases with m = 3: Q_{F_3}(F_3 x F_9 x F_9) = 3 and
+   Q_{F_5}(F_5 x F_5 x F_25) = 3 (the second also follows from the norm-form lemma). F_9^3 over F_3 (size 4) and
+   F_3^3 x F_9 (size 5) were not decided in 300 s. Details in audits/AUDIT_SUBRANK_Q_THRESHOLD2_CLAUDE.md.

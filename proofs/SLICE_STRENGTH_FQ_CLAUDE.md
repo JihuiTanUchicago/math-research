@@ -3346,3 +3346,18 @@ Scope: the statements with a proof in rounds 757 to 768: the reformulation of ro
 Tests: audits/scripts/audit_slice_strength_fq_r757_768.py (t1 pivot over F2 by complete search; t2 pivot over F3 by the commutation criterion; t3 Sylvester rule over F2). Details: audits/AUDIT_SLICE_STRENGTH_FQ_CLAUDE.md, pass of run 178, second item.
 
 Verdict. Round 760 reformulation (conditional on Lemma F), image-level deletion lemma, R174, rank rules and corrected normal form of 767: second AI audit: no gap found. 'Special cases' sentence of round 761 (pivot, extended pivot): ERROR, corrected statement with proof in item 1; no registered result depends on it.
+
+## Auditor revision (second AI audit, run 316, 2026-12-20): lines 1 to 140, pass 2
+
+No statement is changed. One note (MINOR, citations). The published version of Brand, Kaski, Wang ("Partition Rank
+and Algebraic Circuit Lower Bounds", ESA 2026, LIPIcs 388, Article 63) was read this run through a fetch agent
+(machine report, not by the auditor directly). In that version the numbering differs from the one used at the top
+of this file: the upper bound S_{d-1,1} <= hs(supp f) is Lemma 10, the lower bound S_{d-1,1} >= hs(max supp f)
+is Lemma 11, the hitting-set reduction (sets of size d - 1, d >= 3, S'_i = S_i + {q + 1 - i}, q = n + m, sets
+listed along a linear extension of the componentwise order) is Lemma 12 and the vertex-cover reduction
+(d >= 4, q = 2n, monomial X_u X_v X_{q+1-u} X_{q+1-v}, padding by fresh variables per edge for d >= 5) is Lemma 14;
+"Lemma 7, 8, 9, 10" of this file are these four (presumably the arXiv numbering, not checked). The constructions
+agree with the descriptions in the self-audit of round 521, and Section 3 of the paper does assume characteristic
+zero, as stated here. The orientation of the Gale order in the paper ("max supp") could not be compared reliably
+with the orientation of the Lemma of this file (minimal elements for sorted index sequences); this does not
+matter for R092 / R093, whose supports are antichains.
