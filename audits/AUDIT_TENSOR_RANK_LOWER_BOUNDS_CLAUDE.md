@@ -58,3 +58,65 @@ second AI audit: gap repaired (one small gap in Section 7, the reduction of (3 +
 no gap found). R236 (mu_2(4) >= 9 by joint supports): no gap found, exhaustive check reproduced.
 A later pass should: check the citations of Sections 1 and 5 against the sources (Ballet et al. Theorem 21,
 Brown-Dobkin 3.52 n, the mu_2 values), and the uniqueness of the [8, 4, 4] code by a direct enumeration.
+
+## Pass 2: 2026-12-20 (recurring audit session, run 314, checklist item 26c-19a)
+
+Audited file: blob 1106b8bd30 (last commit touching it: 6f26e3c, an auditor commit; the text of rounds 1074 to 1079 is
+unchanged since pass 1). HEAD at the start of the run: ae02958.
+Scope: the whole file reread line by line (222 lines, including the pass 1 auditor revision). Angle of this pass:
+the two items left by pass 1 (uniqueness of the [8, 4, 4] code by enumeration; citations of Sections 1 and 5), and
+an independent proof-by-computation of R236 that does not use planes or information sets. The tables of
+Sections 2, 4, 6 and the counting of Section 7 were NOT recomputed in this pass (done in pass 1).
+
+### Findings
+
+- Section 8, uniqueness of the [8, 4, >= 4] binary code without zero coordinate (cited as classical in the file,
+  left unchecked in pass 1): OK, now enumerated. Among all 319770 multisets of 8 nonzero columns of F_2^4 exactly
+  15 give a code with all nonzero words of weight >= 4, and they are the complements {a : a(u) = 1} of the 15
+  hyperplanes. In particular the columns are distinct and the code is unique up to coordinate permutation.
+- Section 8, R236 (mu_2(4) >= 9): OK, confirmed by a second, different route. By the enumeration, a rank-8
+  decomposition xy = sum_l a_l(x) b_l(y) c_l of F_16 has {a_l} = {a : a(u) = 1} and {b_l} = {b : b(v) = 1} for
+  nonzero u, v in F_16; the change of variables x -> ux, y -> vy, c_l -> c_l / (uv) gives u = v = 1. A
+  decomposition with these linear forms and a bijection sigma between them exists iff the four coordinate forms
+  of xy lie in span{a_l (x) b_sigma(l)} (the c_l are then read off). Tested for all 8! = 40320 bijections: never
+  (at most 2 of the 4 coordinate forms lie in the span). Controls: the same routine finds the three 3-term
+  decompositions of F_4 and accepts a planted 8-term tensor. This uses the tight-support lemma nowhere, so the
+  conclusion of Section 8 has two independent machine confirmations (pass 1: plane families; pass 2: direct).
+- Tight-support lemma and the reduction to plane families: rederived by hand. S is an information set of the
+  self-dual code iff no nonzero word is supported in the complement of S; for |S| = 4 this means the complement
+  is not a plane, i.e. S is not a plane. Pairwise disjointness uses the lemma in directions A and B. OK.
+- Section 5, citation of Ballet et al., arXiv math/0410193, Theorem 21: CONFIRMED against the source (full text
+  fetched this run). The paper is Ballet and Le Brigand, "On the existence of non-special divisors of degree g
+  and g-1 in algebraic function fields over F_q"; Theorem 21 reads: for q = 2^r >= 16 and n >= 1,
+  mu_q(n) <= 3 (1 + 4 / (q - 3)) n. The second citation of Section 5 (arXiv 1107.1184) was not checked.
+- Section 1, code-argument row: partially confirmed against the survey arXiv 1906.07456 (Ballet, Chaumine,
+  Pieltant, Rambaud, Randriambololona, Rolland). Verbatim there: Bshouty and Kaminski, mu_q(n) >= 3n - o(n) for
+  q >= 3; and m_2 >= 3.52 (asymptotic constant, attributed to Brockett, Brown and Dobkin). So "3.52 n - o(n)"
+  is the asymptotic form of the cited statement. OK.
+- Section 6, column mu_2(n): NOT confirmed verbatim. The fetch returned only a machine summary of Sections 8, 9
+  of the survey: it lists mu_2(4) = 9 and mu_2(6) = 15 as exact values and 3, 6, 9, 13, 15, 22 as bounds for
+  n = 2..7, and says Remark 9.3 obtains 15 from a lower bound on the length of binary codes (as the file says).
+  MINOR (unverified): according to that summary the survey credits mu_2(4) = 9 to a computer search in another
+  reference, not to Barbulescu-Detrey-Estibals-Zimmermann 2012 as the table of Section 6 does. The value 9 itself
+  is proved in the file (R236, lower bound) only from below; the upper bound 9 is a literature value.
+- Sections 2, 4, 7, 9: reread; no new finding. Section 9 is marked "analysis, not yet a theorem" by the author.
+- Not checked: the rows of Section 1 other than the code-argument row (AFT Cor. 5.7, EGOW, Dvir, Landsberg-
+  Michalek, arXiv 2505.09824), arXiv 1107.1184, the Lickteig formula.
+
+### Tests
+
+    python3 audits/scripts/audit_r1078_direct_pass2.py uniq      (0.2 s)
+      multisets of 8 nonzero columns with all nonzero words of weight >= 4: 15
+      all are complements of hyperplanes {a : a.u = 1}: True | number of hyperplanes: 15
+    python3 audits/scripts/audit_r1078_direct_pass2.py mult      (0.1 s)
+      control F_4, 3 terms, all nonzero forms: bijections giving a decomposition: 3 of 6
+      F_16, 8 terms, {a_l} = {a(1)=1}, {b_l} = {b(1)=1}: bijections tested: 40320 decompositions: 0
+      planted control (span routine accepts a planted 8-term tensor): True
+    (number of coordinate forms of xy in the span, over the 40320 bijections: 0: 39403, 1: 902, 2: 15)
+    One web search and two fetches (arXiv math/0410193 full text; arXiv 1906.07456, partly as a summary).
+
+### Verdict
+
+second AI audit: no gap found in pass 2 (the gap of pass 1 in Section 7 stays repaired). Proof file not changed.
+A later pass should: read Sections 8, 9 of arXiv 1906.07456 directly (values of mu_2, attribution of
+mu_2(4) = 9); check the remaining rows of Section 1 and arXiv 1107.1184.

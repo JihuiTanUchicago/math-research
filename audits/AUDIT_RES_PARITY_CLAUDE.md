@@ -35,3 +35,39 @@ computed data; Sections 1 and 4 are literature statements and were NOT checked a
 
 second AI audit: no gap found (one missing step of the folklore lemma written out). The literature map is
 unverified by this audit. Re-audit when the file grows (it is the active item of the research session).
+
+## Pass 2: 2026-12-20 (recurring audit session, run 314, checklist item 26c-19b)
+
+Audited file: blob 3c3149cbe2 (last commit touching it: 6f26e3c). The file has not grown since pass 1 (no round after
+1082; the only change since blob db6a36c064 is the pass 1 auditor revision). HEAD at the start of the run: ae02958.
+Scope: the whole file reread line by line (97 lines). Angle of this pass: the XOR-lift lemma rederived without
+reading its proof, and a new exact solver in C that decides the table row the author could not finish.
+Sections 1 and 4 (literature statements) were again NOT checked against any source.
+
+### Findings
+
+- Section 5, lemma, rederived. Tree part: run the PDT of F with every form in x replaced by the same form in
+  y + z; at a leaf the affine space fixes y_e + z_e = 1 + b_e for the w variables of a falsified clause
+  C = OR_e (x_e = b_e); querying the w variables y_e fixes z_e, and the point set then lies in the falsifying
+  set of exactly one expanded clause. Depth <= PDT(F) + w. OK. DAG part: as in the pass 1 auditor revision
+  (item 1), rechecked: the expanded clause for alpha weakens semantically to
+  OR_e (y_e != alpha_e or y_e + z_e = b_e), and 2^w - 1 resolutions on y_1..y_w give the substituted axiom. OK.
+- Section 5, table: all five finished rows reproduced a second time, by a new program
+  (audits/scripts/audit_r1082_pdt_pass2.c, bitmasks of 2^n points, iterative deepening with memo).
+- New data, the row "XOR-lifted Tseitin, C4, n = 8" (timed out after 540 s for the author; out of reach of the
+  pass 1 Python solver): DT depth 6, PDT depth 5, in 2 s (966705 affine subspaces visited). The lemma predicts
+  PDT <= 3 + 2 = 5: holds, with equality, as for the triangle. Parity queries save one level (6 versus 5).
+- Section 2: the nine random 3-CNFs were again not rerun (instances only in the author's script).
+
+### Tests
+
+    gcc -O2 -o pdt audits/scripts/audit_r1082_pdt_pass2.c
+    ./pdt tri 0 -> DT 3, PDT 3     ./pdt c4 0 -> DT 3, PDT 3     ./pdt k4 0 -> DT 5, PDT 4
+    ./pdt k23 0 -> DT 5, PDT 4     ./pdt tri 1 -> DT 6, PDT 5
+    ./pdt c4 1  -> c4 lift=1 n=8 clauses=32 DT depth = 6 (states 811)
+                   c4 lift=1 n=8 clauses=32 PDT depth = 5 (states 966705)      (1.7 s)
+
+### Verdict
+
+second AI audit: no gap found in pass 2. Proof file not changed. A later pass should: check the literature map
+(Sections 1, 4) against the sources; re-audit if the research session adds rounds after 1082.
