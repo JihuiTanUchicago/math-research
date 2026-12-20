@@ -46,3 +46,47 @@ record is of timed runs; the outputs in the repository were compared with the te
 ### Verdict
 
 second AI audit: no gap found (a record of numerical evidence; nothing is claimed as proved).
+
+## Pass 2: 2026-12-20 (recurring audit session, run 310, checklist item 26c-17d)
+
+Audited file: proofs/Q444_NUMERICAL_CLAUDE.md, blob e68b9ed0fe (56 lines, unchanged since the run 51 revision).
+Angle: pass 1 compared the text with the stored outputs and did not run the Levenberg-Marquardt script; this pass
+runs experiments/s22/r936_numsub.py (read line by line: the tensor T[i n + j, j n + k, k n + i] = 1 is <n,n,n>,
+the Jacobian blocks are the three partial contractions) on the small cases where the truth is proved, to test the
+claim that the method separates "exact" from "border-type". The n = 4 runs (minutes per start) were not repeated.
+
+### Findings
+
+- Border subrank values quoted: ceil(3 n^2 / 4) = 3, 7, 12 for n = 2, 3, 4: arithmetic OK (the theorem is cited).
+- Method claim (lines 4 to 6): OK on four calibrations with new seeds:
+  n = 3, q = 6 (exists): 4 of 4 starts exact, residual 2.45e-10, norm 4.24 = sqrt(18);
+  n = 3, q = 7 (impossible, R212): 5 of 6 starts at residual 1.000 with norm 4.24 (a 6-restriction, seventh entry
+  lost), 1 border-type (residual 5.7e-02, norm 246.7); same two signatures as in the round 935 row;
+  n = 2, q = 3 (impossible over every field, R191; border subrank 3): 5 of 6 border-type (residual 5.3e-05 to
+  1.0e-04 at norm 12.7 to 15.9), 1 at residual 1.000 with norm 2.45 = sqrt(6);
+  n = 2, q = 2 (exists): 3 of 3 exact, residual 1.41e-10, norm 2.45.
+- MINOR (reading of the evidence, no text changed): on the proved-impossible case n = 2, q = 3 the method reaches
+  residual 5e-05 at norm 13, smaller than the "border-type" residuals of the q = 10 runs (1.9e-04 at norm 37.2,
+  2.35e-03 at 209, 3.27e-03 at 137.5). So a residual of this size at norm above sqrt(3q) is no sign of an exact
+  solution, which supports the file's reading; exact solutions show residual about 1e-10 at norm exactly sqrt(3q)
+  in all 8 exact runs seen. The evidence stays 16 starts; the file claims no more.
+- Counts and norms of rounds 935 to 938: not rechecked (pass 1).
+
+### Tests
+
+    $ cd experiments/s22
+    $ python3 r936_numsub.py 3 6 4 1e-3 3101 40 1e-10 600     -> 4 starts resid 2.45e-10 norm 4.24
+    $ python3 r936_numsub.py 3 7 6 1e-3 3102 120 1e-10 600    -> 5.67e-02 (246.68); five times 1.000e+00 (4.24)
+    $ python3 r936_numsub.py 2 3 6 1e-3 3103 60 1e-10 600     -> 1.000e+00 (2.45); 5.56e-05 (12.85); 5.26e-05
+                                                                 (12.73); 5.94e-05 (12.75); 7.91e-05 (14.30);
+                                                                 1.03e-04 (15.91)
+    $ python3 r936_numsub.py 2 2 3 1e-3 3104 30 1e-10 600     -> 3 starts resid 1.41e-10 norm 2.45
+    (numpy 2.5.3, scipy 1.18.1; total 10 s)
+
+### Verdict
+
+second AI audit: no gap found (a record of numerical evidence; nothing is claimed as proved). Proof file not changed.
+
+### For a later pass
+
+- A longer n = 4, q = 10 campaign is research, not audit. R212 has its own row.
