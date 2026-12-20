@@ -912,7 +912,7 @@ Consequence: order-3 subrank hardness needs a different invariant. Correction (s
 
 Exception H = {(0,1,4),(0,2,3),(0,4,1),(1,3,1),(2,4,0),(3,0,1)} (4x5x5, F2): nu_ind = 2, Q = 3 = nu. Every 3-matching has the extra cell (0,4,1) in its box. The F2 restriction found by SAT (experiments/s22/r628_exc.py) uses the non-monomial a-functionals a2, a1+a3, a0+a3. Mechanism: the cells (1,3,1) and (3,0,1) are the only cells in rows a1 and a3 and share the coordinate c1, so the combination a1+a3 turns them into the single rank-one slice (b0+b3) x c1; the diagonal then uses b-functionals mixing b0, b3, b4 that separate this merged cell from (0,4,1). So two pendant cells sharing one coordinate can be merged into one cell with new basis vectors, which changes the induced structure. nu_ind is therefore only a lower bound, and a correct formula must be closed under such merges.
 
-Data: 177 further random tight supports (r628_a.txt, sizes 5; r628_b.txt, size 4): Q = nu_ind in all 177 (and Q < nu in 6). Total over rounds 627-628: Q = nu_ind in 239 of 240 cases.
+Data: 177 further random tight supports (r628_a.txt, sizes 5; r628_b.txt, size 4): Q = nu_ind in all 177 (and Q < nu in 6). Total over rounds 627-628: Q = nu_ind in 239 of 240 cases. [Auditor annotation, run 323: the stored outputs contain 70 (r628_a.txt) + 111 (r628_b.txt) = 181 cases, with Q = nu_ind in all 181 and Q < nu in 13 + 6 = 19; with the 63 cases of round 627 the stored total is Q = nu_ind in 243 of 244. The numbers 177 and 6 of this sentence are not those of the stored files (177 = 66 + 111 is the pair of trial counts used in round 629). The qualitative statement is unchanged. See E323 in the Auditor revision of run 323.]
 
 Assessment: the order-3 invariant looks like 'induced matching up to merging pendant cells', which is a plausible NP-hard quantity (induced matching is NP-hard on bipartite graphs, Cameron 1989), but no upper-bound technique at order 3 matches nu_ind: the R119 Det bound needs a free coordinate, and the slice-space argument of F052 only works when the format equals the target. A proof of hardness needs an order-3 upper bound of induced type. Not registered.
 
@@ -921,7 +921,7 @@ Assessment: the order-3 invariant looks like 'induced matching up to merging pen
 
 Data (experiments/s22/r629_gap.py, the 231 random tight supports of rounds 627-628, sr = slice covering number tau since constant-sum supports are antichains):
 (nu_ind, nu, tau) counts: (1,1,1) 14, (1,1,2) 3, (2,2,2) 113, (2,2,3) 21, (2,3,3) 18, (3,3,3) 48, (3,3,4) 5, (3,4,4) 7, (4,4,4) 2.
-So Q (= nu_ind on this data, one exception) is below sr in 54 cases; 29 of them have nu_ind = nu < tau (would be explained by C598 over F2, Q <= nu, still open), and 25 have nu_ind < nu = tau, where neither sr, support functionals (Q~ >= nu^(1) on tight supports with a matching) nor the term-rank bound can certify Q. Only the format argument of F052 does, and only when the format equals the target.
+So Q (= nu_ind on this data, one exception) is below sr in 54 cases; 29 of them have nu_ind = nu < tau (would be explained by C598 over F2, Q <= nu, still open), and 25 have nu_ind < nu = tau, where neither sr, support functionals (Q~ >= nu^(1) on tight supports with a matching) nor the term-rank bound can certify Q. Only the format argument of F052 does, and only when the format equals the target. [Auditor annotation, run 323: nu_ind < tau in 54 cases, but the one exception (round 628, Q = 3 = nu = tau) is one of the 25 supports with nu_ind < nu = tau, so Q < sr in 53 cases, and the second group has 24 supports with Q < sr plus the exception, where sr = Q. The 231 supports are the first 39, 24, 66, 102 cases of the four stored outputs (this also answers note N1 of run 168). F053 is unchanged. See E323.]
 
 Two exact small facts showing that the right invariant is not local:
 (a) An extra cell sharing two coordinates with one diagonal cell can be absorbed: e000 + e111 + e001 = e0 x e0 x (e0+e1) + e1 x e1 x e1 has Q = 2 (new basis c' = e0+e1, e1).
@@ -933,7 +933,7 @@ Conclusion: order-3 subrank hardness via a combinatorial formula needs a new upp
 
 ## Round 630: geometric and analytic rank on the F053 supports
 
-For the 25 supports with nu_ind < nu = tau (experiments/s22/r630_gr.py, output r630_gr.txt), exact point counts |V(F_p)| = sum_x p^{n_b - rank_p M(x)} for p = 7, 11, 13 give the analytic-rank values N - log_p|V| (N = n_a + n_b). At p = 13 they lie in [2.28, 2.71] for the 18 cases with (nu_ind, tau) = (2, 3) and in [3.09, 3.55] for the 7 cases with (3, 4); they increase with p, and fitting value = GR - L/ln p on p = 11, 13 gives limits about 2.9 for tau = 3 and 3.9 for tau = 4. A top component of dimension N - 2 (resp. N - 3) with p^{dim} points would already force values <= 2 (resp. 3) at p = 13. So, numerically, GR = tau = sr on all 25 cases, and even the F_13 analytic rank exceeds nu_ind = Q on every case.
+For the 25 supports with nu_ind < nu = tau (experiments/s22/r630_gr.py, output r630_gr.txt), exact point counts |V(F_p)| = sum_x p^{n_b - rank_p M(x)} for p = 7, 11, 13 give the analytic-rank values N - log_p|V| (N = n_a + n_b). At p = 13 they lie in [2.28, 2.71] for the 18 cases with (nu_ind, tau) = (2, 3) and in [3.09, 3.55] for the 7 cases with (3, 4); they increase with p, and fitting value = GR - L/ln p on p = 11, 13 gives limits about 2.9 for tau = 3 and 3.9 for tau = 4. A top component of dimension N - 2 (resp. N - 3) with p^{dim} points would already force values <= 2 (resp. 3) at p = 13. So, numerically, GR = tau = sr on all 25 cases, and even the F_13 analytic rank exceeds nu_ind = Q on every case. [Auditor annotation, run 323: 'exceeds nu_ind = Q on every case' fails on case 3 of r630_gr.txt, the round 628 exception: there Q_{F_2} = 3 and the F_13 value is 2.692 < 3 (it exceeds nu_ind = 2). It holds on the other 24 cases. All 75 stored values reproduced by an independent program. See E323.]
 
 Conclusion: geometric rank does not certify the order-3 subrank either; it agrees with slice rank on these tight supports (consistent with C576). F053 extended. The missing order-3 upper bound must be genuinely different from GR, slice rank, analytic rank and the spectral functionals.
 
@@ -3481,3 +3481,36 @@ N2 (reading note, round 609 (2)). 'restrict each factor of the target to the ann
 a corank-one quotient of the target factor that kills the image of the slice vector.
 
 Verdict: second AI audit: no gap found (pass 2). Not PROVEN.
+
+## Auditor revision (second AI audit, run 323, 2026-12-20): pass 2 of lines 896 to 1011 (rounds 627 to 637)
+
+Provenance: recurring audit session (same family as the author; not the independent human review required for
+PROVEN). No theorem changed. Three bracketed annotations were added to data sentences of rounds 628, 629, 630
+(original text kept). Details and tests: audits/AUDIT_SLICE_STRENGTH_FQ_CLAUDE.md, pass of run 323; programs
+audits/scripts/audit_r627_r630_pass2.py, audits/scripts/audit_r630_pointcount_pass2.c,
+audits/scripts/audit_r631_r637_pass2.py.
+
+E323 (ERROR in data sentences of unregistered rounds; no consequence for F052, F053 or any registered result).
+(i) Round 629: 'Q is below sr in 54 cases' and '25 [cases] where neither sr ... can certify Q'. The exception of
+round 628 (Q = 3 = nu = tau, nu_ind = 2) is one of these 25 supports (case 3 of r630_gr.txt), so the counts are 53
+and 24; on the exception sr certifies Q. (ii) Round 630: 'the F_13 analytic rank exceeds nu_ind = Q on every case'
+fails on the same support (2.692 < Q = 3). (iii) Round 628: '177 further supports, Q < nu in 6, total 239 of 240'
+does not match the stored outputs (181 further cases, Q < nu in 19, total 243 of 244).
+P1 (auditor data, round 627). Q = 2 for e000 + e111 + e222 + e102 and for e000 + e111 + e222 + e012 confirmed over
+F_2, F_3, F_5, F_7 by an exhaustive search over all frames of the first factor (no SAT, no slice-space argument);
+facts (a), (b) of round 629 confirmed the same way over F_2 to F_11.
+P2 (auditor data, round 628). The exception support is tight (exact linear algebra; pass 1 had not checked it), as
+are all 231 sample supports.
+P3 (auditor data, round 630). On the 25 supports the ratio |V(F_p)| / p^(N - tau) stays between 2 and 12 for
+p = 7, 11, 13, 17, 19, 23, which is what dim V = N - tau predicts; this is numerical support for GR = tau, not a proof.
+P4 (auditor data, R134). First machine test, at toy size n = 4, eps = 1/2 (r0 = 2, l = 2): the bad event of (*)
+(a pencil of 4 x 4 slices containing a nonzero matrix of rank <= 2 over the algebraic closure, decided by gcd of
+the 3 x 3 minors) has frequency between 1.0 and 2.5 times p^-3 for p = 2 to 11 (4000 samples each), so the bad set is proper and the bound D / q is
+far from sharp there; it is detected on 300 of 300 planted tensors with dim X_2 = 3. For n = 3, eps = 1/3 the bad
+event always holds (l = 2 > (n - r0)^2 = 1), so the hypothesis n >= n0(eps) is necessary for this proof; the exact
+condition is n - floor(eps n) <= (n - floor((1 - eps) n))^2, true for all n >= 4, 9, 16, 81 at eps = 1/3, 1/4,
+1/5, 1/10.
+
+Verdict: F052, F054, R130, R131, R132 with the corrected proof of R114, R133, R134: second AI audit: no gap found
+(pass 2). R133 remains conditional on the cited linear Cauchy-Davenport theorem (not read; tested exhaustively by
+run 169 in three small fields). Not PROVEN.

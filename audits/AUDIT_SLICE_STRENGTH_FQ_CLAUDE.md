@@ -2541,3 +2541,136 @@ a sanity test of the cited theorem of Aharoni on tiny hypergraphs.
 
 Second AI audit: no gap found (R126, R127, R129); R128: unchanged, second AI audit: gap repaired (run 168).
 Proof file not edited.
+
+
+## Audit pass 2026-12-20 (run 323), pass 2: lines 896 to 939 (rounds 627 to 630, row 26c-21n)
+
+Audited blob: d39619bed6 (HEAD aa5c117; these lines unchanged since run 168). Angle of this pass: the data. Pass 1
+had read the outputs r627 to r630 without re-running anything; this pass regenerates the sample, recomputes every
+invariant except Q with independent code, takes Q from the stored outputs line by line, and decides Q for the two
+F052 tensors by exhaustive search instead of the slice-space argument. Not done: Q itself on the 244 stored cases
+(the author's SAT encoding r572_subrank.py needs pysat, absent here; no SAT-free decision was written for formats
+4 x 4 x 4 and 5 x 5 x 5); the fit 'GR - L / ln p' of round 630 was not redone (replaced by the ratio test of t5).
+
+### Tests
+
+Command: `python3 audits/scripts/audit_r627_r630_pass2.py` (34 s; compiles audits/scripts/audit_r630_pointcount_pass2.c). Output:
+
+    t1: r627_tight_a.txt   cases  39  Q = nu_ind  39  Q < nu  3  nu_ind < Q 0
+    t1: r627_tight_b.txt   cases  24  Q = nu_ind  23  Q < nu  2  nu_ind < Q 1
+    t1: r628_a.txt         cases  70  Q = nu_ind  70  Q < nu 13  nu_ind < Q 0
+    t1: r628_b.txt         cases 111  Q = nu_ind 111  Q < nu  6  nu_ind < Q 0
+    t2: regenerated sample: 231 supports, aligned with the stored outputs (|H|, nu_ind, nu equal line by line)
+    t2: (nu_ind, nu, tau) counts: (1,1,1) 14 (1,1,2) 3 (2,2,2) 113 (2,2,3) 21 (2,3,3) 18 (3,3,3) 48 (3,3,4) 5 (3,4,4) 7 (4,4,4) 2
+    t2: nu_ind < tau: 54; of them nu_ind = nu < tau: 29, nu_ind < nu = tau: 25
+    t2: Q (stored, F_2) < tau: 53; Q = nu_ind: 230 of 231
+    t2: F053 case 3 has Q = 3 = tau > nu_ind = 2; H = [(0, 1, 4), (0, 2, 3), (0, 4, 1), (1, 3, 1), (2, 4, 0), (3, 0, 1)]; is the round 628 exception: True
+    t2: F053 cases with Q < tau = sr: 24 of 25
+    t3: tight: F052 True, second example True, round 628 exception True, all 231 sample supports True; 629 (a) False, 629 (b) False (not claimed tight)
+    t3: exception: nu = 3, nu_ind = 2, tau = 3; every 3-matching has (0,4,1) in its box: True; cells in rows a1, a3: [(1, 3, 1), (3, 0, 1)]
+    t4: e000+e111+e222+e102          frames A admitting a restriction onto <3>: F_2: 0 of 28; F_3: 0 of 234; F_5: 0 of 3875; F_7: 0 of 26068
+    t4: e000+e111+e222+e012          frames A admitting a restriction onto <3>: F_2: 0 of 28; F_3: 0 of 234; F_5: 0 of 3875; F_7: 0 of 26068
+    t4: control <3>                  frames A admitting a restriction onto <3>: F_2: 1 of 28; F_3: 1 of 234; F_5: 1 of 3875; F_7: 1 of 26068
+    t4: control e000+e111+e222+e001  frames A admitting a restriction onto <3>: F_2: 1 of 28; F_3: 1 of 234; F_5: 1 of 3875; F_7: 1 of 26068
+    t4: 629 (a) e000+e111+e001       frames A admitting a restriction onto <2>: F_2: 1 of 3; F_3: 1 of 6; F_5: 1 of 15; F_7: 1 of 28; F_11: 1 of 66
+    t4: 629 (b) e000+e111+e001+e110  frames A admitting a restriction onto <2>: F_2: 0 of 3; F_3: 0 of 6; F_5: 0 of 15; F_7: 0 of 28; F_11: 0 of 66
+    t5: 25 cases; AR values at p = 7, 11, 13 equal to the stored r630_gr.txt on 25
+    t5: range at p = 13: tau = 3: [2.285, 2.705], tau = 4: [3.087, 3.548]
+    t5: cases with AR_13 < Q (stored F_2 value): [3]
+    t5: ratio |V(F_p)| / p^(N - tau) at p = 23 lies in [2.079, 11.073]; decreasing in p from 7 to 23 on 4 of 25 cases
+    t5: ratios (p = 7, 13, 23) of the first three cases and of the exception: (4.306, 4.621, 4.784) (5.671, 6.26, 6.575) (2.942, 2.983, 2.994) (2.325, 2.201, 2.121)
+
+Method of t4: Q(T) = n in format n x n x n iff there are invertible A, B, C with (A x B x C) T = <n>. For each
+frame (rows of A up to scaling and order) put S_i = sum_a A_ia T_a; rows b_j of B must satisfy b_j S_i = 0 for
+i != j, and the vectors b_i S_i must be independent (B is then invertible and C exists). All frames are enumerated;
+the two controls (one of them e000 + e111 + e222 + e001, an absorbable extra cell as in 629 (a)) are found.
+Over all six primes of t5 the ratio lies in [2.079, 11.073].
+
+### Findings
+
+- Round 627 (F052). OK. Both slice spaces re-derived by hand; Q = 2 confirmed without the slice-space argument
+  over F_2, F_3, F_5, F_7 (t4). Data sentence (63 cases, Q = nu in 58, Q = nu_ind in 62): agrees with the stored
+  outputs (t1).
+- Round 628. Hand statements OK (t3: nu, nu_ind, tau, the box statement, the two pendant cells; the support is
+  tight, which pass 1 had left unchecked). ERROR in the data sentence (E323 (iii)): the stored outputs have
+  70 + 111 = 181 further cases, Q < nu in 19 of them, total Q = nu_ind in 243 of 244; the text says 177, 6 and
+  239 of 240. The stored r628 files were produced with more trials than the text describes (r628_a.txt equals the
+  first 70 generated cases of seed 11; the first 102 lines of r628_b.txt equal the 102 cases that 111 trials of
+  seed 12 generate, and the file has 9 more lines). No statement depends on the totals.
+- Round 629. Table reproduced exactly (t2); facts (a), (b) OK (t4). ERROR in two counts (E323 (i)): the text uses
+  nu_ind as a stand-in for Q 'with one exception' but counts the exception among the cases with Q < sr. The
+  exception is in the sample and belongs to the group nu_ind < nu = tau, so Q < sr in 53 cases and that group has
+  24 supports where no listed bound certifies Q, plus one where sr = Q = 3. This also settles note N1 of run 168:
+  the 231 supports are the prefixes of lengths 39, 24, 66, 102 of the four stored outputs. F053 unchanged.
+- Round 630. All 75 stored values reproduced by an independent C program (t5). ERROR in one sentence (E323 (ii)):
+  'the F_13 analytic rank exceeds nu_ind = Q on every case' fails on case 3, the exception (2.692 < Q = 3); true on
+  the other 24. Remark: this is no contradiction with any theorem, because analytic rank is not an upper bound for
+  subrank (AR(<1>) = 2 - log_q(2q - 1) < 1); the conclusion of the round (GR and AR do not certify Q where
+  Q < tau) concerns the other 24 supports. The ratio |V(F_p)| / p^(N - tau) stays in [2.08, 11.08] for six primes
+  up to 23, as dim V = N - tau predicts; like the author's fit this is numerical evidence for GR = tau, not a proof.
+
+### Verdict
+
+Second AI audit: no gap found in F052, the second example, the round 628 exception, facts (a), (b) of round 629.
+ERROR in data sentences of rounds 628, 629, 630 (E323), annotated in the proof file; no registered statement and
+neither F052 nor F053 depends on them. Entries appended to AUDIT.md and CHANGELOG.md.
+
+
+## Audit pass 2026-12-20 (run 323), pass 2: lines 940 to 1011 (rounds 631 to 637, row 26c-21o)
+
+Audited blob: d39619bed6 (these lines unchanged since run 169, apart from the run 169 annotation). Angle of this
+pass: the items run 169 left without a machine test (R134; exact counts behind R130 (a); the data claim of round
+631 with tau = nu), plus a second reading of every proof. Not done: R134 beyond toy size; R132 (b) by machine;
+the Cauchy-Davenport sources (no fetch attempted); author scripts r631 to r636 not run (scipy / numpy based).
+
+### Tests
+
+Command: `python3 audits/scripts/audit_r631_r637_pass2.py` (2 s). Output:
+
+    t1: 40 random 3-partite H with tau = nu = 3: tau(H^2) histogram {9: 34, 11: 6} ; below the lemma bound 9: 0
+    t1: example with tau = nu = 3 and tau(H^2) = 11: [(0, 2, 0), (1, 0, 2), (2, 1, 0), (2, 2, 3), (3, 1, 1), (3, 3, 2)]
+    t1: 15 instances with tau = nu = number of part-0 vertices used: tau(H^2) = tau^2 on all
+    t2: n = 2, q = 2: tensors of slice rank <= 1: 82 of 256; bound 3 q^(n + n^2) = 192
+    t2: n = 2, q = 3: tensors of slice rank <= 1: 705 of 6561; bound 3 q^(n + n^2) = 2187
+    t2: n = 3, q = 2: tensors of slice rank <= 1: 10046 of 134217728; bound 3 q^(n + n^2) = 12288
+    t3: n = 2, q = 3: E[bias] = 217/729 over all tensors, closed form 217/729, bound 3 q^-n = 1/3: True
+    t3: error window of R131 (b) at q = 2^(4(n12 + m)), n12, m < 40: [-0.2500, 0.023277] inside [-1/2, 1/4] (in fact inside [-1/4, 1/4])
+    t4: p =  2: bad event of (*) on 1241 of 4000 random pencils of 4 x 4 matrices (rate 0.3103, rate * p^3 = 2.48)
+    t4: p =  3: bad event of (*) on 281 of 4000 random pencils of 4 x 4 matrices (rate 0.0703, rate * p^3 = 1.90)
+    t4: p =  5: bad event of (*) on 52 of 4000 random pencils of 4 x 4 matrices (rate 0.0130, rate * p^3 = 1.62)
+    t4: p =  7: bad event of (*) on 12 of 4000 random pencils of 4 x 4 matrices (rate 0.0030, rate * p^3 = 1.03)
+    t4: p = 11: bad event of (*) on 4 of 4000 random pencils of 4 x 4 matrices (rate 0.0010, rate * p^3 = 1.33)
+    t4: planted control (dim X_2 = 3 > n - l): bad event detected on 300 of 300
+    t4: n = 3, eps = 1/3: bad on 500 of 500 random pencils (the hypothesis n >= n0(eps) is needed)
+    t4: eps = 1/2: n >= 1; eps = 1/3: n >= 4; eps = 1/4: n >= 9; eps = 1/5: n >= 16; eps = 1/10: n >= 81; eps = 9/10: n >= 1
+        (smallest n0 with n - floor(eps n) <= (n - floor((1 - eps) n))^2 for all n >= n0, n < 3000; last line abridged)
+
+### Findings
+
+- Round 631. OK. Lemma reread (the sets D_{e'} live on the disjoint vertex sets V x {e'_f}). The data claim
+  'tau = tau* = nu = 3 with tau(H^2) = 11' reproduced by an exact branch and bound written for this pass (6 of 40
+  instances, explicit H above); 12 was not met in this sample. The pinned case (minimum cover inside one part)
+  gives tau^2 on 15 instances (t1).
+- Round 632 (R130). OK. (a): the count 3^r q^{r (n + n^2)} is an upper bound for slice rank <= r; exact numbers
+  at r = 1 in t2. (b): reread; S satisfies the corrected labelling hypothesis; threshold arithmetic as in run 169.
+- Round 633 (R131). OK. (a) exact at n = 2, q = 3 (t3; run 169 had q = 2). (b): the error is in
+  [-(n12 + m) log_q 2, -n12 log_q(1 - 1/q)], inside [-1/4, 1/4] at the prescribed q (t3), so the decision with
+  threshold m + t + 1/2 is correct.
+- Round 634 (R132, corrected proof of R114). OK. GR_D <= prk: in a term f(x_S) g(x_{S^c}) the factor not
+  containing the index D is a nonconstant multilinear form in some of the first D - 1 blocks; r such forms
+  vanish together in codimension <= r. GR_D(T_H) = VC(H) by coordinate subspaces. (a): n^a + n^(D-a) <= n^(D-1) + n.
+- Round 636 (R133). OK, conditional on the cited linear Cauchy-Davenport theorem. Both exponent cases redone by
+  hand: for a + b - 1 < j, e = a(j-a) + b(j-b) + n - 2jn <= j^2/2 + n - 2jn <= -jn for 2 <= j <= n; for
+  a + b - 1 >= j, the partial derivative j - 2a + n >= n - j >= 0, maximum -jn at a = b = j; j = 1 gives -n.
+- Round 637 (R134). OK. First machine test, toy size only (t4): at n = 4, eps = 1/2 the bad event of (*) is a
+  proper set of density about p^-3 (a codimension 3 condition on pencils, as the codimension 4 of the rank <= 2
+  cone predicts), the planted control is always detected, and at n = 3, eps = 1/3 the bad event always holds, so
+  'n >= n0(eps)' cannot be dropped from this proof. The proof needs l = n - floor(eps n) <= (n - r0)^2; the exact
+  thresholds are in t4 (the sufficient n >= 1 / eps^2 of run 169 is confirmed). The bound D / q is valid but far
+  from the true order q^-3 at this size; no statement claims sharpness.
+
+### Verdict
+
+Second AI audit: no gap found (pass 2) for F054, R130, R131, R132, the corrected proof of R114, R133 (conditional
+on the cited Cauchy-Davenport theorem), R134. No edit of these lines; notes P4 in the Auditor revision of run 323.
+
