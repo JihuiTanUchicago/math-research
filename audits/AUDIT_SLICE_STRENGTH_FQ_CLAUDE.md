@@ -2308,3 +2308,67 @@ attempted in this run; earlier runs were refused). R110 (i) and R111 remain cond
 Lines 539 to 588: R110, R111 (conditional on Strassen / CVZ, Tao-Sawin, KMZ, not read), R112, lemma of round 583:
 second AI audit: no gap found (pass 2); one MINOR (M1). Not PROVEN. A later pass should look at: the cited
 theorems in the originals (needs a human or a working fetch); the random-graph ranges of r580_asym.
+
+## Audit pass of run 320 (2026-12-20), pass 2: lines 589 to 634 (rounds 584 to 588, row 26c-21h) and lines 635 to 665 (rounds 589 to 591, row 26c-21i)
+
+Audited blob: 8a139bd0f5 (HEAD 52a8dba, an auditor commit; no research commit on the file since pass 1 of these lines).
+Angle: the two items that pass 1 named as not done: the SAT data behind R113 (c) and R138 (replaced here by an
+exhaustive search of my own), and a point count for R116 with psi < 2 VC. All lines read again; R113, R114 (i),
+(ii), (iv) with G1, R115 bound, the singular-locus lemma, R116, R117 rederived by hand without consulting pass 1.
+Also read: papers/partition_rank_hardness.tex Theorems R116, R117 (statements and proofs, lines 203 to 208 and
+299 to 304).
+NOT done: the cited hardness theorems (fetch of arXiv:1105.4175 refused: permission not answered); R113 (c) at
+r = 5 beyond the single R138 instance (a census of two support triples, 65 536 cases, did not finish in 240 s and
+a census of all triples not in 420 s: no information); round 584 SAT data (Q_F2 of graph tensors, 2W, 3W, the 25
+supports 4x4x4); round 587, 588 data over F_3, F_5; F040; exact strength of any f_H; fields other than F_2 for
+subrank.
+
+### Findings
+
+- R113 reformulation: both directions rederived. A restriction of A (+) W is (restriction of A) + (restriction of
+  W), no cross terms; (L) for A = <r> - S gives Q(A) >= r - 1; conversely Q(A) >= Q(S1) = Q(<r> - S2). OK.
+  (a), (b): OK (pass 1 tests not repeated). (c): data, now reproduced and extended (P1): r = 3 all 512, r = 4 all
+  245 760 cases over F_2. OK.
+- Annotation of run 165 '(L) is false over F_2 by R138': confirmed without SAT: Q_F2(A) = 3 exactly (P1 (iii)).
+  The identity S + A = <5> and Q(W (+) A) = 5 belong to row of round 648 and were audited in run 170.
+- Round 586 (r = 3), round 587 algebra: reread, nothing new. Round 588 data: not re-run.
+- R114: (i), (ii), (iv) and the repaired prk step (GR_D <= prk <= sr): rederived, OK. NP factor at k = 3 is
+  2/3 (annotated in run 165). Sources unread.
+- R115: exact count sum over covers of (q-1)^(N-|Z|); bounds follow. OK. Corollary: status unchanged (OPEN GAP in
+  the original form; G1 (a), (b)).
+- Lemma (singular locus): d(sum g_i h_i) in (g, h); V(g, h) is nonempty of codimension <= 2r and lies in
+  V(grad f). OK in every characteristic (no Euler identity needed).
+- R116: upper bound (assign every edge to one cover vertex), stratification, disjointness of the z-equations,
+  psi in [max(VC, 2 nu), 2 VC]: OK. New test with psi < 2 VC (P2). Paper Theorem R116: same statement and proof;
+  the paper's 'nontrivial for D >= 7 (NP) and D >= 6 (UG)' in Theorem R117 agrees with M1 of run 166.
+- R117: GR_D <= prk <= sr; closedness with the cone argument N2 of run 166: OK. The paper proof of R117 says
+  'closed by upper semicontinuity of fibre dimension' without the cone remark (MINOR, already recorded as N2; not
+  edited in the paper).
+- No GAP, no ERROR, no new MINOR.
+
+### Tests
+
+    gcc -O2 -o sub audits/scripts/audit_r585_r648_subrank_exact_pass2.c && ./sub          (1.7 s)
+      control: <2> in 4x4x4, Q >= 3 ? 0 (expected 0)
+      control: <4>, Q >= 3 ? 1 (expected 1)
+      control: <3> in 5x5x5, Q >= 4 ? 0 (expected 0)
+      control: <4> in 5x5x5, Q >= 4 ? 1 (expected 1)
+      control: W in 3x3x3 (Q = 1), Q >= 2 ? 0 (expected 0)
+      R113 (c), r = 3, singleton supports: 512 cases, Q >= 2 in 512, witness check failures 0
+      R113 (c), r = 4, all 60 disjoint support triples: 245760 cases, Q >= 3 in 245760, witness check failures 0
+      R138 tensor A = <5> + S mod 2: 25 cells; Q >= 4 ? 0 (R138 claims 0)
+      R138 tensor: Q >= 3 by deleting indices (0, 0, 0): yes
+    ./sub r5      (optional r = 5 census of two support triples: did not finish in 240 s; no output, no information)
+
+    python3 audits/scripts/audit_r590_psi_lt_2vc_pass2.py                                  (6 s)
+      R116 stratification on instances with psi < 2 VC: 40 (hypergraph, p) cases, mismatches 0
+      (VC, psi) histogram: [((2, 3), 40)]
+
+### Verdict
+
+Lines 589 to 634: R113 (equivalence, (a), (b)), round 586 (r = 3), R114 (with G1 of run 165): second AI audit: no
+gap found (pass 2). Lines 635 to 665: R115 bound, R116, R117: second AI audit: no gap found (pass 2); Corollary of
+R115 unchanged (repaired forms (a), (b); original form OPEN GAP). Not PROVEN. A later pass should look at: the
+vertex-cover hardness sources (needs a human or a working fetch); R113 (c) census at r = 5 (how many instances
+besides R138 fail; needs a faster search or about an hour of CPU); subrank of the R138 tensor over F_3.
+

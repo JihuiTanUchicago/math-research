@@ -3432,3 +3432,35 @@ into an exact count of Z(F_q), which agrees with counts from the definition for 
 and whose degree in q is N - VC(H) on all of them), F038, R108, round 579 (with M9 of run 164), R110 (ii), R111
 (conditional on the quoted theorems, still not read by any auditor run), R112 (digit argument rederived; padding
 formula tested with the triangle tensor), the cycle formula, the lemma of round 583 (63 pairs), N2 of run 165.
+
+## Auditor revision (second AI audit, run 320, 2026-12-20, pass 2): lines 589 to 665 (rounds 584 to 591: R113 to R117)
+
+Provenance: recurring audit session (an AI session of the same family as the author; not the independent human
+review required for PROVEN). No statement and no earlier text changed; notes only. Details and tests:
+audits/AUDIT_SLICE_STRENGTH_FQ_CLAUDE.md (pass of run 320), audits/scripts/audit_r585_r648_subrank_exact_pass2.c,
+audits/scripts/audit_r590_psi_lt_2vc_pass2.py.
+
+P1 (round 585, case (c), and the annotation of run 165 that (L) is false over F_2). Both now have a check that does
+not use a SAT solver. For an r x r x r tensor T over F_2, Q(T) >= r - 1 holds iff there are an (r-1) x r matrix A
+with independent rows, a vector u != 0 and rows B_b such that the vectors w_ab = B_b (sum_i A_ai T_i) satisfy
+w_ab in {0, u} for a != b and w_00, ..., w_{r-2,r-2}, u are linearly independent (u spans the orthogonal of the row
+space of C; C is then the dual basis). This search is exhaustive and small. Results: (i) r = 3, all 512 cases of
+(c): Q >= 2. (ii) r = 4: all 60 triples (p0, q0, s0) of nonzero vectors with pairwise disjoint supports and all
+4096 choices of (p1, q1, s1), 245 760 cases (the author's run covers 8192, two patterns up to symmetry): Q >= 3 in
+every case, each witness verified from the definition. (iii) The R138 tensor A = <5> + S mod 2 (25 cells):
+Q(A) >= 4 is false over F_2 and Q(A) >= 3 is true (already on the coordinate restriction deleting index 0 in
+every factor). So Q_F2(A) = 3 as R138 states, and the target lemma (L) of round 585 is false over F_2; the words
+'if its SAT computation is right' in the verdict of run 165 can be dropped for F_2. Other fields: not tested.
+
+P2 (R116). The stratification of V(grad f_H) was confirmed by exact point counts over F_2 and F_3 on 3-partite
+and 4-partite hypergraphs with psi(H) < 2 VC(H) (all with VC = 2, psi = 3), the case pass 1 had left to the
+combinatorial formula. Smallest example: parts {a1, a2}, {b1, b2}, {c1, c2}, edges a1b1c1, a1b1c2, a1b2c1, a2b1c1:
+VC = 2 (cover {a1, b1}), psi = 3 (cover {a1, b1, c1}, every edge meets it twice), so R116 gives str(f_H) = 2 = VC.
+
+Still open from pass 1: Corollary of R115 in the form 'every fixed q >= q_0' (OPEN GAP; repairs G1 (a), (b) of run
+166 stand); the hardness theorems for vertex cover on k-partite hypergraphs behind R114 to R117 remain unread by
+any auditor run (a fetch of arXiv:1105.4175 was refused again in this run).
+
+Verdict (pass 2). R113 (equivalence, cases (a), (b)), round 586 (r = 3), R114 with the repair G1 of run 165, R115
+(two-sided bound), R116, R117: second AI audit: no gap found. Corollary of R115: unchanged (gap repaired in forms
+(a), (b); original form OPEN GAP). Not PROVEN.
