@@ -4637,6 +4637,11 @@ patterns with N(u) independent. The 'in particular' clause e(R) >= C(q, 2) and t
 contradicted (auditor variant DC': R - v is not q-colourable, hence e(R) >= C(q + 1, 2); supported by the search, not
 proved). The entries of OPEN_PROBLEMS.md (notes of rounds 1193, 1194) and of proofs/JOINT_MILESTONE_B.md (round 1194)
 carry the original wording and were not edited by the auditor.
+[Auditor, run 351 (2026-12-21): the auditor variant DC' quoted in point (2) is FALSE: a pattern with 5 extras at q = 3
+has ratio 9/8 at eps = p/2 with R - v 3-colourable; a family has ratio q (eps/p)^q (1 + ((q - 1)/(q - 2))^t). Proved
+instead: a violating pattern has d_u >= q (Auditor Lemma DOM+). The edge bound e(R) >= C(q + 1, 2) is open (no
+counterexample with at most 5 extras, q = 2 to 5). See 'Auditor revision (run 351)' at the end of
+proofs/MILESTONE_B_FILTERS_CLAUDE.md.]
 All other status lines of rounds 1175 to 1194: covered by the passes of runs 69 to 72 on the proof file; where a
 status line states a result in its original form (R270 size cap in round 1181, (*)_s in round 1182, R274 constant in
 round 1185, R276 (b) in round 1187, R280 constant in round 1191), the correction is in the proof file and, for R270,
@@ -5181,3 +5186,14 @@ nu_ind(supp <7,7,7>) = 22 (one normal form only), so the support method gives Q(
 most n(n - 1), so det R vanishes for r > n(n - 1) (n = 3, r = 7) and has no reason to vanish for r = n(n - 1)
 (n = 4, r = 12); r882_div.py rerun with the controls (4,13), (3,7), (3,6).
 No status changed. Not PROVEN: AI audit of the same family as the author.
+
+## Auditor revision (second AI audit, run 351, 2026-12-21): rounds 1175 to 1194, pass 2
+
+Scope and details: audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, 'Pass 2 of rounds 1175 to 1194 (run 351)'. One bracketed
+auditor note inserted in the run 191 revision above; no original text deleted; no status line of the author changed.
+Round 1194: the auditor variant DC' of run 191 is false (counterexample and family in the run 351 revision of
+proofs/MILESTONE_B_FILTERS_CLAUDE.md). The reading of round 1194 ('violations only from colour-forcing cores, cost
+p^(-C(q,2))') is therefore supported only by data: what is proved is that a violating pattern has d_u >= q (cost
+p^(-q), polynomial in the CLIQUE range); the quadratic edge bound is an open conjecture (DC-E). The lemmas R277 to R281
+on SPW are not affected.
+

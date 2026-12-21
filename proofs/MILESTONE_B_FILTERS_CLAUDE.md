@@ -2250,6 +2250,14 @@ proved): every pattern with t_R(host) > 0 and t_R(planted) > t_R(host) has R - v
 all violating patterns with 4 extras, q = 2, 3, 4, ten parameter sets); this would give e(R) >= C(q + 1, 2), so the
 cost conclusion p^(-Omega(q^2)) and the 'in particular' clause are not contradicted. Details: Auditor revision of run
 191 at the end of this file; script audits/scripts/audit_routeB_r1194_dense_core.py.]
+[Auditor, run 351 (2026-12-21): ERROR in the auditor's own variant DC' of run 191: it is FALSE. Counterexample with 5
+extras at q = 3 (found by exhaustive search over all 2^20 labelled patterns): extras c, x, y, z, s; edges cx, cy, cz, yz,
+zs, xs; u adjacent to c, x, y; v adjacent to all five extras. Then t_R(planted)/t_R(host) = 9/8 at eps = p/2 for every
+w_a, t_R(host) > 0, and R - v IS 3-colourable (x, y one colour, c a second, u and z the third). A family S_(q,t) gives
+ratio q (eps/p)^q (1 + ((q - 1)/(q - 2))^t), unbounded in t, for every q >= 3 and every eps < p. What is proved instead:
+Auditor Lemma DOM+ (violation forces d_u >= q and most planted weight on labellings whose N(u) uses all q dense parts).
+The edge clause e(R) >= C(q + 1, 2) has no proof and no counterexample. See 'Auditor revision (run 351)' at the end of
+this file; scripts audits/scripts/audit_routeB_r1194_dcprime_pass2.c and .py.]
 Closing summary of item 61 (rounds 1185-1194).
 - R274 (JH, DNFs up to spreadness parameters; constant repaired by audit 71), R273 aligned to SF'.
 - NEGATIVE: R275 / F165: the giant-part witness fails at the B-scale (local degree-gated codegree test, failure factor
@@ -22974,6 +22982,8 @@ proved): on SPW with eps <= p/2, t_R(host) > 0 and t_R(planted) > t_R(host) impl
 by the q dense parts; since such a graph contains a (q + 1)-critical subgraph, which has minimum degree >= q, this
 gives e(R) >= C(q + 1, 2). The status-line wording 'violations only from colour-forcing K_q cores next to u' holds for
 the searched range (4 extras, q = 4, 6) and not in general.
+[Auditor, run 351: the 'Suggested restatement' DC' above is FALSE (counterexample with 5 extras at q = 3, ratio 9/8,
+R - v 3-colourable); the search with 4 extras could not see it. See 'Auditor revision (run 351)' at the end of this file.]
 
 (3) (second item of run 191: Sections 61 to 63, rounds 1202 to 1204; one bracketed note at the end of Section 62.)
 The test of Section 62, g = OR_u (x_vu AND [codeg(v, u) >= theta2]), has the flip type (C) of point (1) as well, and
@@ -23112,3 +23122,67 @@ Scope: five places, during the carry-over pass on proofs/STATUS_ROUTE_B_CLAUDE.m
 ## Auditor revision (2026-12-21, second AI audit, run 350: Remark (1) after Theorem CC' in 'Auditor revision (run 69)')
 
 Scope: pass 2 of proofs/STATUS_ROUTE_B_CLAUDE.md rounds 1151 to 1174 (checklist rows 26c-5zc, 26c-5zd); Sections 10, 13 to 16, 19 to 33 and the revisions of runs 67, 68, 69 reread completely. Original text kept; one bracketed annotation '[Auditor, run 350 (2026-12-21), MINOR ...]' inserted in Remark (1) after Theorem CC': for alpha < (1 - 1/q)/(3 - 1/q) the typicality term must list both pair types (w_gs < w_ss there); immaterial, and outside the range alpha >= 1/2 of the theorem. No statement changed. Results: no GAP, no ERROR; auditor Lemmas EXT, GR-ind, UE and Theorem CC' rederived (GR-ind Steps 1, 2 exhaustive on all graphs with at most 6 vertices); the exhaustive minima of Lemma CNT and the table of Lemma WB reproduced (WB by an exact closed form). Scripts: audits/scripts/audit_routeB_r1156_cnt_minfam_pass2.c, audit_routeB_r1162_wb_exact_pass2.py, audit_routeB_r1165_r1174_auditor_lemmas_pass2.py. Details: audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, 'Pass 2 of rounds 1151 to 1164' and 'Pass 2 of rounds 1165 to 1174'. Not PROVEN: AI audit of the same family as the author.
+
+## Auditor revision (2026-12-21, second AI audit, run 351: Sections 47 and 53, round 1194; pass 2 of rounds 1175 to 1194)
+
+Scope and details: audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, 'Pass 2 of rounds 1175 to 1194 (run 351)'. Two bracketed
+auditor notes were inserted (after the run 191 note in Section 53; after the 'Suggested restatement' of the run 191
+revision); no original text deleted; no status changed. The statement corrected here is an AUDITOR statement (variant
+DC' of run 191, recorded there as 'not proved'), not a statement of the author.
+
+(1) ERROR: DC' is false. DC' said: on SPW with eps <= p/2, t_R(host) > 0 and t_R(planted) > t_R(host) imply that R - v
+has no proper colouring by the q dense parts. Counterexample family S_(q,t), q >= 3, t >= 1. Extras: a clique K on q - 2
+vertices, x, y, z, s_1, ..., s_t. Edges: K complete to x, y, z; yz; z s_i and x s_i for every i; u adjacent to K, x, y;
+v adjacent to every extra. (x, y are not adjacent, so N(u) = K + {x, y} is K_q minus an edge.) Since v (sparse part)
+is adjacent to every extra, all extras are dense in both densities and w_a plays no role.
+Planted (u sparse): proper q-colourings of the graph on the extras. K takes q!/2 colourings; two colours alpha, beta
+remain for x, y. If x != y (2 ways): z avoids K and y, so z has the colour of x, and each s_i avoids one colour:
+q - 1 choices. If x = y (2 ways): z has the other remaining colour, and each s_i avoids two colours: q - 2 choices.
+Total q! ((q - 1)^t + (q - 2)^t) labellings, each of weight w^(q+1+t) p^(e - q) eps^q up to the factor of the edges at v
+(the q edges at u have density eps).
+Host (u in the dense part b): N(u) must avoid b, which forces x = y and K + {x} to use the q - 1 other parts:
+(q - 1)! ways; then z = b (allowed: z is not adjacent to u), s_i has q - 2 choices. Total (q - 1)! (q - 2)^t
+labellings, with p instead of eps on the q edges at u. Hence
+    t_R(planted) / t_R(host) = q (eps/p)^q (1 + ((q - 1)/(q - 2))^t),
+which exceeds 1 for q = 3, t = 1, eps = p/2 (value 9/8; 5 extras, 14 edges), and for every q >= 3 and every eps < p
+once t is large. R - v is q-colourable (the host labelling above). So no statement of the form 'a violating pattern is
+not q-colourable after deleting v' can hold: the colourings of N(u) only need to use all q dense parts with large
+planted weight, not always.
+Checks: exhaustive search over all 2^20 labelled rooted patterns with 5 extras, exact integer arithmetic
+(audit_routeB_r1194_dcprime_pass2.c): at q = 3, eps = p/2 there are 360 labelled counterexamples to DC' for w_a = 0.3
+and 480 for w_a = 0.2 (largest ratio 9/8, attained by S_(3,1)); none at q = 2, 4, 5 with 5 extras and none at q = 3 for
+eps = p/3, p/4 (the family needs more extras there: t = 2 at eps/p = 5/12, t = 5 at eps/p = 1/4). The formula is
+confirmed with exact rationals for eight (q, t, w_a, eps, p) (audit_routeB_r1194_dcprime_pass2.py, part A). The same
+program reproduces the counts of run 191 with 4 extras (10 violators at q = 4, none with R - v colourable).
+
+(2) What is proved (Auditor Lemma DOM+; it extends Lemma DOM of Section 47 to every d_u). Let R be a rooted pattern on
+SPW with d_u >= 1 and t_R(planted) > 0, let mu be the probability measure on labellings of the extras proportional to
+the planted weight, and U(sigma) the number of dense parts not used on N_R(u). Then for every dense part b
+    t_R(host, u in b) >= (p/eps)^(d_u) * (E_mu[U] / q) * t_R(planted).
+Proof. A labelling sigma of positive planted weight has N_R(u) dense. For every dense part c unused on N_R(u), sigma
+together with u in c is admissible for the host density: the d_u edges at u now join distinct dense parts (density p
+instead of eps), and no other factor changes (vu is not an edge, the label of v is unchanged). The pairs (sigma, c) are
+distinct labellings of the host sum over all positions c of u, so sum_c t_R(host, u in c) >= (p/eps)^(d_u) sum_sigma
+U(sigma) wt(sigma) = (p/eps)^(d_u) E_mu[U] t_R(planted), and t_R(host, u in c) does not depend on c by the symmetry
+of the dense parts. []
+Consequences. (i) U >= q - d_u, so the inequality of Lemma DOM, t_R(planted) <= (eps/p)^(d_u) q/(q - d_u) t_R(host),
+holds for every d_u < q (the hypothesis d_u <= q/2 of Lemma DOM is used only for the final constant 2 eps/p). For
+eps <= p/2 and 1 <= d <= q - 1 one has (q - d) 2^d >= q (the left side is nondecreasing in d on this range and equals
+2q - 2 >= q at d = 1), so t_R(planted) <= t_R(host): every pattern with t_R(planted) > t_R(host) has d_u >= q.
+(ii) Since U >= 1 off the event A = 'N_R(u) uses all q dense parts', mu(not A) <= E_mu[U], so a violation forces
+mu(A) > 1 - q (eps/p)^(d_u) >= 1 - q 2^(-q) for eps <= p/2. This is the correct form of 'colour forcing': quantitative,
+in planted measure. It is a necessary condition only (the host density has further labellings).
+Checks: DOM+ and (i) hold on 1126 random rooted patterns with up to 5 extras, q = 2, 3, 4 (exact rationals, 0
+violations, equality in 400 cases); in the exhaustive searches the minimum of d_u over violators is exactly q for
+q = 2, 3, 4, 5.
+
+(3) Still open, stated precisely (replaces DC'; call it DC-E): on SPW with eps <= p/2, does t_R(planted) > t_R(host) > 0
+imply e(R) >= C(q + 1, 2)? Not proved. No counterexample among all labelled patterns with at most 5 extras for
+q = 2, 3, 4, 5 (minimum e(R) over violators: 3 at q = 2; 7 at q = 3, w_a = 0.3 and 6 at w_a = 0.2; 12 at q = 4; 18 at
+q = 5; C(q + 1, 2) = 3, 6, 10, 15, so the bound is attained at q = 2 and q = 3). DOM+ alone does not give it: it
+bounds the planted measure of rainbow neighbourhoods, and an edge bound needs an anti-concentration statement for
+proper colourings of graphs with few edges (heuristic only: if N(u) is a disjoint union of independently and uniformly
+coloured cliques K_s, the condition (1 - s/q)^(d_u/s) < q 2^(-d_u) forces s close to q).
+The cost reading of Section 53 (violating patterns cost p^(-Omega(q^2))) therefore rests on DC-E, which is a
+conjecture; the weaker proved fact is d_u >= q, i.e. cost at least p^(-q), which is polynomial in the CLIQUE range.
+

@@ -4529,3 +4529,64 @@ is still unproved (run 68); R267 for medium probes at scale 1/n is still unprove
 second AI audit: no gap found (rounds 1165 to 1174); one MINOR in an auditor remark, annotated in
 proofs/MILESTONE_B_FILTERS_CLAUDE.md ('Auditor revision (run 350)' at the end of that file). No entry in the shared
 files.
+
+## Pass 2 of rounds 1175 to 1194 (run 351, 2026-12-21; row 26c-5ze)
+
+Audited text: proofs/STATUS_ROUTE_B_CLAUDE.md lines 2547 to 2626 (rounds 1175 to 1194) and the run 191 revision of
+these rounds, at HEAD 0cf7efc (last research commit touching proofs/ or papers/: 10e0184 of 2026-12-10). Proof text
+behind the status lines: proofs/MILESTONE_B_FILTERS_CLAUDE.md Sections 46 to 49 and 53 and the run 191 revision.
+Angle of this pass (different from pass 1 of run 191, which reproduced the computations of rounds 1193, 1194): attack
+the one statement that pass 1 left 'supported by data, not proved', the auditor variant DC', and rederive the local
+layer on SPW (Lemmas DOM, HD) without the restriction on d_u.
+
+Scope actually read line by line: the 20 status rounds; Sections 46 (Lemma GRAM statement and the SPW paragraph), 47
+(Lemma DOM, complete), 48 (Lemma UNI, complete), 49 (Lemma HD, complete), 53 (complete), and the run 191 revision.
+NOT reread in this pass: Sections 35 to 45 (rounds 1175 to 1186: R269 to R275, F160 to F165, CT60), 50 to 52 (R280,
+R281, round 1193); their passes are those of runs 69 to 72 and 191. No Monte Carlo of the slice was re-run.
+
+Findings.
+- Rounds 1175 to 1192, status lines: OK as corrected by runs 69 to 72 and 191 (not rederived here except below).
+- Section 47, Lemma DOM (R277): OK. Rederived from the statement. The proof uses only #unused >= q - d_u, so the
+  displayed inequality holds for every d_u < q; d_u <= q/2 is needed only for the constant 2 eps/p. The five maxima
+  quoted in the computation paragraph equal (eps/p)^(d_u) q/(q - d_u) at the stated parameters (0.5556, 0.5143, 0.5556,
+  0.9259 with d_u = 1; 2.3148 with d_u = 3, q = 4): checked by hand.
+- Section 49, Lemma HD (R279): OK (reread; not retested beyond the random patterns of part B below).
+- Section 53 and round 1194, auditor variant DC' (run 191): ERROR (E351). DC' is false. Smallest counterexample:
+  q = 3, 5 extras c, x, y, z, s; edges cx, cy, cz, yz, zs, xs, uc, ux, uy, and v adjacent to all extras; ratio
+  t_R(planted)/t_R(host) = 9/8 at eps = p/2 for every w_a; R - v is 3-colourable. Family S_(q,t) with ratio
+  q (eps/p)^q (1 + ((q - 1)/(q - 2))^t). Derivation by hand and statement of what is proved instead (Auditor Lemma
+  DOM+: t_host >= (p/eps)^(d_u) (E_mu[U]/q) t_planted; violators have d_u >= q and planted measure of rainbow N(u)
+  above 1 - q (eps/p)^(d_u)): 'Auditor revision (run 351)' at the end of proofs/MILESTONE_B_FILTERS_CLAUDE.md.
+- Consequence for the reading of round 1194 (not an error of a registered statement): 'violating patterns cost
+  p^(-Omega(q^2))' is now a conjecture supported by data (DC-E: e(R) >= C(q + 1, 2)); proved is only d_u >= q.
+  Conjecture DC of the author was already false (run 191); nothing registered depends on DC or DC'.
+
+Tests (commands from audits/scripts; gcc -O2; Python 3 standard library).
+  gcc -O2 -o dcp audit_routeB_r1194_dcprime_pass2.c; ./dcp Q X KAPPA WN WD   (eps/p = 1/KAPPA, w_a/w = WN/WD)
+  all labelled rooted patterns, exact 64-bit integers; 'col' = violators with R - v Q-colourable (counterexamples to DC')
+    Q X eps/p w_a   violators (connected)   col    min e(R)  C(Q+1,2)  min d_u
+    2 4 1/2  0.3      3018 (2468)             0       3         3        2
+    3 4 1/2  0.3       570 (540)              0       7         6        3
+    4 4 1/2  0.3        10 (10)               0      12        10        4      (run 191: 10 patterns, same)
+    2 5 1/2  0.3    173495 (150960)           0       3         3        2
+    3 5 1/2  0.3     68980 (65100)          360       7         6        3      best ratio 9/8
+    3 5 1/2  0.2     84660 (78660)          480       6         6        3      best ratio 9/8
+    3 5 1/3  0.3     61360 (57510)            0       7         6        3
+    3 5 1/4  0.3     58150 (54180)            0       7         6        3
+    4 5 1/2  0.3      2580 (2530)             0      12        10        4
+    5 5 1/2  0.3        15 (15)               0      18        15        5
+  (2 s per line with 5 extras.) Counterexample printed: edges 0-2 0-3 0-4 0-5 0-6 1-3 1-4 1-6 2-3 2-5 2-6 3-4 3-6 4-5
+  (0 = v, 1 = u), ratio 1239146496/1101463552 = 9/8; it is S_(3,1) with c = 3, x = 4, y = 6, z = 2, s = 5.
+  python3 audit_routeB_r1194_dcprime_pass2.py
+    (A) S_(q,t), exact rationals, brute force over all labellings: (q, t, eps/p) = (3,1,1/2): 9/8; (3,1,1/2), w_a = 0.2:
+        9/8; (3,2,5/12): 625/576; (3,3,1/3): 1; (3,5,1/4): 99/64; (4,1,1/2): 5/8; (4,3,1/2): 35/32; (5,1,1/2): 35/96;
+        formula exact in all eight, R - v q-colourable in all eight.
+    (B) DOM+ and 'violator implies d_u >= q' on 1126 random rooted patterns (q = 2, 3, 4; up to 5 extras; eps/p in
+        {1/2, 1/3, 2/5}): 0 violations, equality in 400 cases, 106 domination violators among them.
+Not done: 6 extras (2^27 patterns times 4^6 labellings, about an hour in C; would test DC-E further at q = 3, 4); no
+attempt at a proof of DC-E beyond the remark that DOM+ does not give it.
+
+Verdict: second AI audit: no gap found in the author's proved statements of the slice that were reread (Lemmas DOM,
+UNI, HD); ERROR in the auditor variant DC' of run 191 (E351), corrected by annotation and replaced by the proved Lemma
+DOM+ and the open question DC-E. No status changed.
+
