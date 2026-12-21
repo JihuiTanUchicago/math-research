@@ -3658,3 +3658,113 @@ actual reduced solutions; children of children and 2-cycles are not in the model
 Verdict: structure lemma, R171 (linear supports), Corollary: second AI audit, pass 2: no gap found. R172: second
 AI audit: OPEN GAP as a written proof (unchanged); sentence (e) corrected in the Auditor revision of run 333
 (MINOR). R173: not re-audited in this pass. Not PROVEN.
+
+## Audit pass 2026-12-21 (run 334, pass 2): rounds 757 to 768 (row 26c-21ai: 760 reformulation, 761 deletion lemma and pivot cases, R174, 767, 768)
+
+Audited blob of proofs/SLICE_STRENGTH_FQ_CLAUDE.md: d82ffc1c07 (HEAD 14c5f41; only auditor commits since run 178).
+Lines 2317 to 2541 read completely. Angle of this pass, different from run 178: (i) the auditor's own corrected
+pivot criterion of run 178 was reread cold and tested by a third, independent method on all X, not only on those
+with the hypothesis of the round; (ii) R174 enumerated completely where run 178 did not go (F_2 at r = 4, F_3 at
+r = 3 with both weights); (iii) the example of F093 quoted in round 760 checked by hand.
+
+Scope NOT covered (unchanged from run 178): every data line of rounds 757 to 768 (CEGAR and Groebner runs, pattern
+systems, counts on sampled supports), the author programs under experiments/s22/, proofs/LEMMA_F_PROOF_CLAUDE.md
+(round 757 is only a pointer to it), and Lemma F itself, on which the reformulation of round 760 is conditional.
+
+Findings by statement.
+
+1. Round 759, normal form A = [I | N]: not without loss of generality (author's own correction, round 767 / F096;
+   inline note of run 178). Reread: the stabilizer of the unit tensor in the first factor is monomial, so
+   left multiplication of A by A_R^{-1} changes the target unless A_R is monomial. OK as annotated.
+
+2. Round 760, reformulation (codimension-one Lemma K iff nu_ind >= r, given Lemma F on the supports Z - G_p).
+   Both directions rederived: Z - G_p has r groups, so Q(Z - G_p) = r iff it has a full restriction; it is tight
+   of degree 2 as a subsupport; a PIM of Z - G_p is an induced matching of Z because the a-value p is unused;
+   conversely an induced matching of size r = d - 1 misses exactly one group. OK, conditional on Lemma F as run
+   178 says (only for 'Lemma K implies nu_ind >= r').
+   F093 example quoted there (FAILED_APPROACHES.md): Z' = {(0,1,2), (0,2,3), (0,3,1), (1,0,2), (2,1,0)}.
+   Checked by hand: tight (labels u_a = (0, 1, 5), u_b = (0, 1, 2, 4), u_c = (-6, -4, -1, -2)); no PIM (the cell
+   (0,1,2) shares b = 1 with (2,1,0); with (0,2,3) or (0,3,1) the cell (0,1,2) lies in the product of the
+   coordinate sets); full restriction over EVERY field, not only F_2: b_0 = c_2 = e_i, b_1 = c_0 = e_j,
+   b_2 = -e_j, c_3 = e_i, b_3 = c_1 = e_k gives M_1 = E_ii, M_2 = E_jj, M_0 = E_ji - E_ji + E_kk = E_kk. OK.
+
+3. Round 761, image-level deletion lemma (first sentence): reread, OK ((I, B, C) restricted to the groups other
+   than q maps Z - G_q onto the tensor with slices E_ll and X; a 3-tensor of format r x r x r has subrank r iff
+   it is equivalent to <r>, since <r> is concise).
+
+4. Round 761, 'special cases' sentence: ERROR of run 178 confirmed by a third method, and the corrected criterion
+   COMPLETED (MINOR addition): run 178 proved, for X[k,k] != 0, 'equivalent to <r> iff S is diagonal off row and
+   column k'. The case X[k,k] = 0 was left out. Statement of run 334:
+
+       Let V = <E_ll (l != k), X>. If X[k,k] = 0, the tensor with these slices is never equivalent to <r>.
+
+   Proof. Suppose V = P Diag Q with P, Q invertible. The rank-one elements of V are, up to scalars, exactly the r
+   matrices P E_ii Q = u_i v_i^T, with (u_i) independent and (v_i) independent. The r - 1 matrices E_ll = e_l e_l^T
+   (l != k) lie in V and have rank one, so they are r - 1 of these; the last one, u v^T, has u outside
+   <e_l : l != k> and v likewise, hence u_k != 0 and v_k != 0 and its (k,k) entry is nonzero. But every element of
+   V has (k,k) entry c X[k,k] = 0. Contradiction. QED.
+
+   So the complete criterion is: the tensor with slices E_ll (l != k) and X is equivalent to <r> if and only if
+   X[k,k] != 0 and X[m,m'] X[k,k] = X[m,k] X[k,m'] for all m != m' outside k. The proof of run 178 (item 1 of its
+   Auditor revision) was reread: P, Q there are the shears; an invertible element of V has c != 0 and is block
+   diagonal; N_l N_m and N_m N_l have row spaces <e_m^T> and <e_l^T>, so both vanish; correct.
+   Remark: in the setting of the round X + N Y = E_kk, so X[k,k] = 0 means Y[k,k] = 1/N: then the image-level
+   deletion of q is impossible, and that of p_k is governed by the same criterion applied to Y.
+
+5. Round 761, remark on the spurious pattern (two terms with b-support {0,1} and c-support {1,2} cannot give E_11
+   on rows {0,1} x columns {1,2}): rederived (rank one forces parallel b's or parallel c's, and then the column or
+   row space is spanned by a vector of full support). Enumerated over F_2, F_3, F_5, F_7: 0 solutions. OK.
+
+6. Round 766, R174 (Sylvester rule). Proof reread: rank(B W C^T) >= rank(B W) + rank(C) - 4 with 4 the inner
+   dimension; <e_k> = column space of s E_kk lies in the column space of B (and <e_k> in that of C by transposing);
+   if rank B <= 2 the b_i lie in a plane <e_k, w> (in <e_k> if rank B = 1). OK. The weights N and the scalar s can
+   be absorbed in the vectors (scale b_3, b_4 by N and all b_i by 1/s), so they play no role in the lemma: the
+   two F_3 enumerations below agree digit for digit, as they must.
+   Complete enumerations (new): F_2, r = 4 and F_3, r = 3: no solution with rank B + rank C > 5, none violating
+   the pattern rule, none violating the sharper form 'rank B <= 2 implies equal b-supports outside k' (dually C).
+   The bound 5 is attained and in most solutions exactly one side has equal supports, so the rule cannot be
+   strengthened to both sides. Registry row R174 agrees with the lemma as proved.
+
+7. Round 767. Rank rules: alpha = (N_m, -N_l) is nonzero in both entries for l, m in K = supp N; Sylvester gives
+   2 >= rank B + rank C - 4; void at r = 3 as the text says. Corrected normal form M_p + N_p M_q = D_p with
+   D_p = sum_k (A_R^{-1})[p,k] E_kk: rederived, OK.
+
+8. Round 768, reformulation of |K| = 1: T' (a-values p and q merged with weight N_p) is a restriction of T, so
+   Q(Z) >= Q(T') and (I, B, C) maps T' to independent diagonal slices. OK, with the reading note of run 178
+   (weighted tensor, not the support, outside F_2).
+
+Tests (all from audits/scripts/).
+
+    python3 audit_r761_r766_pivot_sylvester_pass2.py p1 2 3
+    F_2, r = 3: X tested 512; equivalent to <r>: 64; agreement with the criterion: 512 of 512; first disagreement: None
+       X[k][k] = 0: 256, of them equivalent to <r>: 0;   original hypothesis of round 761: 64, of them equivalent: 36 (false: 28);   rank-one points in a full space: 3
+    python3 audit_r761_r766_pivot_sylvester_pass2.py p1 3 3
+    F_3, r = 3: X tested 19683; equivalent to <r>: 1458; agreement with the criterion: 19683 of 19683; first disagreement: None
+       X[k][k] = 0: 6561, of them equivalent to <r>: 0;   original hypothesis of round 761: 1458, of them equivalent: 450 (false: 1008);   rank-one points in a full space: 3
+    python3 audit_r761_r766_pivot_sylvester_pass2.py p1 2 4            (all 65536 matrices; about 15 s)
+    F_2, r = 4: X tested 65536; equivalent to <r>: 512; agreement with the criterion: 65536 of 65536; first disagreement: None
+       X[k][k] = 0: 32768, of them equivalent to <r>: 0;   original hypothesis of round 761: 512, of them equivalent: 144 (false: 368);   rank-one points in a full space: 4
+    python3 audit_r761_r766_pivot_sylvester_pass2.py p1 5 3 20000      (random sample, seed 334)
+    F_5, r = 3: X tested 20000; equivalent to <r>: 623; agreement with the criterion: 20000 of 20000; first disagreement: None
+       X[k][k] = 0: 3982, of them equivalent to <r>: 0;   original hypothesis of round 761: 633, of them equivalent: 83 (false: 550);   rank-one points in a full space: 3
+    python3 audit_r761_r766_pivot_sylvester_pass2.py p1 3 4 20000      (random sample, seed 334)
+    F_3, r = 4: X tested 20000; equivalent to <r>: 15; agreement with the criterion: 20000 of 20000; first disagreement: None
+       X[k][k] = 0: 6657, of them equivalent to <r>: 0;   original hypothesis of round 761: 13, of them equivalent: 2 (false: 11);   rank-one points in a full space: 4
+    python3 audit_r761_r766_pivot_sylvester_pass2.py p2 P   (P = 2, 3, 5, 7)
+    full-support tuples 1, 256, 65536, 1679616; solutions 0, 0, 0, 0
+
+    gcc -O2 -o sylv audit_r766_sylvester_pass2.c
+    ./sylv 2                                                            (1 s)
+    F_2, r = 4, N = 1: solutions 740160; rank B + rank C > 5: 0; = 5: 534240; pattern rule violated: 0; sharp form violated: 0; exactly one side with equal supports: 604800; rank B >= 3: 302400
+    ./sylv 3                                                            (about 40 s)
+    F_3, r = 3, N = 1: solutions 31901040; rank B + rank C > 5: 0; = 5: 21565440; pattern rule violated: 0; sharp form violated: 0; exactly one side with equal supports: 22457088; rank B >= 3: 12130560
+    F_3, r = 3, N = 2: the same seven numbers
+
+The count 28 of false cases over F_2, r = 3 agrees with run 178 (found there by complete search over GL_3 x GL_3);
+the method here (enumerate V, collect the rank-one points, look for r of them with independent left and right
+factors) shares no code and no criterion with run 178. The test of 'equivalent to <r>' is exact.
+
+Verdict: round 760 reformulation (conditional on Lemma F), image-level deletion lemma, remark on the spurious
+pattern, R174, rank rules and corrected normal form of 767, reformulation of 768: second AI audit, pass 2: no gap
+found. 'Special cases' sentence of round 761: ERROR of run 178 confirmed; corrected criterion completed for
+X[k,k] = 0 (MINOR). No new GAP or ERROR. Not PROVEN.
