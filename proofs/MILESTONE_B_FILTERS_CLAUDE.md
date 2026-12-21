@@ -1886,6 +1886,14 @@ small cases violate it. Correct forms (0 violations): replace e^(-Delta_j) by ka
 2 Delta in general' is not available: a near term contained in T_t - j has conditional probability 1). In (c) read
 omega / (kappa - pi) with kappa = inf kappa_j. The far-term step is correct in its second version: Harris between
 {no far term} and the near events, and Pr[no far term | A_t^j] = Pr[no far term] >= w(L). (a): no gap found.]
+[Auditor, run 352: MINOR on the left side of (b). It must be read with X_j conditioned to 0, i.e. as the pivotal
+probability Pr[D(X - j) = 0, D(X + j) = 1 | L] (the convention of Section 30 for Inf_j; this is what the run 71 script
+tested). Read literally, with X ~ mu_L including X_j, the left side is (1 - p_j) times that and (b) is false even
+with kappa_j: D = x_1 AND x_j has Pr[D(X) = 0, D(X + j) = 1] = p (1 - p) < w kappa cr - Pi = (1 - p^2) p. In the proof
+the missing factor is the term s = t itself: Pr[not B_t | A_t^j] = 1 - p_j, which is neither 'near' nor 'far'; with
+X_j conditioned to 0, {D = 0} is the intersection over the terms s not containing j and the proof is complete as
+repaired in run 71. (a) and (c) are unaffected (p_i = 0 on giant directions; Inf_j is pivotal in Section 30). See
+'Auditor revision (run 352)' at the end.]
 Reading. JH reduces host domination for an arbitrary monotone DNF to three spreadness parameters: omega (does the
 probability that D is off depend strongly on the hidden partition? this is the label-revealing effect of Lemma LR),
 Delta (local Janson: terms overlapping a creating term become likely once it is created; this is exactly the sunflower
@@ -2283,6 +2291,13 @@ w(L) kappa cr_j(L) - Pi_j(L); both use only that X given L is a product measure,
 directions leaves the creation ratio (E_L sum_{i in G} cr_i / |G|) / (E_L sum_{j in H} beta_j cr_j / sum beta), which is
 the weighted average over terms of the first-order constants of their patterns; by the label transfer of Lemma UNI (R278),
 applied term by term, each is <= 2 max(1, 1/rho)/(w_a (1 - w_a)). []
+[Auditor, run 352: second AI audit: no gap found; rederived for the first time (run 72 had only read it). Readings
+needed: Inf_j of a host direction is the pivotal probability (Section 30), which is the reading under which JH (b)
+holds (note of run 352 in Section 44); |G_a| and n_beta are replaced by their means (1 + o(1), as in LAM); rho <= 1.
+The creation ratio is a ratio of sums over (term, edge) and the UNI injection is edge by edge, so the mediant bound
+applies. Exact test on 60 DNFs over 5 labelled vertices (all 3125 labellings, q = 4): 0 violations among the 44 with
+kappa > pi, the left side never above 0.11 of the bound (0.32 if Inf_j is read as a creation probability, which also
+holds in these cases but is not proved without an extra factor 1/(1 - p1)).]
 So on SPW narrow gates are harmless one level up: an OR / threshold of narrow AND gates is controlled by the term
 patterns (no R275-type amplification, since there is no heavy planted part) and by the spreadness parameters.
 Computation (experiments/s41/r1195_narrow_dnf.py, output r1195_out.txt; exact influences given X; random DNFs of copies
@@ -23186,3 +23201,23 @@ coloured cliques K_s, the condition (1 - s/q)^(d_u/s) < q 2^(-d_u) forces s clos
 The cost reading of Section 53 (violating patterns cost p^(-Omega(q^2))) therefore rests on DC-E, which is a
 conjecture; the weaker proved fact is d_u >= q, i.e. cost at least p^(-q), which is polynomial in the CLIQUE range.
 
+## Auditor revision (2026-12-21, second AI audit, run 352)
+Scope: pass 2 of Sections 54 to 63 (rounds 1195 to 1204) and, through Section 54, of Lemma JH (Section 44) and Lemma UNI
+(Section 48). Original text kept; annotations are marked '[Auditor, run 352: ...]' (Sections 44 and 54). Details and
+tests: audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, 'Pass 2 of rounds 1195 to 1204 (run 352)'. Scripts:
+audits/scripts/audit_routeB_r1195_r282_exact_pass2.py, audits/scripts/audit_routeB_r1202_r1204_hosts_pass2.py.
+1. Lemma JH (b) (R274), MINOR (wording; the literal reading is false). The host quantity must be the pivotal
+   probability (X_j conditioned to 0), as in the definition of Inf_j in Section 30. With X_j random the left side
+   carries a factor 1 - p_j and the inequality fails (D = x_1 AND x_j: p (1 - p) against (1 - p^2) p; in the exact
+   test 361904 of 433780 host cases fail in the literal reading, 0 in the pivotal reading). Corrected form of the
+   literal reading: Pr[D(X) = 0, D(X + j) = 1 | L] >= (1 - p_j) (w(L) kappa_j(L) cr_j(L) - Pi_j(L)). The registry
+   wording of R274 ('host-direction influence') is the pivotal reading and stands with the run 71 correction.
+2. Theorem DNF-SPW (R282): second AI audit: no gap found (first rederivation; exact end-to-end test). It is a
+   statement about pivotal host influences; for creation probabilities add the factor 1/(1 - p1).
+3. Lemma LAM (R283), pointwise form (planted creation rate <= C * Russo-weighted host creation rate at every p, C the
+   first bound of Lemma UNI with the better endpoint of each edge): 0 violations on the same 60 DNFs.
+4. Sections 61, 63: the six quoted circulant hosts recomputed from the definitions (clique number, saturation, both
+   margins): all as quoted. The twin lemma of Section 61 needs no Cauchy-Schwarz: for h' adjacent to h,
+   N(h) cap N(h') misses h', so it has at most deg - 1 elements.
+Lemma REC (R285, OPEN GAP of run 73) and Lemma ADD (R286, ERROR of run 73) were reread with the run 73 notes; the
+Russo counterexample of run 73 (two sibling pairs) was rechecked by hand, examples E1 and E2 were not recomputed.

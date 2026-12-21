@@ -4590,3 +4590,66 @@ Verdict: second AI audit: no gap found in the author's proved statements of the 
 UNI, HD); ERROR in the auditor variant DC' of run 191 (E351), corrected by annotation and replaced by the proved Lemma
 DOM+ and the open question DC-E. No status changed.
 
+
+## Pass 2 of rounds 1195 to 1204 (run 352, 2026-12-21; row 26c-5zf)
+
+Audited: proofs/STATUS_ROUTE_B_CLAUDE.md, rounds 1195 to 1204 (lines 2627 to 2666 at blob 4b848b5b32, HEAD 84f59d7), and
+the proofs they summarise: proofs/MILESTONE_B_FILTERS_CLAUDE.md Sections 54 to 63 (blob ce440a829c before this run's
+notes), with Sections 30 (definition of Inf), 44 (Lemma JH), 47, 48 (Lemmas DOM, UNI) as far as Section 54 uses them.
+Angle of this pass: Theorem DNF-SPW (R282), which run 72 only read and run 191 did not rederive, was rederived from
+the statements of JH and UNI and tested exactly end to end; the six quoted VTW hosts were recomputed by a third
+implementation. NOT done: the Monte Carlo runs r1195, r1197, r1199, r1203; the random search r1204 (only its three
+quoted hosts); the exhaustive census of r1202 (already reproduced in run 191); examples E1, E2 of run 73; literature.
+
+Findings.
+- Round 1195 / Section 54, Theorem DNF-SPW (R282): OK. Chain rederived: (i) JH (a) for a pair i inside the sparse part
+  (p_i = 0): Harris between the increasing events A_t^i and the decreasing event {D = 0}, union bound; (ii) JH (b) for a
+  host pair j in the pivotal reading, with kappa_j of run 71: Bonferroni over the creating terms, then Harris on the
+  measure conditioned on A_t^j between {no far term not containing j} (independent of A_t^j, probability >= w(L)) and
+  the complements of the near terms; (iii) division, w(L) between its inf and sup, giving omega/(kappa - pi) times
+  the creation ratio; (iv) the creation ratio is a ratio of sums over (term t, edge ab of T_t), and the injection of
+  Lemma UNI (relabel b, or a, to a dense part unused on its neighbours) is edge by edge and exact for iid labels on
+  fixed vertices, so the ratio is at most the largest per-edge constant <= C_UNI (rho <= 1).
+  MINOR (annotated in Section 44; literal reading false): JH (b) writes the host quantity as
+  'Pr[D(X) = 0, D(X + j) = 1 | L]'. With X ~ mu_L including X_j this is (1 - p_j) times the pivotal probability and (b)
+  fails: D = x_1 AND x_j gives p (1 - p) < (1 - p^2) p. The term s = t itself contributes Pr[not B_t | A_t^j] = 1 - p_j
+  and is neither near nor far in the proof. Under the convention of Section 30 (Inf_j at X_j = 0, pivotal) the
+  statement and the run 71 repair are correct; the run 71 script tested the pivotal reading (it conditions on
+  x_j = 0), so its '0 violations' is consistent with this. R282 is a statement about pivotal host influences; for
+  creation probabilities it needs an extra factor 1/(1 - p1). No registered statement changes (the registry rows of
+  R274, R282 say 'influence').
+- Round 1196 / Section 55, Lemma LAM (R283): OK. Rederived; the pointwise form (before the integration over p) was
+  tested exactly. The run 72 MINOR (1 + o(1), rho <= 1) stands.
+- Round 1197 / Section 56, Lemma GRP (R284): OK as annotated in run 72 (reread; not retested).
+- Rounds 1198, 1199 / Sections 57, 58, Lemmas REC (R285) and ADD (R286): the run 73 findings (OPEN GAP, ERROR) were
+  reread and stand; the Russo counterexample (two sibling pairs: sum of pivotal rates 2(1 - p), derivative of the
+  pivotal count 2 - 4p) was rechecked by hand. The status text of rounds 1198, 1199 still states both in the
+  original form; the withdrawal is in round 1207, the registry note of run 73 and the run 191 revision.
+- Rounds 1200, 1201 / Sections 59, 60 (F166, F167, C1201): negative results and a reformulation; reread, OK (the
+  posterior-odds identities are the definitions of disc and of the host creation rate, with the run 73 MINOR).
+- Round 1202 / Section 61: twin lemma OK (for h' adjacent to h, N(h) cap N(h') does not contain h', so its size is at
+  most deg - 1 < deg = |N(h) cap N(h)|; no Cauchy-Schwarz needed). Quoted hosts recomputed: as quoted.
+- Round 1203 / Section 62: computation; the run 191 and run 192 notes stand (not re-simulated).
+- Round 1204 / Section 63: the three quoted hosts (n = 31, 33, 35) recomputed: clique numbers 5, 6, 7, saturated,
+  margins (1, 0), (1, 3), (3, 12), as quoted.
+
+Tests (Python 3 standard library).
+  python3 audits/scripts/audit_routeB_r1195_r282_exact_pass2.py 60      (about 2 minutes)
+    JH (b), D = x_1 AND x_j, p = 1/2: PIV = 0.5000, LIT = 0.2500, w kappa cr - Pi = 0.3750
+    DNFs: 60 (NV = 5, q = 4, all 3125 labellings, exact)
+    JH (a) violations: 0
+    JH (b) with kappa_j: host cases 433780; violations PIV reading 0; violations LIT reading 361904
+    UNI first inequality <= C_UNI violated: 0
+    LAM pointwise (planted creation rate <= C_first * host Russo-weighted creation rate): violations 0, max ratio/bound 0.2313
+    R282 with kappa > pi: 44 DNFs; violations PIV 0 (max ratio/bound 0.1050); violations LIT 0 (max 0.3183); LIT with extra 1/(1-p): 0
+  (terms: edge, P3, triangle, P4, C4, 2 K_2 on 5 labelled vertices, 1 to 3 terms; w_a in {0.1, 0.2, 0.3, 0.5}, rho in
+  {0.1, 0.3, 0.5, 0.75, 1}, p in {0.2, 0.4, 0.6, 0.8}. The bound is far from tight in every case, so this test would
+  not see a wrong constant below a factor 3 to 10; it does see the reading of the host quantity in JH (b).)
+  python3 audits/scripts/audit_routeB_r1202_r1204_hosts_pass2.py         (1 s)
+    C_17({1,2,3,4,5,8}): w = 6, k = 7, saturated, margins 0, 0; C_18({1,2,4,5,6,7,9}): 6, 7, saturated, 0, 1;
+    C_13({1,2,3,5}): 4, 5, saturated, 0, -2; C_31({1,2,3,4,6,8,12,14,15}): 5, 6, saturated, 1, 0;
+    C_33({2,3,4,6,7,10,11,12,14,16}): 6, 7, saturated, 1, 3; C_35({2,5,6,7,8,9,11,13,15,16,17}): 7, 8, saturated, 3, 12;
+    twin lemma true on all six; all six hosts as quoted: True
+
+Verdict: second AI audit: no gap found. One MINOR (wording of the host quantity in Lemma JH (b); annotated, with the
+corrected literal form). No status changed; no entry in AUDIT.md, CHANGELOG.md or the registry.
