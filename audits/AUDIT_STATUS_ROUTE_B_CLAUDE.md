@@ -3981,3 +3981,60 @@ Q are auditor programs of the same model family.
 second AI audit: no gap found (pass 2; R196 for all ten types and R197 reproduced by independent programs; data
 sentences of rounds 807, 808 confirmed). No change to the proof file. Statuses unchanged (R196, R197 stay PENDING
 AUDIT: the reproduction is by an AI session of the same family).
+
+## Pass 2 of row 26c-5v, 2026-12-21 (run 346): rounds 816 to 855, different angle (exact F_2 tests of the open statements)
+
+Audited text: blob e0782c1101 of proofs/STATUS_ROUTE_B_CLAUDE.md at HEAD d23877a (no research commit to the file since
+pass 5 of 2026-12-12; only auditor commits). Scope actually read line by line this run: rounds 816 to 829 (lines
+630 to 806) and rounds 850 to 855 (lines 1048 to 1117), with the entries 'W_k' and 'Mixed Lemma F' of
+OPEN_PROBLEMS.md and F108 of FAILED_APPROACHES.md. Rounds 830 to 849 were NOT reread in this pass (reports of the
+author's own Lemma F audit; proofs audited in AUDIT_LEMMA_F_COMPLETE_CLAUDE.md and the Appendix B rows).
+Angle: pass 5 could not test W_1 or mixed Lemma F independently for lack of a subrank decision procedure. This pass
+uses audits/scripts/audit_subrank_decide.c (run 342, from the definition, no SAT, no author code).
+
+### Findings
+
+- Mixed Lemma F (round 825, open conjecture; not claimed proved). OK as recorded, and the F_2 evidence is reproduced
+  on a LARGER class than the author's: no tightness filter at all, only 'every value in at most two cells, no two
+  cells agreeing in two coordinates'. 4119 distinct supports with at most 4 values per leg and s(Z) <= 3; Q_F2 = s in
+  2580 (2359 with shared values in at least two legs); nu_ind = s in all 2580. Validation inside the same run:
+  nu_ind >= s always gave decider answer 1 (the trivial direction), and 1539 supports got the answer 0.
+  MINOR (wording, no change made): the entry writes '(tight)' after 'no two cells agreeing in two coordinates',
+  while the update of round 826 uses the exact LP tightness of r666_lin.tight_lp. These are different conditions;
+  the test above shows that at this size the weaker one is enough over F_2, so the ambiguity is harmless here.
+  Limit: s <= 3 and at most 6 cells, so nothing is said about the regime of F107 / (H_F).
+- W_1 (round 821, open conjecture). OK as recorded. Tested beyond the author's class (arbitrary F_2 parts inside q
+  distinct slices, not only 0/1 supports with values in at most two cells; the parts may overlap in cells and
+  cancel): 300 decompositions, 99 with Q = q - 1 exactly (8 with q = 2, 71 with q = 3, 20 with q = 4), a removable
+  part exists in all 99 (1, 2, 3 removable parts in 17, 37, 45 cases). Small sample: q = 4 has only 20 cases.
+  Note for readers: this does not contradict F106; F106 is the image version (parts of slice rank 1 summing to <2>,
+  Q = 2 = q - 1, removal must keep the equivalence class), W_1 asks only for the subrank.
+- Round 829 / F108, 'Q_F2(X) = 2, Q_F2(X') = 3'. OK, reproduced without SAT (T3): X has Q >= 2 and not Q >= 3,
+  nu_ind 2; X' has Q >= 3, nu_ind 3. (Pass 5 had these only by hand argument.)
+- Rounds 850 to 855 (K1, R207, R208, F111, F112, R209). Report text only; reread for consistency. OK: every 'proved'
+  there points to LEMMA_K1_CLAUDE.md or the paper (own audit rows); F112 is stated for F_2 only, as the
+  self-critique of round 854 says; R209 is conditional on Lemma K (open). The sentence of round 850 'with Lemma F
+  proved' must still be read with the audit status of Lemma F (Appendix B of papers/subrank_complexity.tex is the
+  audited proof; LEMMA_F_COMPLETE_CLAUDE.md alone is OPEN GAP, run 181). No new annotation inserted.
+  Not checked: r851_supp.py (508 supports), r853_merged.py (6912 supports), F112 (9 of 1315).
+
+### Tests
+
+    gcc -O2 -o /tmp/dec audits/scripts/audit_subrank_decide.c
+    python3 audits/scripts/audit_routeB_r816_855_pass2.py /tmp/dec 346 6000 0 1      (about 2 minutes)
+    T1 mixed Lemma F over F_2 (no tightness filter): supports 4119 (distinct after compacting, s <= 3), Q = s in 2580 (2359 with shared values in at least two legs), of these nu_ind < s: 0
+       (cells, s): [supports, Q = s, failures] [((3, 2), [178, 170, 0]), ((3, 3), [31, 31, 0]), ((4, 2), [611, 609, 0]), ((4, 3), [505, 339, 0]), ((5, 3), [1743, 738, 0]), ((6, 3), [1051, 693, 0])]
+    python3 audits/scripts/audit_routeB_r816_855_pass2.py /tmp/dec 346 0 300 2       (about 2 minutes)
+    T2 W_1 over F_2, arbitrary slice parts: decompositions 300, with Q = q - 1: 99, without a wasted part: 0
+       q: [cases with Q = q - 1, failures] [(2, [8, 0]), (3, [71, 0]), (4, [20, 0])]  number of removable parts: count [(1, 17), (2, 37), (3, 45)]
+    python3 audits/scripts/audit_routeB_r816_855_pass2.py /tmp/dec 346 0 0 3         (under 1 s)
+    T3 X: dims (3, 3, 4), Q >= 2: 1, Q >= 3: 0, nu_ind 2  (expected (1, 0))
+    T3 X': dims (3, 4, 4), Q >= 2: 1, Q >= 3: 1, nu_ind 3  (expected (1, 1))
+
+A first attempt with supports of up to 5 values per leg and 2600 decompositions did not finish in 10 minutes and
+was abandoned (negative answers of the decider at r = 3 are slow); the numbers above are from the reduced run.
+
+### Verdict of this pass
+
+second AI audit: no gap found (rounds 816 to 829 and 850 to 855 as reports; W_1 and mixed Lemma F remain open
+conjectures, now with independent exact F_2 evidence at s, q - 1 <= 3). One MINOR wording remark, no file changed.
