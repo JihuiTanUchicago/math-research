@@ -132,3 +132,11 @@ The cited bounds are the whole remaining risk: exact statements and ranges of Al
 R260 compare with "Fischer for NC1"; the halving bounds themselves do not use it). Whether
 L_{t + log2 N + O(1)}(OR_N o g) <= poly(N, L_t(g)) holds (it would make Lemma H an equivalence below Fischer's count)
 is open here.
+
+## Note of run 349 (2026-12-21): circuit-level test of Section 1 (asked for by pass 1)
+
+Done in the pass 2 of the log rounds 1074 to 1122 (audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, run 349):
+audits/scripts/audit_routeB_r1117_halving_circuit_pass2.py executes the halving step on 1200 explicit circuits with 1 to
+5 NOT gates for CLIQUE(v, k), v = 4 to 7: 3000 steps, 0 failures; three negative controls fail as they must. Section 1
+was rederived; Sections 2 to 11 were not reread in run 349. The combination with Alon-Boppana and the literature
+status of R255 to R257 remain unverified.

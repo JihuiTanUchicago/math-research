@@ -4231,3 +4231,108 @@ The decider has r <= 3, so at 4 x 4 the test does not separate rank 3 from rank 
 
 Verdict of this pass: second AI audit: no gap found. No text of the proof file changed; no entry in the shared
 files.
+
+## Pass 2 of rounds 1074 to 1122 (run 349, 2026-12-21; row 26c-5za)
+
+Audited text: proofs/STATUS_ROUTE_B_CLAUDE.md, blob 3a572a106d (HEAD 0256e8e), lines 2140 to 2338 (rounds 1074 to
+1122 and the user note before round 1122), read completely, line by line. The slice is a log of reports; every
+named result has its own proof file and audit file (list in pass 9 above). Angle of this pass, different from pass 9
+(which rederived R239 over F_2): (1) the result of the slice with the strongest consequence, the halving reduction
+behind R255 (round 1117), executed on explicit circuits with real NOT gates, the test that the audit of
+CLIQUE_NEGATION_LIMITED_CLAUDE.md (run 61) asked a later pass to make; (2) the one datum of the slice that was still
+undecided (round 1112: minimum circuit size of SAT_10; run 60 left '10 or 11'); (3) arithmetic consistency of the
+figures quoted in the topic lines.
+
+### Findings
+
+- Round 1117 / R255, halving reduction (Section 1 of CLIQUE_NEGATION_LIMITED_CLAUDE.md): OK. Rederived before
+  reading the proof. The auditor's first attempts at a dichotomy failed (after replacing the first NOT gate by a
+  constant, the new circuit is correct only where B has the matching value, and combining f_0 and f_1 doubles the
+  remaining NOT gates); the step that makes it work is that B itself is a monotone wire already present in the
+  circuit, so 'f_1 AND B' and 'f_0 OR B' cost one gate and no NOT gate: in case B, B = 0 on every k-clique-free
+  graph inside S, so f_0 OR B = f_0 = C = 0 there, and on graphs with a k-clique f_0 OR B >= C = 1 or B = 1; in
+  case A, every remaining input is >= h, so B = 1 and f_1 AND B = C. No use of fan-out or of the position of later
+  NOT gates: after the substitution the next NOT gate in topological order again reads a NOT-free wire (constants are
+  monotone).
+  Circuit-level test (new): 1200 circuits over {AND2, OR2, NOT} for CLIQUE(v, k), v = 4 to 7, built from a random
+  monotone DNF by function-preserving rewrites that create NOT gates with fan-out, NOT gates reading NOT gates and
+  NOT gates reading non-monotone wires (1 to 5 NOT gates, up to 112 gates). The step is executed on the circuit, with
+  a random S of floor(|U|/2) vertices and a random witness h in case A; after each of the 3000 steps the truth table
+  on all 2^C(v,2) inputs equals CLIQUE_k on the surviving vertices, the NOT count has dropped by one, the size is at
+  most s + (number of steps), and at least floor(v/2^t) vertices survive: 0 failures (514 case A, 2486 case B). The
+  first NOT gate always read a NOT-free wire. Three negative controls fail as they must: case B applied although a
+  witness h exists (32 of 32 wrong); case A with an h that contains a k-clique (65 of 65 wrong); the step applied to
+  a NOT gate whose input is not monotone (61 of 264 wrong). So the hypotheses 'first NOT gate' and 'h k-clique-free'
+  are both used, and the test is able to fail.
+  Limits of this test: v <= 7 only, so every surviving instance after two steps is trivial (fewer than k vertices);
+  the test checks the reduction, not the combination with Alon-Boppana, which is quoted and has never been opened by
+  an auditor.
+- Rounds 1118, 1121, 1122, exponent bookkeeping in terms of n = C(m, 2): (1/2) log2 n (vertex halving), (3/4) log2 n
+  (N ~ m^(3/2)/R^3 blocks), log2 n - 18 log2 log2 m (N = m^2/(4 R^4), R about (log m)^(4.5)): OK, they agree with
+  log2 N for the three block counts.
+- Round 1112, SAT_10 (new, closes the item left open by run 60): the minimum circuit size is exactly 11. Proof. Run
+  60: 9 essential bits (>= 8 binary gates), Markov decrease 2 (>= 2 NOT gates), and a circuit with 9 binary gates and
+  2 NOT gates. Suppose a circuit of size 10: exactly 8 binary gates and 2 NOT gates, no constants (a binary gate with
+  a constant input can be removed, leaving 7). The 8 binary gates have 16 input slots; following NOT gates backwards,
+  every slot has a source that is a variable or a binary gate. Each of the 9 essential variables is the source of at
+  least one slot (the output is a binary gate or a NOT chain over one), and each of the 7 binary gates other than the
+  output gate is the source of at least one slot (otherwise it is useless and 7 binary gates would do). 9 + 7 = 16, so
+  every source feeds exactly one slot: the circuit is a read-once formula over AND, OR with negations, and such a
+  formula is unate in every variable (induction: AND and OR of unate functions on disjoint variables; NOT reverses
+  all directions). But SAT_10 restricted to x0 = x4 = x7 = 1, x6 = x8 = x9 = 0 is (x2 and x5) or (not x2 and x3),
+  increasing in x2 at (x5, x3) = (1, 0) and decreasing at (0, 1). Contradiction. Hence 11, which equals the quoted
+  value 5k + 1 of L041 at k = 2 (the ERROR of run 60 about k = 1 stands). Unreviewed; recorded in an 'Auditor
+  revision (run 349)' at the end of proofs/SAT_CIRCUIT_LINEAR_CLAUDE.md.
+- Arithmetic of the topic lines, checked by hand: round 1075, g_2 = 4.4035 is 1/delta with delta + H(delta) = 1
+  (delta = 0.2271): OK. Round 1076, generic rank ceil(n^3/(3n - 2)) is 24 = 3n at n = 8 and 30 > 27 at n = 9: OK.
+  Round 1084, 3423/256 = 13.37, so r >= 14: OK. Rounds 1089 to 1093: 2 < 3 for cubic fields agrees with
+  ceil(3/2) = 2 of R239; F_8 x F_8 = 4, F_4 x F_16 = 3, F_4^3 = 3 agree with sum ceil(n_i/2). Rounds 1098 to 1106:
+  N^(5/2) = M^(5/4), N^3 = M^(3/2), N^4 = M^2 with M = N^2; s t^3 >= N^(5/2) gives total size N^(5/8) and
+  s t >= N^(5/2) gives N^(5/4): OK.
+- Code lengths of rounds 1076, 1079 (N_2(n, n), N_2(5, 6), N_2(6, 7)): listed as NOT reproduced in pass 9, but they
+  were reproduced by audit run 55 (AUDIT_TENSOR_RANK_LOWER_BOUNDS_CLAUDE.md). Threshold degrees of round 1109: by run
+  60. So the list of pass 9 shrinks to: parity-decision-tree depths (round 1082), Monte Carlo runs (rounds 1099,
+  1106, 1107), the integer programs behind F135, and all literature statements.
+
+No GAP, no ERROR. No MINOR in the slice itself.
+
+### NOT done in this pass
+
+The proof files behind R236 to R254 were not reopened (their audits were trusted for everything except the points
+above). Parity-decision-tree depths of round 1082 and the Monte Carlo runs: not reproduced. Sections 6 to 11 of
+CLIQUE_NEGATION_LIMITED_CLAUDE.md (R256, R257): not retested here (run 62 has a circuit-level test of Lemma D0).
+Literature: nothing opened; in particular the status of R255 to R257 against the literature (Jukna's note, arXiv
+2612.00464) is still unknown to every auditor run.
+
+### Tests
+
+    python3 audits/scripts/audit_routeB_r1117_halving_circuit_pass2.py 150      (5 s)
+    v=4 k=2 NOT=2 runs=150: steps 300 (case A 45, case B 255), failures 0, first NOT wire non-monotone 0, max size 13
+    v=5 k=2 NOT=3 runs=150: steps 450 (case A 79, case B 371), failures 0, first NOT wire non-monotone 0, max size 21
+    v=5 k=3 NOT=2 runs=150: steps 300 (case A 48, case B 252), failures 0, first NOT wire non-monotone 0, max size 37
+    v=6 k=3 NOT=1 runs=150: steps 150 (case A 19, case B 131), failures 0, first NOT wire non-monotone 0, max size 63
+    v=6 k=3 NOT=3 runs=150: steps 450 (case A 90, case B 360), failures 0, first NOT wire non-monotone 0, max size 71
+    v=6 k=3 NOT=5 runs=150: steps 750 (case A 134, case B 616), failures 0, first NOT wire non-monotone 0, max size 79
+    v=6 k=4 NOT=2 runs=150: steps 300 (case A 52, case B 248), failures 0, first NOT wire non-monotone 0, max size 97
+    v=7 k=3 NOT=2 runs=150: steps 300 (case A 47, case B 253), failures 0, first NOT wire non-monotone 0, max size 112
+    NEGATIVE CONTROL v=5 k=2 NOT=3, case B applied although a case A witness h exists: 0 of 0 wrong
+    NEGATIVE CONTROL v=6 k=3 NOT=4, case B applied although a case A witness h exists: 18 of 18 wrong
+    NEGATIVE CONTROL v=7 k=3 NOT=3, case B applied although a case A witness h exists: 14 of 14 wrong
+    NEGATIVE CONTROL v=5 k=2 NOT=3, case A with an h that is not k-clique-free: 31 of 31 wrong
+    NEGATIVE CONTROL v=6 k=3 NOT=4, case A with an h that is not k-clique-free: 24 of 24 wrong
+    NEGATIVE CONTROL v=7 k=3 NOT=3, case A with an h that is not k-clique-free: 10 of 10 wrong
+    NEGATIVE CONTROL v=5 k=2 NOT=3, step applied to a NOT gate whose input wire is not monotone: 39 of 93 wrong
+    NEGATIVE CONTROL v=6 k=3 NOT=4, step applied to a NOT gate whose input wire is not monotone: 8 of 101 wrong
+    NEGATIVE CONTROL v=7 k=3 NOT=3, step applied to a NOT gate whose input wire is not monotone: 14 of 70 wrong
+    (the control '0 of 0' at k = 2 is empty by nature: the only 2-clique-free graph inside S is the empty one)
+
+    cd audits/scripts && python3 audit_routeB_r1112_sat10_min_pass2.py           (1 s)
+    SAT_10: 8 strings; essential bits [0, 2, 3, 4, 5, 6, 7, 8, 9] (9); Markov decrease 2, so >= 2 NOT gates; 11-gate formula verified
+    SAT_10 is not unate in the variables [2]
+    read-once formulas on 3 variables: 64 functions, all unate: True; multiplexer unate: False; multiplexer among them: False
+    conclusion: no circuit of size 10 (8 binary + 2 NOT would be read-once); minimum circuit size of SAT_10 = 11
+
+### Verdict of this pass
+
+second AI audit: no gap found (rounds 1074 to 1122). No text of the log changed. One auditor datum added to
+proofs/SAT_CIRCUIT_LINEAR_CLAUDE.md (minimum of SAT_10 = 11). No entry in the shared files.

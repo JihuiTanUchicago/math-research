@@ -101,3 +101,16 @@ above; no original text removed. The file contains one lemma (Section 1), data (
 5. Section 3 (b) and F141 are a heuristic account, not a proof: "within gate elimination the ratio 5/4 is the natural
    limit" is not a theorem of this file, and the "(5 + 3 * 1)/4 = 2" sentence is not a derivation. The literature
    values (Li-Yang 3.1n; Iwama-Lachish-Morizumi-Raz 5n) are quoted, NOT checked.
+
+## Auditor revision (2026-12-21, second AI audit, run 349)
+
+No original text changed. Addition to item 2 of the run 60 revision ('the minimum is 10 or 11'): the minimum circuit
+size of SAT_10 (gates AND2, OR2, NOT, all counted) is exactly 11. A circuit of size 10 would have exactly 8 binary
+gates and 2 NOT gates (9 essential bits; Markov decrease 2) and no constants. Its 16 binary input slots, followed
+backwards through NOT gates, have as sources the 9 essential variables and the 7 binary gates other than the output
+gate, each at least once; 9 + 7 = 16, so each exactly once, and the circuit is a read-once formula over AND, OR with
+negations, hence unate in every variable. SAT_10 is not unate in x2 (with x0 = x4 = x7 = 1, x6 = x8 = x9 = 0 it is
+(x2 and x5) or (not x2 and x3)). So the size-10 search could only have returned "no", and the 11-gate formula of run 60
+is optimal; this equals the quoted L041 value 5k + 1 at k = 2. Status: auditor datum, unreviewed by a human.
+Details and the check of the facts used: audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md (pass 2 of rounds 1074 to 1122),
+audits/scripts/audit_routeB_r1112_sat10_min_pass2.py.

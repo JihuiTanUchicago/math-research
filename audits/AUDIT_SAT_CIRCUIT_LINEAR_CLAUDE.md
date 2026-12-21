@@ -52,3 +52,10 @@ proof file and agrees with experiments/s32/r1112_satmin.py on the counts. Litera
 ### For a later pass
 
 The exact statement and range of L041; whether the minimum at n = 10 is 10 or 11 (11 if L041 holds at k = 2).
+
+## Note of run 349 (2026-12-21): the open item 'minimum at n = 10 is 10 or 11' is closed
+
+Exactly 11: a circuit with 8 binary gates on 9 essential variables is a read-once formula, hence unate, and SAT_10 is
+not unate in x2. Proof and check: audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, 'Pass 2 of rounds 1074 to 1122';
+audits/scripts/audit_routeB_r1112_sat10_min_pass2.py; 'Auditor revision (run 349)' in the proof file. This was not a
+pass over the file: Sections 1 and 3 were not reread. Still open: the exact statement and range of L041.
