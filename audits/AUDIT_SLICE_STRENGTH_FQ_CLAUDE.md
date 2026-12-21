@@ -3489,3 +3489,88 @@ step of R167 (not written; a complete case analysis is needed, see the revision)
 Verdict: R162 to R166: second AI audit, pass 2: no gap found (R164, R165 through the run-176 repairs, which
 now have a second auditor reading but still no human reader). R167: second AI audit: OPEN GAP as a written
 proof (simultaneous compatibility of the (ii) conditions). Not PROVEN.
+
+## Run 332 (2026-12-21), pass 2: lines 2000 to 2148 (rounds 751 to 753, row 26c-21af) and lines 2150 to 2211 (round 754, row 26c-21ag)
+
+Audited blob of the proof file: 8bd0d79806 (last commit touching it: aaf1f7d, an auditor commit; no research
+commit since run 331). Read line by line: rounds 749 to 754 (749, 750 as context), with the auditor notes of
+runs 176, 177. Registry rows R168, R169, R170 read. Not read: author programs experiments/s22/r751_* to r754_*,
+LEMMA_F_PROOF_CLAUDE.md (R204 / R205), Appendix B of papers/subrank_complexity.tex.
+
+Angle of this pass. Pass 1 (run 177) tested on sampled supports with the complete solver of run 176. Here
+nothing is sampled and no earlier solver is used: the local statements mention only the groups p, p', q' (or
+the mutual pair), so they are statements about a small abstract constraint system; ALL sharing patterns among
+the cells of these groups and ALL support patterns of their value vectors are enumerated (a relaxation of the
+reduced system: values may also be held by outside groups whose rules are not imposed).
+
+Findings by statement, row 26c-21af.
+- Lemma S2: OK (0 of 10896 shared values in the model off <e_j>).
+- 'degenerate ... at most one by Lemma S' (round 750, used in 751 to 753): OK; two degenerate cells never
+  occur for p or for p' (hand: b_x = b_y = {j} kills the carrier at i; b_x = {j} gives c_y = {i} != {j}).
+- Lemma S in the form of Step 2: OK.
+- V3, F091, V4, round 752: data and rules; nothing claimed as proved; not reproduced.
+- R168 Step 1: local claims OK in the stronger form 'q'' with non-vanishing cells (free not needed)'.
+- R168 Step 2: shapes OK (through-contact: the vector of w is {j, k} and the value of x is on <e_j>). The
+  note of run 177 stands: (a), (b) list forced takings only.
+- R168 Step 3: OK; a killer is never direct / direct or through / through; never two killers.
+- R168 Step 4: shape of w-bar OK in all 16 killer solutions of the model (per type of q': the F091 shape is
+  the only one; w-bar is always degenerate for p'); no cell of q'' at the direct-side value of w-bar; in a
+  killer configuration no cell of q'' vanishes (claim of run 177, item 1: confirmed exhaustively).
+- R168 Step 5 and the theorem: the OPEN GAP of run 177 stands unchanged (compatibility of the typed
+  orientations with (ii) for x; Steps 1, 4, 5). Nothing in this pass bears on it; it is a statement about
+  whole components, not about the triple p, p', q'. As recorded in checklist row 26c-5i, the final proof of
+  Lemma F is Appendix B of the paper (audited in runs 41 to 44), not this history sketch.
+
+Findings by statement, row 26c-21ag.
+- R169, 'L nonempty': OK; third independent enumeration: 35 sharing patterns, every one has model solutions,
+  L is empty exactly for the two labellings of the crossed four-share. The crossed four-share HAS model
+  solutions (2), so the rules of the pair alone do not exclude it: tightness is really used. Non-tightness of
+  the crossed four-share rederived by hand over Q (the four equations give 2 gamma_0 = 2 gamma_1).
+- R169 decoupling: the sketch is correct but leans on three facts it does not state; all three written out
+  and proved in the Auditor revision of run 332 (MINOR, completeness of the sketch):
+  (D1) H_c' and H_b' have maximal degree 2 (value degree 2), so every component is a path or a cycle; without
+       this, 'oriented away from the pair' would fail for a typed cycle hanging off a pair value;
+  (D2) growth lemma: along a run of type-c groups with non-vanishing cells starting at a forced-out cell, the
+       supports strictly grow; hence two forced groups never face each other through free groups, and no group
+       is forced toward a rank-2 value through free groups unless its index lies in the plane. This answers
+       the question left by pass 1 ('two forced groups facing each other: confirm directly'): excluded by the
+       rules alone, no Hall argument needed;
+  (D3) a typed group adjacent to a pair value is free or forced AWAY from it.
+- R170 (1): same remarks. MINOR (wording): 'an unpicked typed cell whose partners include a rank-2 pick would
+  need its group''s index in I_P' is false as a blanket sentence: a type-c cell u at a b-value of a rank-2
+  group exists in the model (same-side contact; 3 of 6 neighbour patterns). It is true for cross-side
+  contact. The conclusion (no induced violation at u) holds: the c-value of u cannot be taken by a pick
+  (argument in the Auditor revision). No consequence.
+- R170 (2), Corollary: reread, OK; not retested (pass 1 did).
+
+Tests (run from audits/scripts; all under 3 s).
+
+    python3 audit_r751_r753_ownerpair_pass2.py 4
+    patterns 3854 (per type of q'' 1927), sol 26452, p_nodeg 2204, p_onedeg 24248, shared 10896, through 144,
+    killers 16, wbar_degenerate 16; F1, S2, deg2, deg2p, lemS, st1a, st1b, st1c, st1d, st2, st2b, qvan, C1, C2,
+    st4x, kk: all 0
+    python3 audit_r751_r753_ownerpair_pass2.py 5
+    sol 47172, p_nodeg 3884, p_onedeg 43288, shared 19856, through 144, killers 16; all failure counters 0
+    python3 audit_r751_r753_ownerpair_pass2.py 4 nopair       (control: pairing rule dropped)
+    sol 7398188, F1 3341656, lemS 2590736, st1b 4928, st1d 15184, st2 3920, st2b 5280, qvan 1008, C2 2016,
+    st4x 864 (S2, deg2, st1a, st1c, C1, kk stay 0: they do not use the pairing rule)
+    python3 audit_r754_mutualpair_pass2.py
+    sharing patterns 35, sol 315, patterns_with_solution 35, crossed_sol 2; L empty exactly for the two crossed
+    patterns; typed neighbour: 6 patterns, 3 with u vanishing (all forced away), 3 with u non-vanishing (u''
+    non-vanishing, b_u'' = b_u + {index}); 0 failures
+    python3 audit_r754_forced_runs_pass2.py
+    m = 1: B 0;  m = 2: A 0, B 0 (control without pairing: A 69696, B 3168);  m = 3: A 0, B 0
+
+Scope of the abstract models (limits). Relaxations: counts are counts of model patterns, not of restrictions
+or supports. They test the local statements only. Not tested here: the selection rule, (ii), any orientation
+statement (hand only in this pass), V5 as a rule (pass 1: 65372 solutions), F = L and F = PIM(Z_P) as
+statements about whole supports (pass 1: 42470 solutions).
+
+Not done: author data of rounds 751 to 754 and author programs; R204 / R205 in LEMMA_F_PROOF_CLAUDE.md;
+segments with m >= 4 in audit_r754_forced_runs_pass2.py (the hand proof of D2 is for all m); R170 (2) and the
+Corollary not retested.
+
+Verdict: Lemma S2, R168 Steps 1 to 4 as local statements: second AI audit, pass 2: no gap found. R168 as a
+written proof: second AI audit: OPEN GAP (unchanged since run 177). R169, R170, Corollary: second AI audit,
+pass 2: no gap found; three implicit facts of the decoupling written out, one sentence of R170 (1) corrected
+in the Auditor revision (MINOR). Not PROVEN.
