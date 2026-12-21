@@ -4762,3 +4762,61 @@ Tests.
 Verdict: second AI audit: no gap found (pass 2, partial scope as stated). One MINOR annotation (Section 93) and an
 'Auditor revision (run 353)' at the end of proofs/MILESTONE_B_FILTERS_CLAUDE.md.
 
+
+## Pass 2 of rounds 1235 to 1244 (run 354, 2026-12-21): row 26c-5zj
+
+Audited text: proofs/STATUS_ROUTE_B_CLAUDE.md lines 2792 to 2830 (rounds 1235 to 1244) at HEAD 45dc8a8, read
+completely; Sections 95 to 104 of proofs/MILESTONE_B_FILTERS_CLAUDE.md with the run 77, 78 and 192 notes read line by
+line. Angle: Lemma STAR (R306) tested from the graph model and its part (b) on all monotone functions for the first
+time (run 78 had tested the bound on one family through the mixture formula); Section 103 (a), flagged by row 26c-42m
+as 'orders by computation', computed exactly for a codegree threshold. Computations r1236, r1238, r1241, r1243 of the
+author were NOT re-run (numpy); the max-degree orders of F174 were again not computed.
+
+Findings.
+- Round 1235 / Section 95, Lemma SDNF (R301): OK (reread; case split, Harris, union bound; Corollary 1 arithmetic
+  tau n^3/(2^w kappa^3 N) = 2 tau n/(2^w kappa^3) (1 + O(1/n))). Run 77 MINOR stands.
+- Rounds 1236, 1237, 1239 / Sections 96, 97, 99 (SMON, VB, SXC): OK, reread; scale check
+  int_0^a n C(s n, 2) J ds = kappa^3 J / 6 confirmed. Not retested (exhaustive tests of run 78 on 5 vertices stand).
+- Round 1240 / Section 100 (F174, RCH): OK by reading; orders of the max-degree example still by hand only.
+- Round 1242 / Section 102, Lemma STAR (R306): (a), (b), first clause of (c): OK.
+  (a) from the model: law of the star of v in W + E(K) equals (1 - a) mu_p' + a mu_q1 exactly (Part 1, rationals).
+  (b) rederived: h = D_i g is a 0/1 function of the other M - 1 bits, |D_j h| <= h(x^(j=1)) + h(x^(j=0)),
+  E[h(x^(j=1))] = E[h ; x_j = 1]/q <= E h / q and likewise with 1 - q; sum over the M - 1 indices j != i. So the
+  proof gives the constant M - 1 (the statement has M); M - 1 is sharp (AND of all bits: ratio 1 - q). Part 2
+  confirms it on all monotone functions with M <= 5. Arithmetic of (c): (1/2) N a^3 M = kappa^3 / 4 (1 + O(1/n)).
+  The run 78 ERROR on the 'i.e.' clause of (c) stands and is correctly carried into Section 103 by the author.
+- Round 1243 / Section 103 (a): OK as a heuristic, now with one exact data point. The function
+  g = [codeg(1,2) >= th] depends on two stars; under binomial planting the n - 2 summands are independent given the
+  status of the two vertices, and the planted law of the codegree is the exact mixture
+  (1-a)^2 Bin(r0) + 2a(1-a) Bin(r1) + a^2 Bin(r2), r0 = p'^2, r1 = (1-a) p'^2 + a p', r2 = (1-a) p'^2 + a, against
+  Bin(n - 2, p^2). The mean is NOT matched at first order: mean(r) - p^2 = a^3 (1 - p')^2 (1 - a) (the cherry excess
+  of Proposition DM), which contributes N * defect / (Delta I) = kappa^3 (1-p)^2 / (4 p n Delta), negligible; the
+  second-order (variance) term gives ratio about kappa^3 (1-p)^2 z / (4 Delta sqrt(n (1 - p^2))) (1 - 1/allowance),
+  the single-vertex rate of Section 101 times sqrt(p/(1+p)) = 0.596. Part 3: exact worst ratios 199.5, 449.5, 465.9,
+  359.0, 232.2 at n = 10^2 to 10^6 (single vertex: 266.9, 674.8, 760.4, 592.2, 382.9), prediction 190.9 to 227.4.
+  So the sentence 'thresholds of max codegree fall under the same second-order rate' is confirmed for one pair's
+  codegree; this is also a first exact two-star case of the question in self-critique (2) of round 1244. The max
+  over pairs and T_v were not computed.
+- Round 1243 / Proposition D2S (R307): OK, conditional (arithmetic (1/2) N a^3 sqrt(M) = kappa^3 / (4 sqrt n)). Remark
+  (answers the open note of row 26c-42m for the form C1243'): with L = 1 + log^+(1/phi'), x sqrt(L(x)) <= max(1, x)
+  for all x > 0, so under C1243' the RCH condition N * defect <= tau (1 + Delta phi') would follow already from
+  sqrt(n) >= C kappa^3 / (4 q (1-q) tau Delta), without the factor sqrt(log n) (still subject to the sup-versus-point
+  restriction of run 78). This is moot for the record, since C1243' is refuted in Section 105 (F176); with C1243''
+  (log(M / phi'^2)) the factor sqrt(log n) is genuinely there.
+- Round 1244 / Section 104: OK; control: maxima 0.4088, 0.5319, 0.5866, 0.6142 of the corrected ratio reproduced for
+  M = 2 to 5 by a third independent enumeration (Part 2). M = 6 not redone (run 192 stands).
+
+Tests.
+  python3 audits/scripts/audit_routeB_r1242_star_codeg_pass2.py      (5 s)
+    Part 1: 504 (function, parameter) cases; max |planted - mixture| = 0; max of |defect| - Jensen bound (grid sup) = 0.000e+00
+    Part 2: M = 2: 6 monotone functions, 5 level vectors; violations of (b) with M - 1: 0; max ratio 0.9950 (AND, q = 1/200); C1243' ratio max 0.4088
+    Part 2: M = 3: 20, 10; violations 0; 0.9950; 0.5319      M = 4: 168, 26; violations 0; 0.9950; 0.5866
+    Part 2: M = 5: 7581 monotone functions, 96 level vectors; violations 0; max ratio 0.9950 (AND); 0.6142 at q = 0.38
+    Part 3: n=100 kappa=21: worst th=38 (z=1.837) N*defect=244.8 allowance=1.227 ratio=199.5; prediction 190.9
+    Part 3: n=1000 kappa=30: th=326 (z=1.661) 817.7, 1.819, ratio 449.5; prediction 387.1
+    Part 3: n=10000 kappa=39: th=3109 (z=1.842) 1305, 2.802, ratio 465.9; prediction 426
+    Part 3: n=100000 kappa=48: th=30558 (z=2.125) 1507, 4.199, ratio 359; prediction 343.1
+    Part 3: n=1000000 kappa=57: th=303623 (z=2.446) 1351, 5.819, ratio 232.2; prediction 227.4
+  (Part 1: the Jensen bound is attained with equality by functions with quadratic phi.)
+
+Verdict: second AI audit: no gap found (pass 2, partial scope as stated). No change to any proof file for this row.
