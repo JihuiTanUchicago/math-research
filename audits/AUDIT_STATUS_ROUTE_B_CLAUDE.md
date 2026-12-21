@@ -3899,3 +3899,85 @@ auditor program (for d = 4 they are superseded by R190 to R192, which are proofs
 
 second AI audit: no gap found (pass 2; round 805 classification and the F_2 verdicts reproduced; R189 dimension count
 confirmed). No change to the proof file for this slice. Statuses unchanged.
+
+## Pass 2 of rounds 807 to 815, 2026-12-21 (run 345; checklist row 26c-5u)
+
+Audited text: proofs/STATUS_ROUTE_B_CLAUDE.md, blob e0782c1101, from 'Round 807.' to the end of round 815 (lines 531 to 629);
+registry rows R196, R197. Angle: the item pass 1 (run 186) named as the valuable test and left undone, namely the
+d = 5 computations: R196 (Q < 4 over F_2 for the ten types) and R197 (the ten types are the whole class), each with a
+program that shares no code with experiments/s22, and the data sentences of rounds 807, 808 about the ten types. The
+proofs R193, R194, R195, the evaluation argument of round 811 and the deletion inequality were read again against the
+pass 1 derivations (no new derivation written; nothing to add).
+Not checked: F101 (point counts, GR = 4), F103 (characteristic-2 geometric rank algorithm, GR = 7 on the one-clause
+gadget), the F102 search, the ILP validation of round 815, the author's programs r807_ffd.py / r811_ffd.py themselves
+(sympy is not available here; their verdicts are reproduced, their code was read but not run), anything over a field
+other than F_2, the protocol paragraphs (topic checks, literature, self-critiques).
+
+### Findings
+
+- R196 (rounds 807 to 811, completed in round 824), all ten types. OK, reproduced (T2): Q(T_Z) < 4 over F_2 for each of
+  the ten supports of r807_types.txt. Method (new program audit_codim1_subrank_f2.c, from the definition of the
+  subrank, without the determinant of R186): Q(T) >= r = d - 1 iff for some u != 0 in the first leg and some B the
+  slices M_k of the quotient by u satisfy 'B M_k C^T diagonal for all k, the diagonals spanning F^r' for some C.
+  Entry (i, j) of B M_k C^T is (row i of B M_k) . c_j, so the rows of C decouple: c_j runs over a subspace W_j cut out
+  by the rows i != j, the vector of diagonal entries v_j = ((B M_k)_j . c_j)_k runs over a subspace V_j of F^r, and the
+  condition is an independent choice v_j in V_j. B runs over the sets of r distinct nonzero rows of rank r (the
+  condition is invariant under simultaneous row permutations of B and C). 31 x 26040 = 807240 pairs (u, B) per run;
+  no run finds a restriction. Each type was run with the enumerated leg b, with the enumerated leg c where c has 5
+  values (types 6, 8), and with the legs a and b exchanged (u on the b-leg): 22 runs, all negative; two positive
+  controls with an induced 4-matching are found. The program agrees with audit_subrank_decide.c (run 342, plain search
+  over (A, B)) on 1500 random 3 x 3 x 3 tensors (r = 2; 232 negative) and on 43 tensors of format 4 x 4 x 4 (r = 3; 27
+  negative, among them the Segre type and <2,2,2>). Together with nu_ind = 3 (T3) this gives Q = 3 over F_2 for the
+  ten types, as the registry row says.
+- R197 (round 812), classification. OK, reproduced (T4, audit_routeB_r812_enum5.py, standard library, exact tightness
+  over Q through the kernel of the incidence matrix): 6345 partial matchings of the 10 cells without a pair inside a
+  group, 16 orbits of the b-matching under S_5 x (Z/2)^5, 367 supports in the class, 10 isomorphism types (leg and
+  value permutations, exact backtracking), in bijection with the ten supports of r807_types.txt. The numbers 16, 367
+  and 10 are those of the registry row and of r812_enum5.txt. At d = 4, nu_ind = 2 the same script gives 513
+  matchings and the 2 types of round 805. So the LP tightness test of the repository made no error on this class.
+- Round 807 (2), data sentences. OK (T3): the ten supports satisfy the class conditions, are pairwise non-isomorphic,
+  have nu_ind = 3, and each of the 50 group deletions leaves nu_ind = 3; exactly 8 types have two c-values lying in a
+  single cell (types 6 and 8 have none: all three legs have 5 values).
+- Round 808, 'types 6 and 8: every bipartite graph between two legs is 2-regular on 5 + 5 vertices'. OK (T3), and
+  these are the only two such types.
+- Remark (no statement affected): experiments/s22/r810_f2_status.txt still shows types 5 to 10 as incomplete; it is
+  a snapshot of round 812. The segment files r807_out/seg_p{0,1}_t{5..10}_* each contain a DONE line and no FOUND
+  line, in agreement with the round 824 sentence of the registry row R196.
+- Remark: type 6 has no pair (u, B) at all with every V_j != 0 (in each of its three runs), i.e. for type 6 the
+  diagonal condition alone already fails; for the other types candidates exist (24 to 1684 pairs) and fail only at
+  the independence of the diagonals. This could be a starting point for a hand proof at d = 5 for type 6 (research,
+  not audit).
+
+### Tests
+
+    python3 audits/scripts/audit_routeB_r807_815_pass2.py 40        (about 45 s; compiles the two C programs)
+    T1 3 x 3 x 3, r = 2: 1500 random tensors (1 to 14 cells), agreement True, Q >= 2 in 1268
+       4 x 4 x 4, r = 3: Segre type, <2,2,2>, control, 40 random tensors (3 to 9 cells): agreement True; values (Segre, <2,2,2>, control) = [0, 0, 1]; Q >= 3 in 15 of the random ones
+    T2 r807_types.txt: 10 types; numbers of (a, b, c) values: (5, 5, 6) except types 6 and 8: (5, 5, 5)
+       22 runs (type, leg arrangement), 807240 pairs (u, B) each: Q >= 4: 0 in every run
+       pairs with all V_j != 0, enumerated leg b: 398, 462, 1344, 1644, 694, 0, 1684, 180, 1470, 303 (types 1 to 10)
+       types with Q >= 4 over F_2: 0 of 10 ; controls (nu_ind = 4, 4): [1, 1]   (5 s)
+    T3 class conditions (two cells per group, b- and c-values in at most two cells, linear, connected, tight over Q): True
+       nu_ind of the ten types: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+       nu_ind after deleting one group (5 deletions per type): [3]
+       number of single-cell c-values per type: [2, 2, 2, 2, 2, 0, 2, 0, 2, 2] ; types with two: 8
+       types whose three leg graphs are 2-regular on 5 + 5 vertices: [6, 8]
+       isomorphic pairs among the ten types: []
+
+    python3 audits/scripts/audit_routeB_r812_enum5.py        (6 s on 2 cores)
+    T4 d = 5, target nu_ind = 3; partial matchings without a pair inside a group: 6345
+       orbits of b-matchings: 16
+       supports in the class (b-matching up to group symmetry): 367 ; isomorphism types: 10
+       numbers of (b, c) values per type: 2 x (5, 5), 8 x (6, 5)
+       bijection with the ten types of r807_types.txt: True
+    python3 audits/scripts/audit_routeB_r812_enum5.py 4 2    : 513 matchings, 10 orbits, 10 supports, 2 types
+
+Limits: everything here is over F_2 (R196 claims nothing else). The decoupling argument of the new program is written
+in its header and was checked only by the agreement tests of T1 and the positive controls; both programs that decide
+Q are auditor programs of the same model family.
+
+### Verdict of this pass
+
+second AI audit: no gap found (pass 2; R196 for all ten types and R197 reproduced by independent programs; data
+sentences of rounds 807, 808 confirmed). No change to the proof file. Statuses unchanged (R196, R197 stay PENDING
+AUDIT: the reproduction is by an AI session of the same family).
