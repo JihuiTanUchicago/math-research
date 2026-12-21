@@ -4336,3 +4336,63 @@ Literature: nothing opened; in particular the status of R255 to R257 against the
 
 second AI audit: no gap found (rounds 1074 to 1122). No text of the log changed. One auditor datum added to
 proofs/SAT_CIRCUIT_LINEAR_CLAUDE.md (minimum of SAT_10 = 11). No entry in the shared files.
+
+## Pass 2 of rounds 1123 to 1150 (run 349, 2026-12-21; row 26c-5zb)
+
+Audited text: proofs/STATUS_ROUTE_B_CLAUDE.md, blob 3a572a106d, lines 2339 to 2450 (rounds 1123 to 1150), read
+completely. Log of reports; named results have their own audit files (list in pass 10 above). Angle of this pass:
+the data of rounds 1147 and 1148 that no audit pass had recomputed (pass 10 rebuilt the count table of round 1147
+but not the WL columns; run 66 checked Lemmas TW, DEL, HYB by reasoning only and did not re-run the census), from
+proofs/MILESTONE_B_FILTERS_CLAUDE.md Sections 6 and 7, which were reread completely for this purpose.
+
+### Findings
+
+- Round 1147, WL columns of the table of Section 6: reproduced. For the bases K4, K3,3, Petersen (m = 16, 24, 40)
+  K(B, even) and K(B, odd) are 1-WL equivalent and equivalent under the folklore two-dimensional WL on ordered pairs
+  (the strongest convention called 2-WL, so the statement holds under every convention). Controls: the same code
+  separates C6 from two triangles at dimension 2 and not at dimension 1, and three-dimensional WL separates the pair
+  on the K4 base, as it must (K4 counts 8 / 0). 'Isomorphic: no' follows from the clique numbers (pass 10).
+- Round 1148, Lemma TW and Lemma DEL as explicit maps: OK. The flip of x_uv is a bijection of the vertex labels and
+  an isomorphism K(B, c) -> K(B, c + e_u + e_v) for every edge of the three bases and both parities (60 maps); and
+  K(B, 0) - class(v) and K(B, e_v) - class(v) are EQUAL as labelled graphs for every v (20 cases), which is the
+  remark of run 66. Together with TW (move the charge from vertex 0 to v along a path) this is the deletion
+  isomorphism 'for all 6 constraints (K3,3) and all 10 constraints (Petersen)' of the note.
+- Round 1148, census on the K3,3 base: reproduced exactly. Induced 5-vertex subgraphs: 29 isomorphism classes,
+  identical counts for even and odd. Induced 6-vertex subgraphs: 26 classes with different counts (96 classes occur
+  in the even graph, 95 in the odd one, 98 in the union; K6: 16 / 0). Also K3 416 / 416, K4 336 / 336 (the table of
+  round 1147), K5 96 / 96.
+- MINOR (wording of the topic line of round 1147, not annotated): 'agree exactly on ... K4 counts ... (computation
+  on K4, K3,3, Petersen)' is true for K3,3 and Petersen only; on the K4 base the K4 counts are 8 / 0, as the table
+  and the parenthesis under it in the proof file say.
+- Rounds 1123 to 1146, 1149, 1150: reread; nothing to add to pass 10. The status of round 1147 ('first candidate
+  pair that survives every filter') was withdrawn by round 1149 after audit run 65 (F152); the data above are
+  correct as data and do not revive the candidate.
+
+No GAP, no ERROR.
+
+### NOT done in this pass
+
+Round 1140 at n = 5 (negation savings; the n = 4 case was done by run 64; no SAT solver here and no substitute was
+written). Tribes and Monte Carlo computations of rounds 1137, 1138, simulations of rounds 1143, 1146, 1150. The
+proof files of items 50 to 57 were not reopened except MILESTONE_B_FILTERS_CLAUDE.md Sections 6, 7. No literature.
+The CFI argument of Lemma TS (k-WL equivalence for k up to a constant times the treewidth of B) is still unwritten
+in the repository; only dimensions 1 and 2 on three bases are computed.
+
+### Tests
+
+    cd audits/scripts && python3 audit_routeB_r1147_r1148_wl_census_pass2.py
+    controls: C6 vs 2 K3: 1-WL equal True (must be True), 2-WL equal False (must be False)
+    K4       m = 16: 1-WL equal: True; 2-WL (folklore, pairs) equal: True; 3-WL equal: False (must be False: K4 counts 8 / 0)
+    K4       Lemma TW: flip of every edge variable is an isomorphism K(B,c) -> K(B,c+e_u+e_v) (12 maps): True; Lemma DEL: K(B,0) - class(v) = K(B,e_v) - class(v) for all 4 v: True
+    K3,3     m = 24: 1-WL equal: True; 2-WL (folklore, pairs) equal: True
+    K3,3     Lemma TW: ... (18 maps): True; Lemma DEL: ... for all 6 v: True
+    Petersen m = 40: 1-WL equal: True; 2-WL (folklore, pairs) equal: True
+    Petersen Lemma TW: ... (30 maps): True; Lemma DEL: ... for all 10 v: True
+    K3,3 base, induced 3-vertex census: classes occurring 4 (even) / 4 (odd), union 4; classes with different counts: 0; K3 count 416 / 416
+    K3,3 base, induced 4-vertex census: classes occurring 11 (even) / 11 (odd), union 11; classes with different counts: 0; K4 count 336 / 336
+    K3,3 base, induced 5-vertex census: classes occurring 29 (even) / 29 (odd), union 29; classes with different counts: 0; K5 count 96 / 96
+    K3,3 base, induced 6-vertex census: classes occurring 96 (even) / 95 (odd), union 98; classes with different counts: 26; K6 count 16 / 0
+
+### Verdict of this pass
+
+second AI audit: no gap found (rounds 1123 to 1150). No text changed; no entry in the shared files.
