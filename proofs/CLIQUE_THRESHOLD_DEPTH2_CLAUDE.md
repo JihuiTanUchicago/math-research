@@ -569,3 +569,27 @@ x = e_b, parity_m, IP_m, the top-weight cap C(N,K) of the OR o AND circuit). The
 (Sections 7 and 8) should be read "DNF size at most 2^N". Affected outside this file: Lemma 'DNF/CNF ceiling' of
 papers/clique_threshold_depth2.tex (same false half, unused there), and Sections 2, 3 of
 proofs/CLIQUE_THRESHOLD_DEGREE_CLAUDE.md with F140, which do use it.
+
+## Auditor revision, run 335 (2026-12-21, second AI audit, pass 2 of Sections 1 to 7)
+
+Scope: Sections 1 to 7 (Lemma 1, R241, Lemma 2 DNF half, round 1095, R242, Lemma 3, Lemma 4, R243), reread cold at blob
+d163d67be0; new program audits/scripts/audit_r1094_r1097_pass2.py; details in
+audits/AUDIT_CLIQUE_THRESHOLD_DEPTH2_CLAUDE.md, 'Pass 3'. No statement is changed and no annotation is inserted above.
+Verdict: no gap found (R241, R242 conditional on Kane-Williams as quoted, R243 on Forster as quoted; the earlier ERROR
+notes on the 'ceiling' remark and on the CNF half of Lemma 2 stand). Remarks, all MINOR:
+
+1. Section 5, hypothesis 'K >= 8'. Some lower bound on K is necessary: for (k, L) = (1, 1) (K = 3) the claim is false
+   (all 8 inputs: omega(H) = K + 2 on the 4 inputs with A = 0, and K + 2 or K + 3 when A = 1). It holds on all inputs
+   for (1,2), (1,3), (1,4), (2,1), (2,2) (K = 4 to 7), and on random inputs for (2,3), (3,2), (2,4), (3,3) (K = 9 to 13,
+   N = 73 to 121; the regime of the written proof, not computed before). Proved range: K >= 6 (run 58, note 3).
+2. Section 4 (round 1095). Confirmed: v(i,0,0) has no constant-0 pair at all (its pairs are literals or constant 1), so
+   the constant-0 pairs have no perfect matching for k >= 2. The same holds for k = 1 (and N0 = 5, 7 is odd), so the
+   figures given for (1,1), (1,2) depend on a convention of the script that the text does not state (presumably a dummy
+   vertex); they were not reproduced. Nothing depends on them.
+3. Lemma 4. The values of a.x lie in an interval of length sum |a_i| <= mW, so there are at most mW + 1 of them and the
+   sign-rank is at most s (mW + 1) + 1; the stated bound is weaker and true. The lemma is for a top gate reading only
+   the s bottom gates; direct wires from inputs to the top gate add at most 2 to the rank. In R243 the value
+   K = (N + 3)/3 refers to N = 6m; other N by isolated vertices with the same K.
+4. Section 2. '2^k = kL' needs k to divide 2^k; for other k take L = ceil(2^k / k), which changes N by a factor 1 + o(1).
+   The exact definition of Andreev's function in Kane-Williams (n or 2n inputs, block lengths) is still unread by any
+   auditor run (fetch of arXiv 1511.07860 refused again in run 335); it can only change constants.
