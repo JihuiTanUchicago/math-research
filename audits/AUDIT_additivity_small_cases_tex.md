@@ -134,3 +134,84 @@ that no auditor has reproduced. No status changed. A comment block was appended 
 
 For a later pass: the strengths of the seven s = 2 classes at n = 7 without SAT (s <= 1 is a finite linear-algebra
 search like the one in audit_additivity_small_cases_orbits.c, with 21 + 21 unknowns); the SAT-dependent rows.
+
+## Pass 2, 2026-12-21 (audit run 336)
+
+Audited file: papers/additivity_small_cases.tex, blob 55895dd542 before the pass-2 comment lines (the text up to
+\end{document} hashes to d9f36695e4, the blob of pass 1: unchanged; only the auditor comment block of run 161 had
+been added). Read again completely. Angle of this pass, as asked by pass 1: the strengths of the 11 nonzero classes
+at n = 7 WITHOUT SAT, by a program written from the definitions (no code shared with pass 1 or with the author),
+and a hand treatment of the rows s(T) <= 1 of R088 / R089. Not in scope, as before: FO, SO, FO3, SO3, FO5, SO5,
+the product test, the fixed-form SAT runs, the killer enumerations (rows 26c-18d-1, 26c-18d-2); so the rows
+s(T) = 2 of R088 / R089 and all of R090, R091 are NOT re-verified here.
+
+### Findings
+
+**Normal form for one product (new, used by the program).** s(T) <= 1 with independent forms l, m: only
+span(l, m) matters, because (al + A)(am + B) = (al + A)(a(l + m) + A + B) (squares vanish). In coordinates
+Y0 = l, Y1 = m, y = a complement, write T = Y0 Y1 L + Y0 Q0 + Y1 Q1 (T must lie in (l, m)),
+A = alpha Y0 Y1 + Y0 A0 + Y1 A1 + A', B = beta Y0 Y1 + Y0 B0 + Y1 B1 + B'. Then (L), (S) are equivalent to
+
+    B' = Q0,  A' = Q1,  A0 + B1 = L,  Q0 Q1 = 0,  A0 Q0 + B0 Q1 = 0,  A1 Q0 + B1 Q1 = 0,
+    A0 B1 + A1 B0 in span(Q0, Q1).
+
+(Compare the coefficients of 1, Y0, Y1, Y0 Y1 in l B + m A and in A B.) This is the paper's FO test at t = 1:
+C_0 = Q0, C_1 = Q1 and "(S) modulo (K)" is Q0 Q1 = 0. Consistent with Lemma FO. OK.
+
+**Strengths at n = 7: reproduced without SAT.** For each of the 11 representatives of r491_orbits7.txt:
+s <= 1 is decided exactly (all forms l for lambda = 1; all 2667 planes with the normal form above); every positive
+answer is checked by expanding (al + A)(am + B) = aT. Upper bound 2: lambda <= 2 for nine classes; for class 9
+(024 + 035 + 123 + 156 + 346, the class with stabilizer of order 12096) there is NO killer of dimension <= 2, and
+the witness is T = x_0 C + T' with s(T') = 1 (two products: (a x_0) C and the product of T'; checked by expansion).
+Result: strengths 1, 1, 2, 2, 1, 1, 2, 2, 2, 2, 2 for classes 0 to 10, equal to r491_strength.txt in all 11 rows.
+With the mass-formula count of pass 1, "every cubic in at most 7 variables has strength <= 2" and the list of
+strengths no longer depend on SAT or on the preprint. Controls: A and B (n = 6) have no one-product
+decomposition; 012 + 034 + 135 has lambda = 2 and s = 1.
+
+**Rows s(T) = 1 of R088 / R089: hand proof, valid for every n (auditor remark, not in the paper).**
+Claim: if T_1, T_2 are nonzero cubics in disjoint variables then s(T_1 + T_2) >= 2; in particular
+s(T + xuv) = 2 = s(T) + 1 whenever s(T) = 1, in any number of variables.
+Proof. Suppose s <= 1; the forms span a killer K of dimension <= 2. By SPLIT the reductions vanish (otherwise
+c >= 3), so K cap V_i kills T_i != 0 and has dimension >= 1: K = <l_1> + <l_2> with l_i in V_i^*, the two forms of
+the product are independent, T_1 = l_1 Q0, T_2 = l_2 Q1 with Q0 != 0 in the variables of a complement of l_1 in
+V_1^* and Q1 != 0 in those of a complement of l_2 in V_2^*. The normal form requires Q0 Q1 = 0; but a product of
+two nonzero elements in disjoint sets of variables is nonzero (the algebra is the tensor product of the two).
+Contradiction. (If lambda(T_1) = 2 there is not even a killer of dimension 2.) QED.
+So the only rows of R088 / R089 that need the machinery are those with s(T) = 2 (seven classes at n = 7, two at
+n = 6); the paper says the same ("all but one class (and the s <= 1 rows) are excluded by FO/SO/FO3/SO3 alone").
+Numerical agreement: class 2 (016 + 235, monomial plus monomial) and B have s = 2.
+
+**Remaining sentences.** Re-read; no new finding. The two MINOR points of pass 1 stand. The statement
+"s(T) = 2 implies s(T + xuv) = 3" (the real content of R088 / R089), R090 and R091 remain computer-assisted with
+SAT runs that no auditor has reproduced.
+
+### Tests run
+
+    python3 audits/scripts/audit_additivity_small_cases_pass2.py        (0.8 s)
+    controls: s<=1(A) = False  s<=1(B) = False  lambda<=2: 2 2
+    control: 012+034+135: lambda1 = None  s<=1 = True
+    class  0  lambda<=2: 1  s = 1  [verified one-product decomposition]  author 1  agree True
+    class  1  lambda<=2: 1  s = 1  [verified one-product decomposition]  author 1  agree True
+    class  2  lambda<=2: 2  s = 2  [s > 1 (exhaustive), s <= lambda = 2]  author 2  agree True
+    class  3  lambda<=2: 2  s = 2  [s > 1 (exhaustive), s <= lambda = 2]  author 2  agree True
+    class  4  lambda<=2: 2  s = 1  [verified one-product decomposition]  author 1  agree True
+    class  5  lambda<=2: 1  s = 1  [verified one-product decomposition]  author 1  agree True
+    class  6  lambda<=2: 2  s = 2  [s > 1 (exhaustive), s <= lambda = 2]  author 2  agree True
+    class  7  lambda<=2: 2  s = 2  [s > 1 (exhaustive), s <= lambda = 2]  author 2  agree True
+    class  8  lambda<=2: 2  s = 2  [s > 1 (exhaustive), s <= lambda = 2]  author 2  agree True
+    class  9  lambda<=2: None  s = 2  [s > 1 (no killer of dimension <= 2), verified witness T = l C + T', l = 0b1]  author 2  agree True
+    class 10  lambda<=2: 2  s = 2  [s > 1 (exhaustive), s <= lambda = 2]  author 2  agree True
+    all agree: True
+
+Limits of the test: negative answers ("s > 1") rest on the normal form above (derived by hand in this pass) and on
+the enumeration of planes; positives are verified by expansion; the negatives for A and B agree with the
+independent brute-force routine of pass 1. pdflatex was re-run after appending the comment lines (see run log).
+
+### Verdict
+
+Second AI audit: no gap found (pass 2). Strengths of all 11 classes at n = 7 confirmed without SAT; the s(T) = 1
+rows of R088 / R089 have a short hand proof for every n. No status changed; nothing appended to the shared files.
+
+For a later pass: the rows s(T) = 2 (s(T + xuv) = 3) without SAT would need an exact two-product search (killers of
+dimension <= 4 of a cubic in 9 or 10 variables); R091 likewise. These are the statements of this paper that most
+need an independent solver with proof logs.

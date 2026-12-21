@@ -113,3 +113,19 @@ logs under \texttt{experiments/s22/r487*}--\texttt{r512*} of the repository; the
 % Not re-verified in this pass: FO/SO/FO3/SO3/FO5/SO5, the product test and
 % all SAT runs (see rows 26c-18d-1, 26c-18d-2 of audits/STATUS.md).
 % ---------------------------------------------------------------------------
+% ---------------------------------------------------------------------------
+% Auditor notes, pass 2 (2026-12-21, second AI audit, run 336; details in
+% audits/AUDIT_additivity_small_cases_tex.md). Nothing above was changed.
+% 5. The strengths of the 11 nonzero classes at n = 7 (1,1,2,2,1,1,2,2,2,2,2
+%    in the order of r491_orbits7.txt) were reproduced without SAT
+%    (audits/scripts/audit_additivity_small_cases_pass2.py): s <= 1 decided
+%    exactly on all planes of forms; s <= 2 by lambda <= 2, and for the class
+%    024+035+123+156+346 (no killer of dimension 2) by T = x_0 C + T',
+%    s(T') = 1.
+% 6. Hand remark, any n: if T_1, T_2 are nonzero cubics in disjoint variables
+%    then s(T_1 + T_2) >= 2 (a one-product decomposition has a killer
+%    <l_1> + <l_2> by SPLIT, T_i = l_i Q_i, and (S) modulo the killer reads
+%    Q_1 Q_2 = 0, impossible in disjoint variables). So the rows s(T) = 1 of
+%    the first theorem need no computation.
+% Still not re-verified: the rows s(T) = 2, R090, R091 (SAT, FO/SO tests).
+% ---------------------------------------------------------------------------
