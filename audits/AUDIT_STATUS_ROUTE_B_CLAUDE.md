@@ -4820,3 +4820,60 @@ Tests.
   (Part 1: the Jensen bound is attained with equality by functions with quadratic phi.)
 
 Verdict: second AI audit: no gap found (pass 2, partial scope as stated). No change to any proof file for this row.
+
+## Pass 2 of rounds 1245 to 1254 (run 354, 2026-12-21): row 26c-5zk
+
+Audited text: proofs/STATUS_ROUTE_B_CLAUDE.md lines 2832 to 2871 (rounds 1245 to 1254) at HEAD 45dc8a8, read
+completely; Sections 105 to 108 of proofs/MILESTONE_B_FILTERS_CLAUDE.md with the run 79 and 193 notes read line by
+line; Sections 109 to 111 and the run 80 revision read once (statements, proofs of MV3 and RV followed, moments
+rechecked by hand); Sections 112 to 114 NOT reread. Angle: the open dependency named by every earlier pass (rows
+26c-42m, 26c-42n, 26c-42o, 26c-5zk: 'LV1 against the literature') attacked directly: instead of looking for the
+citation (fetches are refused), the auditor proves LV1.
+
+Findings.
+- Round 1247 / Section 107, hypothesis LV1: COMPLETED. Auditor Lemma LV1*: for Boolean h with mean mu in (0,1) under
+  mu_q, W_1(h) <= mu^2 log(1/mu) / (2 q (1-q)). Proof (entropy inequality E[f Y] <= log E e^Y + E[f log f] with
+  f = h/mu, Y = t * (level-1 part of h); Hoeffding's lemma for the two-valued characters; optimise t) is written in
+  full in the 'Auditor revision (run 354)' at the end of the proof file. So LV1(q) holds with K_q = 1/(2q(1-q)),
+  C_0 = 1, which is the least possible C_0 (run 79: slices at q = 1/2 tend to 1). Checked against the dictator lower
+  bound quoted in Section 107 ((1-q)/(q log(e/q)) <= 1/(2q(1-q)) for all q) and exhaustively (Part 1).
+- Theorem PL1 (R309): OK, steps (i) to (v) rederived with the explicit constant: |sum_(j != i) hhat_i(j)| <=
+  sqrt((M-1) W_1(h_i)) <= sqrt(M/(2 sigma^2)) F(Inf_i), F(x) = x sqrt(1 - log x) concave on (0,1], sum_i F(Inf_i) <=
+  M F(phi'/M); result |phi''| q(1-q) <= sqrt(M/2) phi' sqrt(log(eM/phi')), now without hypothesis. The constant
+  1/sqrt(2) is optimal for this form (thresholds in the large-deviation range: |x - q|/sqrt(KL(x||q)) -> 1/sqrt(2)
+  as x -> q = 1/2; computed 0.6989).
+- Round 1248 / Section 108, Lemma WR and Theorem SST (R310): OK (reread; d sqrt(u)/dq bound, 2 eta sqrt(u) <= u/2 +
+  2 eta^2); now without hypothesis, C = 1/sqrt(2). Run 79 MINOR on SST (ii) stands.
+- Round 1245 / Section 105, round 1246 / Section 106 (F176, C1243'', FD2 (R308), F177): OK by reading; FD2 rederived
+  (d/dq mu_q(h) = sum_j E[h (x_j - q)]/(q(1-q)) = (1/sigma) sum_j hhat(j)). Run 79 and 193 notes stand. Remark: with
+  PL1 unconditional, C1243'' is proved for phi' <= 1 with C = 1/sqrt(2) and is open only in the window phi' > 1,
+  where it is not needed (Section 108).
+- Rounds 1249, 1250 / Sections 109, 110 (EXP, MV3 (R311), RV (R312)): OK by reading. Moments rechecked by hand:
+  E(x1x2 - a^2)(x1x3 - a^2) = a^3 - a^4; triangle a^3 - 3a^5 + 2a^6; |m(S)| <= (2(1-p'))^|S| a^v. MV3 (a) uses only
+  PL1, hence is now unconditional; MV3 (b) needs LV2 and RV needs LVk: still conditional, NOT proved here (the
+  entropy argument does not extend verbatim: the level-2 part is not a sum of independent variables).
+- Rounds 1251 to 1254 / Sections 111 to 114 (F178, MONL, F179, C1252, CID, PLK, F180): status lines compared with
+  the section headings and the run 80 verdicts only. Not rederived in this pass.
+
+Tests.
+  python3 -u audits/scripts/audit_routeB_r1247_lv1_proof_pass2.py     (a few minutes)
+    Part 1: m = 2: 266 (function, density) cases; max W_1 / (mu^2 log(1/mu) / (2 q (1-q))) = 0.813972 (AND of 2 bits, q = 0.30)
+    Part 1: m = 3: 4826 cases; max 0.813972      Part 1: m = 4: 1245146 cases; max 0.813972 (same function)
+    Part 2: threshold  max ratio 0.965713 at (m, q, th) = (3000, 0.5, 1952)
+    Part 2: slice      max ratio 0.957720 at (3000, 0.5, 973)
+    Part 2: subcube    max ratio 0.813972 at (5, 0.3, 2); co-subcube 0.813972 at (5, 0.7, 1)
+    Part 2: Gibbs step: max of lhs - rhs = 0.000e+00 (<= 0); Hoeffding step: max of log mgf - s^2/(8 q (1-q)) = -5.559e-10 (<= 0)
+    Part 3: M = 2..5: max |phi''| q(1-q) / (sqrt(M) phi' sqrt(log(eM/phi'))) = 0.3531, 0.4499, 0.4971, 0.5253 (bound 0.7071;
+            the run 193 values); step (iii) per pivot, M <= 4: max ratio 0.9022
+    Part 3: thresholds up to M = 10^5: max ratio 0.6989 at (10000, 0.54, 4200); AND of M bits: 0.6381 (bound 0.7071)
+  An assertion failure during development (ratio 0.98 at the constant function 1) was a rounding artefact
+  (phi' = 0 up to 1e-17); constants are excluded by the cut phi' > 1e-9.
+
+Changes to proof files: one bracketed annotation in Section 107 and an 'Auditor revision (run 354)' section at the end
+of proofs/MILESTONE_B_FILTERS_CLAUDE.md (Lemma LV1* with proof, consequences, tests); one bracketed note in round 1247
+of proofs/STATUS_ROUTE_B_CLAUDE.md. No original text deleted. Entries appended to AUDIT.md, CHANGELOG.md and a note to
+THEOREM_REGISTRY.md (rows R309, R310 not edited).
+
+Verdict: second AI audit: no gap found (pass 2, partial scope as stated); cited hypothesis LV1 replaced by an auditor
+proof, so R309 and R310 no longer rest on an unread citation; R311 (b), R312 remain conditional on LV2, LVk. Not
+PROVEN. The proof of Lemma LV1* (ten lines) should be read by a human.

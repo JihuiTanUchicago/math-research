@@ -4331,6 +4331,11 @@ Hypothesis LV1(q). For every h: {0,1}^m -> {0,1} with mean mu = mu_q(h) in (0,1)
 with K_q min(q, 1-q) <= C_0. (Level-1 inequality for the q-biased cube; it follows from hypercontractivity of general product spaces,
 whose constants depend on the minimum atom probability lambda = min(q, 1-q) (O'Donnell, Analysis of Boolean Functions, Ch. 10); the
 dictator shows K_q >= (1-q)/(q log(e/q)), so the order 1/min(q,1-q) cannot be improved by more than a logarithm.)
+    [Auditor note, run 354: LV1 is no longer a hypothesis. Auditor Lemma LV1* (elementary, complete proof in the 'Auditor
+    revision (run 354)' at the end of this file): W_1(h) <= mu^2 log(1/mu) / (2 q (1-q)) for every Boolean h with mean mu in
+    (0,1) under mu_q, i.e. LV1(q) with K_q = 1/(2 q (1-q)) and C_0 = 1 (sharp at q = 1/2). Theorem PL1 then holds without
+    hypothesis in the form |phi''(q)| q (1-q) <= sqrt(M/2) phi'(q) sqrt(log(eM/phi'(q))), and Lemma WR, Theorem SST (R310)
+    hold without hypothesis with C = 1/sqrt(2). LV2 and LVk (Sections 109, 110) are NOT covered.]
 Theorem PL1. Let g be monotone on M bits, phi(q) = mu_q(g), sigma^2 = q(1-q). Under LV1(q),
     |phi''(q)| q(1-q) <= sqrt(C_0 (1 - lambda)) sqrt(M) phi'(q) sqrt(log(e M / phi'(q))).
 Consequently C1243'' holds (with C = 2 sqrt(C_0)) whenever phi'(q) <= 1, and in general up to the factor
@@ -23244,3 +23249,43 @@ audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, 'Pass 2 of rounds 1215 to 1224 (run 353)'
    run 77 note (R_3 is not of lower order) stands.
 5. Lemma RDOM (R300): no gap found; inequality confirmed exactly on 240 cases (n = 4). One MINOR wording point
    (annotation in Section 93: r N is the size of Z, the quoted number is the mean number of new pairs).
+
+## Auditor revision (2026-12-21, second AI audit, run 354: Section 107, hypothesis LV1 proved; pass 2 of rounds 1235 to 1254)
+Scope: Sections 95 to 108 reread (pass 2 of rounds 1235 to 1248); Sections 109 to 114 NOT reread line by line in this run.
+Original text unchanged except for one bracketed annotation (Section 107, after 'Hypothesis LV1(q)'). No GAP and no ERROR.
+What is new: the hypothesis LV1 of Theorem PL1 (R309), Lemma WR and Theorem SST (R310), until now 'a literature statement
+the audit did not check' (runs 79, 80, 193), is proved here by an elementary argument, with an explicit constant.
+Auditor Lemma LV1*. Let 0 < q < 1, sigma^2 = q(1-q), chi_j = (x_j - q)/sigma, and let h: {0,1}^m -> {0,1} have mean
+mu = mu_q(h) in (0,1) and level-1 coefficients hhat(j) = E[h chi_j]. Then
+    W_1(h) = sum_j hhat(j)^2 <= mu^2 log(1/mu) / (2 q (1-q)).
+Proof. Put W = W_1(h); if W = 0 there is nothing to prove. Let l(x) = sum_j hhat(j) chi_j(x), so E[h l] = W.
+(1) Gibbs variational inequality: for a probability density f with respect to mu_q and any real function Y,
+E[f Y] <= log E[e^Y] + E[f log f] (this is the nonnegativity of the relative entropy of f mu_q with respect to the tilted
+measure e^Y mu_q / E e^Y). Take f = h/mu, for which E[f log f] = log(1/mu), and Y = t l with t > 0:
+    t W / mu <= log(1/mu) + log E[e^(t l)].
+(2) Hoeffding's lemma: a centred random variable with values in an interval of length L has log E e^Z <= L^2/8. The
+variable t hhat(j) chi_j is centred and takes two values at distance t |hhat(j)| / sigma, and the chi_j are independent
+under mu_q, so log E[e^(t l)] <= sum_j t^2 hhat(j)^2 / (8 sigma^2) = t^2 W / (8 sigma^2).
+(3) Hence W/mu <= log(1/mu)/t + t W/(8 sigma^2) for every t > 0; the choice t = sqrt(8 sigma^2 log(1/mu) / W) gives
+W/mu <= sqrt(W log(1/mu) / (2 sigma^2)), i.e. W <= mu^2 log(1/mu) / (2 sigma^2). []
+Remarks. (i) In the notation of Section 107: K_q = 1/(2 q (1-q)) (even with log(1/mu) in place of log(e/mu)), and
+K_q min(q, 1-q) = 1/(2 max(q, 1-q)) <= 1, so C_0 = 1; this is the least possible C_0 by the slices at q = 1/2 (run 79,
+item 4). (ii) No monotonicity is used. (iii) The argument is the standard entropy / moment-generating proof of the
+level-1 inequality; it was written out here because no auditor run could open the cited sources.
+Consequences (same proofs as in Sections 107, 108, with sigma^2 K_q = 1/2). For every monotone g on M bits and 0 < q < 1:
+    |phi''(q)| q (1-q) <= sqrt(M/2) phi'(q) sqrt(log(eM/phi'(q)))          (Theorem PL1, R309, without hypothesis);
+C1243'' holds with C = 1/sqrt(2) whenever phi' <= 1; Lemma WR and Theorem SST (R310) hold without hypothesis with
+C = 1/sqrt(2), eta = kappa / (2 sqrt(2) sigma_*^2 sqrt(n)). The constant 1/sqrt(2) in PL1 cannot be lowered in this
+form: for thresholds at fixed x = theta/M != q the ratio tends to |x - q| / sqrt(KL(x || q)), whose supremum is 1/sqrt(2)
+(Pinsker); computed 0.6989 at M = 10^4. Item 3 of the run 80 revision (first bracket of Section 111, which uses WR at M = N)
+becomes unconditional as well. Theorem MV3 (b) (R311) still needs LV2 and Lemma RV (R312) still needs LVk: not proved here.
+Tests (audits/scripts/audit_routeB_r1247_lv1_proof_pass2.py): LV1* on all 65534 non-constant Boolean functions on 4 bits
+at 19 densities (max quotient 0.8140, AND of two bits at q = 0.3), on thresholds, slices, subcubes and their complements
+up to m = 3000 (max 0.9657, thresholds at q = 1/2); steps (1), (2) on 4000 random instances; PL1 with the constant
+1/sqrt(2) on all monotone functions with M <= 5 (max 0.5253) and on thresholds and ANDs up to M = 10^5 (max 0.6989).
+Also in this run (no change to the text): Lemma STAR (a) confirmed from the graph model, (b) holds with M - 1 in place of
+M (sharp); Section 103 (a) confirmed exactly for one pair's codegree threshold (a two-star function); see
+audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, 'Pass 2 of rounds 1235 to 1244 (run 354)' and 'Pass 2 of rounds 1245 to 1254 (run 354)'.
+Verdict: second AI audit: no gap found; hypothesis LV1 removed from R309, R310 by an auditor proof (R311, R312 remain
+conditional on LV2, LVk). Not PROVEN: this is an AI audit of the same family as the author; the short proof of Lemma
+LV1* is a good item for a human reader.
