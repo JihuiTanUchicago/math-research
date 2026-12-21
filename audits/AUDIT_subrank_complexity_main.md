@@ -419,3 +419,94 @@ Verdict of pass 6: second AI audit: no gap found (Sections 1 to 4, second pass).
 the text. Still cited only: inapproximability factors, small-bias constructions, Renegar, Dieudonne's equality
 case over fields other than F_2, border subrank values. Q(<3,3,3>) = 6 remains the statement of this paper that
 most deserves a human reader.
+
+## Pass 7, 2026-12-21 (run 338): pass 2 of Section 5 and Appendix A (row 26c-5g)
+
+Audited text: blob 5aa5dd0c88 (the last commit touching the file is an auditor commit). Lines 137 to 220 read
+completely again (Section 5: definitions, thm:r136 sketch, thm:lemmaF outline and remark, thm:condK, prop:acyclic,
+the paragraph on <2,2,2>, Section 5.1 with prop:cert and the four paragraphs; Appendix A: lem:A0, lem:A1, lem:A2,
+proof of thm:r136). Angle of this pass: every step rederived before opening the notes of pass 3 (read afterwards,
+for comparison), and one test that pass 3 listed as NOT checked: the F_3 data of the paragraph 'Graph tensors'.
+
+### Findings
+
+- Definitions. OK. Tight implies linear; Q(T_Z) >= nu_ind(Z).
+- lem:A0. OK. Uses linearity (a cell sharing two values with y is y) and degree two.
+- Construction and lem:A1. OK. Segments between consecutive attachments (cyclically) have 3, 4 or 5 edges since
+  positions are 4j or 4j + 1; for k_x = 1 the single segment is the whole cycle (4 edges). d = 3: the middle
+  colour is outside {a, b}; d >= 4: the greedy rule never blocks. The cell graph has no multiple edge (cycle
+  length >= 4, distinct attachments), so Z(phi) is linear.
+- lem:A2. OK. Rederived: cell sums vanish (attachment: x_g + x_h - (x_g + x_h); clause: the choice of x_{g_1});
+  the five edges defining a dependent edge are free (dependent edges exist only at first-literal attachments and
+  no cycle edge meets two attachments); the second edge of the private cell next to g_1 meets no attachment
+  (distance >= 3), so the shape 'five positive, one negative' is right and that cell is unique for g_1; the
+  clause edge with i = 1 is h_2 + g_2 + g_3 + h_3 after cancelling h_1. The five shapes have different
+  (positive, negative) term counts; inside each shape the edge sets differ. Injectivity in each coordinate
+  follows from distinctness of all labels (stronger than needed).
+- Proof of thm:r136. OK. Forward: attachment chosen iff literal false; the three kinds of cells outside S checked
+  against lem:A0 (non-attachment cycle cells have two neighbours only). Converse: sum (g_i - 1) = 4k_x - 2s_x =
+  2d_x also for s_x = 1 (one run, a path); a run of length g >= 2 has at most ceil(g/3) <= g - 1 attachments; an
+  attachment outside S next to a clause cell of S has a cycle neighbour outside S by lem:A0; each attachment
+  lies in one clause. Equality case: d_x = 0 and m_S = 0, alternating classes, a true literal in every clause.
+- thm:condK. OK (conditional on Lemma K, open). Q <= d always; nu_ind(Z) >= nu_ind(Z - G) because the first
+  coordinate of the cells of G is not used by a matching of Z - G.
+- prop:acyclic. OK. Cycles of the bipartite graph are cycles of the subgraph of colours 2, 3 of the cell graph
+  (two cells sharing both values are excluded by linearity); this subgraph has maximum degree 2; a component
+  cannot be a whole variable cycle (each segment has an edge of colour 1) and cannot cross a segment; at a clause
+  vertex only the edges to a_2, a_3 are present, and at a_2 (a_3) the walk continues along the cycle edge of
+  colour 3 (2) into one segment, where it stops. The modified colouring is proper for d = 3, 4, 5 and k_x = 1.
+- <2,2,2> paragraph, 'Closed bounds'. OK (given Strassen's value, cited).
+- prop:cert and the sentence after it. OK. For the last clause one needs nu_ind <= slice cover number for every
+  support (a slice contains at most one cell of an induced matching): true, not stated, harmless.
+- 'Graph tensors'. OK. Projection step rederived: P a = 0, P e_i = e_i for i != i_0, and the remaining term of
+  index i_0 dies when coordinate i_0 is deleted in the other two factors. Hence Q(T_G) <= Q(T_(G - v)) + 1, and
+  nu(G - v) = nu(G) - 1 when v lies in every maximum matching; Gallai's lemma (cited) gives the reduced graphs.
+  DATA SENTENCE, checked for the first time by an auditor (pass 3: NOT checked): see the test below. The graph
+  count 7 is reproduced (10 connected factor-critical graphs on 3 or 5 vertices, 7 of them 3-colourable). The
+  count '15 tensors' is the number of proper colourings up to permutations of the colours only (1 + 5 + 2 + 3 +
+  1 + 2 + 1); up to automorphisms as well there are 8 classes, and Q depends only on the class, so 8 tensors
+  suffice. Q <= 2 = nu over F_3 confirmed exactly for all 8 (and over F_2, where it is a theorem of [TR2]). The
+  prism: nu = 3 and prism - v is one of the 5-vertex factor-critical graphs, so Q <= 2 + 1 = 3 by the reduction
+  (this is also how the research notes obtain it, STATUS_ROUTE_B round of item 30).
+  MINOR (not changed in the paper): '15 tensors' does not say modulo what; 'colourings up to permutation of the
+  colours' would make the count reproducible.
+- 'Small instances'. OK. The three properties listed are exactly those used in lem:A1, lem:A2 and the proof
+  (rechecked while rederiving: 'no other cycle vertex is adjacent to two attachments' is what makes the sixth
+  edge of the shape 'five positive, one negative' free).
+- NOT checked in this pass either: the statements quoted from [TR2] ('Matchings in characteristic two'); cited
+  theorems (Cameron, Strassen, Gallai, Even-Selman-Yacobi). The remark after thm:lemmaF: passes 4 and 5. The
+  unsatisfiable direction with three distinct variables per clause (104 cells): run 33 only.
+
+### Test (audits/scripts/audit_subrank_paper_sec5_pass2.c and .py)
+
+Exact decision of Q(T) >= 3 over F_p from the definition: B has rank 3, B = g pi with pi in reduced row echelon
+form; the condition becomes X(c_j) lam_i = delta_ij w_i with w_1, w_2, w_3 independent, where X(c) = [pi T_a c]_a;
+enumerate pi and the triples (c_1, c_2, c_3) up to scalars. Checked against a naive search over GL_3(F_2)^3 and
+by positive controls (graphs with nu = 3) in the three cyclic orders of the factors.
+
+    $ gcc -O2 -o sec5p2 audit_subrank_paper_sec5_pass2.c && ./sec5p2 selftest          (4 s)
+    selftest OK: fast == naive on 300 random 3x3x3 tensors over F_2 (6 with Q = 3)
+    $ python3 audit_subrank_paper_sec5_pass2.py ./sec5p2                                 (1.3 s)
+    connected factor-critical graphs on 3 or 5 vertices up to isomorphism: 10 ; 3-colourable: 7 ; colourings up to Aut x S_3: 8
+    n=3 edges=3 colouring=012 format=2x2x2 nu=1  Q>=3 over F_3 (3 factor orders): [0, 0, 0]  over F_2: [0, 0, 0]
+    n=5 edges=5 colouring=01102 format=3x3x4 nu=2  Q>=3 over F_3 (3 factor orders): [0, 0, 0]  over F_2: [0, 0, 0]
+    n=5 edges=6 colouring=01212 format=3x4x4 nu=2  Q>=3 over F_3 (3 factor orders): [0, 0, 0]  over F_2: [0, 0, 0]
+    n=5 edges=6 colouring=01210 format=3x3x5 nu=2  Q>=3 over F_3 (3 factor orders): [0, 0, 0]  over F_2: [0, 0, 0]
+    n=5 edges=6 colouring=01212 format=4x3x4 nu=2  Q>=3 over F_3 (3 factor orders): [0, 0, 0]  over F_2: [0, 0, 0]
+    n=5 edges=7 colouring=01221 format=4x4x4 nu=2  Q>=3 over F_3 (3 factor orders): [0, 0, 0]  over F_2: [0, 0, 0]
+    n=5 edges=7 colouring=01220 format=4x5x3 nu=2  Q>=3 over F_3 (3 factor orders): [0, 0, 0]  over F_2: [0, 0, 0]
+    n=5 edges=8 colouring=01221 format=5x4x4 nu=2  Q>=3 over F_3 (3 factor orders): [0, 0, 0]  over F_2: [0, 0, 0]
+    tensors: 8 ; tensors with some answer different from 'Q <= 2': 0
+    control path P6                              format=4x3x4 nu=3 Q>=3 over F_3: [1, 1, 1]
+    control path P6, two colours                 format=3x3x5 nu=3 Q>=3 over F_3: [1, 1, 1]
+    control C6                                   format=4x4x4 nu=3 Q>=3 over F_3: [1, 1, 1]
+    control triangle + pendant path of 3 edges   format=4x4x4 nu=3 Q>=3 over F_3: [1, 1, 1]
+    prism: nu = 3, prism - v is factor-critical on 5 vertices (in the list above): Q(prism) <= 2 + 1 = 3
+    ALL OK
+
+Scope of the test: the triangle row is trivial (format 2x2x2); the test says nothing for p >= 5 (the research
+notes record that F_5 was undecided), and the paper claims F_3 only.
+
+Verdict of pass 7: second AI audit: no gap found (Section 5 and Appendix A, second pass). One MINOR recorded,
+no text changed. Row 26c-5h (Appendix C) was not given a second pass: passes 4 and 5 of this file already
+rebuilt the whole census without SAT, and a third reproduction would add nothing.
