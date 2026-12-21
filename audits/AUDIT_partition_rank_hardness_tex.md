@@ -684,3 +684,73 @@ construction test of R128 (pass 1, T1, not repeated).
 
 second AI audit: no gap found; no change to the tex. R133 (b) remains a declared sketch (the uniform degree
 bound D(n, eps) is unwritten). Not PROVEN.
+
+## Pass 2 of Section 11, first half (row 26c-5p), 2026-12-21 (run 342)
+
+Audited text: papers/partition_rank_hardness.tex at commit b4e6d4f (blob 96f4d253bb before this pass), lines 382
+to 441: paragraph 'Cell graphs', Theorem R135, Proposition F055 and the paragraph after it, Theorem R136
+(statement only), the corollary, Proposition R137, Theorem R142, Theorem R143 and the paragraph after it,
+Lemma lem:Qsr. Read line by line; every written proof rederived by hand before opening pass 6 above.
+Angle of this pass (different from pass 6, which tested one step of each proof): the statements themselves are
+tested with an exact decision procedure for Q(T) >= r written from the definition
+(audits/scripts/audit_subrank_decide.c: all restrictions (A, B) up to row permutation and row scaling of A, then
+C exists iff the diagonal unit matrices lie in the span of the slices).
+Not checked: Theorem R136 (quoted from the companion paper); the 1090 / 804 random cases; Sawin-Tao and Chen-Ye
+not opened (the antichain hypothesis of Sawin-Tao follows from tightness: ordering each coordinate by its label,
+two comparable cells have label sums 0 only if equal); the sentences after R143 on the 'earlier, longer proof',
+on Strassen's support functionals and on asymptotic subrank; R142 for k >= 3 and over fields other than F_2
+by computation (the proof is field-independent and was rederived); R143 only with dimensions <= 4 and r <= 3.
+
+### Findings
+
+- Cell graphs. OK (with the parenthesis of pass 6). Two cells with pairwise distinct coordinates in a tight
+  support always form an induced matching (a third cell in their box agrees with one of them in two
+  coordinates), which is what R135 uses.
+- Theorem R135. OK. Excluded quadruple: the two sums of label equations give 2 gamma(e_3) = 2 gamma(x_3), labels
+  in Z. Case check as written out in pass 6, rederived independently (same three cases). 2 x 2 x 2 step: OK.
+  Statement confirmed exactly on 600 tight supports in 4 x 4 x 4 over F_2 and 400 in 3 x 3 x 3 over F_3 with
+  random coefficients (T1). The tightness hypothesis is needed over F_3: on the excluded quadruple
+  nu_ind = 1 and Q = 2 over F_3 (Q = 1 over F_2) (T1 control).
+- Proposition F055. OK: nu_ind = 2 by brute force and Q >= 3 over F_2 found by search (T0).
+- Proposition R137. OK. Needs degree 2 (each slice covers at most two cells), which is part of Conjecture (Q).
+- Theorem R142. OK; three cases rederived. k = 2 over F_2 confirmed exhaustively: no restriction of W + W
+  equals <3> (T3).
+- Theorem R143. MINOR (M8, repaired by a parenthesis in the tex): the proof kills the cell x covering the entry
+  (1,1,1) by 'two hyperplanes ... in the (at most two) coordinates of the shared values of x'. If x has no
+  shared value there is no such coordinate, and with plain projections x is not killed, so the induction would
+  only give r - 1 <= alpha(Gamma). Repair: one hyperplane through the factor of x in any one coordinate; the
+  remaining coordinates (at least one, by the private value) are projected along e_1, which is also what kills
+  e_1^3 and was not stated. With this the step is: functionals e_l^* - (a_l / a_1) e_1^* (l >= 2) in the chosen
+  coordinates kill x and its neighbours and send e_k^3 to e_k^3 for k >= 2; alpha(Gamma - N[x]) <= alpha - 1.
+  Statement as written (no tightness, two cells may share two values) confirmed over F_2 on 60 random supports,
+  upper bound on 39 of them (T4). Claw: Q = 2 over F_2 and F_3 by exhaustive search (T3; pass 6 used a
+  commutation criterion).
+- Lemma lem:Qsr. OK. Rederived: P_i kills L_i; e_k^3 survives for k in K, dies for k in one or two of the J_i,
+  becomes rank one for k in J_123; |K| - m = r - sum l_i + sum |J_i cap J_j| - 2m >= r - s; m <= s / 3 < s.
+  First statement confirmed exhaustively for r = 3, s = 1 over F_2 (all 10045 nonzero C of slice rank 1 in
+  3 x 3 x 3) and on random instances for (r, s) = (4, 1), (4, 2) over F_2 and (3, 1) over F_3 (T2).
+
+### Tests
+
+    python3 audits/scripts/audit_prk_paper_sec11a_pass2.py        (20 s; compiles audit_subrank_decide.c with gcc -O2)
+    T0 controls [Q(<3>)>=3, Q(<2>)>=3, Q(W)>=2 F2, Q(W)>=2 F3, F055 Q>=3 F2, <3> F3, diag(1,2,2) F3] = [1, 0, 0, 0, 1, 1, 1] ; nu_ind(F055) = 2
+    T1 R135 over F_2, 4x4x4 tight supports: 600 cases, 521 with nu_ind >= 2, 21 with nu_ind <= 1 and >= 3 cells, mismatches: 0
+    T1 R135 over F_3, 3x3x3 tight supports, random coefficients: 400 cases, 243 with nu_ind >= 2, mismatches: 0
+    T1 control, excluded quadruple (not tight): nu_ind = 1 ; Q >= 2 over F_2, F_3: [0, 1]
+    T2 lem:Qsr exhaustive, r = 3, s = 1, F_2: 10045 distinct C of slice rank 1; Q(<3> + C) >= 2 in 10045 of them
+       (the bound is attained: Q(<3> + C) >= 3 fails for 235 of 252 sampled C)
+    T2 lem:Qsr random, r = 4, s = 1, F_2: Q(<r> - C) >= r - s in 120 of 120
+    T2 lem:Qsr random, r = 4, s = 2, F_2: Q(<r> - C) >= r - s in 300 of 300
+    T2 lem:Qsr random, r = 3, s = 1, F_3: Q(<r> - C) >= r - s in 300 of 300
+    T3 R142 k = 2 over F_2: Q(W+W) >= 2: 1 , Q(W+W) >= 3: 0 ; claw: Q >= 2, Q >= 3 over F_2: [1, 0] , over F_3: [1, 0] ; alpha(claw) = 3 , nu_ind(claw) = 2
+    T4 R143 over F_2: 60 supports (alpha -> count [(1, 26), (2, 32), (3, 2)]); Q >= alpha always; Q >= alpha + 1 never (39 supports where alpha + 1 <= min(3, smallest dimension)): True
+    all assertions passed
+
+Weak points of the tests: in T1 only 21 of the 600 F_2 supports have nu_ind <= 1 with at least 3 cells; in T4
+only 2 supports have alpha = 3. A first version of the script also asked for F055 over F_3 on 4 x 5 x 4 and did
+not finish in 7 minutes; that case was removed and is not tested.
+
+### Verdict of pass 2 (Section 11, first half)
+
+second AI audit: no gap found; one MINOR repaired by a parenthesis in the tex (R143: the case of a cell without
+shared values, and the unstated projection). The tex compiles.
