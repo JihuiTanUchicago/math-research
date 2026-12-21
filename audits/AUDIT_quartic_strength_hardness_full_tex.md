@@ -123,3 +123,84 @@ the citation (Quinlan 2011 / de Seguins Pazzis) in full text.
 
 Verdict for the survey: second AI audit: gap repaired (the two sentences of the quartic part); one false remark
 annotated. Compiles (11 pages).
+
+## Pass 2, 2026-12-21 (run 340): the whole paper again (317 lines), second reading with new tests
+
+Audited blob: be9db406e9 (the file after the two auditor sentences of run 182; `git log` shows no research commit
+touching it since; shallow clone). Angle of this pass: every proof of Sections 2 to 7 rederived once more from the
+tex alone, with attention to the points where a grading or a linear-space argument is used silently, and machine
+tests for two lemmas that had none (Lemma 4.2, Lemma 6.4). Section 8 read for logic only, as in pass 1.
+
+### Findings by statement
+
+- Lemma 2.2. OK.
+- Lemma 3.1. OK as a deduction from the cited bound. Checked again: L^T (E + N) L is an extension of rank
+  rk(E + N) because L has full row rank, so minimality gives E + N invertible on the whole affine space; an
+  eigenvector of E^{-1}N with eigenvalue c != 0 is a kernel vector of E - c^{-1} N. Algebraically closed case:
+  h(h+1)/2 - d <= h(h+1)/4, complete as written (uses char != 2 twice: polarisation and nondegeneracy of tr(NN')
+  on S_h). MINOR (not changed, needs a human with library access): the general-field bound is attributed to
+  Quinlan (2011) alone. To the auditor's recollection, which could NOT be verified in this run (page fetches were
+  not permitted), the statement for every field with at least three elements is due to de Seguins Pazzis
+  (arXiv:1004.0298 and arXiv:1102.2493), and Quinlan's own theorem may carry a hypothesis on the size of the
+  field. Since the main theorem is claimed for F_3, F_5, ... with h up to 4s, the paper should cite the
+  all-fields version. This is a citation question, not a gap in the deduction.
+- Lemma 3.2. OK. The pairing gives d_u d_v Phi = 2 <u.v, Phi>, so the left side is 2 K^sharp(u.v); a symmetric
+  matrix of rank r is a sum of r terms c u.u in characteristic != 2.
+- Theorem 4.1. OK, including the sentence of run 182. Points rechecked: D = supp K and M are linear subspaces of
+  S^2 Y, which is what makes 'elements of D + M have rank <= Theta(rho)' true; rank K may be smaller than rho and
+  dim W smaller than k + rho, and f_F is nondecreasing; Witt's extension needs only that the h_i span a totally
+  isotropic space of a nondegenerate form in characteristic != 2; rho_U is computed with H_i in S^2 X, and a lift
+  over X + Y restricts to one over X (set Y = 0), so the two readings of rho agree.
+- Lemma 4.2. OK; first machine test (below).
+- Proposition 5.1. OK. Remark: for s = 1 the uniqueness already holds for l >= 2 by unique factorisation (a lift
+  of rank <= 2 of P R is a product g h or a norm form), and fails for l = 1 (u u' v v' = (u v)(u' v')), in
+  agreement with the need for a rank hypothesis.
+- Lemma 6.1, Lemma 6.2. OK. C_0 + D is exactly the set of tuples given by parameter values (affine map), which is
+  what Step 5 uses.
+- Theorem 6.3, satisfiable direction. OK (y c r s = (r c)(y s), y c r' s' = (y r')(c s'), and so on).
+- Theorem 6.3, unsatisfiable direction. OK. The silent point of Steps 2 to 5: every generator of U' is
+  homogeneous for the grading by (anchor degree, y-degree, z-degree, degree in the other local variables), so I
+  is a graded ideal and its components may be taken degree by degree; this is what justifies 'the ideal is
+  U'_0 (x) S^2 Z' in Step 3 and 'the same component of the ideal is yz (D + output squares)' in Step 5. In
+  Steps 2 and 4 only Lemma 6.2 is used (a coefficient on a monomial of none of the four kinds vanishes), which
+  does not need I to be a monomial ideal. Step 1: the image tensor has rank 2s, so psi composed with the
+  projection is injective and dim H = 2s. Step 4: the four monomials were checked again against kinds (a) to (d);
+  the vanishing u_i(x) = 0 holds for outputs x of the other blocks too, which Step 5 needs.
+- Lemma 6.4. OK; the proof gives the threshold 2(d - 1). First machine test (below).
+- Section 7. OK, all three cases and all counts (k, Theta(rho) = 4 rho^2 + 2 rho k <= 6 rho^2, n = O(s^6),
+  t = O(s^3)); the basis of D can be chosen among the parameter directions, which have entries 0, 1, -1.
+- Section 8. Logic OK, conditional as stated (R007, R087; row 26c-18c). Not re-audited.
+- Section 9, remarks (1), (2). OK (pairing squares over an algebraically closed field; restriction formula in
+  both directions).
+- Introduction. NOT CHECKED: the statements attributed to arXiv:2607.02241 (fetch not permitted again).
+
+### Tests run
+
+    python3 audits/scripts/audit_quartic_full_pass2_syz_probes.py        (8 s)
+    (A) Lemma 4.2: 10 parameter sets (p = 3, 5, 7; l' <= 5; k <= 5), 1570 nonzero combinations,
+        rank != 2 l' in 0 (rank of the full symmetric matrix by elimination)
+    (B) Lemma 6.4, sharper form (a nonzero linear syzygy forces a nonzero combination of rank <= 2(d - 1)):
+        exhaustive p = 3, n = 3, d = 2: 264992 pairs, 4056 independent pairs with a syzygy, minimum rank of a
+        combination there 1 (1248 pairs) or 2 (2808 pairs), violations 0
+        random tuples, (p, n, d) = (3,5,2), (3,6,3), (5,5,2), (5,6,3): 788 tuples with all combinations of rank
+        > 2(d - 1), none has a syzygy; 224 planted syzygies (H_k = sum_m s_m l_km, l antisymmetric), all detected,
+        all with a combination of rank <= 2(d - 1)
+    pdflatex (two runs, copy in a scratch directory): 8 pages, no error, no undefined reference.
+
+Not tested by machine (unchanged): Proposition 5.1 for s >= 2 and the thresholds of Theorem 4.1 (out of reach);
+Steps 1 to 3 and 5 of the unsatisfiable direction; the algebraically closed half of Lemma 3.1.
+
+### Survey (row 26c-5l)
+
+papers/strength_hardness_survey.tex, blob 2638165912: lines 42 to 293 are still lines 49 to 300 of this paper
+(diff after normalising heading levels: one comment line differs). So this pass covers Section 2 of the survey;
+Section 3 was covered by pass 2 of row 26c-5d (run 336). Section 4 reread: no new checkable statement
+(arithmetic 'binom(n - 2s, 2) < 2s for s = 2, n = 6' is 1 < 4). No separate pass.
+
+### Verdict of pass 2
+
+second AI audit: no gap found (the repairs of run 182 stand). One MINOR recorded (attribution and field
+hypothesis of the cited bound on spaces of matrices: needs a human with access to the two papers); paper not
+touched, PDF not rebuilt. General-field statements remain conditional on that bound; Section 8 conditional on
+R007 / R087. The part that most deserves a human reader is the unsatisfiable direction of Theorem 6.3 (Steps 1
+to 5), which has machine support only for Step 4.

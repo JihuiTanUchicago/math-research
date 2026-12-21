@@ -503,3 +503,44 @@ second AI audit: no gap found; three MINOR points annotated in the tex (M5 table
 fullness, M7 misquotation of R150 in the open problems). R209 stays conditional on Lemma K and on Lemma F of
 the companion paper. The tex compiles (20 pages); PDF in papers/ not rebuilt.
 With this pass every line of the paper has been read in runs 182 to 185 (scopes and exclusions per pass above).
+
+## Pass 2 of lines 1 to 111 (row 26c-5m), 2026-12-21 (run 340)
+
+Audited blob: cb226647cf (file of 545 lines, after the auditor parentheses of runs 182 to 184; no research commit
+since, shallow clone). Scope: Lemma 2.1 (constant-sum labelling), Theorem R094, its corollary, the 4-tensor
+example, Theorems R096 and R097 and the remarks after them, proof of Theorem R100 as far as it uses Lemma 2.1.
+The abstract and the results table were NOT checked; cited theorems (Blaser et al., Sawin-Tao, Karam) not read.
+
+- Lemma 2.1. OK. Injectivity rederived without the earlier audit text: the label of a designated private vertex
+  p of e is (1 - a) K - (powers of the free vertices of e - p outside the M-edges whose last vertex lies in e)
+  + (powers of the vertices outside e of those M-edges); powers of an M-edge m that lie in e cancel against the
+  label of the last vertex of m. The second set is nonempty for each such m, since otherwise e - p would lie in
+  m, which the hypothesis forbids; so the signed sets determine e - p, hence e. Equality with the label of a last
+  vertex (a = 0, e - p = m minus its last vertex) or with a free power (a = 1, e - p inside m) is excluded by
+  the same hypothesis. So the hypothesis 'no edge with a private vertex shares its other k - 1 vertices with
+  another edge' is used three times, and is exactly what is needed.
+- Theorem R094. OK (both bounds). For k = 1 the contracted good terms are terms of a 3-tensor, where partition
+  rank one is slice rank one, so the last step lands on sr(T).
+- Corollary. OK given the cited theorem.
+- Example before R096. OK (antichain, sc = n because every slice contains n of the n^2 points, prk = 1 with the
+  split {1,3} | {2,4}).
+- Theorem R096. OK. Lead(V_1 (x) F + F (x) V_2) = P_1 x [n] u [n] x P_2 by a dimension count; the functional
+  for a non-leading position exists by duality; number of slices <= number of terms.
+- Theorem R097. OK. The choice of lambda_c works over F_2; no cancellation because the projection to the first
+  d - 1 coordinates is injective on Z. The remark 'repeating triples breaks it' is correct: for
+  T = R (x) (w_0 + w_2), prk = 1 and sc = 2 as soon as sc(supp R) >= 2.
+- Theorem R100, first step. OK: the hypothesis of Lemma 2.1 holds because the graph is simple.
+
+Test (new, exhaustive, 2 s):
+
+    python3 audits/scripts/audit_partition_rank_paper_sec23_pass2.py
+    (1) R094, k = 1: (sr(T), prk(C_1(T))) distribution [((0, 0), 1), ((1, 1), 81), ((2, 2), 174)] mismatches 0
+    (2) R097, d = 4: tensors satisfying the hypothesis 264 (prk, sc) distribution [((1, 1), 160), ((2, 2), 104)] mismatches 0
+    (3) R096: tensors satisfying the hypothesis 104 (restricted rank, sc) distribution [((1, 1), 64), ((2, 2), 40)] violations 0
+        counterexample: antichain True sc 2 prk 1 restricted rank (R096 terms) 2
+
+All tensors of format 2x2x2 and 2x2x2x2 over F_2 (ranks at most 2, decided by membership in the complete sets of
+rank-one tensors). Limit: format 2 only, so rank values 0, 1, 2; the content tested is 'no unexpected rank-one
+decomposition'.
+
+Verdict: second AI audit: no gap found. Paper not touched.
