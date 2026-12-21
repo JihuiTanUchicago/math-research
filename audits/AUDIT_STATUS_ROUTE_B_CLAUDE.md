@@ -3705,3 +3705,69 @@ second AI audit: no gap found in the proved statements of the slice beyond runs 
 independent data. Not PROVEN. A later pass should look at: corank >= 4 at d = 5 (4-tuples and 5-tuples); whether
 F396-type forms always have |S| = 2|P| and what the common structure is (all 115 have s = 0); t = 4 at d = 5, 6;
 R827 (c); F395.
+
+## Pass 2 of the header and rounds 770 to 779 (row 26c-5r), 2026-12-21 (run 343)
+
+Audited text: proofs/STATUS_ROUTE_B_CLAUDE.md, blob bf86d565b0 (file last touched by auditor commit 6578c30),
+lines 1 to 195 (title to the end of round 779). Angle of this pass: pass 1 (run 185) rederived the normal form
+F096 and the two alternatives of R150 by hand and tested only the zero patterns of the dumps over F_3. Here
+(1) R175 (a), (b) with its application to dump 0 and R178 (Steps 1 to 3) were rederived once more from the group
+matrices written out from the supports, without looking at pass 1; (2) F096 and R150 were tested on actual
+restrictions (A, B, C) to <r> of random tight supports of degree 2 with d = r + 1 a-groups, over F_2 and F_3;
+(3) the two d = 4 supports of rounds 774 and 777 were checked as supports (tight, degree 2, nu_ind, Q over F_2).
+Not checked (as in pass 1): CEGAR runs, timings, Groebner verdicts (sympy not available), the numeric searches
+of round 773, the rule implementations r775_rule.py, r776_rule.py, r778_rule.py and the core soundness claim of
+round 778, the header counts, Lemma F, the 'failed approaches' list, the pequalnp recheck line. R176 and R177 were
+read, not rederived again (R177 is subsumed by R178).
+
+### Findings
+
+- Header, normal form F096. OK. On every restriction found and every group q with A_R invertible,
+  D_p = M_p + N_p M_q equals sum_i (A_R^{-1})[p, i] E_ii, the D_p are independent and M_p is diagonal when
+  N_p = 0 (T1: 6722 normal forms, 0 failures; only 48 of them with r = 3, all over F_2).
+- Header, R150 with the auditor note of run 185 (second alternative). OK. For fixed (B, C), some A' with a zero
+  column exists iff A has a zero column or the group matrices are dependent: 0 failures on 3436 triples; both
+  alternatives occur alone (zero column with independent group matrices: 691 triples), so the bracketed note of
+  run 185 is needed and the unannotated sentence would be false as an equivalence. Proof, for the record: if
+  sum lambda_p M_p = 0 with lambda_q != 0, replace a_p by a_p - (lambda_p / lambda_q) a_q; conversely, with
+  independent M_p the matrix A is determined by (B, C).
+- 'Codimension-one Lemma K is equivalent to Q(Z) = d - 1 implies nu_ind(Z) >= d - 1' (given Lemma F): OK, same
+  two-line argument as in pass 1 (the direction from nu_ind uses R147 (ii), not Lemma F).
+- Round 774, support and context. The support is tight (labels found), of degree 2, with nu_ind = 2, and
+  Q >= 3 is false over F_2 (T2). So it is one of the cases 'Q = 3 with nu_ind = 2' that the d = 4 certificate has
+  to exclude, and the claimed infeasibility agrees with the exact value over F_2. The explicit rational point
+  was not recomputed in this pass (T1 of pass 1).
+- R175 (round 775). OK. With M_0 = b_1 c_3^T + b_3 c_0^T, M_2 = b_3 c_1^T + b_0 c_2^T, M_3 = b_2 c_2^T + b_1 c_1^T
+  read off the support, row 2 of D_2 on the columns {0, 1} is b_3[2] c_1 + b_0[2] c_2 (b_1[2] = 0 and
+  supp c_0 = {2}), so c_1 = mu c_2, M_3 = (b_2 + mu b_1) c_2^T is diagonal of rank one with nonzero entry (0, 0),
+  hence c_2 is a multiple of e_0, against supp c_2 = {0, 1}. The misprint noted in run 185 (M3 of pass 1) is
+  the only remark.
+- R178 (round 779). OK. Group matrices as stated agree with the support. Step 1: row 2 of D_1 and D_2 on
+  {0, 1} uses only b_0[2] = b_3[2] = 0 and b_1[2] != 0; Step 2: M_0 = alpha M_3 + w e_2^T and
+  M_1 = u c_0^T + gamma_1 b_1 e_2^T are identities, and u = 0 needs that M_3 is diagonal (group 3 outside the
+  circuit, from the normal form) and that both c_0[0], c_0[1] are nonzero (exact support {0, 1} in the pattern);
+  Step 3 as written. The proof is characteristic-free (only divisions by pattern-nonzero coordinates). The
+  support is tight, of degree 2, nu_ind = 2, and Q >= 3 is false over F_2 (T2), in agreement.
+- Reading note (not an error): R175 and R178 decide single zero patterns; a support is settled only when all its
+  patterns are, which is what the CEGAR runs (not audited) are for.
+
+### Tests
+
+    python3 audits/scripts/audit_routeB_r770_779_pass2.py          (about 70 s)
+    F_2 r=2 dims=(3, 3, 3): 730 pairs (B,C) admitting a restriction, 910 matrices A; R150 (zero column for some A' iff A has one or the M_g are dependent): 0 failures, positive in 453 (dependent only 167, zero column with independent M_g 213); F096: 1694 normal forms (A, q), 0 failures, |K| histogram {0: 286, 1: 928, 2: 480}
+    F_2 r=2 dims=(3, 4, 4): 873 pairs, 1197 matrices A; R150: 0 failures, positive in 702 (dependent only 291, zero column with independent M_g 270); F096: 2189 normal forms, 0 failures, |K| histogram {0: 411, 1: 1160, 2: 618}
+    F_3 r=2 dims=(3, 3, 3): 624 pairs, 712 matrices A; R150: 0 failures, positive in 208 (dependent only 84, zero column with independent M_g 109); F096: 1533 normal forms, 0 failures, |K| histogram {0: 124, 1: 710, 2: 699}
+    F_3 r=2 dims=(3, 4, 3): 452 pairs, 596 matrices A; R150: 0 failures, positive in 256 (dependent only 133, zero column with independent M_g 94); F096: 1258 normal forms, 0 failures, |K| histogram {0: 123, 1: 568, 2: 567}
+    F_2 r=3 dims=(4, 4, 4): 7 pairs, 7 matrices A; R150: 0 failures, positive in 3 (dependent only 0, zero column with independent M_g 3); F096: 15 normal forms, 0 failures, |K| histogram {0: 3, 1: 2, 2: 6, 3: 4}
+    F_2 r=3 dims=(4, 5, 4): 7 pairs, 14 matrices A; R150: 0 failures, positive in 10 (dependent only 7, zero column with independent M_g 2); F096: 33 normal forms, 0 failures, |K| histogram {0: 3, 1: 8, 2: 18, 3: 4}
+    F_3 r=3 dims=(4, 4, 4): 0 pairs (the random search found no restriction: this line tests nothing)
+    support of round 774 (dump 0): max value degree 2 ; tight labels ((0, -4, -3, -2), (1, -4, 0, -3), (3, 6, 2, 4)) ; nu_ind = 2 ; Q >= 3 over F_2: ['0']
+    support of round 777 / 779: max value degree 2 ; tight labels ((0, -4, -3, -2), (-3, 0, -2, -4), (6, 4, 3, 5)) ; nu_ind = 2 ; Q >= 3 over F_2: ['0']
+
+(Lines 2 to 6 are abbreviated here; the program prints them in the format of line 1.) The restrictions are
+found by random (B, C) and all admissible A (at most 20 per pair); at r = 3 the sample is small.
+
+### Verdict of this pass
+
+second AI audit: no gap found (pass 2; header normal form, R150 with both alternatives, round 774, R175, R178).
+No change to the proof file. Statuses unchanged.
