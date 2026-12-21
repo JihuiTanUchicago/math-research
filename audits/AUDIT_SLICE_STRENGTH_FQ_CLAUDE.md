@@ -3419,3 +3419,73 @@ no audit run has reproduced; author programs not read. No web fetch attempted.
 Verdict: rounds 708 to 713 (R156 to R159): second AI audit, pass 2: no gap found. Rounds 714 to 729: second AI
 audit, pass 2: no gap found in the hand statements except ERROR E330 in the remark of round 729 (annotated,
 corrected statement given, no consequence); R160: census input counts reproduced, census itself not. Not PROVEN.
+
+## Run 331 (2026-12-21), pass 2: lines 1713 to 1902 (rounds 731 to 748, row 26c-21ad) and lines 1904 to 1998 (rounds 749, 750, row 26c-21ae)
+
+Audited blob of the proof file: 487646f8fb (last commit touching it: 4156b93, an auditor commit; no research
+commit since run 330). Read line by line: rounds 731 to 750; the Auditor revisions of run 176 (both items) in
+full, as a hostile reader of the auditor's own Lemmas C and D. Registry row R167 and its auditor note read.
+Author programs (experiments/s22/r731_* to r750_*) not read. Registry rows R162, R163 not reread (pass 1 did).
+
+Angle of this pass. Pass 1 (run 176) tested on sampled supports with an own solver (d = 3, 4, 5). Here nothing
+is sampled: the lemmas about cycles and segments use only the rules of the groups on the cycle or segment, so
+they are statements about a small abstract constraint system, and ALL its solutions are enumerated.
+
+Findings by statement.
+- Rounds 731 to 745: experiment records and plans; nothing claimed as proved; read only.
+- (F1), (F2): OK (F1 'both cells non-vanishing': a vanishing cell would make the other carry i and j, and the
+  (i, j) entry is then unpaired). (F3): OK, including forcing by a bad cell: by (B) the taken vertex has
+  support {i_f, r}, r the index of a type-b group, and r would propagate to p as well, so a forced group that
+  reaches p through free groups is forced by a vanishing cell (remark, not needed).
+- Observation 1, selection rule ('an unpicked cell with both partners picked is non-vanishing'): OK.
+- One-path Lemma in the corrected form (a), (b), (c) of run 176: OK. Original last sentences: ERROR of run 176
+  stands.
+- R164 with consequence (ii) of Lemma C: OK.
+- Lemma S: OK, rederived. Path case of round 748: OK (supp c_w is {j} or {j, r}; chain index i_1 reaches c_x).
+- Lemma C (auditor, run 176): OK, each step rederived. Sharpening found: q is g_1 or g_k (adjacent to p), and
+  with a forced group q is forced and takes a b-value of p; proof in the Auditor revision of run 331.
+- Lemma D (auditor, run 176): OK, steps 1 to 3 rederived.
+- R165: OK through Lemmas C, D.
+- R166 (Lemma T): OK (path reading as in run 176).
+- R167 steps (1), (2): OK (length 2 crossed order of run 176 rederived). Step (3): per-group part OK; the
+  simultaneous choice is NOT proved, and the parenthesis of run 176 that it 'follows from R158's two-forced-ends
+  argument applied between consecutive forced groups' is withdrawn: the (ii) conditions of different rank-2
+  groups are demands on the orientation of shared runs and on the pick of a common owner. Precise statement of
+  what is missing: Auditor revision of run 331, item 4. GAP, open (known since run 176; now stated precisely).
+
+Tests (run from audits/scripts).
+
+    gcc -O2 -o /tmp/lcd audit_r747_r748_lemmasCD_pass2.c
+    for k in 1..6, d = k + 2 (also k + 3 for k <= 3), j = 1..k + 1:  /tmp/lcd C k d j ;  /tmp/lcd D k d j     (< 1 s in all)
+    mode C (Lemma C), solutions / violations of (1), (2), (3):
+      k = 1: j = 1: 7 solutions (3 without vanishing cell, 2 + 2 forced one way); j = 2 (q off the cycle): 0
+      k = 2: j = 1: 4 (all forced backward), j = 2: 4 (all forward), j = 3: 0
+      k = 3: j = 1: 8, j = 3: 8, j = 2, 4: 0;  k = 4: j = 1: 16, j = 4: 16, others 0
+      k = 5: 32, 32;  k = 6: 64, 64; others 0.  Violations of (1), (2), (3): 0 everywhere. Same counts for d + 1.
+    mode D (Lemma D; contact cell w tried at both cells of q):
+      k = 1, j = 1: 3 solutions = 2 with w at v_k (w and x would share both values: not a linear support) + 1
+      satisfying the conclusion (no vanishing cell, c_w = c_y, c_w' = c_x)
+      k >= 2: solutions only for j = k and only with w at v_k (2, 4, 8, 16, 32 for k = 2..6): exactly the
+      configuration excluded in step 2 of Lemma D by linearity. Violations: 0.
+    control: gcc -DNOPAIR (pairing rule of the cycle groups dropped): C 2 4 1: 232 solutions, 48 violations of
+      (2), 28 of (3); C 2 4 3: 112 violations of (1); D 2 4 1: 48 violations; D 2 4 2: 48 violations.
+
+    python3 audit_r749_r750_segments_pass2.py                 (< 1 s)
+    k=1 d=3 {'sol': 3, 'T_viol': 0, 'r167_cases': 1, 'r167_viol': 0, 'crossed': 0}      (same for d = 4)
+    k=2 d=4 {'sol': 1, 'T_viol': 0, 'r167_cases': 1, 'r167_viol': 0, 'crossed': 1}      (same for d = 5)
+    k=3, k=4: no solution (d = k + 2, k + 3)
+    control (no pairing) k=2 d=4 {'sol': 480, 'T_viol': 348, 'r167_cases': 252, 'r167_viol': 251, 'crossed': 1}
+
+Scope of the abstract models (limits). Pinned values are private and only the rules of the cycle or segment
+groups and (for cycles) of p are imposed; for segments only 'the end vector lies in the plane of p and is
+nonzero' is imposed at the ends. A relaxation: what holds for all model solutions holds for all reduced
+solutions; the solution COUNTS are counts of support patterns of the model, not of restrictions. The models
+do not test the selection rule, (ii), Observation 1 or the path arguments (hand only in this pass; pass 1
+tested them on samples).
+
+Not done: t1 / t4 of run 176 at d = 6 (not rerun); data of rounds 731 to 750; author programs; the missing
+step of R167 (not written; a complete case analysis is needed, see the revision); R162, R163 not retested.
+
+Verdict: R162 to R166: second AI audit, pass 2: no gap found (R164, R165 through the run-176 repairs, which
+now have a second auditor reading but still no human reader). R167: second AI audit: OPEN GAP as a written
+proof (simultaneous compatibility of the (ii) conditions). Not PROVEN.
