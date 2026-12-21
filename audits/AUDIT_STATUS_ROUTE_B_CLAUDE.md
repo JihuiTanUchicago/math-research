@@ -4128,3 +4128,51 @@ second AI audit: no gap found (rounds 856 to 892 as reports). One MINOR (count o
 reproduced completely without SAT, including the upper bound at n = 5. Not done: literature; SAT pattern tests of
 rounds 876 to 881; searches of rounds 885 to 888; round 869 not retested.
 
+## Pass 2 of rounds 893 to 956 (run 347, 2026-12-21; row 26c-5x)
+
+Audited file state: blob e0782c1101 plus the auditor note of this run on rounds 868 and the end of the file (rounds
+893 to 956 unchanged since pass 1 except for the bracketed note of run 189 in round 914). Scope: the log text of
+rounds 893 to 956 (lines 1408 to 1666 of the current file) read completely, line by line, as reports. The proofs named
+in the slice (R216, R217, G898 in Appendix B of papers/subrank_complexity.tex; R218; R220; R221, R222; R223; R224 to
+R226; F116 to F128) sit in files with their own audit rows and were NOT reread in this pass. Angle of this pass: a
+data sentence that no auditor run had reproduced in full, and cheap arithmetic checks.
+
+### Findings by round
+
+- Rounds 893 to 908 (Appendix B repairs). Reports. The log is honest about the three written gaps (G873, the
+  toggling sentence, G898) and their repairs. The pattern counts 229 / 6200 (round 896) and 215 / 6200 (round 898)
+  are still NOT reproduced by any auditor run (they need the pattern generator of experiments/s22; not attempted).
+- Round 910. The MINOR of pass 1 stands (n^2 - n equals the border bound ceil(3 n^2 / 4) at n = 4; 'weaker for
+  n >= 5' would be exact). Not changed (the paper's wording was audited in its own rows).
+- Round 936, 'n = 4, q = 9 exact solution with norm sqrt(27)': consistent with a monomial restriction given by an
+  induced matching of size 9 (three 0/1 maps with 9 ones each). OK.
+- Round 949 / 950, 'g_F2(W) = 2 exceeds the asymptotic subrank 2^{h(1/3)} of W': 2^{h(1/3)} = 1.88988 < 2. OK
+  (the value of the asymptotic subrank of W is a citation, not verified).
+- Round 951, sr_F2 = 5 of the R138 tensor: audited in AUDIT_SUBRANK_GAIN_CLAUDE.md (confirmed exhaustively there).
+- Round 952, 'the threshold-2 case holds on all 45866 non-slice intersecting supports in [m]^3, m <= 4'. OK,
+  reproduced in full for the first time (pass 1 of TERM_RANK_F2 had the 5949 intersecting supports of [3]^3,
+  slices included). New program audits/scripts/audit_routeB_r952_intersecting_pass2.c: clique search over the cells
+  (no networkx), Q >= 2 over F_2 decided from the definition by trying all (a1, a2), (b1, b2) and solving for the
+  third map (no SAT). Counts: m = 2: 18; m = 3: 1512; m = 4: 44336; total 45866, equal to the author's
+  (r952_c598_m3.txt, r952_c598_m4.txt give 1512 and 44336; the 18 of m = 2 are 8 majority families, 8 triples of
+  an even cube and the 2 even cubes). None has Q_F2 >= 2. Control: sets containing two cells that differ in all
+  coordinates give Q_F2 >= 2 in 1868 of 1869 samples at m = 4. Since round 956 this case is a consequence of R226.
+- Rounds 953 to 956 (R224, R225, R226): own audit file, two passes (run 300 the latest). Not reread.
+- All other rounds: reports of searches, reviews by other sessions, paper edits, literature notes. Read for
+  consistency with the registry statuses quoted in this checklist; no contradiction seen. Not reproduced: census
+  counts of rounds 906, 907, 916, 917, 920 to 924, 928 to 930; numerical searches of rounds 935 to 938; SAT data;
+  the reviews by other sessions; every citation.
+
+### Tests
+
+    gcc -O2 -o inter audits/scripts/audit_routeB_r952_intersecting_pass2.c && ./inter 2 && ./inter 3 && ./inter 4   (2 s)
+    m=2: non-slice intersecting sets 18, with Q_F2 >= 2: 0; by size: 3:8 4:10
+    m=3: non-slice intersecting sets 1512, with Q_F2 >= 2: 0; by size: 3:216 4:594 5:486 6:189 7:27
+    m=4: non-slice intersecting sets 44336, with Q_F2 >= 2: 0; by size: 3:1728 4:7344 5:12096 6:12096 7:7488 8:2880 9:640 10:64
+    control (sets with two disjoint cells, 2 to 5 cells): Q_F2 >= 2 in 1868 of 1869   (m = 4)
+
+### Verdict of this pass
+
+second AI audit: no gap found (rounds 893 to 956 as reports; no new finding). The proof file was not changed for this
+slice. This pass is shallow by design: the mathematics of the slice lives in other files.
+
