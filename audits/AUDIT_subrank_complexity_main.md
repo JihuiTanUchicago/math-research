@@ -313,3 +313,109 @@ is a sub-support, which is why the census has no pattern at d = 3.
 
 Verdict of pass 5: second AI audit: no gap found; the computer verification of the Remark (d <= 6) is reproduced
 completely and independently.
+
+## Pass 6, 2026-12-21 (run 337): pass 2 of Sections 1 to 3 (row 26c-5e) and of Section 4 (row 26c-5f)
+
+Audited text: blob 5aa5dd0c88 (unchanged since run 180; last commit touching the file is an auditor commit; the
+text of lines 13 to 134 is the text of passes 1 and 2 plus the two auditor comment lines 86 and 109). Lines 13 to
+134 read completely again. Angle of this pass: every step rederived without looking at the notes of passes 1
+and 2 (they were read afterwards, for comparison), and only tests that the earlier passes did NOT run: exact
+enumeration instead of sampling, other fields, and the items left open in the checklist (lem:proj with all three
+factors larger than mu; the SAT values 9 and 12 of Section 4).
+
+### Findings, Sections 1 to 3
+
+- thm:det. OK. Det(<q>) = 1 (a nonzero term needs sigma_f(i) = i for all f, i). For a restriction, after choosing
+  one support element (a^i, e^i) per row index i, the sum over sigma_f is the determinant of the q columns
+  A_f[:, a^i_f]; a repeated column gives 0 in every characteristic (alternating, not only antisymmetric). Border
+  part: Det is a polynomial on the tensor space vanishing on all restrictions, hence on their closure.
+  Test A (new): exact Q against min over the three choices of the free factor of m_f(T), 3x3x3, F_2 (thresholds 2
+  and 3) and F_3 (threshold 2), 650 tensors, no violation; the bound is not always attained (15 + 36 tensors over
+  F_2 with Q < m), as expected.
+- thm:TH. OK (k-partite: the f-th coordinates of two edges are vertices of the same part; A_f is well defined
+  because matching edges have distinct vertices in each part). Test B (new): all 256 hypergraphs on 2 + 2 + 2
+  vertices, order 4, F_2 and F_3, every triple (A_1, A_2, A_3): Q(T_H) >= 2 iff nu(H) >= 2.
+- cor:hard. OK as a reduction. NOT checked (again): the factors 95/94, 48/47, 30/29, 23/22, Omega(k / ln k)
+  against the cited papers (no web access in unattended runs; the assignment of factors to orders is consistent:
+  k-dimensional matching gives order k + 1).
+- Remark (Z/2): OK (six pairs checked by hand; the algebra is F x F in characteristic not 2).
+- prop:W1. OK. Detail made explicit: for v in an independent set I and an edge e_l containing v, the leg-l
+  coordinate of v is 0 and is shared with the other endpoint w, which is not in I; A_l sends e_0 to the basis
+  vector of v and the last map kills e_w. At most one vertex of I lies on e_l, so A_l is well defined.
+  The assumption 'at least two edges' is not used by the argument (harmless).
+- Witness description, prop:fpt. OK. Character expansion rederived with the trace form: the deviation is at most
+  (1 - q^(-c)) eps. Test e1 (new): F_3^3 and F_4^2 (the trace F_4 -> F_2 is the non-trivial case of the
+  identification with F_p^(s l)), 110952 consistent systems of every rank, 24 multisets.
+- lem:proj. OK. Test C (new, the item left by pass 1): 5x5x5 over F_2, mu = 4 smaller than all three dimensions,
+  tensors without coordinate structure (sparse tensor moved by random elements of GL_5 in each factor):
+  Q(T) >= 2 iff some 4x4x4 coordinate subtensor has Q >= 2, on 200 positive and 60 negative tensors, exact
+  (all pairs (A_1, A_2)). No positive needed all of mu = 4 at the level of tensors (a 3x3x3 coordinate subtensor
+  of subrank 2 always existed); pass 1 showed that 4 is needed at the level of a fixed witness.
+- thm:fptR. OK (random part: degree of det(pi B) is rho <= mu, also when n_f <= mu; deterministic part: the
+  S*-term has the unique lowest monomial and every monomial of every other term is higher; D + 1 integer values
+  against degree <= D). Renegar's bound: cited, not checked.
+- prop:thr2. OK. The claim 'a plane of semidefinite forms does not exist' also follows from connectedness of the
+  punctured plane; the paper's cone argument is correct. Test e2 (new, exact): the forms f_{A,B} are exactly
+  sum p_I q_J minor_IJ with p, q arbitrary when n_1, n_2 <= 3 (every bivector in dimension 3 is decomposable), so
+  the criterion was compared with an exact search for an indefinite combination (integer signs, no sampling in
+  floating point) on 4000 integer tensors, including 5 with dim L >= 2 and all coordinate minors semidefinite
+  (the case where the indefinite form exists only as a combination).
+- Last paragraph (bipartite encoding has subrank rank M): OK.
+
+### Findings, Section 4
+
+- thm:mm. OK, rederived (setup, normalisation to K = I or E_11, block lemma, irreducibility of a^2 + bc with all
+  six coefficient equations, case K = E_11). Test mm2 (new in this file): complete enumeration over F_2 of the
+  2^24 tuples (x_1, x_2, x_3, z_1, z_2, z_3): no restriction of <2,2,2> to <3>; same for the polarised Segre
+  tensor. (Run 34 did such searches for the notes; this one is written from the paper's formula for M.)
+- thm:mmn. OK, Steps 1 to 4 rederived; the remark of pass 2 (Step 3 alone suffices because t_1 ... t_r is
+  squarefree) is correct. The theorem still rests on the equality case of Dieudonne's theorem for LINEAR spaces
+  over every field (cited; exhaustive only for n = 3 over F_2, run 36).
+- Lower bound for n = 3 and the two SAT values of the paragraph after the theorem. Test ind (new): an exact branch
+  and bound written from the definition of an induced matching (first cell (0,0,0) by the transitive action of
+  S_n^3 on cells) gives
+      n = 3: size 6 exists (it finds exactly the six cells of the paper), size 7 does not;
+      n = 4: size 9 exists, size 10 does not (55302 nodes);
+      n = 5: size 12 exists, size 13 does not (308065516 nodes, 129 s).
+  So the values 9 and 12 quoted from a SAT search are confirmed without a SAT solver. These two numbers were
+  'NOT checked' in pass 2.
+- Singular case at r = n^2 - n and the polarised Segre paragraph: OK (rederived; nothing new to add to pass 2).
+- NOT checked (again): Strassen's and KMZ's border subrank values, the KMZ bound for <n-1, n, n>, the statements
+  quoted from the moment polytope paper, the exception clause of the Dieudonne / de Seguins Pazzis theorem.
+
+### Tests
+
+    $ gcc -O2 -o s23 audits/scripts/audit_subrank_paper_sec23_pass2.c && ./s23        (26 s)
+    A  F_2: 400 tensors 3x3x3, violations of Q <= min_f m_f(T): 0 ; table rows m = 0..3, columns Q = 0..3: [4 0 0 0] [0 144 0 0] [0 15 192 0] [0 0 36 9]
+    A  F_3: 250 tensors 3x3x3, violations of Q <= min_f m_f(T): 0 ; table rows m = 0..3, columns Q = 0..3 (Q capped at 2): [1 0 0 0] [0 75 0 0] [0 13 130 0] [0 0 31 0]
+    B  F_2: 256 hypergraphs on 2+2+2 vertices, Q(T_H) >= 2 iff nu(H) >= 2: 0 disagreements (175 with Q >= 2)
+    B  F_3: 256 hypergraphs on 2+2+2 vertices, Q(T_H) >= 2 iff nu(H) >= 2: 0 disagreements (175 with Q >= 2)
+    C  F_2, 5x5x5, threshold 2 (mu = 4): 200 tensors with Q >= 2, 60 with Q <= 1; disagreements with 'some 4x4x4 coordinate subtensor has Q >= 2': 0 ; positives with no 3x3x3 coordinate subtensor of subrank 2: 0
+    ALL OK
+    $ python3 audits/scripts/audit_subrank_paper_sec3_pass2.py                          (7 s)
+    e1 OK: 110952 consistent systems over F_3^3 and F_4^2 (24 multisets D): |Pr_D[Mx=b] - q^-c| <= (1 - q^-c) eps; largest ratio deviation / eps = 0.694
+    e2 OK: 4000 integer tensors, criterion of prop:thr2 == existence of an indefinite combination sum p_I q_J minor_IJ with p, q in [-2,2]^3 (exact signs); {'dim0': 584, 'line semi': 318, 'line indef': 934, 'dim>=2': 2164, 'dim>=2, all coordinate minors semidefinite': 5}
+    ALL OK
+    $ gcc -O2 -o s4 audits/scripts/audit_subrank_paper_sec4_pass2.c
+    $ ./s4 mm2                                                                          (1 s)
+    mm2 <2,2,2> over F_2: 16777216 tuples (x_1,x_2,x_3,z_1,z_2,z_3), witnesses of Q >= 3: 0 ; witnesses of Q >= 2 among the 65536 (x_1,x_2,z_1,z_2): 16848
+    mm2 polarised Segre over F_2: 16777216 tuples (x_1,x_2,x_3,z_1,z_2,z_3), witnesses of Q >= 3: 0 ; witnesses of Q >= 2 among the 65536 (x_1,x_2,z_1,z_2): 13680
+    $ ./s4 ind 3 6; ./s4 ind 3 7; ./s4 ind 4 9; ./s4 ind 4 10; ./s4 ind 5 12; ./s4 ind 5 13   (the last one 129 s)
+    ind n = 3: induced matching of size 6 in the support of <n,n,n>: FOUND (7 nodes) cells (i,j,k): 000 011 102 121 212 220 ; verified: yes
+    ind n = 3: induced matching of size 7 in the support of <n,n,n>: NONE (95 nodes)
+    ind n = 4: induced matching of size 9 in the support of <n,n,n>: FOUND (13 nodes) cells (i,j,k): 000 011 022 103 131 213 232 323 330 ; verified: yes
+    ind n = 4: induced matching of size 10 in the support of <n,n,n>: NONE (55302 nodes)
+    ind n = 5: induced matching of size 12 in the support of <n,n,n>: FOUND (13 nodes) cells (i,j,k): 000 011 022 033 104 141 214 240 324 343 434 442 ; verified: yes
+    ind n = 5: induced matching of size 13 in the support of <n,n,n>: NONE (308065516 nodes)
+
+Limits. Test A computes threshold 3 only over F_2. Test C has r = 2, d = 3 only. Test e2 covers n_1, n_2 <= 3
+(beyond that not every bivector is decomposable and the reduction used by the test fails; the proof does not
+use it). The 'NONE' answers of test ind rest on one program (found sets are verified separately; the
+non-existence answers are not cross-checked by a second method, but n = 3 agrees with thm:mmn and n = 4, 5
+agree with the SAT values of the paper, obtained by the research session with other software). No text of the
+paper was changed in this pass and the PDF was not rebuilt.
+
+Verdict of pass 6: second AI audit: no gap found (Sections 1 to 4, second pass). No MINOR that needs a change of
+the text. Still cited only: inapproximability factors, small-bias constructions, Renegar, Dieudonne's equality
+case over fields other than F_2, border subrank values. Q(<3,3,3>) = 6 remains the statement of this paper that
+most deserves a human reader.
