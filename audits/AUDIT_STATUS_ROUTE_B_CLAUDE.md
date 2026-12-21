@@ -4653,3 +4653,40 @@ Tests (Python 3 standard library).
 
 Verdict: second AI audit: no gap found. One MINOR (wording of the host quantity in Lemma JH (b); annotated, with the
 corrected literal form). No status changed; no entry in AUDIT.md, CHANGELOG.md or the registry.
+
+## Pass 2 of rounds 1205 to 1214 (run 352, 2026-12-21; row 26c-5zg)
+
+Audited: proofs/STATUS_ROUTE_B_CLAUDE.md, rounds 1205 to 1214 (lines 2667 to 2706, same blob as the section above), and
+proofs/MILESTONE_B_FILTERS_CLAUDE.md Sections 64 to 66, 70, 72 (Sections 67 to 69, 71, 73 NOT reread in this pass).
+Angle: the CS6 host data were recomputed from the definitions by a new program that uses a maximum-independent-set
+search on GP(p, 6) (the passes of runs 74, 191, 192 used a clique search on H_p), and Lemma VLAM (R287) was rederived
+from its statement.
+
+Findings.
+- Round 1205 / Section 64: OK. p = 61: w = 14, k = 15, saturated, margins 1 and 30; p = 97: w = 19, k = 20, saturated,
+  margins 2 and 106: as quoted. The reduction of saturation to ONE non-edge is valid: x -> a x + b with a in C_0 is an
+  automorphism group of H_p transitive on ordered non-edges. The run 192 MINOR on the totals 224 / 64 stands (census not
+  rerun here).
+- Round 1206 / Section 65: the margins of the columns r = 1, 2 at p = 61, 97 reproduced (1, 30; 2, 106; the script
+  prints margins, not the individual counts); r = 3, 4 and p = 109, 157 not recomputed.
+- Round 1207 / Section 66: p = 73: w = 16, NOT saturated: reproduced (codegree margin -1, rooted-edge margin -45).
+- Auditor Lemma CM of run 74 (codeg(0, x) = q - 2 - 2f + 2[e = 0] + (e, e)): proof reread, OK; formula exact for all
+  six classes at p = 61, 73, 97.
+- Round 1211 / Section 70, Lemma VLAM (R287): OK, rederived. For a term T with pattern P and an edge ab of T, the
+  planted creation rate is E_L[1{l(a), l(b) distinct and non-adjacent} 1{T - ab maps to edges}] p^(|T|-1) divided by
+  the number of planted-type pairs, i.e. p^(|T|-1) |H|^(-(v-2)) avg over non-neighbours x of hom(P - ab; 0, x) / C(m, 2);
+  the host side from Russo is the same with the average over ALL neighbours; the bound is the mediant over (term, edge).
+  The three MINOR points of run 74 stand (1 + O(v^2 |H|/m); homomorphisms not injective; denominator over all
+  neighbours). C_K3, C_K4 recomputed: 1.0049, 1.0124 (p = 61, the quoted maximum 1.0124 at K_4); 0.9848, 0.9725
+  (p = 97, consistent with the quoted maximum 1.0000); at the unselected prime 73: 1.0451, 1.0949.
+- Round 1213 / Section 72, Theorem CT63: reread only. The standing verdict of run 75 is unchanged (conditional
+  sketch; its conclusion is false for blobs larger than polyloglog by auditor Proposition TT; registry note of run 75).
+- Rounds 1208 to 1210, 1212, 1214: not reread in this pass (earlier passes: runs 74, 75, 192).
+
+Tests.
+  python3 audits/scripts/audit_routeB_r1205_r1214_cs6_pass2.py 61 73 97      (under a minute)
+    p = 61 (g = 2): w = 14, k = 15, w/sqrt(p) = 1.79, saturated True; codegree margin 1 (Lemma CM: 1, formula for all classes True); rooted-edge margin 30; C_K3 = 1.0049, C_K4 = 1.0124
+    p = 73 (g = 5): w = 16, k = 17, w/sqrt(p) = 1.87, saturated False; codegree margin -1 (Lemma CM: -1, formula for all classes True); rooted-edge margin -45; C_K3 = 1.0451, C_K4 = 1.0949
+    p = 97 (g = 5): w = 19, k = 20, w/sqrt(p) = 1.93, saturated True; codegree margin 2 (Lemma CM: 2, formula for all classes True); rooted-edge margin 106; C_K3 = 0.9848, C_K4 = 0.9725
+
+Verdict: second AI audit: no gap found (pass 2, partial scope as stated). No change to any proof file for this row.
