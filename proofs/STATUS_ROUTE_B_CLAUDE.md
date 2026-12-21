@@ -1259,6 +1259,7 @@ session's report is still not written. Own independent computational check of Th
 (experiments/s22/r868_q222_f2.py, R186 uniform form: for each rank-3 B in F_2^{3x4} and nonzero u in F_2^4 the
 conditions offdiag(B T_g C^T) = u_g X are linear in (C, X); all solutions enumerated and det[diag(M_g); u^T] tested):
 38700 (B, u) pairs, no restriction of <2,2,2> to <3> over F_2, so Q_F2(<2,2,2>) = 2, consistent with Theorem 6.
+[Auditor note, run 347: 38700 = 15 * 2580 counts the 0/1 matrices B of rank 3 over Q (numpy.linalg.matrix_rank in the script); over F_2 there are 2520 of rank 3 (37800 pairs). The script therefore treats a superset of the required B, and the conclusion is not affected. See the Auditor revision of run 347 at the end of the file.]
 Positive control (r868_q222_control.py, the unit tensor <4>): a restriction to <3> is found immediately.
 pequalnp recheck (HEAD dfdd870, 108036 files): no overlap.
 Self-critique: (1) weakness: the check relies on R186's equivalence (rows of B must have rank 3; this restriction is
@@ -5164,3 +5165,19 @@ representative per torus orbit), in addition to F_3 (run 186).
 Not done: the port was not compared with the repository code under sympy (not installed), so the exact patterns it
 misses may differ; CEGAR runs, timings, core sizes, Groebner verdicts. No status changed. Not PROVEN: AI audit of the same
 family as the author.
+
+## Auditor revision (2026-12-21, second AI audit, run 347: rounds 856 to 892, pass 2)
+Scope and tests: audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, section 'Pass 2 of rounds 856 to 892'. No statement of the
+author was deleted. second AI audit: no gap found in this slice.
+1. Round 868 (MINOR, annotated in place): the count '38700 (B, u) pairs' is 15 * 2580, the number of 0/1 matrices of
+size 3 x 4 of rank 3 over Q; the number of rank 3 over F_2 is 2520. A matrix of rank 3 over F_2 has rank 3 over Q, so
+the search is over a superset and remains exhaustive.
+2. Round 873, R213: the upper bound for n = 5 (no induced matching of size 13 in supp <5,5,5>), which pass 1 could not
+reproduce, is now confirmed without a SAT solver by a normal form search
+(audits/scripts/audit_r213_n5_upper_pass2.c, under one second, two normal forms). The same program gives, as an
+auditor computation that no one has reviewed: nu_ind(supp <6,6,6>) = 18 (two normal forms) and
+nu_ind(supp <7,7,7>) = 22 (one normal form only), so the support method gives Q(<6,6,6>) >= 18 and Q(<7,7,7>) >= 22.
+3. Rounds 872 (b) and 882: both observations follow from rank R(Phi) <= n rank(Phi): for singular Phi the rank is at
+most n(n - 1), so det R vanishes for r > n(n - 1) (n = 3, r = 7) and has no reason to vanish for r = n(n - 1)
+(n = 4, r = 12); r882_div.py rerun with the controls (4,13), (3,7), (3,6).
+No status changed. Not PROVEN: AI audit of the same family as the author.

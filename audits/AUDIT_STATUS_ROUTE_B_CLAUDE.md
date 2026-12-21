@@ -4038,3 +4038,93 @@ was abandoned (negative answers of the decider at r = 3 are slow); the numbers a
 
 second AI audit: no gap found (rounds 816 to 829 and 850 to 855 as reports; W_1 and mixed Lemma F remain open
 conjectures, now with independent exact F_2 evidence at s, q - 1 <= 3). One MINOR wording remark, no file changed.
+
+## Pass 2 of rounds 856 to 892 (run 347, 2026-12-21; row 26c-5w)
+
+Audited file state: blob e0782c1101 of proofs/STATUS_ROUTE_B_CLAUDE.md before the auditor note of this run (last
+research commit touching proofs/ or papers/: none since 2026-12-19; rule (a) empty). Scope: lines 1123 to 1403 (rounds
+856 to 892) read completely, line by line. Angle of this pass: the items that pass 1 (run 188) left open or took
+from the author: the upper bound of R213 at n = 5, the count of round 868, the numerical observations of rounds
+872 (b) and 882, and a consistency test of the corollary of R215. Proofs that sit in files with their own audit rows
+(R210 and F113 in SUBRANK_PARAMETERIZED_CLAUDE.md; R211, R212, R215 in the paper and MMN_N4_CLAUDE.md; Lemma B-cons,
+B-killer, B-killsib in LEMMA_F_COMPLETE_CLAUDE.md and Appendix B of the paper) were NOT reread in this pass.
+
+### Findings by round
+
+- Rounds 856 to 867. Reports (R210, paper writing). Nothing new to test. OK. Literature statements (Yang, Chen-Ye,
+  AVZ, Chlebik-Chlebikova, HSS, BILPS, Strassen) not verified by any auditor run.
+- Round 868. MINOR. The sentence 'for each rank-3 B in F_2^{3x4} ... 38700 (B, u) pairs' does not match the field:
+  the number of matrices of rank 3 over F_2 is 15 * 14 * 12 = 2520, giving 37800 pairs. The script
+  (experiments/s22/r868_q222_f2.py) filters with numpy.linalg.matrix_rank, that is rank over Q: 2580 matrices,
+  38700 pairs (recounted here with exact arithmetic). Rank 3 over F_2 implies rank 3 over Q (an odd 3 x 3 minor is
+  nonzero), so the script covers a superset; the 60 extra matrices have rank 2 over F_2 and cannot give <3>. The
+  conclusion Q_F2(<2,2,2>) = 2 is not affected (and pass 1 confirmed it without R186). Annotated in place.
+- Round 869. Not retested in this pass (pass 1: exhaustive over F_3, F_5, orbit reduced over F_7).
+- Round 872 (b). OK, and trivial: for singular Phi of size 3, diag(Phi, Phi, Phi) has rank at most 6, so all
+  7 x 7 minors vanish; 3 * C(9,7)^2 = 3888 is the number of minors quoted. The check is therefore no evidence for the
+  divisibility by det(Phi) beyond this rank statement (the divisibility itself follows from it, det being
+  irreducible; the proof of R211 says this through 'every r x r minor contains a full block').
+- Round 872, Step 3 dimension counts (kernel-kernel n^2 - 2n, kernel-cokernel n^2 - 2n + 1, all below n^2 - n - 1
+  for n >= 3): rederived. OK.
+- Round 873 (scheduled part), R213. OK, now complete. The upper bound at n = 5 was the item left by pass 1.
+  New program audits/scripts/audit_r213_n5_upper_pass2.c: decide 'is there an induced matching of size exactly T'
+  in a normal form. Let t be the largest number of cells of S at a vertex (a value of one of the three index
+  sets I, J, K). After a cyclic shift and permutations, a = 0 carries t cells (0,j,j), j < t, the other values of
+  a have degrees d_1 >= d_2 >= ... (all at most t), and all degrees in J and K are at most t. Then
+  T <= t + sum d_a prunes the search strongly. Results (mode 0 = this normal form; mode 3 = only 'a = 0 has the
+  largest degree among the values of a', which needs S_n^3 only):
+    n = 2, 3, 4, 5: sizes 2, 6, 9, 12 exist, sizes 3, 7, 10, 13 do not, in both modes
+    (n = 5, T = 13: 2742 nodes in mode 0, 143355 in mode 3, under 0.1 s).
+  Every matching printed by the program is checked from the definition in Python (distinct values in each leg, no
+  other support cell inside the product of the three projections); the author's 12 cells of r873_im_n5.txt pass the
+  same check. Cross-check of the old program: audit_r213_im_nnn.c with 'fix' and target 10 at n = 4 gives max 9.
+  The plain exhaustive program of pass 1 at n = 5 (target 13) was run again as a third check and finished this
+  time: 793,700,749 nodes, no induced matching of size 13.
+  The case t = n is immediate by hand: the cells (0,j,j), j < n, force the (b,c) edge set to be the diagonal, so
+  |S| = n. The case t = n - 1: the (b,c) edges inside [t] x [t] are the diagonal only, so |S| <= t + 2n - 1 = 3n - 2,
+  which is 13 at n = 5; so t = 4 is not excluded by counting alone, the program excludes it (22 nodes).
+- New data (auditor computation, unreviewed, not a registered result): nu_ind(supp <6,6,6>) = 18 (size 18 exists,
+  all degrees 3; size 19 does not; both modes, 8.2 million nodes in mode 3) and nu_ind(supp <7,7,7>) = 22 (size 22
+  exists, 23 does not; mode 0 only, 328 million nodes, 40 s). So the sequence is 2, 6, 9, 12, 18, 22 and the support
+  method gives Q(<6,6,6>) >= 18, Q(<7,7,7>) >= 22, against ceil(3 n^2 / 4) = 27, 37. An 18-cell induced matching for
+  n = 6: (0,0,0) (0,1,1) (0,2,2) (1,0,3) (1,1,4) (1,3,2) (2,0,5) (2,2,4) (2,4,1) (3,1,5) (3,4,0) (3,5,2) (4,2,3)
+  (4,3,0) (4,5,1) (5,3,5) (5,4,3) (5,5,4).
+- Rounds 874 to 881 (G873 repair reports). Report text; the lemmas have their own audits (Appendix B of the paper;
+  LEMMA_F_COMPLETE_CLAUDE.md is OPEN GAP since run 181). SAT pattern tests not reproduced (as in pass 1).
+- Round 882. OK. r882_div.py rerun: det R nonzero at singular Phi in 20 of 20 trials for (n, r) = (4, 12), and
+  controls 0 of 20 for (4, 13) and (3, 7), 20 of 20 for (3, 6). Explanation: rank R(Phi) <= n rank(Phi) <= n(n - 1),
+  so det R vanishes on singular Phi exactly when forced by r > n(n - 1). The self-critique of the round is right
+  that this shows failure of Step 1 only for generic X, Z.
+- Round 883, R215 corollary Q(<n,n,n-1>) <= n(n - 1) - 1. Consistency test, new program
+  audits/scripts/audit_r215_cor_im_rect_pass2.c: nu_ind(supp <3,3,2>) = 4 <= 5 and nu_ind(supp <4,4,3>) = 7 <= 11
+  (exact). No contradiction; the test is weak (the support bound is far below the corollary).
+- Round 884, self-critique (3): dim of V cap {rank <= 2} >= 12 + 12 - 16 = 8 for n = 4: the rank <= 2 locus of 4 x 4
+  matrices has dimension 12; correct over an algebraically closed field. OK.
+- Rounds 885 to 892. Reports of failed searches (F114, F115) and of paper work; annealing and SAT runs not
+  reproduced. OK as reports.
+
+### Tests
+
+    cd audits/scripts && python3 audit_routeB_r856_892_pass2.py n7      (45 s; 2 s without n7)
+    1. nu_ind(supp <n,n,n>)
+       n=5 mode=0: size 12 exists (checked from the definition), size 13 does not (nodes 2742)
+       n=5 mode=3: size 12 exists (checked from the definition), size 13 does not (nodes 143355)
+       n=6 mode=0: size 18 exists (checked from the definition), size 19 does not (nodes 92320)
+       n=6 mode=3: size 18 exists (checked from the definition), size 19 does not (nodes 8240370)
+       n=7 mode=0 only: size 22 exists, size 23 does not (nodes 328061342)
+       author's 12 cells for n = 5: induced matching, checked from the definition
+    2. rank 3 over Q: 2580 (x 15 = 38700); rank 3 over F_2: 2520 (x 15 = 37800)
+    3. n=4 r=12: 20/20; n=4 r=13: 0/20; n=3 r=7: 0/20; n=3 r=6: 20/20
+    4. nu_ind(supp <3,3,2>) = 4 <= 5; nu_ind(supp <4,4,3>) = 7 <= 11
+    ALL CHECKS PASSED
+    (n = 2, 3, 4 lines omitted here; the degree cap on J and K never binds at n = 5, T = 13, it does at n = 6.)
+    gcc -O2 -o old audits/scripts/audit_r213_im_nnn.c && ./old 5 fix 13     (the plain exhaustive program of pass 1, a few minutes)
+    n=5 mode=fix target=13 nodes=793700749 max=12
+    So the upper bound at n = 5 has three exact confirmations without SAT (two normal forms and the plain search).
+
+### Verdict of this pass
+
+second AI audit: no gap found (rounds 856 to 892 as reports). One MINOR (count of round 868), annotated. R213 is now
+reproduced completely without SAT, including the upper bound at n = 5. Not done: literature; SAT pattern tests of
+rounds 876 to 881; searches of rounds 885 to 888; round 869 not retested.
+
