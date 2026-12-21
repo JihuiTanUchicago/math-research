@@ -3843,3 +3843,59 @@ case is 590 patterns. T3 over F_3 covers the sparser fired patterns only.
 
 R179 (statement), round 781, R180: second AI audit: no gap found (pass 2). R179 implementation: MINOR, sound but
 incomplete; annotated in the proof file (Auditor revision of run 344). Statuses unchanged.
+
+## Pass 2 of rounds 791 to 806 (row 26c-5t), 2026-12-21 (run 344)
+
+Audited text: proofs/STATUS_ROUTE_B_CLAUDE.md rounds 791 to 806 (lines 360 to 529 of the file after the note of this run
+in round 780; text of the slice unchanged since blob bf86d565b0). Angle: the data sentences pass 1 (run 186) listed as
+not checked, namely the classification of round 805 (60 labeled supports, 2 isomorphism types, 25 + 5 split of the
+sample, identification with <2,2,2>), the F_2 verdicts of rounds 799 and 805 with a program that shares no code with
+r799_ff.py, and the dimension count behind 'geometric rank 3' in R189. The proofs of R184 to R187 and R189 were read
+again against the pass 1 derivations (no new derivation written; nothing to add).
+Not checked: the F_3 and F_5 runs (see T2: my exact program is too slow for 4 x 4 x 4, r = 3 over F_3); r800_ffp.py;
+CEGAR runs and timings of rounds 791 to 798; F099; round 806 (d = 5 sampling, gcd of minors); R190 to R192 (row 26c-2);
+the literature sentence.
+
+### Findings
+
+- Round 805, classification. OK, reproduced by an independent enumeration (T1): 513 partial matchings of the 8 cells
+  without a pair inside a group; 47879 labeled linear supports; exactly 60 are connected, tight and have nu_ind = 2;
+  all have 4 b-values and 4 c-values; 2 isomorphism types under permutations of the legs and of the values, of sizes
+  40 and 20. The type of size 40 is the type of the seed-191 support and of the support of
+  S((a,b),(d,c)) = a c^T + d b^T; the type of size 20 is the support of <2,2,2> (cells ((i,j),(j,k),(k,i))). The 30
+  supports of r799_supports.txt all lie in the class and split 25 + 5 as stated. Tightness was decided exactly over Q
+  here (the repository test uses a floating-point nullspace and five random points; on these 47879 supports the two
+  give the same 60, so the float test made no error on this class).
+- Rounds 799 and 805, F_2 verdicts. OK (T2): Q < 3 over F_2 for all 60 supports of the class and Q >= 3 for the
+  positive control, by audit_subrank_decide.c (definition of the subrank, all (A, B) up to row symmetries).
+- Remark (no claim of the text is affected): the positive control of round 799 has nu_ind = 3 and is NOT tight (exact
+  test); the text calls it 'induced 3-matching' only, which is all that Q >= 3 needs.
+- R189 (round 803), zero set. OK (T3): the number of zeros of S over F_q is (2q^2 - 1)^2 + (q - 1)(q^2 - 1)^2 (a = 0:
+  d b^T = 0; a != 0, c = 0: the same; a, c != 0: d = s a, b = -c / s), confirmed by counting for q = 2, 3, 5; leading
+  term q^5, so the zero set has dimension 5 and the geometric rank is 3.
+- R184, R185, R186, R187, method of R188 and round 800: nothing new; pass 1 stands. (Round 800: 'total degree <= 3 < p'
+  is used on a linearly parametrized solution space, where the degree in each parameter is at most 3 <= p - 1: correct
+  for p >= 5, as pass 1 noted.)
+
+### Tests
+
+    python3 audits/scripts/audit_routeB_r791_806_pass2.py        (75 s; compiles audits/scripts/audit_subrank_decide.c)
+    T1 seed-191 support isomorphic to the support of S: True ; to the support of <2,2,2>: False
+       partial matchings without a pair inside a group: 513
+       labeled linear supports: 47879 ; connected, tight, nu_ind = 2: 60 ; (number of b-values, c-values): [(4, 4)]
+       isomorphism types: 2 ; sizes [20, 40] ; Segre type present: True ; <2,2,2> type present: True
+       r799_supports.txt: 30 supports, 25 Segre type, 5 <2,2,2> type, 0 other; all in the class: True
+       controls: nu_ind(control of round 799) = 3, tight False ; nu_ind(Segre) = 2 ; nu_ind(<2,2,2>) = 2
+    T2 F_2: supports of the class with Q >= 3: 0 of 60 ; control: 1   (69 s)
+       F_3: skipped (one 4 x 4 x 4 tensor with r = 3 needs about 5 * 10^9 pairs (A, B); a first attempt was stopped
+       after 8 minutes without a result)
+    T3 zeros of S over F_q: (2, 58, 58) (3, 417, 417) (5, 4705, 4705)
+
+Limits: '60' counts labeled supports in the normal form of r805_enum.py (groups {2k, 2k+1}, labels in matching order),
+the same convention as the text; the F_3 and F_5 verdicts of rounds 799 to 802 and 805 remain unreproduced by any
+auditor program (for d = 4 they are superseded by R190 to R192, which are proofs over every field, row 26c-2).
+
+### Verdict of this pass
+
+second AI audit: no gap found (pass 2; round 805 classification and the F_2 verdicts reproduced; R189 dimension count
+confirmed). No change to the proof file for this slice. Statuses unchanged.
