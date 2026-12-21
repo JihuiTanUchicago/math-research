@@ -593,3 +593,22 @@ notes on the 'ceiling' remark and on the CNF half of Lemma 2 stand). Remarks, al
 4. Section 2. '2^k = kL' needs k to divide 2^k; for other k take L = ceil(2^k / k), which changes N by a factor 1 + o(1).
    The exact definition of Andreev's function in Kane-Williams (n or 2n inputs, block lengths) is still unread by any
    auditor run (fetch of arXiv 1511.07860 refused again in run 335); it can only change constants.
+
+## Auditor revision, run 335, second part (2026-12-21, second AI audit, pass 2 of Sections 8 to 11)
+
+Scope: Sections 8 to 11 (Lemma 5, R244, Lemma A, Lemma B, R245, Lemma A', R246, R247), reread cold; new program
+audits/scripts/audit_r1099_lemmaA_adversarial_pass2.py; details in audits/AUDIT_CLIQUE_THRESHOLD_DEPTH2_CLAUDE.md,
+'Pass 4'. No statement is changed and no annotation is inserted above. Verdict: no gap found (R244 (i), R245, R246, R247;
+the notes 2, 4, 5 (c) of run 58 stand). R245 and R246 are self-contained (Erdos-Littlewood-Offord, Cover's count of
+dichotomies, Markov); the description of the Kane-Williams proof in Section 8 is not used and was not checked.
+Remarks, MINOR:
+
+1. Lemma A, adversarial data. Exact maximisation over integer weight multisets (k = 1: L = 49, 100, 225; k = 2:
+   L = 36, 100, 400; random restarts and hill climbing, about 54 000 exact evaluations) never found a gate better than
+   all weights equal, where Pr[g|R non-constant] is about 0.80 sqrt(k) / sqrt(L); the bound 3k(k+1)/sqrt(L) was at
+   least 7.5 times larger in every case, and the Lemma A' bound at least 6 times. So the factor k(k+1) is probably not
+   tight (this only concerns the power of log N in R245, R246).
+2. Section 11. Padding to N0 = 0 mod 3 may add two dummies d, e; then C0 = {d}, C1 = {e} is one more configuration
+   (size 2), covered by the bound max(8, omega(G) + 2). N0 need not be even here (triangles instead of a matching).
+3. Lemma B is used with the count 2^(k(S+k)+1) of Section 10 or with the weaker 2^(k(S+k+1)+1) of Section 9; both
+   give S >= (T - 2(k+1)^2)/(k(k+1)) (checked for k < 40, S < 60).

@@ -307,3 +307,69 @@ found on top of the repair of run 58 (conditional on Forster as quoted). Four MI
 Kane-Williams full text (still the main unverified input of R241, R242: needs a human or an approved fetch);
 experiments/s31/r1094 to r1097 scripts and outputs of the author (not opened); a proof that K >= 4 suffices in
 Section 5; Sections 8 to 11 (R244 to R247) have no second pass yet: next run.
+
+## Pass 4: 2026-12-21 (run 335), second pass over Sections 8 to 11 (rounds 1098 to 1101; R244 to R247)
+
+Audited version: lines 142 to 281 of blob d163d67be0 (unchanged by the first revision of this run, which only
+appends), with notes 2, 4, 5, 6 of run 58. Read completely; Lemma A, Lemma B, the Theorem R245, Lemma A', R246 and
+the clique analysis of Section 11 re-derived on paper before reading the proofs. Angle different from run 58 (which
+computed 81 fixed weight families): adversarial search for a gate violating Lemma A or Lemma A'.
+
+### Findings
+
+- Lemma 5 (R244 (i)): OK (K = 2 + k(L+1) classes, transversal, both address vertices forced, truth-table edge).
+  N as corrected by run 58. R244 (ii) is conditional and superseded by R245; the description of Kane-Williams'
+  proof (KW-1, KW-2) is from secondary sources and was not checked; nothing depends on it.
+- Lemma A: OK. g|R = [S + sum_i v_(j_i) z_i >= theta] is non-constant iff theta - S lies in the half-open interval
+  (sum of negative live weights, sum of positive live weights], of length D <= kM, fixed by the live set J. On the
+  piece 'block i attains M' (an event of J alone) the other rank - 1 variables of block i of weight >= M are fixed,
+  uniform and independent of everything conditioned on (J, x, other blocks, lighter variables); Erdos: at most
+  C(m, floor(m/2)) of the 2^m sign patterns put a sum with |c_j| >= M/2 into an open interval of length M; k + 1
+  intervals; the indicator of the piece is dropped, so the expectation over j_i alone remains; rank dominates the
+  sorted position; (1 + 2(k+1) sqrt L)/L <= 3(k+1)/sqrt L. No hidden independence is used (in particular none
+  between blocks: the other blocks are conditioned on).
+- Lemma B: OK (Cover: at most 2 sum_(i <= d) C(P-1, i) <= 2 P^d dichotomies of P points by affine halfspaces of R^d;
+  d = S + k, P = 2^k; constant gates and fixed inputs fold into the threshold; fewer than S gates are included).
+- Theorem R245: OK. S := 2 E[s'] is a number, not a random variable; {s' <= S} is contained in {f_R in F_S};
+  f_R is uniform marginally; so 1/2 <= |F_S| 2^(-T). Arithmetic to s >= sqrt(L)(T - 2(k+1)^2)/(6k^2(k+1)^2): OK.
+  Corollary: K/N -> 1/4, N^(5/2)/log^(9/2) N: OK (asymptotic only, run 58 note 5 (b)).
+- Lemma A', R246: OK (position among the f support variables, probability f/L of being in the support; two
+  Cauchy-Schwarz steps; wires = wires into bottom gates; s_1 remark of run 58). Corollary N^3/log^(9/2) N: OK.
+- Section 11 (R247): degrees OK (N0 = 12, 15, 21 computed); clique analysis OK; MINOR: two dummies possible.
+  The author's data line 'omega = K + 2 for A = 0' is consistent with the bound; not re-run (run 58 reproduced two
+  parameter triples).
+
+### Tests
+
+    python3 -u audits/scripts/audit_r1099_lemmaA_adversarial_pass2.py 12      (about 75 s)
+    self-test of the exact evaluation against brute force: 40 cases, disagreements 0
+    k=1 L=49 weights 0..6 evaluations=25577: largest p found 0.11457  (Lemma A bound 0.8571, ratio 0.1337; p*sqrt(L)/k = 0.8020) at counts [[0, 49, 0, 0, 0, 0, 0]]
+        largest p / (Lemma A' bound) found: 0.1337 at counts [[0, 49, 0, 0, 0, 0, 0]] ; violations of either bound: NONE
+    k=1 L=100 weights 0..6 evaluations=8735: largest p found 0.07959  (Lemma A bound 0.6000, ratio 0.1326; p*sqrt(L)/k = 0.7959) at counts [[0, 100, 0, 0, 0, 0, 0]]
+        largest p / (Lemma A' bound) found: 0.1326 at counts [[0, 100, 0, 0, 0, 0, 0]] ; violations of either bound: NONE
+    k=1 L=225 weights 0..4 evaluations=3497: largest p found 0.05325  (Lemma A bound 0.4000, ratio 0.1331; p*sqrt(L)/k = 0.7988) at counts [[0, 225, 0, 0, 0]]
+        largest p / (Lemma A' bound) found: 0.1331 at counts [[0, 225, 0, 0, 0]] ; violations of either bound: NONE
+    k=2 L=36 weights 0..3 evaluations=11688: largest p found 0.18741  (Lemma A bound 3.0000, ratio 0.0625; p*sqrt(L)/k = 0.5622) at counts [[0, 36, 0, 0], [0, 36, 0, 0]]
+        largest p / (Lemma A' bound) found: 0.0625 at counts [[0, 36, 0, 0], [0, 36, 0, 0]] ; violations of either bound: NONE
+    k=2 L=100 weights 0..2 evaluations=3992: largest p found 0.11270  (Lemma A bound 1.8000, ratio 0.0626; p*sqrt(L)/k = 0.5635) at counts [[0, 100, 0], [0, 100, 0]]
+        largest p / (Lemma A' bound) found: 0.0628 at counts [[3, 97, 0], [2, 98, 0]] ; violations of either bound: NONE
+    k=2 L=400 weights 0..1 evaluations=279: largest p found 0.05640  (Lemma A bound 0.9000, ratio 0.0627; p*sqrt(L)/k = 0.5640) at counts [[0, 400], [0, 400]]
+        largest p / (Lemma A' bound) found: 0.0627 at counts [[91, 309], [126, 274]] ; violations of either bound: NONE
+    inline arithmetic (python3, in the run): Cover count <= 2^(k(S+k)+1) and the final inequality of R245 for
+    k < 40, S < 60: 0 violations; C(m, m/2)/2^m <= 1/sqrt(m) for m < 3000 and
+    E[min(1, (k+1)/sqrt(p-1))] <= 3(k+1)/sqrt(L) for L < 3000, k = 1, 2, 5: 0 violations.
+  Limits of the search: weights are non-negative integers <= 6 (k = 1) or <= 3, 2, 1 (k = 2), no x-weights (they
+  only add independent noise), threshold maximised exactly; the search space is the multiset of weights per block.
+  The bound 3k(k+1)/sqrt(L) is below 1 only for L > 36 (k = 1) and L > 324 (k = 2); L = 49 to 400 covers that.
+
+### Verdict
+
+R244 (i), R245, R246, R247: second AI audit: no gap found (second pass). Three MINOR remarks in 'Auditor revision,
+run 335, second part' of the proof file. R245 / R246 remain the results of this file that most need a human expert
+(novelty and the comparison with Kane-Williams and Chen-Tal-Wang were not checked by any run).
+
+### Not checked / for a later pass
+
+Kane-Williams and Chen-Tal-Wang texts; author programs r1098 to r1101; weights at very different scales across
+blocks with k >= 3 (the natural candidate for a gate whose survival probability grows like k rather than sqrt k).
+With Passes 3 and 4 the second pass over row 26c-22 is complete.
