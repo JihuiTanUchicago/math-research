@@ -3787,7 +3787,7 @@ X'_p = W + Z with Z an independent random set containing each pair with probabil
 W + Z ~ G(n, p + delta)). Then
     E m(Y) - E m(X) <= delta/Delta + avg_p D_m(p, delta),   D_m = Pr[m(W + E(K)) = 1, m(W + Z) = 0],
 where Z adds about r N = C(k,2)(1 - p) + delta N (1 + o(1)) uniformly random pairs to W, while E(K) adds the C(k,2) pairs of a
-k-clique. Choosing delta = tau Delta / N: C1229 (upper side) follows from the structured-versus-random sprinkling bound
+k-clique. [Auditor, run 353: MINOR. The quoted number is the mean number of NEW pairs, E|Z - W| = r N (1 - p') = (p + delta - p') N = C(k,2)(1 - p) N/(N - C(k,2)) + delta N; the set Z itself has r N = (p + delta - p') N / (1 - p') pairs in mean, about C(k,2) + delta N/(1 - p). 'Z_tau a random set of C(k,2)(1 - p) + tau Delta pairs' below must be read in the same way (new pairs), or as pairs drawn among the absent pairs of W. Nothing downstream changes. See 'Auditor revision (run 353)' at the end.] Choosing delta = tau Delta / N: C1229 (upper side) follows from the structured-versus-random sprinkling bound
     (SPR) for every monotone m of size N^(O(1)) and every p in the window: Pr[m(W + E(K)) = 1, m(W + Z_tau) = 0] <= tau / N,
 with Z_tau a random set of C(k,2)(1 - p) + tau Delta uniformly random pairs (in mean). [Auditor note, run 77: in this JOINT
 form (Z independent of K) the bound fails for edge thresholds (remark (ii); exact N * defect = 271, 595, 1350 at n = 100,
@@ -23221,3 +23221,26 @@ audits/scripts/audit_routeB_r1195_r282_exact_pass2.py, audits/scripts/audit_rout
    N(h) cap N(h') misses h', so it has at most deg - 1 elements.
 Lemma REC (R285, OPEN GAP of run 73) and Lemma ADD (R286, ERROR of run 73) were reread with the run 73 notes; the
 Russo counterexample of run 73 (two sibling pairs) was rechecked by hand, examples E1 and E2 were not recomputed.
+
+## Auditor revision (2026-12-21, second AI audit, run 353)
+Scope: pass 2 of rounds 1215 to 1234 (Sections 79, 83, 84, 89, 90, 93; the other sections of 74 to 94 were not reread
+in this pass). Original text kept; one annotation, marked '[Auditor, run 353: ...]' (Section 93). Details and tests:
+audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, 'Pass 2 of rounds 1215 to 1224 (run 353)' and 'Pass 2 of rounds 1225 to 1234
+(run 353)'. Scripts: audits/scripts/audit_routeB_r1220_dec_upsets_pass2.py, audit_routeB_r1230_noc_exact_pass2.py.
+1. Lemma DEC (R292), part (a): second AI audit: no gap found, conditional on the cited inequality of Riordan and
+   Warnke in the form quoted (the paper could not be opened: fetch refused). The quoted form
+   Pr[no E_g] <= exp(-Lambda^2 / (2 (Lambda + Delta_grp))) with Delta_grp over ordered pairs, and (a) itself, had 0
+   violations on 8560 exact instances with arbitrary up-set groups (OR of ANDs) on at most 9 bits; the stronger
+   classical constant exp(-Lambda^2 / (Lambda + Delta_grp)) also had 0 violations, so the factor 2 is not needed in
+   the tested range. Part (c) stays as recorded (open gap, closing summary of Section 83).
+2. Lemma BT (R294): no gap found, rederived (every K_k of X + e is transversal and contains e; C(k,2) - 1 =
+   (k - 2)(k + 1)/2 gives the exponent (k + 1)/2). The run 76 note on the corollary stands.
+3. Lemma SLC (R295): no gap found (TV = (1/2) sum |Delta_i - Delta_(i+1)| <= sum |Delta_i|). The run 76 scale ERROR stands.
+4. Lemma NOC (R299): no gap found; (a), (b) and the second-order formula of (c) confirmed exactly on 25 random
+   monotone functions (n = 5, 6; k = 3, 4), with a control (density not matched: first order does not cancel).
+   Exact weights: E_K[c_e c_e'] = (1 - p)^2 q_j - 2 (1 - p) delta' (q_2 - q_j) + delta'^2 (1 - 2 q_2 + q_j), j = 3
+   (cherries), 4 (disjoint). MINOR: the relative error of the cherry weight is of order k/n (better than the stated
+   O(k^2/n)); the disjoint weight is -(4/k)(1 - p)^2 q_2^2 (1 - c/k), relative error 1.3 per cent at k = 40. The
+   run 77 note (R_3 is not of lower order) stands.
+5. Lemma RDOM (R300): no gap found; inequality confirmed exactly on 240 cases (n = 4). One MINOR wording point
+   (annotation in Section 93: r N is the size of Z, the quoted number is the mean number of new pairs).

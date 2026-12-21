@@ -4690,3 +4690,75 @@ Tests.
     p = 97 (g = 5): w = 19, k = 20, w/sqrt(p) = 1.93, saturated True; codegree margin 2 (Lemma CM: 2, formula for all classes True); rooted-edge margin 106; C_K3 = 0.9848, C_K4 = 0.9725
 
 Verdict: second AI audit: no gap found (pass 2, partial scope as stated). No change to any proof file for this row.
+
+## Pass 2 of rounds 1215 to 1224 (run 353, 2026-12-21): row 26c-5zh
+
+Audited text: proofs/STATUS_ROUTE_B_CLAUDE.md lines 2707 to 2747 (rounds 1215 to 1224) at HEAD 9e9fc07, read
+completely; of the sections of proofs/MILESTONE_B_FILTERS_CLAUDE.md they summarise, Section 79 (Lemma DEC, R292) with
+the run 75 revision that follows it, and Section 83 (Lemma BT, R294), read line by line. Sections 74 to 78, 80 to 82
+were NOT reread in this pass (earlier passes: runs 75, 76, 192). Angle: Lemma DEC (a) tested for the first time as
+an inequality on arbitrary up-sets, written from the statement; BT rederived by hand.
+
+Findings.
+- Round 1220 / Section 79, Lemma DEC (a): OK, conditional on the cited Riordan, Warnke inequality in the form quoted.
+  The algebra Lambda^2 <= 2 ell (Lambda + Delta) => Lambda <= ell + sqrt(ell^2 + 2 ell Delta) <= 2 ell + sqrt(2 ell Delta)
+  is correct; the dependency relation (common pair) is a valid dependency graph for a product measure given (L, p).
+  The paper itself was NOT read (arXiv fetch refused in this run), so the exact constants and the pair convention
+  (ordered or unordered) of the published theorem remain unverified by any auditor run. Evidence in place of the
+  citation: 0 violations of the quoted form and of (a) on 8560 exact instances; 0 violations also of the classical
+  constant exp(-Lambda^2/(Lambda + Delta_ord)); the margins reach -1.3e-5, so the test is not vacuous.
+- Lemma DEC (b): OK (creation of D needs D(X) = 0 and creates some group). (c): unchanged, recorded as an open gap.
+- Round 1224 / Section 83, Lemma BT: OK, rederived. Blow-up of a K_k-free host is K_k-free (a clique is transversal
+  and projects to a clique); each K_k of X + e contains e, its other k - 2 vertices lie in the k - 2 other blobs of a
+  k-clique of H + hh' through hh', and all C(k,2) - 1 pairs other than e are host-adjacent pairs, each present with
+  probability p. Corollary exponent: (C(k,2) - 1)/(k - 2) = (k + 1)/2. The run 76 note (overstatement) stands.
+- Rounds 1215 to 1219, 1221 to 1223: status lines agree with the section headings and with the corrections of runs
+  75, 76 quoted in round 1221 (3) and in the closing summary; not rederived in this pass. Simulations not re-run.
+
+Tests.
+  python3 audits/scripts/audit_routeB_r1220_dec_upsets_pass2.py 1 4000   (about 40 s)
+    instances with delta > 0: 4280
+    violations of (RW) form quoted in the note: 0  max of log delta + Lambda^2/(2(Lambda+Delta)) = -0.000050
+    violations of Lemma DEC (a): 0  max of Lambda - (2 ell + sqrt(2 ell Delta)) = -0.000100
+    violations of the classical-constant form exp(-Lambda^2/(Lambda+Delta)): 0  max = -0.000000
+  same with seed 7: 4280 instances, 0 / 0 / 0 violations (max -0.000013, -0.000025, -0.000000).
+
+Verdict: second AI audit: no gap found (pass 2, partial scope as stated). No change to any proof file for this row.
+
+## Pass 2 of rounds 1225 to 1234 (run 353, 2026-12-21): row 26c-5zi
+
+Audited text: proofs/STATUS_ROUTE_B_CLAUDE.md lines 2749 to 2790 (rounds 1225 to 1234), read completely; Sections 84
+(Lemma SLC, Proposition EC), 89 (Lemma MM, Proposition DM with the run 192 note), 90 (Lemma NOC), 93 (Lemma RDOM) of
+proofs/MILESTONE_B_FILTERS_CLAUDE.md read line by line. Sections 85 to 88, 91, 92, 94 NOT reread. Angle: NOC and
+RDOM tested exactly from their statements for the first time (run 77 had tested R_3 and the edge-threshold defect).
+
+Findings.
+- Section 84, Lemma SLC (R295): OK. Proposition EC: orders of magnitude only, not retested. Run 76 ERROR of scale stands.
+- Section 89, Lemma MM (R298): OK ((a) is sum_theta 1[S >= theta] = S; (b) loses eps R per law). Proposition DM: the
+  run 192 formula was reread, not recomputed; the open items of run 192 (proof of c_F by expansion, uniformity in
+  v(F)) are still open.
+- Section 90, Lemma NOC (R299): OK. (a): d/dt = (1 - p) sum_{E(K)} I_e - delta' sum_{off} I_e and (1 - p) a =
+  delta' (N - a). (b): uses only the uniform marginals q_2. (c): exact weights
+  E_K[c_e c_e'] = (1 - p)^2 q_j - 2 (1 - p) delta' (q_2 - q_j) + delta'^2 (1 - 2 q_2 + q_j), j = 3 or 4; with
+  delta' = (1 - p) q_2 (1 + O(q_2)) the disjoint weight is (1 - p)^2 (q_4 - q_2^2)(1 + o(1)) and
+  q_4/q_2^2 = 1 - 4/k + O(1/k^2 + 1/n). MINOR (no change to the file beyond the revision note): relative error of
+  the cherry weight is O(k/n), not only O(k^2/n).
+- Section 93, Lemma RDOM (R300): OK (holds for every delta >= 0, also delta > Delta). MINOR: 'Z adds about r N =
+  C(k,2)(1 - p) + delta N pairs': r N is E|Z| = (p + delta - p') N/(1 - p'), about C(k,2) + delta N/(1 - p); the
+  quoted number is E|Z - W|. Annotated in Section 93. The run 77 note (joint form of (SPR) false) stands.
+- Rounds 1226 to 1228, 1231, 1232, 1234: status lines compared with the section headings only.
+
+Tests.
+  python3 audits/scripts/audit_routeB_r1230_noc_exact_pass2.py 1   (2.5 minutes)
+    Part 1: instances: 25  with |E m(Y) - E m(X)| > 1e-6: 25
+      max |(a) lhs - rhs| = 5.00e-16, max |Gap(0)| = 1.67e-17, max |E_K f'(0)| = 8.33e-17
+      max |finite-difference f''(0) - c^T J c| = 3.11e-08 (h = 1e-4)
+      max |E_K c^T J c - (A_ch S_ch + A_dj S_dj)| = 2.22e-16
+      control (0.8 delta'): E_K f'(0) nonzero in 20 of 20 instances with n = 5
+    Part 2 (p = 11/20): n = 10^6, k = 40: A_ch/((1-p)^2 q3) = 0.999959, A_dj/(-(4/k)(1-p)^2 q2^2) = 0.987143;
+      n = 1000, k = 20: 0.979655, 0.958251; n = 10^8, k = 53: 0.999999, 0.990384
+    Part 3: tests: 240 (with positive advantage: 72); max of lhs - (delta/Delta + defect) = -4.996e-16
+
+Verdict: second AI audit: no gap found (pass 2, partial scope as stated). One MINOR annotation (Section 93) and an
+'Auditor revision (run 353)' at the end of proofs/MILESTONE_B_FILTERS_CLAUDE.md.
+
