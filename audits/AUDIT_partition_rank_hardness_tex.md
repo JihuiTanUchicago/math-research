@@ -544,3 +544,101 @@ rank-one tensors). Limit: format 2 only, so rank values 0, 1, 2; the content tes
 decomposition'.
 
 Verdict: second AI audit: no gap found. Paper not touched.
+
+## Pass 2 of Sections 4 to 9 (row 26c-5n), 2026-12-21 (run 341)
+
+Audited blob: cb226647cf (lines 115 to 339: Sections 4 to 9 with the auditor parentheses of run 183), last
+research commit on the file as recorded in the row; blob after the one parenthesis of this run: 96f4d253bb.
+Scope: every proof written in the slice was rederived from the tex alone, before the pass 1 sections of this
+file were compared. Angle different from pass 1: (i) the gap lemma on instances with planted minUnsat >= 2 and
+a hand proof of the equality that the data show; (ii) the degeneration step of R098 / R099 executed over F_2;
+(iii) the fullness statement of Section 7 for <3> (pass 1: <2> only).
+NOT in scope: the quoted theorems (vertex cover hardness, Sawin-Tao, Strassen / CVZ, Gowers additivity, Aharoni,
+KMZ, the companion paper [Sub], Theorem R136), the numerical range of R110, the two R136-dependent paragraphs
+of Section 7 beyond the fullness statement (audited with Section 11, row 26c-5q), Remark R124 (sketch; notes
+audited in run 167).
+
+### Findings by statement
+
+- R100, R101, R102, R114: OK. Hypotheses of Lemma 2.1 rechecked for each construction (simple graph, so a
+  projected edge with one private vertex is determined by its two endpoints; distinct hyperedges in R114).
+  Value-preserving transfers: R094, R097, R098, R099 as stated. Nothing new against pass 1.
+- Gap lemma (Lemma 4.5): OK, and the lower bound is not sharp. REMARK (sharper statement, with proof; the
+  paper only reports the equality as an observation of its checks, pass 1 noted the constant 1/2):
+      VC(G_phi) = 9n + minUnsat(phi)   for every bounded-occurrence mixed formula.
+  Proof of ">=": take a minimum cover without private vertices; gadget k holds 9 + ex_k literal nodes. If
+  ex_k = 0 the trace is an alternating set; read x_k from it, so every cover node of gadget k is a true literal
+  node. If ex_k >= 1 give x_k the value of the majority of its three occurrences; then at most ONE of the three
+  used literal nodes of gadget k is false, whatever the cover is. An unsatisfied clause edge is covered by a
+  false used literal node, which therefore lies in a gadget with ex_k >= 1; each gadget supplies at most one
+  such node and each node lies in one clause edge. So minUnsat <= #{k : ex_k >= 1} <= sum ex_k = VC - 9n.
+  Consequence: the factor of the direct reduction can be 1 + eps/(27B) instead of 1 + eps/(81B) (same proof,
+  NO instances have sr >= 9n + eps m / B). Not changed in the paper (the stated bound is correct); recorded
+  for the authors. Test T1: equality on 888 instances, 14 with minUnsat in {2, 3}.
+- Direct reduction: OK. minUnsat(phi) >= minUnsat(psi) / B rederived (a variable with disagreeing copies
+  violates at least one cycle clause and falsifies at most B - 1 further 3-clauses). T1 exhibits why the
+  loss 1/B is real: for one variable Z with p all-positive and p all-negative clauses listed in two blocks,
+  minUnsat(psi) = p and minUnsat(phi) = 1.
+- R098: OK. The limit of (t^a, t^b, t^c) W for t -> 0 is A + B + C with A the projection of W to the leg of
+  smallest weight, B the projection of the part of W with zero first leg, C the part of W inside the last leg;
+  f vanishes on it. Executed over F_2 (the limit is defined over the ground field, so the statement
+  str_F >= sr_F makes sense and holds over F_2): test T2, exhaustive for 2 x 2 x 2. 'Vanishes on W' must be
+  read as a polynomial identity (over F_2 it is not the same as vanishing as a function); the paper works over
+  the closure, where there is no difference.
+- R099 and the corollary: OK; T2 for 2 x 2 x 2 x 2 (random planted pairs).
+- R116: OK (rederived; the stratification of V(grad f_H) as in pass 1).
+- R103, R106, R107, R109, R108, F038: OK. For R106 the 'conversely' sentence is a sketch; written out: with
+  S = the cover vertices in groups 1..d-1, a vertex w of the cover with exactly one surviving edge wu is
+  handled by adding the coordinate of u to S; the quantity |S| + #{w in C : L(w) nonempty} does not increase
+  and S grows, so the procedure stops at a nonempty piece of codimension at most VC(G). (Same procedure as in
+  pass 1 for R107.)
+- R104, R105 with the Nemhauser-Trotter repair of run 183: OK. Bounds rederived: at most 2^(n_12) strata, each
+  at most q^(N - VC); the optimal stratum at least (1 - 1/q)^(n_12) q^(N - VC); AR_q(Tr o T) = m AR_(q^m)(T).
+- Remarks R120 / R121: OK given [Sub].
+- Remark R126: OK; MINOR (notation), one parenthesis added in the tex: in the last sentence the letter n is
+  both the part size of H and the exponent ('n^n vertices per part'). With exponent N: H^(x)N is 3^N-regular
+  with n^N vertices per part, tau = n^N, n^N / 2 <= Q <= n^N, so the asymptotic subrank is n.
+- Fullness statement (Section 7): OK; test T3 over F_2 for <3>, all decompositions and all leg assignments.
+- R117, R111, R110, the example, R112, R122 / R123: OK given the quoted theorems. R112: digits rederived
+  (binom(n, j) R(A^(x)j) <= 2^n N^n < m, digit of m^(n-1) is n VC(G)); m is polynomial for fixed n.
+
+### Tests
+
+    python3 audits/scripts/audit_prk_paper_sec4to9_pass2.py      (11 s)
+
+    T1 g(U) (least cover of the 18-cycle containing U): DP agrees with brute force on 8 sets
+    T1 exact VC(G_phi) and exact minUnsat(phi) on 888 instances; 9n + minUnsat/3 <= VC <= 9n + minUnsat holds in all
+       (family, minUnsat, VC - 9n): count
+         ('copy', 0, 0) 312
+         ('copy', 1, 1) 181
+         ('copy', 2, 2) 12
+         ('mixed', 0, 0) 380
+         ('planted', 1, 1) 1
+         ('planted', 2, 2) 1
+         ('planted', 3, 3) 1
+       VC = 9n + minUnsat in every instance: True
+       instances with minUnsat >= 2: 14  largest n: 18  (4 s)
+    T2 2x2x2 over F_2, exhaustive: 125030 pairs (T, W) with f_T|W = 0 as a polynomial (256 tensors, 2825 subspaces);
+       T vanishes on the graded limit A x B x C for all 6 orderings of the weights, dim A + dim B + dim C = dim W: True
+       (strength, slice rank) histogram: [((0, 0), 1), ((1, 1), 81), ((2, 2), 174)]  str_F2 = sr_F2 for all 256: True
+       control: the product of the three projections of W (instead of the graded limit) is NOT always a zero set: fails in 1674 pairs
+       format 3x3x3: 400 random pairs (W, f) with f|W = 0 (233 with f != 0), 3 random weight orderings each: f vanishes on the graded limit: True
+       format 2x2x2x2: 400 random pairs (W, f) with f|W = 0 (176 with f != 0), 3 random weight orderings each: f vanishes on the graded limit: True
+       (4 s)
+    T3 slice-rank-one tensors in F_2^3 x F_2^3 x F_2^3: 10045 (with 10731 (leg, vector) representations)
+       unordered decompositions of <3> into three slice-rank-one terms over F_2: 3844; leg assignments: 5076; violating the fullness statement: 0
+       leg profiles (sorted |I_1|, |I_2|, |I_3|): count  [((0, 0, 3), 84), ((0, 1, 2), 3456), ((1, 1, 1), 1536)]
+       control (three leg-1 vectors e0+e1, e0+e2, e1+e2, dependent over F_2): accepted: False  (3 s)
+
+Limits of the tests. T1: exact VC is computed after replacing private vertices by another vertex of their
+edge and splitting the cover by gadgets (exact by definition; the cost of a trace on the used nodes by DP on
+the 18-cycle, checked against brute force on 8 sets); n <= 18; only 14 instances with minUnsat >= 2, all
+copy-cycle formulas on at most three original variables. T2: exhaustive only for 2 x 2 x 2; over F_2 only.
+T3: F_2 only, q = 3 only.
+
+### Verdict of pass 2 (Sections 4 to 9)
+
+second AI audit: no gap found. One MINOR (notation in Remark R126) repaired by an added parenthesis marked by a
+comment line; one remark for the authors (the gap lemma is an equality, so 81B can be 27B). The tex compiles
+(pdflatex, no error); the PDF in papers/ was not rebuilt. Conditional on the quoted theorems, none of which was
+opened in this run. Not PROVEN.
