@@ -754,3 +754,91 @@ not finish in 7 minutes; that case was removed and is not tested.
 
 second AI audit: no gap found; one MINOR repaired by a parenthesis in the tex (R143: the case of a cell without
 shared values, and the unstated projection). The tex compiles.
+
+## Pass 2 of Section 11, second half, deferred paragraphs of Section 7, Sections 12, 13 (row 26c-5q), 2026-12-21 (run 343)
+
+Audited text: papers/partition_rank_hardness.tex, blob 79b3dd167b (HEAD 1e7e708), lines 446 to 519 (Proposition R138
+to the end of the appendix 'Computational checks') and, in Section 7, the paragraphs 'Restrictions that meet the
+slice cover bound' (from 'Applied to the one-clause gadget') and 'Order three: the exact missing inequality'.
+Angle of this pass: pass 1 (run 185) rederived the proofs and tested only the combinatorial halves (nu_ind
+identities). This pass rederived R145, R146 / R147 and R209 once more from the statements and then tested every
+statement of the slice that involves a subrank with EXACT subrank values, using the decision procedure of run 342
+(audits/scripts/audit_subrank_decide.c, Q >= r from the definition, r <= 3, sides <= 5).
+Not checked: R136 and Lemma F as theorems (companion paper, black boxes here); Q(W + A) <= 5 other than through
+Lemma lem:Qsr (audited in run 342); geometric rank of A in characteristic 0 (only a count over F_17, see T4); the
+61 cases of L*, the 226 cases, the 104-cell instance, the removal-lemma tests (author's data, not reproduced);
+the forest remark and the two sentences quoted from [Sub] after R209; Sections 12 and 13 read for consistency
+only; bibliography not checked; cited theorems not read.
+
+### Findings
+
+- Proposition R138. OK. The restriction was executed on the 7 x 7 x 7 tensor W (+) A itself over Z (pass 1 had
+  checked S + A = <5>): the image is <5> (T1). The order (w', w) of the third basis matters: with (w, w') the
+  image is not <5> (control). Q(A) = 3 over F_2 confirmed by two programs: audit_r138_subrank.c of run 48 re-run
+  (restriction to <3> found, none to <4>: 26040 independent sets, 32558595 nodes; its controls pass) and
+  audit_subrank_decide.c (Q(A) >= 3). Then Q(W + A) <= Q(A) + sr(W) = 5 by Lemma lem:Qsr and
+  5 = Q(W) + Q(A) + 1 with Q(W) = 1. Reading note as in pass 1: over Z the entries of A are -3, -2, -1, 1; modulo 2
+  the support has 25 cells.
+- Sentence after R138 (data, first check by an auditor). The analytic rank of A over F_17 was computed exactly
+  from the rank distribution of the 5 x 5 matrices M(x): 4.1260 (paper: 4.13). OK. The rank counts (projective
+  points with rank 1, 2, 3, 4, 5: 1, 37, 1147, 17668, 69888) are of the orders 17^0, 17^1, 17^2, 17^3, which
+  suggests codimension 5 - r for the locus of rank <= r and hence geometric rank 5 over the closure of F_17;
+  'at least 4' is consistent with this. Not a proof in characteristic 0, and the paper does not claim one
+  ('as far as known').
+- Proposition R145. OK (rederived; same five steps as in pass 1, no new remark). Direct test of the two
+  subrank statements: on all tested supports of the class with a centre adjacent to a non-centre, with exact Q,
+  Q(T_Z) <= max_y Q(T_{Z_y}) (T2: 73 pairs over F_2, 6 over F_3 with random coefficients). Small: at most 6 cells.
+- Proposition R146 / R147. OK (rederived). No new test (pass 1 has an exhaustive comparison with brute force).
+  The sentence 'gadgets whose smallest dimension equals the target cannot be NP-hard unless P = NP' is about
+  nu_ind; for Q it needs Lemma F, as the auditor parenthesis of run 185 says.
+- Theorem (Lemma F), quoted. Tested as a statement, for each of the three coordinates in the role of the first:
+  Q = d_f implies a perfect induced matching in 507 applicable cases over F_2 and 31 over F_3 (T2). Small
+  instances only (d_f <= 3, since exactness needs a side <= 3); the companion paper reports checks for d <= 6.
+- Theorem R209 (conditional). OK: induction on d rederived (Q <= d by the first flattening; Q = d: Lemma F;
+  Q < d: Lemma K, and nu(Z - G) <= nu(Z), tested: 0 violations). The hypothesis Lemma K, which is OPEN and is not
+  claimed by the paper, was tested as a statement: whenever Q < d_f some group of coordinate f can be deleted
+  without lowering Q, in 693 applicable cases over F_2 (112 with d_f >= 4) and 59 over F_3 (3 with d_f >= 4). No
+  counterexample; this is evidence on instances with at most 6 cells, nothing more. Conjecture (Q) itself:
+  Q = nu_ind on all 400 + 30 supports.
+- Section 7, one-clause gadget. The 5-cell tensor X = z + c4 + c5 + c6 + c7 of proofs/CLAUSE_GADGET_CLAUDE.md
+  (sides 3, 3, 4) was decided exactly for the first time by an auditor program: Q(X) >= 3 is false over F_2 and
+  over F_3 (all-ones and three random sign patterns), Q(X) >= 2 is true; nu_ind(X) = 2 (T3). This agrees with
+  'Q(X) <= 2 over every field' on the two smallest fields; the hand proof (Step 3 of the note) was audited
+  earlier and was not re-read in this pass.
+- Section 7, 'the exact missing inequality'. OK, as in pass 1 (logic only: (Q) implies (H_F) on the family;
+  NP membership over finite fields by the three matrices).
+- Sections 12, 13. Consistent with the theorems. The Wagner support of the second open problem: nu_ind = 2 and
+  Q >= 3 over F_2 by the decision procedure (T3); Q <= 3 and the F_3 value were not recomputed in this pass
+  (audited in AUDIT_SLICE_STRENGTH_FQ_CLAUDE.md). The last open problem agrees with R138 (5 = Q(A) + 2).
+  Pass 1 note M5 stands: 'Equivalently: prove Conjecture (Q)' in the second open problem should read
+  'It suffices to'; route (A) is stated correctly two sentences before. Not changed.
+
+### Tests
+
+    python3 audits/scripts/audit_prk_paper_sec11b_pass2.py 400 30        (about 4 minutes)
+    T1 R138: image of the 7x7x7 tensor W (+) A under the stated maps equals <5> over Z: True
+    T1 control: with the third basis sent to (w, w') instead of (w', w) the image is <5>: False
+    T1 audit_r138_subrank (Q(A) over F_2): control <5>: | q=5: restriction FOUND (after 1 sets) | control <5> minus e0^3 (subrank 4): | q=4: restriction FOUND (after 3749 sets) | q=5: NO restriction (83328 independent sets, 10973193 nodes) | A = <5> - S of R138: | q=3: restriction FOUND (after 1 sets) | q=4: NO restriction (26040 independent sets, 32558595 nodes) | Q(A) over F2 = 3
+    T1 Q(A) >= 3 over F_2 by audit_subrank_decide: [1] ; |supp A mod 2| = 25
+    T2 over F_2: 400 distinct tight supports of degree 2 with a side <= 3 (cells 3..6; 55 with a centre), 2053 sub-tensors decided exactly
+       Q histogram: {1: 28, 2: 308, 3: 64} ; Q = nu_ind in 400 of 400
+       Lemma F (Q = d_f => perfect induced matching), all three coordinates: 507 applicable, 0 failures
+       Lemma K (Q < d_f => some group of coordinate f deletable with the same Q): 693 applicable (112 with d_f >= 4), 0 failures
+       L* (centre with a non-centre neighbour): 73 applicable, 0 failures ; nu(Z - G) > nu(Z): 0
+    T2 over F_3: 30 distinct tight supports of degree 2 with a side <= 3 (cells 3..5; 4 with a centre), 190 sub-tensors decided exactly
+       Q histogram: {1: 5, 2: 25} ; Q = nu_ind in 30 of 30
+       Lemma F (Q = d_f => perfect induced matching), all three coordinates: 31 applicable, 0 failures
+       Lemma K (Q < d_f => some group of coordinate f deletable with the same Q): 59 applicable (3 with d_f >= 4), 0 failures
+       L* (centre with a non-centre neighbour): 6 applicable, 0 failures ; nu(Z - G) > nu(Z): 0
+    T3 X (5 cells, sides [3, 3, 4]): [Q>=3 F2, Q>=2 F2, Q>=3 F3, Q>=2 F3, Q>=3 F3 with 3 random sign patterns] = [0, 1, 0, 1, 0, 0, 0] ; nu_ind(X) = 2
+    T3 Wagner support W8: nu_ind = 2 ; Q >= 3 over F_2: [1]
+    T4 A over F_17: projective rank histogram of M(x): {1: 1, 2: 37, 3: 1147, 4: 17668, 5: 69888} ; analytic rank = 4.1260
+
+Limits of T2: exactness of Q needs a side with at most 3 values, so with degree 2 the supports have at most
+6 cells, few have centres, and over F_3 no support with Q = 3 occurred in the sample of 30. Supports are
+tight by construction (injective integer labels with sum 0 on every cell).
+
+### Verdict of this pass
+
+second AI audit: no gap found (pass 2). No change to the tex. R209 stays conditional on Lemma K (open) and on
+Lemma F of the companion paper; R136 is a black box here.
