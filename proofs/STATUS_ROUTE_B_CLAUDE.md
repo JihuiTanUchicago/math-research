@@ -199,7 +199,12 @@ every entry equation with exactly two monomials, k1 m1 + k2 m2 = 0, is the Laure
 relations imply, with INTEGER exponent coefficients, that a required-nonzero SDR entry k1 m1 + k2 m2 has m1/m2 = -k2/k1,
 that entry vanishes: a contradiction over every field (the constants are rationals and the implication is an identity
 of Laurent monomials). Implementation experiments/s22/r780_binom.py (integer Hermite-style basis with constant
-tracking). Results: fires on r773_dump_0 (D1[2,2] forced zero; agrees with the 149 s Groebner verdict and R175), does NOT
+tracking)
+[auditor note, run 344: insert() of r780_binom.py / r781_binom.py does not keep an echelon basis (a new relation with a
+nonzero exponent in a non-pivot column to the left of an existing pivot destroys it), so reduce() can miss an implied
+relation: the code is SOUND (every stored pair is an integer combination of relations; provenance is a superset) but
+does not decide the statement of R179; see the Auditor revision of run 344 at the end of this file].
+Results: fires on r773_dump_0 (D1[2,2] forced zero; agrees with the 149 s Groebner verdict and R175), does NOT
 fire on its circuit-only part (explicit feasible point, round 774) nor on r777_dump_4_171_1 (relaxed feasible point
 r777_explicit.py satisfies every equation the rule uses): two soundness checks. Fires on r778_dump_4_181_1, the round
 779 timeout (M3[0,0] = b0[0] c0[0] + b1[0] c2[0] forced zero). Hand derivation of the same dump (round 780): with
@@ -5132,3 +5137,30 @@ Details: audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md (audit pass 51), audits/scripts/a
 
 ## Auditor revision (2026-12-13, second AI audit, run 210, second unit: round 1805)
 Scope: the status line of round 1805 (R845), the last round of this file at HEAD f6a522a. Carry-over from run 155 (X2); one annotation inserted, no original text changed. With this the status lines of all rounds up to 1805 have been read against their sources (checklist rows 26c-5*). No status changed. Not PROVEN: AI audit of the same family as the author.
+
+## Auditor revision (2026-12-21, second AI audit, run 344: rounds 780 to 790, pass 2)
+Scope: the item left open by run 186, the lattice code of R179 (experiments/s22/r780_binom.py, r781_binom.py), read line by
+line, and the soundness test of round 781; R180 rederived once more and checked over F_5. One annotation inserted in round
+780; no original text changed.
+1. MINOR (implementation, not the statement of R179). insert() runs the Euclidean step against each stored vector at that
+vector's pivot column only; when the incoming exponent vector has a nonzero entry in a column that is no pivot and lies to
+the left of that pivot, the stored vector acquires that entry and the basis is no longer echelon. reduce() then tests
+membership against a non-echelon basis and can answer 'not implied' for an implied relation. Every stored pair
+(vector, constant) stays an integer combination of the two-monomial relations, and the provenance sets of r781_binom.py
+are supersets of the relations used, so a firing and its core are sound; only firings are lost (weaker pruning, longer
+CEGAR runs, no wrong verdict). All constants are -1 here (every monomial has coefficient 1), so the exact statement of
+R179 is membership of (m1 - m2, 1) in the Z-span of the (exponent difference, 1) in Z^n + Z/2.
+2. Evidence (audits/scripts/audit_routeB_r780_790_pass2.py, standard library; a port of the repository rule with the
+variable and term order of sympy, and a complete rule with a true Hermite form): on 20000 random patterns over the ten
+dump supports the port loses the echelon property 156 times and misses 50 of 590 lattice firings of the complete rule; it
+never fires alone. On the recorded dumps both rules agree with the text (fire on r773_dump_0 and r778_dump_4_181_1; silent
+on r777_dump_4_171_1, r778_dump_4_171_1, r783_dump_4_191_1 and the circuit-only part of r773_dump_0), so the sentences
+'does not fire ... needs R178, a non-binomial step' and 'neither R176 nor R179 fires' of rounds 780 and 782 hold for the
+complete rule as well. No fired pattern has a torus point over F_2 (590 of 590) or over F_3 (110 patterns, exhaustive).
+3. Round 781 (1) rebuilt with exact rationals (the counts 1134 / 215 depend on sympy's nullspace and are not reproducible
+here): 2332 tried, 497 feasible, 0 firings of either rule (297 two-monomial SDR entries among the feasible instances).
+4. R180: every step rederived again; r783_dump_4_191_1 has no point over F_5 (exhaustive with c_2 = (1,1,1), one
+representative per torus orbit), in addition to F_3 (run 186).
+Not done: the port was not compared with the repository code under sympy (not installed), so the exact patterns it
+misses may differ; CEGAR runs, timings, core sizes, Groebner verdicts. No status changed. Not PROVEN: AI audit of the same
+family as the author.

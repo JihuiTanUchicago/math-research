@@ -3771,3 +3771,75 @@ found by random (B, C) and all admissible A (at most 20 per pair); at r = 3 the 
 
 second AI audit: no gap found (pass 2; header normal form, R150 with both alternatives, round 774, R175, R178).
 No change to the proof file. Statuses unchanged.
+
+## Pass 2 of rounds 780 to 790 (row 26c-5s), 2026-12-21 (run 344)
+
+Audited text: proofs/STATUS_ROUTE_B_CLAUDE.md lines 197 to 353 (rounds 780 to 790) of blob bf86d565b0 (HEAD 7b76cad).
+Angle: the item pass 1 (run 186) left open, namely the lattice code of R179, read line by line (r780_binom.py complete,
+r781_binom.py lines 40 to 109), tested against an independent decision procedure; the soundness test of round 781 rebuilt;
+R180 rederived without the earlier audit text and tested in a second characteristic.
+Not checked: CEGAR runs, timings, firing counts, core sizes and random completions; sympy Groebner verdicts; R181 to
+R183 again (pass 1 stands; nothing new); rounds 786 to 789 (engineering); the pequalnp lines.
+
+### Findings
+
+- R179, statement. OK (as in pass 1). Sharper form used for the test: every monomial of an entry has coefficient 1
+  (cells of one list have distinct (b-value, c-value) pairs, the cells of q carry N_p; asserted in the script), so every
+  relation is m1/m2 = -1 and the implied relations are the Z-span L of the vectors (m1 - m2, 1) in Z^n + Z/2. A
+  two-monomial SDR entry vanishes in every characteristic iff (m1 - m2, 1) is in L (if both (v, 0) and (v, 1) are in L
+  then 1 = -1 is implied: no point in characteristic != 2, and the entry is 2 m = 0 in characteristic 2).
+- R179, implementation. MINOR, annotated in the proof file. insert() applies the Euclidean step to (stored vector,
+  new vector) at the stored pivot column only. If the new vector has a nonzero entry in a column that is not a pivot and
+  lies to the left of that pivot, the stored vector (which may be swapped with the new one) gets a nonzero entry left of
+  its recorded pivot; the list is then not echelon, and reduce(), which processes pivots in increasing order and gives up
+  at the first non-divisible entry or leaves a nonzero remainder, can miss members of the lattice. Soundness is not
+  affected: (i) every stored pair (v, c) is obtained from rows by v' = v - t w, c' = c / c_w^t and sign changes, so it is
+  a valid relation; (ii) reduce() returns x^{v0} = 1/c only through such steps; (iii) in r781_binom.py the provenance of
+  a Euclidean step is 'bp, p = p, bp | p', a superset of what each of the two vectors depends on, and reduce() unions the
+  provenance of every vector it subtracts. The test 'res in {0, 2, 1/2}' is dead code with constants +-1 and correctly
+  does not treat 1 = -1 as a contradiction.
+  Consequence: the code does not decide the statement of R179; it loses prunings (about 8 percent of the lattice firings
+  in T2). No verdict of the CEGAR depends on completeness of a pruning rule.
+- Round 780, sentences about the dumps. OK for the complete rule too (T1): fires on r773_dump_0 and r778_dump_4_181_1;
+  silent on r777_dump_4_171_1, r778_dump_4_171_1, r783_dump_4_191_1 and on the circuit-only part of r773_dump_0. So
+  'needs R178, a non-binomial step' (r778_dump_4_171_1) and 'neither R176 nor R179 fires' (round 782) are statements
+  about the rule, not artefacts of the incomplete code.
+- Round 781 (1), soundness generator. OK as a test design (genuine torus points of the pattern over Q: off-diagonal
+  equations hold exactly, chosen SDR entries nonzero). Rebuilt with exact rationals (T4): 0 firings on 497 feasible
+  instances. The counts 1134 / 215 are not reproducible without sympy (nullspace basis enters the random stream).
+- Round 781 (2), cores. OK: the literals of an entry fix which monomials it contains (two literals 1 per present
+  monomial, one zero witness per absent one), so a pattern agreeing with the core has the same used binomials and the
+  same SDR entry; with (iii) above the core contains every relation used.
+- R180 (round 782). OK, rederived: D2 = u c1^T + w c2^T; (2,0): w[2] c2[0] = 0; column 2: w = lambda u; rank one and
+  D2[1,1] != 0; u[0] = 0 and M3(0,1) give c3 = N2 c0 + tau e0; M1 = lambda u c0^T + tau b1 e0^T,
+  N1 M0 = N1 (b1 - lambda b3) c2^T + N1 mu b3 e1^T; column 2 and then entry (2,1) = N1 b1[2] c2[1] != 0. Only SDR
+  2 -> 1 is used. T5: no point over F_5.
+
+### Tests
+
+    python3 audits/scripts/audit_routeB_r780_790_pass2.py        (59 s)
+    T1 dumps: (PORT, COMPLETE)
+       r773_dump_0  fires | fires      r778_dump_4_181_1  fires | fires
+       r773_dump_1, r777_dump_4_171_1, r778_dump_4_171_1, r785_dump_4_181_1, r789_dump_4_181_1, r789_dump_4_191_1: None | None
+       r783_dump_4_191_1, r785_dump_4_191_1: None with a non-echelon basis in PORT | None
+       r773_dump_0 circuit-only part: None | None
+    T2 random patterns on the dump supports (20000)
+       {'port fires': 19527, 'complete fires': 19577, 'lattice firings (complete)': 590, 'PORT ONLY (unsound)': 0, 'complete only (missed by port)': 50, 'echelon broken in port': 156}
+       first missed pattern: H [(0,2,3),(0,3,1),(1,3,0),(1,1,3),(2,2,2),(2,0,1),(3,1,2),(3,0,0)] q 0 K [1,2,3] sdr {1: 2, 2: 1, 3: 0};
+       zero coordinates: b0[1], b1[0], c1[0], c3[1], c3[2]
+    T3 fired patterns with a torus point over F_2: 0 of 590
+       exhaustive F_3 search, missed by PORT: 30 patterns, 0 points in total
+       exhaustive F_3 search, fired (fewest nonzero coordinates first): 80 patterns, 0 points in total
+       control (r777_dump_4_171_1, relaxed feasible, pass 1 count 512): 512
+    T4 feasible instances over Q, 3000 tries: {'tried': 2332, 'feasible': 497, 'port fired': 0, 'complete fired': 0, 'two-monomial SDR entries seen': 297}
+    T5 R180 over F_5 (r783_dump_4_191_1, c_2 = (1,1,1)): (points, independent, max nullity) = (0, 0, 2)
+
+Limits: PORT reproduces the variable order (insertion order of the symbols) and term order (lex) of the sympy code by
+reading it, not by running it; the patterns it misses may differ from those the repository code misses, the defect
+itself is read off the code. Most 'fires' of T2 are the trivial cases (one-monomial entry, empty SDR entry); the lattice
+case is 590 patterns. T3 over F_3 covers the sparser fired patterns only.
+
+### Verdict of this pass
+
+R179 (statement), round 781, R180: second AI audit: no gap found (pass 2). R179 implementation: MINOR, sound but
+incomplete; annotated in the proof file (Auditor revision of run 344). Statuses unchanged.
