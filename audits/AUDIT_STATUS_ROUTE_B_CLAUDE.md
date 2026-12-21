@@ -4176,3 +4176,58 @@ data sentence that no auditor run had reproduced in full, and cheap arithmetic c
 second AI audit: no gap found (rounds 893 to 956 as reports; no new finding). The proof file was not changed for this
 slice. This pass is shallow by design: the mathematics of the slice lives in other files.
 
+
+## Pass 2 of rounds 957 to 1073 (run 348, 2026-12-21; row 26c-5z)
+
+Audited text: proofs/STATUS_ROUTE_B_CLAUDE.md blob 3a572a106d, section '## Round 957' to the line before '## Round 1074'
+(now lines 1667 to 2139). Rounds 957 to 997 read completely, line by line (topic lines and self-critiques). Rounds
+998 to 1073 (minimal mode) were NOT read line by line in this pass: the first 14 rounds and every line naming a
+result, a failed approach or an audit were read; they contain no mathematical statement (confirms pass 1).
+
+Angle of this pass: statements that live only in the log (or in a manuscript sentence) and were not tested in pass 1.
+Every named result (R227 to R235, F129 to F131, C991) has two passes of its own (rows 26c-15a to 26c-16c and the
+manuscript rows); they were not redone.
+
+Findings.
+- Round 991, 'subrank of the bipartite encoding equals the biadjacency rank' (item R8 of the fourth referee pass,
+  one sentence of papers/subrank_complexity.tex): rederived. T = sum_u e_u (x) M_u (x) e_u with M_u the row of u.
+  The flattening of the second factor against the other two has rank rk(M), so Q <= rk(M); with M[R, C]
+  nonsingular, restricting factors 1, 3 to R and applying to factor 2 a map that sends M[u, .] to e_u for u in R
+  gives <rk(M)>. OK, over every field and with arbitrary nonzero coefficients. Tested with the exact decider: 320
+  matrices over F_2, F_3, 960 decisions, 0 mismatches.
+- Round 958, even-cube criterion (Q = 2 iff char != 2 and the coefficient product is a nonzero square): consistent
+  with the hyperdeterminant criterion (Cayley's Delta of the even cube is 4 times the product); all 17 coefficient
+  patterns over F_2, F_3 agree with the exact decider. OK.
+- Round 991, C991 example: the multiplication tensor of Q(sqrt 2) has Delta = 8 > 0, not a rational square, so
+  Q_Q = 1 < Q_R = Q_C = 2 given the criterion (confirmed in pass 1 over F_3, F_5); its reduction mod 3 has Q = 1 by
+  the decider (2 is not a square mod 3). OK.
+- Round 994, 'R229 gives 2 > 1 on the triangle': the triangle graph tensor is W (cells 001, 100, 010); nu = 1,
+  nu^(3)_f = 2 for every f, Q = 1 over F_3 (decider). OK.
+- Round 979, three-factor projection form (coordinate subtensors of format k^2 x k^2 x k^2 suffice): rederived by
+  hand (choose a coordinate set on which the span of the at most k^2 vectors T(a_i, b_j, .) projects injectively,
+  move C onto it, repeat for the other two factors with the new C fixed). OK; exhaustive test exists (row 26c-15a).
+- Rounds 986, 987, 'thresholds must grow at least like (log n)^(1/3) at order 3': follows from the q^(O(k^3))
+  poly(n) bound of R234 as a statement about where a reduction can be hard unless P = NP; reasoning only. OK.
+- MINOR (wording, not annotated; a log sentence): round 972 says the DFT maps the structure tensor of F_p[Z/m]
+  'to m<m>'; with a DFT in each of the three factors the image is m^2 <m>, with a normalised inverse transform in
+  the third factor it is <m>; in every reading it is a nonzero multiple of <m> because m is invertible mod p, so
+  Q = m is unaffected.
+
+NOT reproduced: SAT and numerical data of rounds 963 to 966, 973, 977, 979, 981, 985; referee reports; citations
+(Glynn 1998, Chen-Ye, Hall-Paige, Maillet, Paige, de Silva-Lim); the 26-cell gadget statements of rounds 958, 973
+(audited in AUDIT_PARITY_BOUND_CLAUDE.md, not rerun here).
+
+Tests:
+    gcc -O2 -o /tmp/dec audits/scripts/audit_subrank_decide.c
+    python3 -u audits/scripts/audit_routeB_r957_1073_pass2.py /tmp/dec        (about 3 minutes)
+    (a) F_2, 3 x 3 biadjacency matrices (entries in (0, 1)): 200 matrices, rank histogram {0: 9, 1: 53, 2: 116, 3: 22}, decisions 600, mismatches of [Q >= r] against [rank >= r]: 0
+    (a) F_2, 4 x 4 biadjacency matrices (entries in (0, 1)): 40 matrices, rank histogram {1: 5, 2: 13, 3: 20, 4: 2}, decisions 120, mismatches of [Q >= r] against [rank >= r]: 0
+    (a) F_2, 3 x 5 biadjacency matrices (entries in (0, 1)): 40 matrices, rank histogram {1: 1, 2: 18, 3: 21}, decisions 120, mismatches of [Q >= r] against [rank >= r]: 0
+    (a) F_3, 3 x 3 biadjacency matrices (entries in (0, 1, 2)): 40 matrices, rank histogram {1: 14, 2: 17, 3: 9}, decisions 120, mismatches of [Q >= r] against [rank >= r]: 0
+    (b) even cube: 17 coefficient patterns over F_2, F_3; Q >= 2 exactly when char != 2 and the product is a nonzero square: mismatches 0; pattern (1,1,1,2) over F_3 (the tensor of Q(sqrt 2) mod 3): Q >= 2 is 0
+    (c) triangle graph tensor: nu = 1 | nu^(3)_f for f = 1, 2, 3: [2, 2, 2] | nu^(2)_f: [1, 1, 1] | over F_3: Q >= 1: 1 Q >= 2: 0
+    (d) hyperdeterminant of the multiplication tensor of Q(sqrt 2): 8
+The decider has r <= 3, so at 4 x 4 the test does not separate rank 3 from rank 4.
+
+Verdict of this pass: second AI audit: no gap found. No text of the proof file changed; no entry in the shared
+files.
