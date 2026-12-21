@@ -73,3 +73,66 @@ counterexamples; no result depends on it). K-O1 / F116 and F117: no gap found. C
 reproduced. A later pass should: rerun r916 / r917 if the census data are available; decide whether the two
 degenerate cycle supports (tight, two cells per group, singular or one-term pencil) are interesting test cases for
 C642 over F_2 (their exact Q was not computed here).
+
+## Pass 2, 2026-12-21 (run 348)
+
+Audited file: proofs/LEMMA_K_IDEAS_CLAUDE.md, blob 940b15016d (last research commit 2836f5c; only the auditor note of run
+189 since). 111 lines, read completely again, including the run 189 revision. Angle of this pass: the three items
+pass 1 left open or only spot-checked (exact Q of the two degenerate cycle supports; the 'correct statement' of the
+revision as a formula on cyclic supports; the census counts of round 916).
+
+Scope NOT covered: literature statements (BCS97, CVZ, Kopparty-Moshkovitz-Zuiddam); round 917 counts (they need the
+SAT generator of r761_pivot2.py; only the arithmetic of the stored output was compared: 2590 + 4 = 2594 acyclic,
+51 + 3 = 54 cyclic, total 2648, 4 acyclic with two cells per group: agrees with the text); Q of the 8-cycle support
+over F_3 at r = 3 (the decider needs hours at 4 x 4 x 4 over F_3) and over other fields.
+
+### Findings
+
+K-O1 / F116, K-I1, round 914 (F117): reread, OK, nothing new.
+
+K-I2 and the run 189 revision: OK.
+- New, the 6-cycle support p r q p r q has Q = 2 = nu_ind over EVERY field (hand proof, auditor, unreviewed).
+  Here n1 = n2 = n3 = 3, so Q >= 3 would need invertible A, B, C with B S(Phi) C^T = diag(t_1, t_2, t_3)(Phi) as an
+  identity of matrices of linear forms, t_i independent. Taking determinants, det B det C * 2pqr = t_1 t_2 t_3.
+  Characteristic 2: the left side is 0, the right side is not. Otherwise, by unique factorisation each t_i is a
+  scalar multiple of one of p, q, r, so B S_p C^T has exactly one nonzero entry and rank 1; but S_p has rank 2 (its
+  two cells (p,0,0), (p,2,1) lie in different rows and columns). Contradiction. Q >= 2 from nu_ind = 2.
+  Confirmed by the exact decider over F_2 and F_3. So this degenerate cycle is not a counterexample to C642.
+- The 8-cycle support p q r s q p s r: Q = 2 = nu_ind over F_2 (exact decider; Q >= 3 has no solution), Q >= 2 over
+  F_3. Over every field Q <= 3 because det S(Phi) = 0 identically. Q >= 3 over F_3 and other fields: NOT decided.
+- The corrected statement of the revision (every minor is, up to sign, a product over components of 0, a matching
+  monomial, or M_1 + (-1)^(m-1) M_2 for a whole cycle with 2m edges) was tested as a formula: prediction from the
+  graph alone against the Leibniz expansion, on 608 supports (8 chosen, 600 random linear supports of value degree
+  <= 2 in [3]^3 to [5]^3, half of them with groups merged at random to force coinciding matchings): 34570 minors,
+  0 mismatches; 407 of them contain a whole-cycle factor that is not 0 or a single monomial. The sign (-1)^(m-1)
+  is therefore confirmed for m = 2, 3, 4, 5.
+
+Round 916: all five counts reproduced exactly from the stored census (r722_out/data.pkl, 16 orbits x 6345
+matchings) with the author's enumeration functions and an independent tightness test (row space criterion over Q
+instead of the sympy null space): conn_lin 64341, without PIM 43095, acyclic 37462, of which tight 36847, tight
+among the first 2000 cyclic 1832. Additional number, not in the proof file: all cyclic supports without PIM: 5633,
+of which tight 4752. 37462 / 43095 = 86.9 %, the 'about 87 %' of the text. Not independent of the census file
+itself (the list of matchings and orbit representatives is the author's; R197 reproduced 6345 matchings and 16
+orbits independently in run 345).
+
+MINOR: none.
+
+### Tests
+
+    gcc -O2 -o /tmp/dec audits/scripts/audit_subrank_decide.c
+    python3 -u audits/scripts/audit_lemma_k_ideas_pass2.py /tmp/dec        (about 100 s)
+    1. 6-cycle p r q p r q      F_2  Q >= 2: 1
+    1. 6-cycle p r q p r q      F_2  Q >= 3: 0
+    1. 6-cycle p r q p r q      F_3  Q >= 2: 1
+    1. 6-cycle p r q p r q      F_3  Q >= 3: 0
+    1. 8-cycle p q r s q p s r  F_2  Q >= 2: 1
+    1. 8-cycle p q r s q p s r  F_2  Q >= 3: 0
+    1. 8-cycle p q r s q p s r  F_3  Q >= 2: 1
+    2. product formula for minors: supports 608, minors 34570, mismatches 0, minors with a whole-cycle factor that is not 0 or +-monomial: 407
+       control: 6-cycle p r q p r q full minor {('p', 'q', 'r'): 2} | 8-cycle p q r s q p s r full minor {}
+    3. round 916 recount: orbits 16 matchings 6345 {'conn_lin': 64341, 'nopim': 43095, 'nopim_acyc': 37462, 'nopim_acyc_tight': 36847, 'nopim_cyc': 5633, 'nopim_cyc_tight_first2000': 1832, 'nopim_cyc_tight_all': 4752} time 83 s
+
+### Verdict of pass 2
+
+second AI audit: no gap found. The file was not changed in this pass. Left for a later pass: Q of the 8-cycle
+support over F_3 (needs a faster decider at 4 x 4 x 4, r = 3); round 917 if a SAT solver becomes available.
