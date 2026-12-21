@@ -3574,3 +3574,87 @@ Verdict: Lemma S2, R168 Steps 1 to 4 as local statements: second AI audit, pass 
 written proof: second AI audit: OPEN GAP (unchanged since run 177). R169, R170, Corollary: second AI audit,
 pass 2: no gap found; three implicit facts of the decoupling written out, one sentence of R170 (1) corrected
 in the Auditor revision (MINOR). Not PROVEN.
+
+## Audit pass 2026-12-21 (run 333, pass 2): rounds 755 and 756 (structure lemma, R171, Corollary, RC5 / R172, R173)
+
+Audited text: proofs/SLICE_STRENGTH_FQ_CLAUDE.md, blob ece220bb17 (HEAD 6764aa0), lines 2213 to 2317 (from 'Round
+755: owner cycles of length >= 3' to the end of 'Round 756: d = 6 census complete (R173)'), with round 754 (R169,
+R170, lines 2150 to 2206) reread for the interface of the Corollary. Read line by line. Angle of this pass,
+different from run 178 (sampled supports with a solver): the structure lemma, R171 and the rank-2 part of
+sentence (e) of R172 on an ABSTRACT model, exhaustively: all local patterns, all sharings, values of any degree,
+cycles of length 3 to 6 (run 178 had seen lengths 3 and 4 only), with attached off-cycle children.
+NOT done: author programs and data (r755_*.py, r756_*.py, coverage table), the d = 6 census of R173,
+LEMMA_F_PROOF_CLAUDE.md, anything about typed groups in R172 (hand reading only).
+
+Findings by statement.
+- Structure lemma S1 to S3: OK. Rederived from the two rules without reading the proof: with plane {i, j}, the
+  rules are carrier at i and at j and the two pairing equivalences b_x[i] c_x[j] <-> b_y[i] c_y[j],
+  b_x[j] c_x[i] <-> b_y[j] c_y[i]. If b_x = {i}: carrier at j is in y, so j is in b_y and in c_y; then
+  b_y[j] c_y[i] must equal b_x[j] c_x[i] = 0, so c_y = {j}. The other three cases are the same after exchanging
+  b / c and i / j. S2, S3 follow as written. Enumeration written anew: 7 patterns of 256, none with an empty
+  vector, S1 to S3 hold, an i-cell exists iff a j-cell exists (agrees with run 178).
+- Theorem R171: OK for linear supports (hypothesis made explicit by run 178). New in this pass: (i) values of
+  degree 3 or more do not matter (a value common to three cycle groups would have the zero vector; two cells of
+  one group cannot share a value on a linear support); (ii) exhaustive on the abstract cycle for m = 3, 4, 5, 6:
+  every choice allowed by the rule is a perfect induced matching of the cycle cells; (iii) the mirror rule
+  (non-j-cells) also works, as the symmetry of the two rules in i and j predicts; (iv) consequence of 'i-cell iff
+  j-cell': when a cycle group has an i-cell, the rule picks its j-cell. Control: without linearity the rule fails
+  (512 of 2299 solutions at m = 3), which contains the example of run 178.
+- Corollary (C718, all-cycle case): OK relative to R169 and R170. Interface checked: R170 reduces the question to
+  a PIM of Z_P; different cycles have disjoint index sets, so share no values; R171 (m >= 3) and L nonempty (m = 2,
+  tightness) give a PIM of each cycle; a union of PIMs of value-disjoint sub-supports is a PIM.
+- R172 (sketch): OPEN GAP as a written proof, unchanged (run 178: sentences (a) and (c)). One more sentence is
+  false as written, MINOR because the rule is not affected on the rank-2 part:
+  (e) 'attached children share only with a cycle group's i-cell, which stays unpicked'. A child k of the cycle
+  group p_t (plane {i_k, i_t}) can share the value with vector e_{i_t} with the j-cell of the cycle PREDECESSOR
+  p_{t-1} (plane {i_{t-1}, i_t}): child and predecessor are siblings at the index i_t. That cell is PICKED by
+  the rule of R171 (iv above). Smallest instance: p_{t-1} and k both with the diagonal pattern
+  x = (b, c) = ({j}, {j}), y = ({i}, {i}), the two x-cells sharing their b-value; picks: x in p_{t-1}, y in k; the
+  unpicked j-cell of the child has lost its b-value to a pick. Sentence (c) has the same oversight ('siblings,
+  whose picks are non-j-cells': true for off-cycle siblings only).
+  What remains true (proved here and confirmed exhaustively): the unpicked j-cell x of the child loses AT MOST ONE
+  value to rank-2 picks. Proof: x has a vector exactly e_{i_t}, say b_x; by S1 the index i_t is in c_x. A rank-2
+  cell sharing c_x needs c_x in a second plane, so c_x = e_{i_t} (the child's own children have planes
+  {., i_k}, and i_k alone is not c_x). The holders of a vector e_{i_t} are: the i-cell of p_t (unpicked), j-cells
+  of other off-cycle children of p_t (unpicked) and the j-cell of p_{t-1} (one cell, by S3; picked). On a linear
+  support that one cell cannot share both values with x. QED.
+  Consequence for the open gap: the j-cell of a child of a cycle group is one more cell with a value lost
+  deterministically, so the typed groups holding its other value on their edge side (type b at c_x, or type c at
+  b_x) must be oriented away from it; by (D3) of run 332 none of them is forced toward it, and the simultaneous
+  compatibility is the same open point as in (c) (F109 / A1). No counterexample to RC5 is known (run 178: 0
+  failures in 199727 solutions on tight supports; this configuration was not counted separately there).
+- R173: not re-audited (run 178: counts 93255 and 29 confirmed, census not reproduced).
+
+Tests (audits/scripts/audit_r755_r756_cycle_children_pass2.py; arguments: cycle length, then the cycle groups to
+which children are attached).
+
+    python3 audit_r755_r756_cycle_children_pass2.py 3
+    local patterns 7, solutions 1799, rule choices 2064; zero, S1, S2, S3, ij_iff, r171, dual: all 0
+    python3 audit_r755_r756_cycle_children_pass2.py 3 nonlinear        (control)
+    solutions 2299, r171 512, dual 512
+    python3 audit_r755_r756_cycle_children_pass2.py 4
+    solutions 22017, rule choices 26400; all 0
+    python3 audit_r755_r756_cycle_children_pass2.py 5
+    solutions 267911, rule choices 336192; all 0
+    python3 audit_r755_r756_cycle_children_pass2.py 6                  (40 s)
+    solutions 3263313, rule choices 4285056; all 0
+    python3 audit_r755_r756_cycle_children_pass2.py 3 0                (one child at p_0)
+    solutions 31537 (3264 with a value of degree >= 3), e_only 11936, e_pick 11936, rc5 0, lost2 0
+    python3 audit_r755_r756_cycle_children_pass2.py 3 0 0              (two children at p_0; 9 s)
+    solutions 717143 (185216 of degree >= 3), e_only 495808 = e_pick, rc5 0, lost2 0
+    python3 audit_r755_r756_cycle_children_pass2.py 3 0 1              (children at p_0 and p_1; 8 s)
+    solutions 561623, e_only 430336 = e_pick, rc5 0, lost2 0
+    python3 audit_r755_r756_cycle_children_pass2.py 4 0                (5 s)
+    solutions 385031, e_only 145568 = e_pick, rc5 0, lost2 0
+
+e_only counts (child cell, cycle cell) pairs that share a value where the cycle cell is not the i-cell of the
+owner; e_pick = e_only says that this cycle cell is always a picked one. rc5 = 0: cycle groups non-i-cells and
+children non-j-cells are a perfect induced matching of all model cells in every solution.
+
+Scope of the model (limits). Rank-2 groups only: no typed group, no outside group, so nothing here bears on the
+open part of R172. Solutions are model patterns (support patterns of the vectors with a sharing), a relaxation of
+actual reduced solutions; children of children and 2-cycles are not in the model.
+
+Verdict: structure lemma, R171 (linear supports), Corollary: second AI audit, pass 2: no gap found. R172: second
+AI audit: OPEN GAP as a written proof (unchanged); sentence (e) corrected in the Auditor revision of run 333
+(MINOR). R173: not re-audited in this pass. Not PROVEN.
