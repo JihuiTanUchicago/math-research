@@ -4465,3 +4465,67 @@ its own test), the convexity triples of Theorem MSC, the simulations of rounds 1
 ### Verdict of this pass
 
 second AI audit: no gap found (rounds 1151 to 1164). No text changed; no entry in the shared files.
+
+## Pass 2 of rounds 1165 to 1174 (run 350, 2026-12-21; row 26c-5zd)
+
+Audited text: proofs/STATUS_ROUTE_B_CLAUDE.md, blob 3a572a106d, lines 2507 to 2546 (rounds 1165 to 1174: queue
+item 59), read completely. The proofs are in proofs/MILESTONE_B_FILTERS_CLAUDE.md (blob 1aaad5fd4f): Sections 24 to
+33 and the two revisions 'Auditor revision (run 68)' and 'Auditor revision (run 69)' were reread line by line.
+Angle: R267 and R268 are now carried by AUDITOR lemmas (EXT, GR-ind, UE, Theorem CC', the closed form of Lemma KC)
+that no later pass had reread; they were treated here as the text under audit and rederived step by step.
+
+### Findings
+
+- Lemma SP, the Beta identity, Lemma GR-dense, Theorem SPR-CW steps (i) to (iii), Lemma ID, Lemma NP (limits 0.5
+  and 0.42), Lemma MED, Lemma CD (codegree levels of both witnesses; window p/(2 (k - 1) Delta)), Lemma ALPHA
+  (small-small : e >= (alpha/(1 - alpha)) r (q - r)/(q - 1) >= 1 for alpha >= 1/2): rederived. OK.
+- Auditor Lemma EXT (run 68): the exposure order is legitimate (the pairs between x_i and V_j, j > i, are not
+  among the pairs at u, v, x_1, ..., x_(i-1)); fewer than k^2 binomial events; (1 - 1/k)^(k-1) >= 1/4;
+  N_min p / (2 k^2) = s p^k / (8 k^2). OK.
+- Auditor Lemma GR-ind (run 68): Step 1 (shift S = S' + v, cut(S' + v) = T - c_v + o_v), Step 2 (at most one v
+  with c_v > T/2; its term <= c_v/(1 + o_v)), Step 3 (D_v implies T < 4 d; a graph with N non-isolated vertices
+  has a star forest with >= N/2 edges whose leaf edges are cut independently given the centres; three regimes of
+  N_i). OK. Tested exhaustively (below).
+- Lemma KC, closed form of run 69: C_(q-1) = ((1 + alpha) q - (1 - alpha))/(alpha (q + 1)) rederived by hand; the
+  twelve table values follow from it (2.20, 2.00, 1.75, 1.63; 2.64, 2.36, 2.02, 1.86; 2.87, 2.56, 2.17, 1.98). OK.
+- Auditor Lemma UE and Theorem CC' (run 69): every constant rederived: (c) w_gs/|H| >= 2 alpha/(1 + alpha) >= alpha
+  and w_ss/|H| >= (1 - alpha)/4 for q >= 2; M/(8b) >= K (1 - alpha)(C* + ln 2R)/(256 e) with 700/(256 e) = 1.006;
+  K/16 >= e; the union bound runs over the R sizes; the density-shift integral
+  int [F(p + (1 - p) theta) - F(p)] dp <= theta (1 - p0)/(1 - theta) (substitution u = p + (1 - p) theta; uses
+  0 <= F <= 1 nondecreasing); the hidden hypothesis theta <= p0 holds for large n. OK.
+- MINOR (in the auditor's own Remark (1) after Theorem CC'): the remark extends the theorem to every alpha in
+  (0, 1) but keeps the typicality term 2 exp(-(1 - p1) w_ss / 8), which uses w_ss <= w_gs; this holds iff
+  alpha >= (1 - 1/q)/(3 - 1/q), in particular for alpha >= 1/3, and fails for smaller alpha (alpha = 0.2, q = 10:
+  w_ss/w_gs = 1.8). The term must then be exp(-(1 - p1) w_gs/8) + exp(-(1 - p1) w_ss/8). Immaterial (both are
+  exp(-Omega(m^2/k))) and outside the range of the theorem as stated. One bracketed annotation written into the
+  remark; no statement changed.
+- The carry-over point of pass 12 stands: the status lines of rounds 1173, 1174 state R268 and the pattern
+  corollary in their original form (O(log L / n), 'only K_k-involving tests'); the corrected forms are Theorem CC'
+  and 'not (k-1)-colourable'. Not a new finding.
+- No GAP, no ERROR.
+
+### Tests (new)
+
+    python3 audits/scripts/audit_routeB_r1165_r1174_auditor_lemmas_pass2.py gr6     (about 4 minutes; 'gr': n <= 5, 1 s)
+      Lemma GR-ind, ALL graphs on n vertices, ALL subsets S', alpha = 3/10, 1/2, 4/5, exact rationals:
+      n = 2..6 (2, 8, 64, 1024, 32768 graphs): Step 1 identity violations 0, Step 2 violations 0;
+      max E[e/(1 + cut)] at alpha = 1/2: 0.2500, 0.5000, 0.6375, 0.6786, 0.6786 (the run 68 values; run 68 had
+      tested Step 2 on 300 random graphs only).
+    python3 audits/scripts/audit_routeB_r1165_r1174_auditor_lemmas_pass2.py kc
+      table of Lemma KC reproduced (12 values); 1464 cells (q <= 150, alpha from 0.05 to 0.99): closed form, 'maximum
+      at r = q - 1' and '< (1 + alpha)/alpha' fail in 0; sup over alpha >= 1/2: 2.9735 (q = 150, alpha = 1/2).
+    python3 audits/scripts/audit_routeB_r1165_r1174_auditor_lemmas_pass2.py cc     (7 s)
+      step (i) N(Z) - N(X) >= sum over sprinkled j of Delta_j(X): 4500 tests (9 vertices, K3, K4, K5), 0 failures
+      (strict in 2513); weights of (c): 19602 cells (q < 200, alpha = 0.01..0.99), 0 failures;
+      density-shift inequality: 4000 random monotone F, 0 violations, max ratio 0.922.
+
+NOT done in this pass: Lemma EXT and Lemma UE have no numerical test here (their bounds are void at computable
+sizes; reasoning only); the author's Monte Carlo data of rounds 1165 to 1173 (r1165 to r1173 scripts) were not
+re-run; the ChatGPT round 24 theorem and the table of Section 27 (taken as stated); Claim GR with exact part sizes
+is still unproved (run 68); R267 for medium probes at scale 1/n is still unproved (run 69).
+
+### Verdict of this pass
+
+second AI audit: no gap found (rounds 1165 to 1174); one MINOR in an auditor remark, annotated in
+proofs/MILESTONE_B_FILTERS_CLAUDE.md ('Auditor revision (run 350)' at the end of that file). No entry in the shared
+files.
