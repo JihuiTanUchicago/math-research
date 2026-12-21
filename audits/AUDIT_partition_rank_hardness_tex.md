@@ -642,3 +642,45 @@ second AI audit: no gap found. One MINOR (notation in Remark R126) repaired by a
 comment line; one remark for the authors (the gap lemma is an equality, so 81B can be 27B). The tex compiles
 (pdflatex, no error); the PDF in papers/ was not rebuilt. Conditional on the quoted theorems, none of which was
 opened in this run. Not PROVEN.
+
+## Pass 2 of Section 10 (row 26c-5o), 2026-12-21 (run 341)
+
+Audited blob: 96f4d253bb (Section 'One-shot versus asymptotic values, and natural proofs', R128 / R129, R130 to R132,
+R133 / R134; text unchanged since the two auditor parentheses of run 184). Shorter pass than pass 1: the section
+was read line by line and every written argument rederived by hand; new tests only for R133 (a) and R130 (2).
+NOT in scope: R133 (b) (declared a sketch by the paper; status unchanged), the quoted theorems, the
+construction test of R128 (pass 1, T1, not repeated).
+
+### Findings
+
+- R128 / R129: OK with the parenthesis t <= n - 2 of run 184. Rederived: part one of the subdivided graph
+  tensor is V(G_0), the middle vertex y' of each join path and the private vertex of the B-C edge of each
+  G_0 path, k = n + |E(G)|; VC = VC(G) + |E(G)| + k after adding the k stars; the 2 k^2 star cells of mass
+  1 / (4 k^2) with distinct indices in parts two and three give both marginal entropies >= log2(2k).
+- R130 to R132: OK. (1) choice of m and n as in pass 1. (2) exponents (test T3). (3) E[bias] <= 3 q^(-n),
+  Markov; AR(<1>) = 2 - log_q(2q - 1); errors at most (n_12 + m) log_q 2 <= 1/4 for q >= 2^(4(n_12 + m)).
+- R133 (a): OK, conditional on the linear Cauchy-Davenport inequality for prime degree, now confirmed
+  exhaustively in four more extensions (T1), with a non-prime control where it fails. Exponent inequality
+  rederived in both cases (a + b - 1 <= j: j^2 / 2 <= j(j - 1) for j >= 2; otherwise a a' + b b' <= (a' + b') n).
+  Remark: the constant 2 + 16 j^2 is far from the truth; the exact values of T2 tend to 3.
+- R133 (b): sketch, unchanged.
+
+### Tests
+
+    python3 audits/scripts/audit_prk_paper_sec10_pass2.py      (4 s)
+
+    T1 F_32 over F_2 (j = 5): 373 subspaces, 139129 pairs, violations of dim XY >= min(j, dim X + dim Y - 1): 0 (equality in 81469)
+       T2 exact E_T[bias over F_32] * Q^n for n = j..j+3: [(5, 3.0276), (6, 3.0019), (7, 3.0001), (8, 3.0)]  (bound of R133 (a): 402)
+    T1 F_27 over F_3 (j = 3): 27 subspaces, 729 pairs, violations of dim XY >= min(j, dim X + dim Y - 1): 0 (equality in 729)
+       T2 exact E_T[bias over F_27] * Q^n for n = j..j+3: [(3, 3.5825), (4, 3.0729), (5, 3.0084), (6, 3.0009)]  (bound of R133 (a): 146)
+    T1 F_25 over F_5 (j = 2): 7 subspaces, 49 pairs, violations of dim XY >= min(j, dim X + dim Y - 1): 0 (equality in 49)
+       T2 exact E_T[bias over F_25] * Q^n for n = j..j+3: [(2, 4.2692), (3, 3.281), (4, 3.0573), (5, 3.0115)]  (bound of R133 (a): 66)
+    T1 F_125 over F_5 (j = 3): 63 subspaces, 3969 pairs, violations of dim XY >= min(j, dim X + dim Y - 1): 0 (equality in 3969)
+       T2 exact E_T[bias over F_125] * Q^n for n = j..j+3: [(3, 3.1758), (4, 3.0073), (5, 3.0003), (6, 3.0)]  (bound of R133 (a): 146)
+    T1 F_16 over F_2 (j = 4, NOT prime: control): 66 subspaces, 4356 pairs, violations of dim XY >= min(j, dim X + dim Y - 1): 25 (equality in 3581)
+    T3 R130 (2): exponents r(n + n^2) - n^3 <= -eps n^3 + n^2 and r(n^(D-1) + n) - n^D <= -eps n^D + n^2 for r = ceil((1 - eps) n) - 1, n < 60, D = 4, 5, 6: True
+
+### Verdict of pass 2 (Section 10)
+
+second AI audit: no gap found; no change to the tex. R133 (b) remains a declared sketch (the uniform degree
+bound D(n, eps) is unwritten). Not PROVEN.
