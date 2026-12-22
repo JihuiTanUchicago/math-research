@@ -5120,3 +5120,80 @@ vertices, all pairs touching K fixed at a random realization, other pairs i.i.d.
 Verdict: second AI audit: no gap found beyond the findings of run 88 (R359 Fourier form: gap repaired in run 88;
 R360: ERROR repaired in run 88 by DEC1', DEC1''). Not PROVEN. The statement that matters next, C1297 (a) (the range
 theta_1 <= |theta| <= n^(-1 + delta)), is open and is a question for an expert in local limit theorems.
+
+## Audit pass (run 358, 2026-12-22): rounds 1310 to 1319, pass 2 (row 26c-5zr)
+
+Audited blobs: proofs/STATUS_ROUTE_B_CLAUDE.md f2f59d87d2, proofs/MILESTONE_B_FILTERS_CLAUDE.md 7768858e7b (before the run 358
+revision), HEAD 3a0b4b2. Scope: rounds 1310 to 1319 of the status file; Sections 170 to 179 of
+MILESTONE_B_FILTERS_CLAUDE.md and the bracketed run 89 / run 196 annotations inside them reread line by line. Angle of
+this pass: every lemma rederived from its statement, then tested by a route run 89 did not use (binomial laws and the
+order in sigma for BAL; three correlated statistics for MDIFF; m = 7, 8 and p' != 1/2 for CUM). NOT done: Monte Carlo
+of Sections 170 to 172 not rerun (run 196 numbers taken as they stand); the body of the run 89 and run 196 revision
+sections (after Section 179 and at the end of the file) not reread beyond their first paragraphs; auditor Corollary
+ENC' (run 83), on which QENC rests, not reread; the vertex-based count N_V of Section 179 is a sketch and was not
+audited as a proof; literature not opened (Feray, Meliot, Nikeghbali Theorem 9.8; Rossman; Cavalar, Kumar, Rossman;
+Alweiss et al.): the cumulant bound and the term count (C w log(1/eps))^w are used as quoted.
+
+Findings by lemma.
+- BAL (R362). Moebius transform of [abs(U cap A) >= r] at a set of size s >= 1 is sum_(j >= r) (-1)^(s-j) C(s, j) =
+  (-1)^(s-r) C(s-1, r-1); product over disjoint classes; averaging gives (Delta^(s-1) w)_1. Total power of 1 / sigma is
+  sum abs(V_i), at least max(k, v_0 - 1). OK (the three MINOR of run 89 stand). New: the order claim itself, tested with
+  true binomial laws (below).
+- CUM (R363). Repair of run 89 rechecked: sum over triples of Y_tau = T + sum_e a_e X_e because every pair lies in m - 2
+  triples; abs(Y_tau) <= 2 when max abs(a_e) <= (m - 2) / 3; variance: the first-order (Hoeffding) projection of T + L has
+  coefficient (m - 2) p'^2 + a_e on X_e - p' and is orthogonal to the rest, so Var >= C(m, 2) p' q' ((m - 2) p'^2 / 2)^2
+  under the stated condition on a_e. Series: N D^(r-1) <= (m^4 / 2)(3 m)^(r-2), r^(r-2) / r! <= e^r / r^2, so the terms
+  r >= 3 sum to at most sigma^2 theta^2 / 4 for m abs(theta) <= c; the series then defines log phi on the whole disc
+  (identity theorem). OK. D is read as (maximal degree) + 1 = 3 (m - 3) + 1.
+- TAU (R364): bookkeeping, t <= log2 N - log2 tau - O(1). OK.
+- MDIFF (R365): Newton forward formula at 1 in each coordinate, hockey-stick sum, degree count. OK. The hypothesis
+  R_i > max Phi_i is what makes every needed difference lie inside the box.
+- CTC (R366): a sketch; consistency only, as in run 89 (its three points of statement stand).
+- QENC (R367): arithmetic rederived (L (e s a)^(j_0) <= n^(-4 (1 - o(1))); log of the count = O(k^2 log q) =
+  O(v_0^2 j_0^4 log s); threshold on log L; w <= (log n)^(5/4 - eps) gives log L = w log(C w log n) inside the range). OK
+  given ENC'. Asymptotic only (run 89).
+- Section 179 (F192): the comparison of the two ranges is arithmetic and is correct given the sketched count; run 89
+  note stands (j_0 >= 5, so the vertex-based count gives nothing at s = Theta(log n)).
+- Sections 170 to 172 (data): run 196 annotations present. MINOR (carry-over, fixed by annotation): the synthesis of
+  Section 173, the closing summary of Section 174 and the 'Reading' of Section 175 still said 'G2, G4 cancel at
+  v_0 = 7' / 'G2 needed v_0 = 7', the reading run 196 did not reproduce. Three bracketed notes and an 'Auditor
+  revision' section (run 358) added to proofs/MILESTONE_B_FILTERS_CLAUDE.md. No lemma depends on these sentences.
+
+Tests: audits/scripts/audit_routeB_r1310_1319_trihist.c (exact histogram of (edges, triangles) over all graphs on m
+vertices by a Gray code; m = 8 is 2^28 graphs, about 2 s) and audits/scripts/audit_routeB_r1310_1319_pass2.py.
+  gcc -O2 -o trihist audit_routeB_r1310_1319_trihist.c; for m in 5 6 7 8; do ./trihist $m > DIR/h$m.txt; done
+  python3 audit_routeB_r1310_1319_pass2.py bal     (about 55 s)
+    bal (1): identity with r_i = d + 1 - Bin(M, 1/2), class sizes (3,3), (2,4), (2,2,2), (1,2,3), brute-force Moebius
+      transform against the closed form: cases 10, mismatches 0.
+    bal (2): sigma^e abs(tail), e = max(k, v_0 - 1), classes of size 6, M = 400, 1600, 6400, 25600 (sigma = 10 to 80),
+      threshold at the mean + z sigma, z = 0, 1/4, 1: bounded in all 24 rows (largest value 78.3 at k = 5; e.g.
+      k = 2, v_0 = 5, z = 0: 34.75, 37.3, 37.97, 38.14; k = 5, v_0 = 3, z = 1: 18.65, 11.54, 8.727, 7.522). At z = 0 in
+      the rows k = 1 and (k = 3, v_0 = 5) the leading term vanishes by symmetry (values halve with each doubling of sigma). So the order
+      sigma^(-(v_0 - 1)), and sigma^(-k) for k > v_0 - 1 (run 89 MINOR (ii)), is attained and not exceeded.
+      (A first version of this test fitted an exponent from two sizes; that was misleading at z = 1/4, where the first-
+      and second-order terms nearly cancel at sigma = 10; the normalised table replaces it.)
+  python3 audit_routeB_r1310_1319_pass2.py mdiff   (not timed separately; mdiff and cum together under 2 min)
+    k = 3 statistics with a shared monomial, monomials of size <= 3, abs(K) = 6, signed integer weights, v_0 = 3, 5, 7:
+    cases 30, mismatches 0, nonzero low-order tails 0; control (C(Phi_1, j_1) in place of C(Phi_1, j_1 + 1)) differs
+    in 19 of 30.
+  python3 audit_routeB_r1310_1319_pass2.py cum DIR
+    36 rows: m = 5, 6, 7, 8; p' = 1/2, 1/3, 7/10; a = 0, 1, -(m - 2) p'^2 / 2 (statistic T + a * edges), exact
+    rational cumulants up to r = 8: max over r of abs(kappa_r) / (2^(r-1) r^(r-2) N D^(r-1) A^r) is at most 0.0377 (m = 5,
+    p' = 7/10, a = 0), decreasing in m; Var / m^4 > 0 in every row, including the boundary a = -(m - 2) p'^2 / 2;
+    abs(phi) <= exp(-sigma^2 theta^2 / 4) for all m abs(theta) <= 3.2 in every row; the displayed inequality for
+    log phi (continuous branch) holds up to m abs(theta) = 3.008 at least (first failure, m = 8, p' = 7/10, a = 1).
+    Rows for m = 8:
+    m=8 p'=1/2   a=0        Var/m^4=0.0047  max_r<=8 |kappa_r|/bound=0.0107  m*theta*: modulus >3.2, log form 3.184
+    m=8 p'=1/2   a=1        Var/m^4=0.0115  max_r<=8 |kappa_r|/bound=0.0117  m*theta*: modulus >3.2, log form 3.060
+    m=8 p'=1/2   a=-3/4     Var/m^4=0.0018  max_r<=8 |kappa_r|/bound=0.0022  m*theta*: modulus >3.2, log form >3.2
+    m=8 p'=1/3   a=0        Var/m^4=0.0011  max_r<=8 |kappa_r|/bound=0.0024  m*theta*: modulus >3.2, log form >3.2
+    m=8 p'=1/3   a=1        Var/m^4=0.0046  max_r<=8 |kappa_r|/bound=0.00467  m*theta*: modulus >3.2, log form >3.2
+    m=8 p'=1/3   a=-1/3     Var/m^4=0.0005  max_r<=8 |kappa_r|/bound=0.000913  m*theta*: modulus >3.2, log form >3.2
+    m=8 p'=7/10  a=0        Var/m^4=0.0134  max_r<=8 |kappa_r|/bound=0.0307  m*theta*: modulus >3.2, log form 3.106
+    m=8 p'=7/10  a=1        Var/m^4=0.0233  max_r<=8 |kappa_r|/bound=0.0237  m*theta*: modulus >3.2, log form 3.008
+    m=8 p'=7/10  a=-147/100 Var/m^4=0.0041  max_r<=8 |kappa_r|/bound=0.00312  m*theta*: modulus >3.2, log form >3.2
+
+Verdict: second AI audit: no gap found beyond the findings of runs 89 and 196 (CUM: gap repaired in run 89; data
+readings of Sections 170, 171: ERROR recorded in run 196, three stale quotations of it annotated now). Not PROVEN.
+C1300 (the window c / n <= abs(theta) <= C sqrt(log n) / n), C1302 and C1304 are open statements, not audit items;
+C1304 needs a reader who knows the robust-sunflower approximation method.

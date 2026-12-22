@@ -6989,7 +6989,7 @@ Proved (all PENDING AUDIT): count thresholds with binomial laws satisfy the sign
 thresholds the requirement is reduced by MESO (R359) to Fourier bounds, of which the range |theta| >= n^(-1+delta) is settled by DEC1''
 (auditor) and the parity question by R361, leaving the window [theta_1, n^(-1+delta)] (C1297 (a)); ANDs of degree-type thresholds at one
 vertex lose no order (R362).
-Explained by computation: two- and three-statistic gates at one vertex (G2, G4) cancel at v_0 = 7, failing at v_0 = 5 as Lemma COMP predicts.
+Explained by computation: two- and three-statistic gates at one vertex (G2, G4) cancel at v_0 = 7, failing at v_0 = 5 as Lemma COMP predicts. [Auditor, run 358, carry-over from run 196: with 4 x 10^5 to 10^6 samples G2 at v_0 = 7 is NOT zero at n = 40 (+50.9, se 14.0) and is not separated from zero at n = 60, 80; G4 at v_0 = 7 is +70.3 (se 36.6). At v_0 = 5 the signed tail of G2 is nonzero and decays with n (13.8, 7.1, 3.6 percent of the absolute tail at n = 40, 60, 80). Read: 'about half as large at v_0 = 7 and of opposite sign, decaying with n at v_0 = 5'; the data neither confirm nor refute the order predicted by Lemma COMP.]
 Open: C1293 (what count structure a general gate has when restricted to subsets of K), C1297 (a), C1299 for statistics that are not
 binomial or not independent, and the tau question (polylog losses against tau = (log N)^(o(1))).
 Bearing. Direct: the signed-tail route is now proved for count-threshold gates and their ANDs at one vertex; the general-circuit gap is
@@ -7021,7 +7021,7 @@ Closing summary of item 73 (rounds 1305-1314; completes the synthesis of Section
 repaired by audit 88), R360 (DEC1, corrected by auditor DEC1' / DEC1''), R361 (PAR), R362 (BAL), R363 (CUM). Failed / corrected: F191
 (matching conditioning), C1295 (replaced by C1296), C1297 (b) (closed by DEC1''). Computations r1306 (characteristic function), r1308
 (decoupling), r1309 (parity), r1310-r1312 (two- and three-statistic gates G2, G3, G4). Open: C1293 (structure of general gates), C1296/C1300
-(the window of logarithmic width around 1/n for triangle counts), C1299 for correlated statistics (G2, G4 cancel at v_0 = 7 numerically;
+(the window of logarithmic width around 1/n for triangle counts), C1299 for correlated statistics (G2, G4 cancel at v_0 = 7 numerically; [Auditor, run 358, carry-over from run 196: 'cancel at v_0 = 7 numerically' is not supported (see the note in the synthesis of Section 173); no lemma uses it.]
 BAL covers independent degree-type thresholds), and the tau question (polylog losses). Status of the route: milestone B <= (H1) + C1282 +
 R295 + R337; C1282 proved for count thresholds with binomial laws and their degree-type ANDs; for triangle thresholds up to C1300; for
 general circuits open (C1293). Item 74 opened.
@@ -7054,7 +7054,7 @@ prod_i sigma_i^(-1) (a nondegenerate k-dimensional local law), then each term is
 the weighted tail is O(sigma^(-ceil(v_0 / t))): the same order for every k. This is BAL (R362) without independence: what is needed is a
 joint local limit law of the k leaf statistics at the scale of their standard deviations, nondegenerate. For strongly correlated statistics
 (degree and triangles at x, G2) the relevant sigma's are the principal standard deviations of the joint law; the smaller one (the
-conditional spread of tri(x) given deg(x), of order n) governs, which explains why G2 needed v_0 = 7.
+conditional spread of tri(x) given deg(x), of order n) governs, which explains why G2 needed v_0 = 7. [Auditor, run 358, carry-over from run 196: 'G2 needed v_0 = 7' rests on the unreproduced reading of Sections 170, 171; the statement about the principal standard deviations (conditional spread of tri(x) given deg(x) of order n) is correct and independent of it.]
 
 Theorem CTC (R366; count-threshold circuits, conditional). Let g = H(L_1, ..., L_a, G_1, ..., G_b) where H is a monotone formula, the L_i are
 local parts (repair mass as in Lemma REM) and the G_j are thresholds of count statistics with monomials of size <= t. Assume (J) for every
@@ -23319,3 +23319,19 @@ v = 5: 7/11664 against 17/1458, ratio 19.4), both equal to closed forms, ratio o
 Script: audits/scripts/audit_routeB_r1277_1278_pass2.py (under 1 s; output 'ALL OK').
 Verdict: second AI audit: no gap found in R335 to R338 beyond the findings of runs 83, 84; one ERROR (E356) in unregistered
 heuristic arithmetic, annotated. Not PROVEN: this is an AI audit of the same family as the author.
+
+## Auditor revision (2026-12-22, second AI audit, run 358: Sections 173 to 175, carry-over of the run 196 data corrections; pass 2 of rounds 1310 to 1319)
+
+Scope: Sections 170 to 179 and the run 89 revision reread line by line (blob before this revision: see
+audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, pass of run 358). No statement of a lemma was changed and no original text was removed.
+What changed: three bracketed annotations '[Auditor, run 358, carry-over from run 196: ...]' in the synthesis of Section 173, the
+closing summary of Section 174 and the 'Reading' of Section 175. Why: these three sentences repeat, as evidence, the reading 'G2 and
+G4 cancel at v_0 = 7' of Sections 170 to 172, which run 196 did not reproduce (G2 at v_0 = 7, n = 40: +50.9 with se 14.0; at v_0 = 5
+the signed tail is nonzero and decays with n). MINOR: no lemma (BAL, CUM, TAU, MDIFF, CTC, QENC) depends on these sentences.
+Tests of this pass (audits/scripts/audit_routeB_r1310_1319_pass2.py, audit_routeB_r1310_1319_trihist.c): BAL identity with binomial
+threshold laws (10 cases, exact) and the ORDER of the weighted tail, sigma^max(k, v_0 - 1) |tail| bounded for sigma = 10 to 80,
+k = 1, 2, 3, 5; MDIFF with three correlated statistics (30 cases, exact, with a negative control); CUM on the exact law of
+(edges, triangles) for m = 5 to 8, p' = 1/2, 1/3, 7/10, with and without a uniform linear perturbation: the cumulant bound holds
+with room (ratio at most 0.038 for r <= 8) and the displayed inequality holds for all m abs(theta) <= 3.0.
+Verdict: second AI audit: no gap found beyond the findings of runs 89 and 196 (CUM: gap repaired in run 89). Not PROVEN: this is an AI
+audit of the same family as the author.
