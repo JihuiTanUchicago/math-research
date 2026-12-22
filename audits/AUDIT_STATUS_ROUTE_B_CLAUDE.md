@@ -5290,3 +5290,65 @@ differences where the author uses Lagrange weights and conversely; erf by its Ta
 Verdict: second AI audit: no gap found beyond runs 92, 93, 197 in Sections 195 to 203; two new MINOR, fixed by
 annotation (Sections 198, 199), one carry-over note in round 1339 of the status file. No statement changed. Not PROVEN.
 The first half of the row (Sections 185 to 194) still has no pass 2.
+
+## Audit pass (run 361, 2026-12-22): rounds 1325 to 1334, pass 2 (row 26c-5zt, first half; auditor Lemma CC)
+
+Audited: proofs/STATUS_ROUTE_B_CLAUDE.md rounds 1325 to 1334 and proofs/MILESTONE_B_FILTERS_CLAUDE.md Sections 185 to
+194 (lines 7426 to 7865 at HEAD 355197b, with the annotations of runs 90, 91, 92, 197), read completely.
+Angle (different from runs 90 to 92): every lemma rederived by hand before reading its proof; the computations that
+no audit had redone (full traces, v_0 = 7 column, row n = 1e6, the two Monte Carlo scripts); a proof search for the
+one ingredient the text calls 'assumed' (constant-clique bound).
+
+Findings by section.
+- Section 185 (R368): the ERROR of run 90 stands. New: the full traces tr(A^L), L = 3 to 6, computed from the
+  definition (patterns of closed walks, exact rationals): the printed table is reproduced (69.35, 55.09; 26.67, 20.36;
+  10.40, 7.842; 4.060, 3.050), and proxy / (k^3 / (Delta n)) is 0.220 to 0.226 for L = 4, 5, 6 alike. So the
+  corrected statement of run 90 holds for the traces themselves, not only for the cycle part. OK.
+- Section 186 (AND2, R369): convolution formula for w, the two bounds, the exponent bookkeeping (J = j_1 + j_2 + 2,
+  Moebius degree at most 2J) rederived: OK with the run 90 notes. Table not rerun (run 90 reproduced it).
+- Section 187 (Newton identity, TAILF, R370): identity rederived from W(psi) = sum_(r <= psi) w(r), Delta^(j+1) W(0) =
+  (Delta^j w)(1): OK. TAILF rederived (partial alternating sum): OK. Corollary: psi(V) <= C(v_0 - 1, 2) for |V| < v_0
+  and weight sum <= C(k, v_0) 2^(v_0): OK with the run 91 notes.
+- Section 188 (FLIP, R371): OK. B(k, v_0) recomputed from the definition for k = 8, 16, 32, 64 and v_0 = 3, 5, 7: all
+  twelve printed values agree (B(32, 7) = 52089858, B(64, 7) = 4564215810).
+- Section 189 (FLIP vs SPR, F195): sketch, nothing beyond run 91. Monte Carlo not rerun in this pass.
+- Section 190 (NEWTON, R373, C1309): OK (Moebius coefficient of a symmetric function is the forward difference; first
+  bullet of the corollary holds even with B in place of 1 + B). MINOR, annotated: '16 of 20' against a table of 15
+  entries (13 of 15 within 1.2 standard errors; the parenthesis is the deviation in standard errors). The script
+  r1330_clique_profile.py was rerun for the first time (seeds 361, 362; n = 100, 200; 3000 samples): all ten signed
+  tails within 2.0 standard errors of 0; statistic (a) at n = 100 is -2.9 (2.0 se) against the printed +3.4 (2.1 se).
+- Section 191 (R374): orders of magnitude rederived (sigma_s of order n^(s-1), j-th term k^j n^(1-j), I = 0.798
+  sqrt(N)): OK with the run 92 exponent correction. Table: all 7 printed rows and both v_0 columns reproduced at 120
+  digits. MINOR, annotated: 'the s = 5 and 6 rows at n = 1e4 match s = 4 to three digits' is false for v_0 = 7
+  (4.09e-5 and 5.53e-5 against 2.68e-5). Detection form: exp(-Theta(n^2)) has both sides (Janson above; an
+  (s-1)-partite graph below): OK. The Gaussian local law is a model (author's self-critique 1), not audited.
+- Section 192 (INC, R375, F196, C1310): OK. gamma values, maxima at k = 12, 24, 32 and three examples recomputed:
+  agree. Addition: ingredient (i) ('assumed (H1)-type', self-critique 3) is proved: auditor Lemma CC in the proof
+  file. Also noted: C1310 implies C1309 without ingredient (i).
+- Section 193 (R376): Part A: all four rows reproduced, n = 1e6 for the first time (d = 502414, I = 3474, 12.3,
+  0.0122, 3.22e-6). The run 92 MINOR stands (sqrt(n / ln n) / (k N^(1/5)) = 0.044 at n = 1e6). Part B: rerun for the
+  first time on new seeds for (n, m) = (40, 40), (40, 400), (80, 80): curvatures 1.29e-2, 1.36e-2, 7.13e-3, higher
+  differences within 2.1 standard errors of 0; consistent with the printed table. (80, 800) not rerun.
+- Section 194 (NEWTON', R377): OK. The proof needs only: K independent of W, and K uniform given its size;
+  exchangeability of W is not used (the author's last sentence says so). The run 92 note on density matching stands.
+
+Lemma CC (statement and proof in proofs/MILESTONE_B_FILTERS_CLAUDE.md, 'Auditor revision, run 361'): for every Boolean
+m, Pr[m(W + E(V)) != m(W)] <= (1 + p^-1 + ... + p^-(r-1)) I(m) / N, V a uniform i-set, r = C(i, 2). This is an
+auditor's addition, checked only by the auditor (exhaustively on 5 vertices): it needs a second reading.
+
+Tests.
+- `python3 audits/scripts/audit_routeB_r1325_1334_pass2.py` (parts A, B, C, D; about 5 minutes, almost all in the row
+  n = 1e6 of part C): SUMMARY all True.
+- `python3 audits/scripts/audit_routeB_r1332_constant_clique.py` (20 s): tests 1248, violations 0, violations of step
+  S1 0; control (bound without the factors p^-j) fails on 181 instances.
+- `python3 experiments/s41/r1330_clique_profile.py 100 3000 361 12 5` (30 s), `... 200 3000 362 12 5` (143 s);
+  `python3 experiments/s41/r1333_profile_scale.py B 40 40 20000 10 361`, `... B 80 80 20000 10 362`,
+  `... B 40 400 20000 10 363` (author's scripts, new seeds).
+
+NOT done: r1326, r1327, r1328, r1329 scripts (reproduced in runs 90, 91, not again); n = 80, m = 800 of Section 193 B;
+the Gaussian and Poisson models of Sections 191, 193 against true subgraph-count or max-degree laws; all literature
+(Rossman 2014, Friedgut, Kalai; Janson, Luczak, Rucinski); Section 205.
+
+Verdict: second AI audit: no gap found beyond runs 90, 91, 92 in Sections 185 to 194; two new MINOR, fixed by
+annotation (Sections 190, 191); one addition (Lemma CC: the constant-clique bound is a theorem). No statement of the
+author changed. Not PROVEN.

@@ -3193,6 +3193,7 @@ Topic check: K_s-count circuits have smooth clique-size profiles at constant den
 ## Round 1332 (item 75, round 8/10)
 Topic check: Lemma INC (R375) shows that monotonicity bounds the Newton error only by the planted advantage itself, which is circular (F196). The non-circular remainder is a scale condition on the clique-size profile (C1310), analogous to threshold-width bounds.
 [Auditor, run 197 (audit pass 28), carry-over from run 92: INC (R375): no gap found. ERROR in the analogy 'threshold-width bounds' as stated in Section 192: Friedgut-Kalai give an upper bound on the width; there is no lower bound of order 1 / log n for polynomial-size monotone properties (edge majority: width Theta(1/n)). Not used in a proof; C1310 is a conjecture on its own.]
+[Auditor, run 361 (pass 2): the 'constant-clique bound' named here and in round 1334 is proved for the averaged profile: auditor Lemma CC, a-bar(i) - a-bar(0) <= C(i,2) p^(-(C(i,2)-1)) I(m) / N for every Boolean m (proofs/MILESTONE_B_FILTERS_CLAUDE.md, 'Auditor revision, run 361'; exhaustive test on 5 vertices). It is not a hypothesis of the chain, and C1310 as stated implies C1309 without it.]
 
 ## Round 1333 (item 75, round 9/10)
 Topic check: per-vertex and two-level circuits have profile scales of order sqrt(n), so C1310 survives (R376). Item 75 synthesis: the milestone-B' route now rests on one quantitative hypothesis, the clique-size profile scale C1310, with structural and monotonicity shortcuts proved or shown circular.
@@ -3200,6 +3201,7 @@ Topic check: per-vertex and two-level circuits have profile scales of order sqrt
 
 ## Round 1334 (item 75 closed)
 Topic check: NEWTON needed vertex-symmetric m. The corrected NEWTON' (R377) averages the profile over uniform i-sets and holds for the non-symmetric slices of R337 in the planted mixture model. Item 75 closes with the chain milestone B' <= (H1) + C1282 + R295 + R337 + R364, C1282 <=> C1309 <= C1310 + constant-clique bound. Item 76 attacks C1310.
+[Auditor, run 361 (pass 2): rounds 1325 to 1334 reread; no gap found beyond runs 90 to 92. In the closing chain 'C1309 <= C1310 + constant-clique bound' the second term is a theorem (auditor Lemma CC, see round 1332) and is in any case not needed. Two MINOR in Sections 190, 191 of the milestone file (a count of table entries; 'match to three digits' is false for the v_0 = 7 column).]
 
 ## Round 1335 (item 76, round 1/10)
 Topic check: Lemma STAR (R378) writes the clique-size profile through the star-effectiveness ratio rho_m(l), with rho_m(2) = 1 exact; C1310 is smoothness of rho_m. Sharp-threshold theorems bound influence from below and do not help (F197). The remaining tool candidate is low-influence structure theory.
