@@ -5388,7 +5388,7 @@ heavy pairs inside K forces K to contain the >= 3 vertices of a 2-edge subgraph 
 Why it fails (F185). M can be as large as N^c n^(-1/2 + eps + o(1)); two disjoint heavy edges inside K have expected count about M^2 a^4 =
 n^(4c - 1 + 2 eps - 4 + o(1)) kappa^4, and a heavy path of length 2 about sum_v deg_H(v)^2 a^3 <= M Delta_H a^3; both are >= 1 for c >= 2
 (polynomial-size DNFs with N^2 terms already allow this). So heavy configurations inside K occur with probability bounded away from 0 in
-general, and the bound must come from the failure of D, not from the rarity of heavy structure.
+general, and the bound must come from the failure of D, not from the rarity of heavy structure. [Auditor, run 356: ERROR in the arithmetic (E356), conclusion of F185 unaffected. 'M can be as large as N^c n^(-1/2 + eps + o(1))' is false for c > 5/4 - eps/2: heavy pairs are pairs, so M <= min(N, L q / d). The true maxima (all pairs heavy, which requires L q > N d) are 3 C(n,4) a^4 < kappa^4 / 8 disjoint heavy pairs and 3 C(n,3) a^3 < kappa^3 / 2 heavy paths inside K, not n^(4c - 5 + 2 eps) kappa^4. These are still >= 1 for kappa >= 2, so heavy configurations inside K are not rare for c >= 5/4 - eps/2. See 'Auditor revision (run 356)' at the end of this file.]
 What does hold (calibration). Discard terms with >= j_0 = 2c + 5 vertices in K (R335 (1)). For the remaining type-(B) terms t, with j = |V(t) cap K|
 and h_in(t) <= C(j_0, 2) absent heavy pairs inside K, the activity weight (heavy pairs inside K absent, all other pairs of t outside E(K) present)
 is at most (1 - p')^(h_in) p'^(|t| - |t cap E(K)|) <= p'^(-C(j_0, 2)) p'^|t|, i.e. within a CONSTANT factor of the weight with which t enters
@@ -5412,7 +5412,7 @@ F186. Any formulation of the type-(B) bound must count MINIMAL repairs; by R332 
 pair inside it to have a failing full residual (kind (ii)).
 Recursion (C1278). On {h absent inside K, R_h(W) = 0} the minimal repairs through h are h's endpoints plus minimal repairs of the forced DNF
 D^h (Lemma KER1), so Pr[kind (ii), union >= v] <= sum over heavy h of a^2 Pr[B'_{v/2 - 2}(D^h)]. [Auditor, run 83, second part: this inequality is NOT justified as written (it is part of a conjecture, nothing registered depends on it). (i) The kind (ii) repairs may pass through many different absent heavy pairs; if their union has >= v vertices, no single h need carry v/2 - 2 of them (v/3 pairs h with one three-vertex repair each), so the right-hand side must sum over sets of up to v heavy pairs, or the union must be replaced by the repairs through one h. (ii) {endpoints of h in K} and B'(D^h) both depend on K: the factor is a^2 Pr[B'(D^h) | endpoints of h in K], with a factor (1 - p') for h absent. For support n^(o(1)) the recursion is not needed if auditor Corollary ENC' (run 83 revision, item 1) is correct.] The prefactor M a^2 (M <= N^c n^(-1/2 + eps) heavy
-pairs) is n^(2c - 5/2 + o(1)), so the sub-problem must be solved at a correspondingly smaller scale; each recursion level forces a further
+pairs) is n^(2c - 5/2 + o(1)) [Auditor, run 356 (E356): no. M <= N, so M a^2 <= N a^2 < kappa^2 / 2 = n^(o(1)) for every c; the union bound over h costs a polylogarithmic factor only. Also the exponent drops eps.], so the sub-problem must be solved at a correspondingly smaller scale; each recursion level forces a further
 absent heavy pair inside K (at least one new vertex, a factor a) and halves v. Conjecture C1278: the recursion closes with v_0 depending
 only on c (not on kappa), i.e. the number of levels at which the a-factors do not pay for the prefactors is bounded by a constant.
 Bearing: direct (negative for C1277; identifies the recursive structure of the last DNF configuration).
@@ -5555,7 +5555,7 @@ DNF part of (H2). The recursion through forced heavy pairs (C1278) is therefore 
 quantitative remark that explains why it could not have closed by itself: in C1278 the halving v -> v/2 - 2 costs a factor
 (6 kappa)^(v + 4) against the target of (*'), and refining the prefactor M a^2 (M <= n^(2c - 1/2 + eps) heavy pairs, so
 M a^2 <= n^(2c - 5/2 + eps)) to (heavy degree at a vertex) x a gains nothing, because a vertex lies in up to n - 1 heavy pairs and
-(n - 1) a ~ kappa. So one level closes only for c < 5/4 - eps/2 (the threshold of F185), and the union bound over h is the loss.
+(n - 1) a ~ kappa. So one level closes only for c < 5/4 - eps/2 (the threshold of F185), and the union bound over h is the loss. [Auditor, run 356 (E356): this explanation is not valid. The same remark that bounds the heavy degree by n - 1 bounds M by N, so M a^2 < kappa^2 / 2 for every c and the sum over h loses only n^(o(1)). Whether one level of C1278 closes is therefore NOT decided by c; it depends on Pr[B'_{v/2 - 2}(D^h) | ends(h) in K] and on objection (i) of run 83 in Section 138 (several heavy pairs sharing the union), both open. C1278 stays superseded by Corollary ENC' for DNFs; nothing registered depends on this remark.]
 Lemma ENC avoids it because it never sums over terms: it counts preimages of W' = W + G.
 
 Lemma ENC-m (R338). Let m be a monotone function of the pairs whose minterms have at most q pairs each (the number of minterms is
@@ -23289,3 +23289,33 @@ audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, 'Pass 2 of rounds 1235 to 1244 (run 354)'
 Verdict: second AI audit: no gap found; hypothesis LV1 removed from R309, R310 by an auditor proof (R311, R312 remain
 conditional on LV2, LVk). Not PROVEN: this is an AI audit of the same family as the author; the short proof of Lemma
 LV1* is a good item for a human reader.
+
+## Auditor revision (2026-12-22, second AI audit, run 356: Sections 137, 138, 140, rounds 1277, 1278, 1280)
+Scope: pass 2 of rounds 1275 to 1284; Sections 135 to 138 and 140 reread line by line (137, 138 were not reread in the pass of
+run 194), Section 139 and the run 84 revision reread, Sections 141 to 144 NOT reread in this pass. Original text unchanged
+except for three bracketed annotations (Sections 137, 138, 140). One finding:
+E356 (ERROR in unregistered remarks; no registered statement affected). Sections 136, 137, 138 and 140 use 'at most
+M = L q / d = N^c n^(-1/2 + eps + o(1)) heavy pairs' as if M could reach that value. Heavy pairs are pairs of vertices, so
+M <= min(N, L q / d), and N^c n^(-1/2 + eps) > N as soon as c > 5/4 - eps/2. Consequences:
+(a) F185 (Section 137): the displayed orders n^(4c - 5 + 2 eps) kappa^4 and M Delta_H a^3 overstate the expectations for
+    c > 5/4 - eps/2. Exact maxima, attained when every pair is heavy (which requires L q > N d): E[number of unordered pairs of
+    disjoint heavy pairs inside K] = 3 C(n,4) a^4 < kappa^4 / 8 and E[number of heavy two-edge paths inside K] = 3 C(n,3) a^3
+    < kappa^3 / 2. Both are >= 1 for kappa >= 2, and Pr[some two-edge heavy configuration inside K] >= Pr[|K| >= 3], which
+    tends to 1 with kappa. So F185 stands as stated in FAILED_APPROACHES.md (for c >= 5/4 - eps/2), with a cleaner proof, and
+    the MINOR of run 83 ('expectation >= 1 is not probability bounded away from 0') is closed in the all-heavy case.
+(b) Section 138, 'the prefactor M a^2 is n^(2c - 5/2 + o(1))', and Section 140, 'one level closes only for c < 5/4 - eps/2
+    ... the union bound over h is the loss' (repeated in round 1280 of STATUS_ROUTE_B_CLAUDE.md): false. sum over heavy h of
+    Pr[ends(h) in K] <= N a^2 = kappa^2 (n - 1) / (2 n) < kappa^2 / 2 for every c. The union bound over h is a polylogarithmic
+    loss. The recursion C1278 is neither closed nor obstructed by this count: what is missing is a bound on
+    Pr[B'_{v'}(D^h) | ends(h) in K] (two vertices of K are given, so the natural target is n^(o(1)) a^(v' - 2), not the
+    unconditional (*') bound) together with objection (i) of run 83 (the union may be shared by many heavy pairs). This is a
+    research remark, not a repair: C1278 is superseded for DNFs by Corollary ENC' and no registered result uses it.
+Also checked, no finding: calibration of Section 137 (|t cap E(K)| <= C(j_0 - 1, 2)); F186 (Section 138) rederived and
+confirmed exactly on 7 vertices from the definition of minimal repair, for D = x_h AND OR_u x_{h_1 u}: on {h absent,
+D'_h(W) = 1} the unique minimal repair is ends(h); on {h absent, D'_h(W) = 0} the minimal repairs are ends(h) + u; with
+p' = 1/2, a = 1/3: Pr[B'_4(D)] = 71/34992 against Pr[active terms through h with in-K union >= 4] = 131/4374 (ratio 14.8;
+v = 5: 7/11664 against 17/1458, ratio 19.4), both equal to closed forms, ratio of order (1 - p')^(-(n - 2)). Lemma SLS
+(Section 139) Step 1 cases and Step 2 rederived once more by hand, no new test.
+Script: audits/scripts/audit_routeB_r1277_1278_pass2.py (under 1 s; output 'ALL OK').
+Verdict: second AI audit: no gap found in R335 to R338 beyond the findings of runs 83, 84; one ERROR (E356) in unregistered
+heuristic arithmetic, annotated. Not PROVEN: this is an AI audit of the same family as the author.

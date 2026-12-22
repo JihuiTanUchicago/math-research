@@ -4943,3 +4943,40 @@ B. TRUNC: minimal repairs inside K coincide off LONG on 103702 (W, K) (LONG on 1
 C. KFD' event form: 10138 (D, W, K, v) cases, a minimal family with at most v members exists, S_T inside W', D_omega(W') = 0; largest family 3
 ```
 Verdict: second AI audit: no gap found beyond the findings of runs 82, 83 (pass 2, partial scope as stated). Not PROVEN.
+
+## Pass 2 of rounds 1275 to 1284 (run 356, 2026-12-22): row 26c-5zn
+
+Audited text: rounds 1275 to 1284 of proofs/STATUS_ROUTE_B_CLAUDE.md at HEAD 3f5fb6f, read completely; Sections 135 to
+140 of proofs/MILESTONE_B_FILTERS_CLAUDE.md with the run 83, 84 notes, read line by line (Sections 137, 138 for the
+first time since run 83). Sections 141 to 144 (F187, FM, CT68', RMI, F188, the Section 144 computation) NOT reread in
+this pass. Angle: the two sections skipped by run 194, hostile recount of every exponent.
+
+Findings.
+- Section 135 (PDB', R335), 136 (PDB'', R336): statements and the run 83 notes reread; nothing new. Step (2) of 135
+  remains a sketch (consistency only), as recorded; for support n^(o(1)) both follow from auditor Corollary ENC'.
+- Sections 136, 137, 138, 140, round 1280: ERROR E356 (unregistered remarks). 'Heavy pairs number at most
+  L q / d = N^c n^(-1/2 + eps + o(1))' is used as an attainable count, but M <= N = C(n,2). For c > 5/4 - eps/2:
+  (a) F185's orders (M^2 a^4 = n^(4c - 5 + 2 eps) kappa^4, M Delta_H a^3) overstate; exact maxima with all pairs heavy
+  are 3 C(n,4) a^4 < kappa^4 / 8 and 3 C(n,3) a^3 < kappa^3 / 2 (still >= 1 for kappa >= 2: F185's conclusion stands,
+  and Pr[configuration inside K] >= Pr[|K| >= 3] -> 1, which closes the MINOR of run 83);
+  (b) 'prefactor M a^2 = n^(2c - 5/2 + o(1))' (138) and 'one level closes only for c < 5/4 - eps/2, the union bound
+  over h is the loss' (140, round 1280) are false: N a^2 < kappa^2 / 2 for every c. Whether C1278 closes is open and
+  not decided by c; superseded by ENC' for DNFs. Run 83 ('arithmetic rederived') missed this.
+- Section 137 calibration: OK. C1277: false, as the author says.
+- Section 138, F186: OK. Rederived (every repair on {h absent} contains ends(h); a minimal repair is ends(h) + U' with
+  U' a minimal repair of D'_h) and confirmed exactly.
+- Section 139 (SLS, R337): Step 1 (three cases), Step 2, monotonicity remark rederived by hand: OK. No new test
+  (tested in runs 84, 194).
+- Section 140 (ENC-m, R338): statement and proof reread against the run 84 note: OK apart from E356 in the first
+  paragraph.
+
+Test: python3 audits/scripts/audit_routeB_r1277_1278_pass2.py
+  A. brute force n = 8, a = 1/2: 3 C(n,4) a^4, 3 C(n,3) a^3, N a^2 confirmed exactly
+     n = 1000, kappa = 6.91: true maxima 23.83, 282.91, 164.31; the note's M a^2 = 7.51e+05, M^2 a^4 = 5.64e+11
+     (c = 2, eps = 0.1; M/N = 3.15e+04); similar at n = 1e2, 1e4, 1e6
+  B. n = 7, p' = 1/2, a = 1/3, v = 4: Pr[B'_v(D)] = 71/34992; Pr[active terms through h, union >= v] = 131/4374;
+     ratio 14.8 (v = 5: 7/11664, 17/1458, ratio 19.4); structure (i), (ii) on every W; closed forms equal
+  ALL OK
+
+Verdict: second AI audit: no gap found in R335 to R338 beyond the findings of runs 83, 84 (pass 2, partial scope as
+stated); ERROR E356 in unregistered heuristic remarks, annotated. Not PROVEN.
