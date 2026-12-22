@@ -4980,3 +4980,51 @@ Test: python3 audits/scripts/audit_routeB_r1277_1278_pass2.py
 
 Verdict: second AI audit: no gap found in R335 to R338 beyond the findings of runs 83, 84 (pass 2, partial scope as
 stated); ERROR E356 in unregistered heuristic remarks, annotated. Not PROVEN.
+
+## Pass 2 of rounds 1285 to 1294 (run 356, 2026-12-22): row 26c-5zo
+
+Audited text: rounds 1285 to 1294 of proofs/STATUS_ROUTE_B_CLAUDE.md at HEAD b7b7cd3 (headers and topic checks);
+Sections 145 to 154 of proofs/MILESTONE_B_FILTERS_CLAUDE.md with the run 85, 86 bracketed notes, read line by line
+(Sections 147 to 151 for the first time since run 85). NOT reread: the 'Auditor revision' sections of runs 85, 86
+(including auditor Lemma ACT'); the author's Monte Carlo scripts were NOT rerun. Angle asked by the checklist: R344,
+R345, R346, R348 by a method other than exact polynomials in eps.
+
+Method. For an integer lambda = 1 + P all weighted sums of Moebius transforms are integers, and 'the coefficient on S
+is O(|lambda - 1|^e)' becomes, through the proofs (products of factors lambda^(c) - 1 = P (1 + ... + lambda^(c-1))),
+'the coefficient on S is divisible by P^e'. The coefficients are computed from the definitions f_r(U) = [Phi(U) >= r]
+by brute-force Moebius inversion on the 128 subsets of a 7-set, with no use of the generating function.
+
+Findings by lemma.
+- CSV (R342): (a) rederived (product of Moebius transforms on disjoint coordinates), (b), (c): OK; (a) by brute force.
+- GEO (R343): (a) OK; (b) rederived (inclusion-exclusion over S, |T| <= |S| + sum |V_x|): OK, divisibility by
+  P^(|T| - 2k) confirmed with overlapping Abar_x and critical vertices inside other Abar_y; (c) confirmed.
+- GEO-Phi (R344): proof rederived (lambda^Phi = prod (1 + (lambda^(c_T) - 1)[T in U]); a family with union S has at
+  least ceil(|S|/t) members): OK; identity and divisibility confirmed, exponent attained. Triangle paragraph: the
+  description of Phi is correct (monomial V(M), size <= 3); the smoothness claim is as annotated in run 85.
+- COMP (R345): OK for arbitrary h; R_i >= max Phi_i already suffices (MINOR, harmless). Divisibility by
+  P^(ceil(|S|/t) - k) confirmed, exact vanishing at lambda = 1 for |S| > k t, exponent attained.
+- Section 149: reading of the candidates OK; the last-crossing description on {Z(W) = s - 1} is exact
+  (f(U) = OR over x in U with deg x < d of [deg x + c_x(U) >= d]). Monte Carlo not rerun.
+- LAT (R346): (a) is the roots-of-unity filter of GEO (a) (a polynomial identity, valid at complex lambda): OK,
+  confirmed exactly for q = 2 and q = 4; (b) OK. The run 85 MINOR (a coset sum can vanish) confirmed.
+- Section 151: the identity [2(E + e) + X >= 2t + 1] = [E + e >= t + 1] OR ([E + e >= t] AND X) is correct; R345 is
+  not applicable as stated (run 85 note stands).
+- ACT (R347): (a), (b) OK; (c) last display: OPEN GAP for general vertex-local gates, as recorded in run 86.
+- ONE (R348): with the corrected generating function of run 86: OK; divisibility by P^(ceil(|S|/t) - 1) independent
+  of k confirmed for k <= 6 and arbitrary h; when the window cuts the levels the divisibility fails (control), which
+  is the window artifact discussed in Section 154.
+- DIFF (R349): Newton forward formula plus derivatives of GEO (a): OK; confirmed from brute-force tails.
+
+Test: python3 audits/scripts/audit_routeB_r1287_1290_padic_pass2.py   (seed 356, 0.5 s)
+  1. GEO-Phi: 60 random Phi (t <= 3, c_T <= 3) x 7 integer lambda: identity exact, 45720 divisibility checks, 0 failures; valuation exactly e (e >= 1) in 3642 cases
+  2. COMP: 40 instances (k = 2, 3 thresholds, arbitrary h, full ranges [1, max Phi + 1]) x 4 lambda: 15240 divisibility checks, 0 failures; exactly 0 at lambda = 1 for |S| > k t; valuation exactly e (e >= 1) in 762 cases
+  3. GEO (b): 60 instances (k <= 3 critical vertices, overlapping Abar_x, critical vertices allowed in Abar_y) x 4 lambda: 22860 divisibility checks, 0 failures; exactly 0 at lambda = 1 for |T| > 2k; valuation exactly e (e >= 1) in 395 cases
+  4. LAT (a): CSV (a) by brute force on 7 vertices; filter formula exact for q = 2 (182 cosets) and q = 4 (364 cosets, Gaussian integers), float for q = 3, 5 (728 cosets), m <= 14;
+     largest coset sum / max|A| for q = 3, 5: min 0.425 max 1.091; run 85 example (m = 6, s = 6, q = 3, r_0 = 2) coset sum 0 confirmed
+  5. ONE: 60 instances (k <= 6 gates on one statistic, arbitrary h, window with margin) x 3 lambda: 22860 divisibility checks, 0 failures, no loss in k; valuation exactly e (e >= 1) in 1092 cases; control (window cutting the levels): divisibility broken in 132 of 180 runs
+  6. DIFF: 996 cases (arbitrary integer weights, tails by brute-force Moebius inversion on 7 vertices): exact
+  ALL OK
+
+Verdict: second AI audit: no gap found beyond the findings of runs 85, 86 (pass 2, scope as stated); R347 (c) for
+general vertex-local gates remains second AI audit: OPEN GAP. Not PROVEN. What these lemmas do NOT give is the
+smoothness of real threshold laws (C1287, C1290): that part is conjecture and needs a human expert in local limit theorems.
