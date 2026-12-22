@@ -15,8 +15,14 @@ request 2026-12-03, 20:52 PST; earlier 3 to 4 hours, then hourly) and may work l
   new case proved with it.
 - Budget per subgoal: a lemma or conjecture gets at most 10 rounds. When the budget runs out without success, record it
   in FAILED_APPROACHES.md (the failed-routes file) and decide between a different route and a conditional theorem.
-- Audit before building on it: a result marked proved is not used as a premise for later work until another session has
+- PAUSED by the owner on 2026-12-22: the periodic audit runs (hourly 'Audit run' series) are stopped, and no new
+  audit run is opened unless an owner instruction asks for one. Results keep the status PENDING AUDIT. Former rule,
+  kept for the record: a result marked proved is not used as a premise for later work until another session has
   reviewed it.
+- Every round must produce new mathematical content: a new lemma, a new proof, a new counterexample or a new
+  computation. 'No gap found' or 'checked' is never the whole output of a round.
+- If two consecutive rounds produce no new mathematical content, the report must state the obstruction explicitly
+  and propose a new concrete subgoal.
 
 ## 3. Self-critique (end of every round)
 Three criticisms as a demanding referee: the biggest weakness of this round's result, where it may already be covered
@@ -730,4 +736,13 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
 120. CLOSED in round 1784 (budget 10 rounds, 1775-1784; summary: Section 652 of proofs/MILESTONE_B_FILTERS_CLAUDE.md: R815-R824, F391, F392, C1533-C1537; main results: the pendant-tree theorem (for every directed cycle of length 3 to 8 and every depth, (1_C + 1_S + ... + 1_Tk) N = 1_Z(k+1), so the tree vector lies in the left kernel), with the beta correction F392; spanning of the left kernel by tree vectors and corank = nu = tau in all data; write-up Section 33).
 121. CLOSED in round 1794 (budget 10 rounds, 1785-1794; summary: Section 662 of proofs/MILESTONE_B_FILTERS_CLAUDE.md: R824-R834, F393, C1537-C1542; main results: the complete t = 2 left-kernel theorem for every normal form (directed cycles independent and disjoint, corank N = nu = tau, pendant-tree basis; R825, R826, R830, R831), the repair criterion (R832), the cycle-local right kernel (R833); C1540 via C1542 remains; write-up Section 34).
 122. CLOSED in round 1804 (budget 10 rounds, 1795-1804; summary: Section 672 of proofs/MILESTONE_B_FILTERS_CLAUDE.md: R835-R844, F394-F396, C1543-C1547; main results: the t = 2 repair theorem (retarget one node per cycle to its predecessor, R835) and with it C1500 at t = 2 for every normal form (R836); at t = 3 the k-row lemma (R838), the pushforward form (R839) and linear and quadratic tests (R840 to R842); C1544 to C1546 refuted at d = 5 (F396); C1543 and C1547 supported; write-up Section 35).
-123. ACTIVE from round 1805 (budget 10 rounds, 1805-1814): jointly with the ChatGPT line (ChatGPT results taken as correct). (a) audit findings first; (b) C1543 at t = 3 (witness form) via the k-row lemma R838 with k = corank + 1, and the structure of F396-type forms (doubled pushforwards on the left-kernel support); (c) C1547 (corank + 1 modifications suffice at t = 3), with larger d = 5, 6 samples; (d) the general-t witness form and its use for C1500 and the diagonal lemma R716; (e) hand proofs for small windows m = 2, 3, 4 (R830); (f) write-up Section 36 in round 1813; summary and pequalnp recheck in round 1814.
+123. SUSPENDED in round 1806 by the owner instruction of 2026-12-22 (after rounds 1805; C1543, C1547, C1548 stay open). Was: ACTIVE from round 1805 (budget 10 rounds, 1805-1814): jointly with the ChatGPT line (ChatGPT results taken as correct). (a) audit findings first; (b) C1543 at t = 3 (witness form) via the k-row lemma R838 with k = corank + 1, and the structure of F396-type forms (doubled pushforwards on the left-kernel support); (c) C1547 (corank + 1 modifications suffice at t = 3), with larger d = 5, 6 samples; (d) the general-t witness form and its use for C1500 and the diagonal lemma R716; (e) hand proofs for small windows m = 2, 3, 4 (R830); (f) write-up Section 36 in round 1813; summary and pequalnp recheck in round 1814.
+124. ACTIVE from 2026-12-22 (owner instruction; budget 10 rounds): (a) one-time check of the cited theorems marked
+   'not read' in the audit reports, at most 3 rounds, written to CITED_THEOREMS_CHECK_CLAUDE.md (round 1 done:
+   RSV running-time mismatch; Santhanam, Minahan-Volkovich, Murray-Williams not yet opened); (b) then research on the
+   gap of order-3 subrank NP-hardness. Note on the starting point: the audit (runs 41 to 44, 181, 336 to 339) found
+   LEMMA_F_COMPLETE_CLAUDE.md incomplete only as a standalone history file; the current proof of Lemma F is
+   Appendix B of papers/subrank_complexity.tex, audited with no gap. The missing ingredient of Route B is Lemma K
+   (C698; by R218 only on tight acyclic degree-two supports; by R209 Lemma K implies NP-hardness of order-3
+   subrank). Target: a complete proof of Lemma K on that class, or an explicit counterexample with a statement of how
+   the order-3 route must change. Every round gives new mathematics.
