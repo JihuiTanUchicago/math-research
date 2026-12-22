@@ -5197,3 +5197,46 @@ Verdict: second AI audit: no gap found beyond the findings of runs 89 and 196 (C
 readings of Sections 170, 171: ERROR recorded in run 196, three stale quotations of it annotated now). Not PROVEN.
 C1300 (the window c / n <= abs(theta) <= C sqrt(log n) / n), C1302 and C1304 are open statements, not audit items;
 C1304 needs a reader who knows the robust-sunflower approximation method.
+
+## Audit pass (run 359, 2026-12-22): rounds 1320 to 1324, pass 2 (row 26c-5zs)
+
+Audited state: HEAD 628a7d5; blobs f2f59d87d2 (status), dfd5c384c2 (milestone B). Scope: rounds 1320 to 1324 of proofs/STATUS_ROUTE_B_CLAUDE.md (lines 3143 to
+3166) and Sections 180 to 184 of proofs/MILESTONE_B_FILTERS_CLAUDE.md, including the bracketed run 90 annotations, reread
+line by line (Sections 180, 181, 183, 184 for the first time since run 90). The slice contains no R-numbered result
+(F193, F194, C1305, C1306, three computations, a synthesis). Angle of this pass: derive every displayed arithmetic
+claim independently instead of rerunning the Monte Carlo. NOT done: r1321, r1322, r1324 were not rerun (no scipy
+here; run 90 numbers taken as they stand); the independent-degree approximation of Section 184 (iii) is still not
+justified by anyone; Rossman (2014) and Blasiok, Meierhofer (CCC 2025) not opened; Lemma EW (Section 84) not reread.
+
+Findings.
+- Section 180 (F193, C1305). OK with the run 90 reading ('the classical error analysis gives nothing below a constant',
+  not a lower bound on the error). Term count: l + 1 >= 2c + O(1) from (k / n)^(l+1) <= N^(-c-1) with k polylog, and
+  l! s^l = (log n)^(O(c)) for s = c log n / log log n: OK (test TERM: exponent 3.4, 5.7, 10.8 times log log n for
+  c = 1, 2, 4 at n = 2^10000, decreasing in n). Literature: the robust-sunflower bound l! (2 log(1 / eps) / p)^l agrees
+  with Theorem 1.2 of Cavalar, Kumar, Rossman (first check against a source; the base of the logarithm is not stated
+  there); Razborov n^(Omega(k)), k <= log n, and Alon, Boppana n^(Omega(sqrt k)) as in its introduction.
+- Section 181 (F194, C1306). OK. The heuristic 'active with probability about reach / sigma' was made explicit:
+  reach = E C(B, 2) / 2 with B ~ Bin(kappa, 1/2), i.e. kappa (kappa - 1) / 16, sigma^2 = C(n/2, 2) / 4, probability
+  reach / (sqrt(2 pi) sigma); for m = n this predicts means 1.82, 2.58, 3.48 at n = 60, 120, 240 against the author's
+  2.017, 3.293, 4.193 (ratios 1.1 to 1.3; run 90 measured 1.99, 2.99) (test ACT). So the mean is Theta((ln n)^2) at
+  m = n, as run 90 said. C1306 is a conjecture; nothing to verify.
+- Section 182. No new finding; the run 90 ERROR (reading of a single-run fluctuation) stands and is annotated in place
+  and in round 1322. The 'Consequence for C1306' paragraph and the Bearing are theoretical expectations only.
+- Section 183. The conditional chain is a list of implications between named statements; each named result has its own
+  row. The synthesis line 'm = 10 n cancels, m = n does not' is covered by the run 90 note at the end of the section.
+- Section 184. (i) not rederived (Lemma EW, own row). (ii) MINOR (new): the residual is C(k, 3)(1 - p)^2 (1 + 2 p)
+  + O(k^4 / n), not C(k, 3)(1 - p^3): the text drops -3 p^2 (1 - p) C(k, 3), which comes from n - k against n - 2 in the
+  two first-order terms. Derivation in the Auditor revision (run 359) of the proof file. Test TRI (a): exact rationals,
+  p = 1/2, 1/3, 7/10, k = 5, 12, 25, n = 10^3, 10^5, 10^7: residual / C(k, 3) tends to 0.5, 0.740741, 0.216 (text: 0.875,
+  0.963, 0.657). Test TRI (b): the formula for the planted mean equals the enumeration over all graphs for n = 6,
+  k = 3, p' = 1/3 (64/27) and n = 6, k = 4, p' = 2/5 (772/125). Order O(log^3 n) and the conclusion unchanged. (iii) run 90
+  notes stand. (iv) and the Conclusion are heuristic ('by the same mechanism'); no monotone test with a larger
+  advantage was found by thinking about thresholds of (E, T): an OR of ANDs of thresholds of E and T collapses to a
+  threshold of T alone or to [T >= tau(E)] with tau decreasing, never to the signed triangle statistic, whose spread
+  n^(3/2) would otherwise give advantage polylog / n^(3/2). This is an argument for two statistics only, not a proof of
+  the Conclusion.
+
+Tests. `python3 audits/scripts/audit_routeB_r1320_1324_pass2.py` (2 s), last line `failures: 0`.
+
+Verdict: second AI audit: no gap found beyond run 90 (the slice has no lemma; ERROR of run 90 in the reading of Section
+182 stands). One new MINOR (constant in Section 184 (ii)), fixed by annotation. Not PROVEN.

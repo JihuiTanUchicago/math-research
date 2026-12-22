@@ -7402,7 +7402,7 @@ Simple monotone distinguishers (density mixture p ~ U[p0, p0 + Delta] versus G(n
 (i) Edge count: matched in mean; the residual advantage is the auditor's Lemma EW scale C(k, 2)(1 - p)/(Delta N) (Section 84), i.e. polylog / N.
 (ii) Triangle count: the planted edges create about p'^2 (1 - p) C(k, 2) n triangles through outside vertices, and the density matching removes
 3 p^2 delta C(n, 3) = p^2 (1 - p) C(k, 2) n (1 + o(1)) of them: the first-order effects cancel; the residual is C(k, 3)(1 - p^3) = O(log^3 n) against a
-spread of order n^2 (more under the mixture): advantage polylog / N.
+spread of order n^2 (more under the mixture): advantage polylog / N. [Auditor, run 359 (pass 2): MINOR, constant only. The residual is not C(k, 3)(1 - p^3). The planted triangles with exactly two planted vertices number p'^2 (1 - p) C(k, 2)(n - k), while the density matching removes p^2 (1 - p) C(k, 2)(n - 2); the difference of the two factors, (k - 2), costs p^2 (1 - p) C(k, 2)(k - 2) = 3 p^2 (1 - p) C(k, 3), of the same order as the residual. Exactly, E_planted[T] - E_null[T] = C(k, 3)(1 - p)^2 (1 + 2 p) + O(k^4 / n) (0.5 C(k, 3) at p = 1/2, not 0.875 C(k, 3)); checked in exact rationals and by enumeration, audits/scripts/audit_routeB_r1320_1324_pass2.py. The order O(log^3 n) and the conclusion 'advantage polylog / N' are unchanged.]
 (iii) Max degree (computation, experiments/s41/r1324_maxdeg_test.py; independent-degree approximation, p0 = 1/2, Delta = 0.1, k = 2 log2 n + 2,
 maximum over thresholds d):
     n = 1000 (k = 21):  max_d N |adv| = 1570  (log n)^3 = 329.6, ratio 4.76;
@@ -23335,3 +23335,22 @@ k = 1, 2, 3, 5; MDIFF with three correlated statistics (30 cases, exact, with a 
 with room (ratio at most 0.038 for r <= 8) and the displayed inequality holds for all m abs(theta) <= 3.0.
 Verdict: second AI audit: no gap found beyond the findings of runs 89 and 196 (CUM: gap repaired in run 89). Not PROVEN: this is an AI
 audit of the same family as the author.
+
+## Auditor revision (2026-12-22, second AI audit, run 359: Sections 180 to 184, rounds 1320 to 1324, pass 2)
+
+What changed and why. One bracketed note was added in Section 184 (ii); no original text was deleted and no registered
+statement changed.
+- Section 184 (ii), triangle count under density matching. The text gives the residual of the expected triangle count
+  after the first-order cancellation as C(k, 3)(1 - p^3). With p' defined by p C(n, 2) = p' (C(n, 2) - C(k, 2)) + C(k, 2),
+      E_planted[T] = p'^3 (C(n, 3) - C(k, 2)(n - k) - C(k, 3)) + p'^2 C(k, 2)(n - k) + C(k, 3),
+  and expanding in delta = p - p' = (1 - p') C(k, 2) / C(n, 2):
+      E_planted[T] - p^3 C(n, 3) = C(k, 3)(1 - p'^3) - 3 p^2 (1 - p) C(k, 3) + O(k^4 / n) = C(k, 3)(1 - p)^2 (1 + 2 p) + O(k^4 / n).
+  The term -3 p^2 (1 - p) C(k, 3) is missed in the text: the planted pair sees n - k outside vertices, the density
+  correction is spread over n - 2 third vertices, and C(k, 2)(k - 2) = 3 C(k, 3). MINOR: the residual is still
+  Theta(k^3) = O(log^3 n), positive for p < 1, and the conclusion of (ii) (advantage polylog / N against a spread of
+  order n^2) stands.
+- Literature of Section 180: the robust-sunflower bound 'more than l! (2 log(1 / eps) / p)^l members' agrees with
+  Theorem 1.2 of Cavalar, Kumar, Rossman (arXiv 2012.03883, ar5iv copy read on 2026-12-22), attributed there to Rossman;
+  Razborov n^(Omega(k)) for k <= log n and Alon, Boppana n^(Omega(sqrt k)) for k <= n^(2/3 - o(1)) as stated in its
+  introduction. Rossman's and Blasiok, Meierhofer's own papers were not opened.
+Details: audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, 'Audit pass (run 359, 2026-12-22)'.
