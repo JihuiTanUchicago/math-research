@@ -5072,7 +5072,7 @@ Tests: audits/scripts/audit_routeB_r1295_1304_pass2.py
   python3 audit_routeB_r1295_1304_pass2.py edge   (about 60 s)
     For K of size 4, 5 (all graphs on K) and 6 (886 of 32768 graphs), M = 200, 800, 3200, z = 0, 1, 3, v_0 = 3 to 6:
     E_B[Tail_{v_0}(f)] computed from the definition (Moebius inversion of f(U) = [B + c + absent(U) >= theta] over
-    subsets of K, exact integers over 2^M) equals the formula of R354 for every graph: 0 mismatches in 45 parameter
+    subsets of K, exact integers over 2^M) equals the formula of R354 for every graph: 0 mismatches in 63 parameter
     rows. The average over H ~ G(k, 1/2) divided by Pr[B = theta] sigma^-(ceil(v_0/2) - 1) is bounded and decreasing
     in M (k = 5, v_0 = 5: -3.73, -3.75 at z = 0, M = 200, 800; z = 3, v_0 = 3: 778, 147, 70 at M = 200, 800, 3200: the
     polynomial factor in z of the statement, not a growth in sigma).
