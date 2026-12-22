@@ -5028,3 +5028,95 @@ Test: python3 audits/scripts/audit_routeB_r1287_1290_padic_pass2.py   (seed 356,
 Verdict: second AI audit: no gap found beyond the findings of runs 85, 86 (pass 2, scope as stated); R347 (c) for
 general vertex-local gates remains second AI audit: OPEN GAP. Not PROVEN. What these lemmas do NOT give is the
 smoothness of real threshold laws (C1287, C1290): that part is conjecture and needs a human expert in local limit theorems.
+
+
+## Audit pass (run 357, 2026-12-22): rounds 1295 to 1304, pass 2 (row 26c-5zp)
+
+Audited blobs: proofs/STATUS_ROUTE_B_CLAUDE.md f2f59d87d2, proofs/MILESTONE_B_FILTERS_CLAUDE.md 7768858e7b (HEAD b1578a4).
+Scope: rounds 1295 to 1304 of the status file and Sections 155 to 164 of MILESTONE_B_FILTERS_CLAUDE.md reread line by
+line, with the run 86 revision (items 2 to 4) and the run 87 revision. Angle of this pass: the two items the row left
+open (BIN-DIFF at M >= 40000; EDGE end to end) and a test of EDGE from the definition of the tail instead of from the
+formula. NOT done: author Monte Carlo scripts (r1295 to r1299) not rerun; RMI (R340), used by REM, belongs to another
+row and was not reread; DEG-EDGE (b), (c) not retested (run 87, run 195 tests stand); (c) at kappa = log n not done;
+no literature opened.
+
+Findings by lemma.
+- Section 155 (definition, C1291): nothing to prove; run 86 MINOR stands. OK.
+- SPLIT (R350), LOCPAT (R351): the three cases rederived (F_loc(empty) = 1, F_loc identically 0, non-constant); the
+  bound on R uses only the truncated Moebius bound. OK.
+- REM (R352): reduction to RMI correct (K independent of W; a non-constant monotone L_i has a minimal repair inside K
+  of fewer than j_0 vertices); constant depends on j_0 as noted in run 86. OK, conditional on RMI (R340).
+- DISJ (R353): a pair of supp L_i is pivotal for the OR iff it is pivotal for L_i and all other L_j vanish; the two
+  events are independent by disjointness. OK. F190: correct.
+- DIFF-Phi (R354): Newton's formula on r = 1..R, sum_{r <= Phi} C(r - 1, j) = C(Phi, j + 1) needs Phi <= R (hypothesis
+  R > max Phi); a product of j + 1 monomials of size <= t is a monomial of size <= t (j + 1). OK.
+- EDGE (R355) and DEG-EDGE (R357) (a): OK. For |z| between polylog and sigma / 4 the factor (1 + |z|)^(C v_0) is not
+  polylog, but there the trivial bound (Pr[f non-constant] <= exp(-c z^2)) against the allowance tau / (2N) suffices,
+  as run 87 item 4 (c) says; for theta far below the mean f is constant 1 and the tail is 0. No gap.
+- DEG-EDGE (b): C(Phi, j + 1) for the star statistic is the number of (j + 1)-sets of absent K-neighbours with x in
+  U, monomials on j + 2 vertices, hence the range j >= v_0 - 2 and the factor C(m, j + 1). OK.
+- BIN-DIFF (R356), with the four corrections of run 87: reread (window inside (0, M): y + 1, M - y + 1 >= c sigma^2
+  for |z| <= sigma / 4, j <= sigma^2 / 4; Cauchy bound by majorants). OK. MINOR (refines the run 195 note): at j = 1
+  the effective constant is exactly sigma / (2 + sigma / 4) times 1 / (4 + q') for z = sigma / 4 and 1 / (4 + p') for
+  z = -sigma / 4 (ratio of consecutive binomial probabilities), so its supremum over M is 4 / (4 + min(p', 1 - p'))
+  (8/9 at p' = 1/2, 12/13 at p' = 1/3), always below 1.
+
+Tests: audits/scripts/audit_routeB_r1295_1304_pass2.py
+  python3 audit_routeB_r1295_1304_pass2.py bindiff 40000 1 2 0 100 300 1000 2500 -2500 -1000   (about 40 s)
+    exact integers, EVERY j <= sigma^2 / 4 = 2500: max effective constant 0.5811 (z = 0, j = 1151), 0.5655 (z = 1),
+    0.5921 (z = 3, j = 1), 0.7940 (z = 10, j = 1), 0.8232 (z = 25 = sigma / 4, j = 1), 0.8229 (z = -25), 0.7933 (z = -10).
+  python3 audit_routeB_r1295_1304_pass2.py bindiff 45000 1 3 0 300 2500 -2500   (p' = 1/3, sigma = 100)
+    0.5786 (z = 0, j = 960), 0.5895 (z = 3), 0.7938 (z = 25), 0.8545 (z = -25, j = 1; formula 100/27 x 3/13 = 0.8547).
+    Only these offsets were run, not all z. For large |z| the maximum is at j = 1; no growth with M (0.64 at M = 1600,
+    0.82 at M = 40000, limit 8/9).
+  python3 audit_routeB_r1295_1304_pass2.py edge   (about 60 s)
+    For K of size 4, 5 (all graphs on K) and 6 (886 of 32768 graphs), M = 200, 800, 3200, z = 0, 1, 3, v_0 = 3 to 6:
+    E_B[Tail_{v_0}(f)] computed from the definition (Moebius inversion of f(U) = [B + c + absent(U) >= theta] over
+    subsets of K, exact integers over 2^M) equals the formula of R354 for every graph: 0 mismatches in 45 parameter
+    rows. The average over H ~ G(k, 1/2) divided by Pr[B = theta] sigma^-(ceil(v_0/2) - 1) is bounded and decreasing
+    in M (k = 5, v_0 = 5: -3.73, -3.75 at z = 0, M = 200, 800; z = 3, v_0 = 3: 778, 147, 70 at M = 200, 800, 3200: the
+    polynomial factor in z of the statement, not a growth in sigma).
+
+Verdict: second AI audit: no gap found (pass 2, scope as stated). R356 as repaired in run 87. Not PROVEN.
+
+## Audit pass (run 357, 2026-12-22): rounds 1305 to 1309, pass 2 (row 26c-5zq)
+
+Audited blobs: as above. Scope: rounds 1305 to 1309 of the status file, Sections 165 to 169 of
+MILESTONE_B_FILTERS_CLAUDE.md and the run 88 revision (corrected window form, Lemmas DEC1', DEC1'', remarks) reread
+line by line. Angle of this pass: the two items the row left open (DEC1' / DEC1'' by an independent route; PAR with a
+perturbation L). NOT done: r1306, r1308 Monte Carlo not rerun; the corrected Fourier window form not retested (run 88
+test stands); MacWilliams' count not rechecked (run 88: all alternating matrices for m <= 6); literature (Gilmer and
+Kopparty, Sah and Sawhney, Berkowitz) not opened; C1295, C1296, C1297 (a) are conjectures.
+
+Findings by lemma.
+- F191: reasoning correct (conditional law is T_0 plus subset sums of the Y_e). OK.
+- CHF (R358): inversion formula on [-pi, pi], |e^(-i theta) - 1| <= min(|theta|, 2); constant Gamma((j + 1)/2) /
+  (2 pi (c sigma^2)^((j+1)/2)) is the Gaussian moment integral over the whole line. OK.
+- MESO (R359), two displayed bounds: OK (run 88 remark 3 stands). Fourier form: false as displayed, corrected in run
+  88; the correction was reread (kernel bounds |D| <= min(l, pi / |theta|), |C| <= min(l, 2 / |theta|),
+  |D - C| <= l |theta| / 2): OK.
+- DEC1 (R360): ERROR of run 88 (factor 2 theta) confirmed again by an independent implementation (n = 3: the original
+  display is violated at 105 of 288 grid points over three densities). Auditor Lemma DEC1': proof reread (the pair
+  {u, w}, u in B, w in A occurs once in Q; the factor depending on y_2 only has modulus 1; lambda_u, M may depend on
+  everything except y). OK. DEC1'': every inequality rederived (s ~ Bin(m, 2 p' q'); |q' + p' e^(i theta)|^2 =
+  1 - 2 p' q' (1 - cos theta); Cauchy-Schwarz for E|q' + p' e^(i theta a_u)|; Chernoff at half the mean). OK.
+- PAR (R361): the polar form of Q + l is A(X') whatever the linear part and whatever L (L is constant once the pairs
+  off the free star are fixed). OK.
+
+Tests: audits/scripts/audit_routeB_r1305_1309_pass2.py (computed in the application: full triangle count on n
+vertices, all pairs touching K fixed at a random realization, other pairs i.i.d.; not on the abstract form S)
+  python3 audit_routeB_r1305_1309_pass2.py dec   (about 40 s)
+    dec n=3 |K|=0: 288 tests; violations of DEC1' or DEC1'': 0; max |phi|^2/D' = 1.0000; max D'/bound = 0.5156;
+      violations of the ORIGINAL display D(theta) = D'(2 theta): 105
+    dec n=8 |K|=2: 1152 tests (p' = 1/2, 1/3, 2/3; |A| = 2, 3; with and without an integer linear perturbation on the
+      pairs off v; 96 values of theta in (0, pi]); violations of DEC1' or DEC1'': 0; max |phi|^2/D' = 0.9979;
+      max D'/bound = 0.5466; violations of the original display: 0 (at n = 8 the test does not separate theta from
+      2 theta; the n = 3 control does).
+  python3 audit_routeB_r1305_1309_pass2.py par   (about 30 s)
+    n = 6 (K empty), 7 (|K| = 1), 8 (|K| = 2), m = 5, three seeds each, L an arbitrary random function of the pairs
+    not touching v: |E(-1)^(T + L)| between 0.0015 and 0.0166, bound E 2^(-rank/2) = 0.288574 (1.6324 x 2^(-5/2)):
+    9 of 9 OK; control L = T (depends on the star of v, not allowed): bias 1.
+
+Verdict: second AI audit: no gap found beyond the findings of run 88 (R359 Fourier form: gap repaired in run 88;
+R360: ERROR repaired in run 88 by DEC1', DEC1''). Not PROVEN. The statement that matters next, C1297 (a) (the range
+theta_1 <= |theta| <= n^(-1 + delta)), is open and is a question for an expert in local limit theorems.
