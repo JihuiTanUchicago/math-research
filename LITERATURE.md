@@ -1322,3 +1322,19 @@ Searches: 'partition rank NP-hard tensor complexity 2025', 'strength of polynomi
 - Round 1803: no new literature.
 - Round 1804: no new literature; pequalnp-proofs FETCH_HEAD unchanged at 4db4bf9.
 - Round 1805: no new literature.
+
+## 2026-12-22: order-3 subrank NP-hardness is in the literature (found while opening item 124)
+- Yaroslav Shitov, Seeking rank-one matrices in affine spaces and subrank of tensors with GPT-6 Astra, preprint,
+  uploaded 2026-09-30 (ResearchGate publication 415049237). From the abstract and the indexed text: deciding whether an
+  affine space of matrices contains a rank-one matrix is polynomial-time many-one equivalent to deciding whether the
+  subrank of an input (order-three) tensor exceeds a given integer, and both are equivalent to feasibility of systems of
+  polynomial equations over the ground field; in particular subrank is NP-hard to compute (answering a question of
+  Arunachalam, Vrana and Zuiddam 2019). The construction uses tensors whose subrank is N - 1 or N.
+- Universal Computation in Tensor Rank and Subrank over Subrings of the Rationals, preprint dated 2026-12-17 (seen as
+  2612.03148v1 on a mirror), builds on Shitov.
+- Consequence for Route B: the headline target (NP-hardness of order-3 subrank, Theorem condK / R209, needs Lemma K)
+  is pre-empted by Shitov. What Route B would still add: Q(T_Z) = nu_ind(Z) on tight degree-two supports (a structural
+  statement for support tensors, valid for all nonzero coefficients) and hardness already for such sparse support
+  tensors over every field. The PDF was not opened (ResearchGate fetch failed); field range and tensor format to be
+  confirmed.
+

@@ -746,3 +746,6 @@ The d = 5 exact F_2 runs (R196, all 10 types by R197) were started before this p
    (C698; by R218 only on tight acyclic degree-two supports; by R209 Lemma K implies NP-hardness of order-3
    subrank). Target: a complete proof of Lemma K on that class, or an explicit counterexample with a statement of how
    the order-3 route must change. Every round gives new mathematics.
+   Literature found on opening (LITERATURE.md, 2026-12-22): Shitov (preprint, 2026-09-30) proves subrank NP-hard via
+   rank-one matrices in affine spaces. The research part (b) waits for the owner decision: continue Lemma K as a
+   structural theorem (Q = nu_ind on tight degree-two supports), or move to another target.
