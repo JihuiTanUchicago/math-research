@@ -5240,3 +5240,53 @@ Tests. `python3 audits/scripts/audit_routeB_r1320_1324_pass2.py` (2 s), last lin
 
 Verdict: second AI audit: no gap found beyond run 90 (the slice has no lemma; ERROR of run 90 in the reading of Section
 182 stands). One new MINOR (constant in Section 184 (ii)), fixed by annotation. Not PROVEN.
+
+## Audit pass (run 360, 2026-12-22): rounds 1335 to 1343, pass 2 (row 26c-5zt, second half; model tables recomputed)
+
+Audited state: HEAD aafc6b5; blobs f2f59d87d2 (status), bf93a932d8 (milestone B). Scope: Sections 195 to 203 of
+proofs/MILESTONE_B_FILTERS_CLAUDE.md reread line by line, with the annotations of runs 92, 93, 197 (Sections 197 to 199
+and 203 for the first time since run 93); Section 204 read; status lines of rounds 1335 to 1344 read against them.
+NOT done in this pass: Sections 185 to 194 (item 75, rounds 1325 to 1334) and Section 205 were not reread; auditor
+Lemmas VJUNTA' and LAYERS' were not rederived again (run 197 did LAYERS'); r1335, r1336, r1340, r1341_highspan,
+r1342 not rerun; no literature opened; the Poisson / Gaussian models themselves (independence across j, Gaussian local
+law in the tails) remain unvalidated, as the author's self-critiques say.
+Angle of this pass: the item queued since run 93, namely to recompute the model tables that no auditor had recomputed,
+by programs written from the formulas in the text (decimal arithmetic, standard library; mpmath is absent).
+
+Findings.
+- Section 195 (STAR, R378, F197): OK with the run 92 notes. Nothing new.
+- Section 196 (VJUNTA, R379, F198): OK with the run 92 repair (VJUNTA'). Nothing new.
+- Section 197 (R380): formula for Lambda(i) rederived (a planted vertex of S_j has degree r - 1 + Bin(t - r, p) inside
+  S_j; other vertices are unchanged; f(r) = (t - r) q_(t-1)(d) + r q_(t-r)(d - r + 1) is nondecreasing in r, f(0) = f(1)).
+  Table: all 24 parameter sets recomputed; every entry of the nine printed rows agrees (for example n = 1000, t = 500,
+  M = n^2: 5.22 / 0.0711, I = 94.2; n = 200, t = 100: 1.74 / 0.353 and 2.91 / 1.31, I = 33.0). The omitted cases have
+  a(0) = 1 to 30 digits, as stated. 'At most 5.2 at v_0 = 5' is right on this grid. OK (observation, model values).
+- Section 198 (R381): Lambda(i) is the expected number of K_r in S_j with j planted vertices: OK. Table: all seven rows
+  agree to the digits shown (plus seven parameter sets not printed in the file). MINOR, annotated: 'falls by about
+  n^(-1) per factor of 5 in n' at fixed r; the recomputed factor is 30 to 50 (r = 8: 4.01, 0.0934, 0.00204), about
+  n^(-2.3), consistent with R381. Remark: the degree v_0 term dominates the tail only when (rk/n) 2^r < 1 (not at
+  n = 200, r = 8); measured |err| / ((rk/n)^(v_0) 2^(C(v_0,2))) is 1.3e-5 to 4.5e-4 at v_0 = 5 and at most 2e-6 at
+  v_0 = 7 on the whole grid, so the O() of R381 holds there with a small constant.
+- Section 199 (PROJ, R382): variance bound rederived (level-one Fourier weight, Russo, Cauchy-Schwarz): OK, as run 93.
+  MINOR, annotated: the Consequence needs |rho_mu| and mu' != 0 for non-monotone C, and 'a-bar(i) = G(shift / sigma)'
+  assumes translation of the law under planting and concentration of the shift over V_i, not only a local limit law.
+  Table: all 24 lines recomputed (IND and PROJ); the six printed rows and the summary row 'M = n: <= 0.81 / 0.03 and
+  <= 0.40 / 7e-3' agree (0.812 / 0.0324; 0.400 / 0.00688).
+- Section 200 (VSPEC, CS, R383): OK with the run 93 notes. Table of T_v: all seven rows agree (k = int(c log_(1/p) n)).
+- Section 201 (R384): part B table: all six rows agree (K_3, K_4 at v_0 = 5, 7; CLIQUE_s with s = 16, 22, 28). Note:
+  in these rows a(k) of the count thresholds is 0.50 to 0.67, so the counts do not detect at constant advantage for
+  n >= 1e4, which is what the observation says. Part A (Monte Carlo, n <= 16) not rerun.
+- Section 202 (LAYERS, R385): nothing beyond runs 93, 197 (not rederived in this pass).
+- Section 203 (R386): table: all 18 entries agree (450 digits; for example 2.8e-62, 1.04e-158, 0.652, 0.633, 8.27e-6,
+  1.29e-57). The run 93 MINOR on 0.652 / 0.633 stands.
+
+Tests.
+- `python3 audits/scripts/audit_routeB_r1337_1339_tables_pass2.py` (about 20 s): Sections 198, 199, 197; all model
+  profiles of Section 197 monotone.
+- `python3 audits/scripts/audit_routeB_r1340_1343_tables_pass2.py` (about 1 minute): Sections 200, 203, 201 B.
+Method differences from the author's code: decimal instead of mpmath; complete binomial tails; Newton error by forward
+differences where the author uses Lagrange weights and conversely; erf by its Taylor series with adaptive precision.
+
+Verdict: second AI audit: no gap found beyond runs 92, 93, 197 in Sections 195 to 203; two new MINOR, fixed by
+annotation (Sections 198, 199), one carry-over note in round 1339 of the status file. No statement changed. Not PROVEN.
+The first half of the row (Sections 185 to 194) still has no pass 2.

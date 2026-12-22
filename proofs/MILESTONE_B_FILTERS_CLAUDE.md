@@ -8038,6 +8038,7 @@ Computation (experiments/s41/r1338_subset_cliques.py; mpmath 60 digits; k = roun
 | 5000 | 71 | 12 | 5.1e19 | 2.6e-4 | 45.7 | 0.014 | 2.1e-4 |
 
 At fixed n the ratio grows with r (through 2^(C(v_0,2))-type constants and the influence), but at fixed r it falls by about n^(-1) per factor of 5 in n. The worst case (n = 200, r = 8) has circuit size 1.9e8 > n^3, near the polynomial boundary for this n.
+    [Auditor, run 360: MINOR. 'falls by about n^(-1) per factor of 5 in n' understates the decay. Recomputed at fixed r (audits/scripts/audit_routeB_r1337_1339_tables_pass2.py 198, v_0 = 5): r = 8: 4.01, 0.0934, 0.00204 at n = 200, 1000, 5000 (rows t = 21, 14, 9); r = 7: 1.45, 0.0417; r = 10: 0.323, 0.00616. That is a factor 30 to 50 per factor of 5 in n, about n^(-2.3), in agreement with the order k^(v_0) n^(2 - v_0) of R381 (5^(-3) (14/11)^5 = 1/37). All seven rows of the table above were reproduced to the digits shown.]
 
 **Observation R381 (PENDING AUDIT).** For ORs of subset clique events at constant probability, the clique-size profile is, in the Poisson model, a sum over j of hypergeometric terms with weights 2^(C(j,2)). Its part of degree >= v_0 in i has relative size O((rk/n)^(v_0) 2^(C(v_0,2))). Hence N|err|/(1+I) = O(r^(v_0) 2^(C(v_0,2)) k^(v_0) n^(2 - v_0) / I) up to the Poisson error. This is polylog n^(2 - v_0) for r = O(sqrt(log n)) (polynomial size) and v_0 constant, and it decays for v_0 >= 3.
 
@@ -8073,6 +8074,7 @@ Proof.
 1. The first Hoeffding (Efron-Stein) projection of C is sum_e (d_e mu)(x_e - p). Its variance is p(1 - p) sum_e (d_e mu)^2, and the projection is orthogonal to the remainder.
 2. Cauchy-Schwarz over the N pairs gives the second inequality, since d mu / dp = sum_e d_e mu (Russo).
 3. The consequence substitutes STAR (R378) for the mean: mu-bar(i) - mu-bar(0) = sum_(l <= i) (l - 1)(1 - p)(mu'/N) rho_mu(l). Dividing by sigma >= sqrt(p(1-p)/N) mu' gives the bound. []
+[Auditor, run 360: MINOR on the Consequence (the variance bound itself: no gap found, as in run 93). (1) The displayed bound is for monotone C with mu' > 0 (rho_mu >= 0 and defined); for a general C read |rho_mu(l)| and assume mu' != 0. (2) 'a-bar(i) = G(shift / sigma)' needs more than a local limit law for C under W: it assumes that the law of C under the planted graph W + E(V_i) is the null law translated by its mean shift (same sigma, same shape), and that the shift given V_i is concentrated, since a-bar(i) = E_V G(shift_V / sigma) and not G(E_V shift_V / sigma). Both are model assumptions of the same kind as Self-critique 3 of Section 197, and the comparison with the allowance needs them at relative precision below (1 + I)/N. So the list 'What remains for C1310' in the Bearing paragraph should read: (a) the local limit law, (a') translation of the law under planting and concentration of the shift over V_i, (b) non-threshold compositions. The table below was reproduced to the digits shown under exactly these model assumptions.]
 
 Computation (experiments/s41/r1339_count_local.py; mpmath 50 digits; Gaussian threshold law; Poisson within each set; t = 2 ln n and 4 ln n, r with C(t, r) 2^(-C(r,2)) closest to ln 2, M = n and n^2). Two variance models:
 - IND: independent events, sigma^2 = M pi(1 - pi). Not attainable; a stress test.
@@ -23354,3 +23356,13 @@ statement changed.
   Razborov n^(Omega(k)) for k <= log n and Alon, Boppana n^(Omega(sqrt k)) for k <= n^(2/3 - o(1)) as stated in its
   introduction. Rossman's and Blasiok, Meierhofer's own papers were not opened.
 Details: audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, 'Audit pass (run 359, 2026-12-22)'.
+
+## Auditor revision (2026-12-22, second AI audit, run 360: Sections 195 to 203, rounds 1335 to 1343, pass 2; model tables recomputed)
+
+Scope: Sections 195 to 203 reread line by line (with the annotations of runs 92, 93, 197); Section 204 read; Sections 185 to 194 and 205 NOT reread in this pass. Original text kept; two bracketed annotations '[Auditor, run 360: ...]' inserted (Sections 198, 199).
+- All model tables of Sections 197 (R380), 198 (R381), 199 (R382, IND and PROJ), 200 (T_v), 201 part B (R384) and 203 (R386) were recomputed for the first time by programs written from the formulas of the text, standard library only (the author's scripts need mpmath): every printed entry agrees to the digits shown. Second AI audit: no gap found in these computations as model computations.
+- MINOR (Section 198): the decay 'about n^(-1) per factor of 5 in n' at fixed r is in fact a factor 30 to 50, about n^(-2.3); conservative, consistent with R381.
+- MINOR (Section 199, Consequence of Lemma PROJ): two unstated model assumptions (translation of the law of C under planting; concentration of the shift over V_i) and the sign convention for non-monotone C. The variance bound is unaffected.
+- Remark (R381): with Lambda(i) = ln 2 sum_j C(r, j) ([i]_j / [n]_j)(2^(C(j,2)) + lower terms), consecutive degrees j, j + 1 differ by the factor (r k / n) 2^j / (j + 1); the degree v_0 term dominates only when (r k / n) 2^r < 1, which fails at n = 200, r = 8 (0.44 x 32 / 6 > 1 at j = 5) and holds asymptotically for r = O(sqrt(log n)). The measured |err| / ((rk/n)^(v_0) 2^(C(v_0,2))) is 1.3e-5 to 4.5e-4 (v_0 = 5) on the whole grid, so R381 is not contradicted anywhere.
+No statement changed; nothing for AUDIT.md, CHANGELOG.md or the registry.
+Details: audits/AUDIT_STATUS_ROUTE_B_CLAUDE.md, 'Audit pass (run 360, 2026-12-22)'; programs audits/scripts/audit_routeB_r1337_1339_tables_pass2.py (20 s) and audits/scripts/audit_routeB_r1340_1343_tables_pass2.py (about 1 minute).

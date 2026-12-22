@@ -3217,6 +3217,7 @@ Topic check: ORs of subset clique events are suppressed by the multi-hit probabi
 
 ## Round 1339 (item 76, round 5/10)
 Topic check: global counts of local events cannot be steep in the clique size, because the edge-density projection forces Var(C) >= p(1-p)(mu')^2/N (Lemma PROJ, R382). This gives the spread side of C1311 for thresholds of counts, modulo local limit laws. The independent-fluctuation scenario (ratio up to 41) is not attainable.
+[Auditor, run 360 (pass 2): Lemma PROJ (R382): no gap found in the variance bound. MINOR: 'modulo local limit laws' is not the only model assumption of the consequence; it also assumes that planting translates the law of the count without changing its shape and that the shift is concentrated over the planted set (note in Section 199). The table of Section 199 (and those of Sections 197, 198, 200, 201 B, 203) was reproduced by an independent program.]
 
 ## Round 1340 (item 76, round 6/10)
 Topic check: Lemma VSPEC (R383) writes the signed tail exactly through the vertex-span Fourier spectrum, and Cauchy-Schwarz makes it negligible for every Boolean function below the clique number, where the route is vacuous (F199). The entire content of C1282 is now C1312: polynomial-size monotone circuits have negligible signed Fourier mass on clique-sized vertex spans, at precision polylog/N.
