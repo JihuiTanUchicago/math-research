@@ -4877,3 +4877,69 @@ THEOREM_REGISTRY.md (rows R309, R310 not edited).
 Verdict: second AI audit: no gap found (pass 2, partial scope as stated); cited hypothesis LV1 replaced by an auditor
 proof, so R309 and R310 no longer rest on an unread citation; R311 (b), R312 remain conditional on LV2, LVk. Not
 PROVEN. The proof of Lemma LV1* (ten lines) should be read by a human.
+
+## Pass 2 of rounds 1255 to 1264 (run 355, 2026-12-22): row 26c-5zl
+
+Audited text: proofs/STATUS_ROUTE_B_CLAUDE.md rounds 1255 to 1264 at HEAD 1014ad2, read completely; Sections 115 to
+124 of proofs/MILESTONE_B_FILTERS_CLAUDE.md with the notes of runs 81, 82, 193, read line by line. Angle: every lemma
+rederived by hand without the earlier audit text, then an end-to-end exact test in which repairs are computed from the
+definition f_W(U) = g(W + E(U)) (earlier passes tested the lemmas inside their own structural descriptions).
+
+Findings.
+- DNFH (R316): OK. Missing set spanning exactly V' forces T - E(V') into W; >= (m - v)/2 such pairs; Stirling bound
+  rederived; B'_v <= C_p^v needs C_p >= 1, true (C_p >= e). End to end: Pr[H_v] <= missing-set sum <= binomial bound.
+- CNFH (R317): OK. (a) holds with w^v (leaves of depth <= v of a tree with branching <= w; the factor 2 is not
+  needed: MINOR, harmless). (b), (c) OK; tested at every width cut.
+- ADH (R318), F181, ANC (R319), SQR (R320), ANCs (R322): OK (rederived; x(1-y)^x <= 1/(e y); E 4^|K| = (1+3a)^n).
+- ULR (R321) as repaired by Lemma ULR' (run 81): pointwise bound rederived by a third route: truncated sum
+  = sum_(|T| < v) f(T) (-1)^(v-1-|T|) C(k-|T|-1, v-1-|T|), and C(k,j) C(k-j-1, v-1-j) <= C(k,v) C(v,j), so
+  |tail| <= 1 + (2^v - 1) C(k,v) <= 2^v C(k,v) for k >= v (tail empty for k < v); E C(|K|,v)^2 <= max(1,kappa)^(2v) 2^v / v!.
+- KFD (R323), LOC (R324) with the run 82 notes (event of Section 123 versus 121; threshold n^(-4 - o(1))): OK.
+- CT68 (R325): assembly only (depends on R311, R312 under (H1), not re-audited here).
+- Status rounds: round 1262 said anchored growth 'meets the C1261 rate'; true for s <= 2 only (run 81, Section 122).
+  MINOR: bracketed carry-over note added in round 1262. Rounds 1261, 1264 already carry (*').
+
+Tests. python3 -u audits/scripts/audit_routeB_r1255_1264_pass2.py   (about 1 minute)
+```
+A. structural repairs (Sections 116, 117) = definition g(W + E(U)): 54084 failing W, 0 mismatches
+B. SQR chain H_v <= B_v <= S_v <= (1+3a)^(n/2) Pr[B_v]^(1/2): 600 cases, 0 violations, max S_v / rhs = 0.0773
+C. DNFH end to end: 200 cases, 0 violations; max Pr[H_v] / missing-set sum = 1.0000, max missing-set sum / binomial bound = 0.7009
+   per-set form on 300 random terms: 0 violations
+D. CNFH (b) with every width cut 1..7 (no factor 2): 1400 cases, 0 violations, max ratio 0.3101
+E. LOC: 200 cases, 0 violations, max Pr[B'_v] / Pr[Bin >= v] = 0.7500; minimal repairs always inside V_g
+```
+Not done: r1255, r1256, r1258 not rerun (reproduced in runs 81, 193); conjectures C1257 to C1263 are not statements
+to audit; R311, R312 (inputs of CT68) belong to row 26c-5zk.
+
+Verdict: second AI audit: no gap found (pass 2). Not PROVEN.
+
+## Pass 2 of rounds 1265 to 1274 (run 355, 2026-12-22): row 26c-5zm
+
+Audited text: rounds 1265 to 1274 at HEAD 1014ad2, read completely; Sections 125 to 130 and 134 of
+proofs/MILESTONE_B_FILTERS_CLAUDE.md with the run 82 notes, read line by line. Sections 131 to 133 (HVY, MH, CLU)
+and the run 83 revision (Lemma ENC) NOT reread in this pass.
+
+Findings.
+- KFD' (R326): OK (identity Pr[S_T in W', D_omega = 0] = p'^|S_T| Pr[D_omega^(S_T) = 0]; union bound over minimal
+  families). C1265 false as stated (run 82) is carried in round 1265.
+- LIN (R327): OK (edge-disjoint terms: D_omega's terms and the active candidates are disjoint sets of terms, exact
+  product; non-touching terms belong to D_omega for every omega; e_r <= m^r / r!).
+- LINB (R328), PDB (R329): (ii) of LINB and steps (1), (2) of PDB rederived (private vertices, greedy extraction
+  >= |T| / (1 + C_s d), far terms avoid E(K) and S_T', ordered Delta <= C_s d mu_far, mu_far >= mu - d C(|Z|,2)): OK.
+  The first bounds (component counting) were not rederived independently of run 82. The deductions of (H2) are the
+  repaired ones (split at n^(1/8)).
+- KER1 (R330): OK, rederived (on {e absent}: a minimal repair avoiding an endpoint of e is a minimal repair of D_L;
+  one containing both is ends(e) + a minimal repair of D^e, or ends(e) alone if D^e(W) = 1). First numerical test
+  of this lemma; the threshold floor(v_0/2) - 2 can be ceil((v_0 - 2)/2) (remark of run 82 confirmed).
+- F183, C1269, C1270 (Sections 129, 130): plans; arithmetic read, nothing to verify.
+- TRUNC (R334): OK, rederived. Off LONG, D and D_short agree on W + E(U) for every U inside K. The three-way split
+  covers all (|U|, m); the exponent is in fact C ln(1/p') / 2 - 2c - o(1) (the note states / 4: weaker, true).
+- Status rounds 1265 to 1274: consistent with the sections; rounds 1265 and 1274 carry the run 82, 83 notes.
+
+Tests. python3 -u audits/scripts/audit_routeB_r1265_1274_pass2.py   (about 2 minutes)
+```
+A. KER1: structure checked on 143232 (W, K) with e absent, 0 violations; event inclusion on 1941 cases with B'_v(D) (v = 6: 1666, v = 7: 275), 0 violations; sharper threshold ceil((v-2)/2): 0 violations
+B. TRUNC: minimal repairs inside K coincide off LONG on 103702 (W, K) (LONG on 10858); containment on 93835 (W, K, v), 0 violations
+C. KFD' event form: 10138 (D, W, K, v) cases, a minimal family with at most v members exists, S_T inside W', D_omega(W') = 0; largest family 3
+```
+Verdict: second AI audit: no gap found beyond the findings of runs 82, 83 (pass 2, partial scope as stated). Not PROVEN.
